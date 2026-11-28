@@ -2,13 +2,14 @@
 import { quitarEtiquetas } from "./etiquetas.mjs";
 
 /**
- * Duración mínima de cada vídeo y palabras por parte. Medido con las voces reales:
- * ≈2,43 palabras/s hablando, y con las pausas N palabras ≈ N/2,43 + 9 s.
- * 160-200 palabras ≈ 75-91 s: dentro del ideal de 65-90 s y con margen sobre los 60 s.
+ * Duración mínima de cada vídeo y palabras por parte. Medido con eleven_v4 y etiquetas:
+ * ≈2,11 palabras/s hablando, y con las pausas N palabras ≈ N/2,11 + 9 s.
+ * 140-175 palabras ≈ 75-92 s: en torno al ideal de 65-90 s y con margen sobre los 60 s.
  */
 export const DURACION_MINIMA = 60;
-export const PALABRAS_MIN = 160;
-export const PALABRAS_MAX = 200;
+export const PALABRAS_POR_SEGUNDO = 2.11;
+export const PALABRAS_MIN = 140;
+export const PALABRAS_MAX = 175;
 
 /**
  * Lo que se oye, en orden: el hook, el resumen (desde la parte 2) y las líneas de cada escena.

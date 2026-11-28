@@ -5,9 +5,9 @@ import { contarPalabras, contarPalabrasTexto } from "./guion.mjs";
 export const ESCENAS_MIN = 6;
 export const ESCENAS_MAX = 10;
 export const PERSONAJES_MAX = 6;
-/** Por debajo o por encima de esto se rehace al crear; entre esto y 160-200 se corrige al alargar. */
+/** Fuera de esto se rehace la historia al crearla; entre 120 y 140 se alarga al generar la parte. */
 export const PALABRAS_DURO_MIN = 120;
-export const PALABRAS_DURO_MAX = 240;
+export const PALABRAS_DURO_MAX = 210;
 
 const SLUG = /^[a-z][a-z0-9-]{0,40}$/;
 const HEX = /^#[0-9a-fA-F]{6}$/;

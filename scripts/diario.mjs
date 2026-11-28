@@ -8,7 +8,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { escribirJSON, leerJSON } from "./lib/archivos.mjs";
 import { dolares, gasto } from "./lib/claude.mjs";
-import { DURACION_MINIMA, PALABRAS_MIN, contarPalabras } from "./lib/guion.mjs";
+import { DURACION_MINIMA, PALABRAS_MIN, PALABRAS_POR_SEGUNDO, contarPalabras } from "./lib/guion.mjs";
 import { construirProps } from "./lib/props.mjs";
 import { guardarRegistro, historiaEnCurso, leerRegistro, siguienteParte } from "./lib/registro.mjs";
 import { DESCRIPCION, ESTADO, PROPS, VIDEO, dirHistoria, esPrincipal } from "./lib/rutas.mjs";
@@ -17,7 +17,6 @@ import { alargarParte, guardarHistoria, inventarHistoria } from "./historia.mjs"
 import { renderizarVideo } from "./render.mjs";
 import { generarAudio } from "./voz.mjs";
 
-const PALABRAS_POR_SEGUNDO = 2.43;
 const INTENTOS_ALARGAR = 2;
 
 const leerHistoria = (id) => leerJSON(path.join(dirHistoria(id), "historia.json"));

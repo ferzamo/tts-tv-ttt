@@ -198,7 +198,7 @@ En el prototipo anterior se probó con una sola voz. Con varias voces:
 ## Duración: mínimo 1 minuto por vídeo
 
 - Cada vídeo debe durar **60 s o más** (requisito obligatorio), idealmente entre 65 y 90 s.
-- Medido con las voces actuales: unas 2,43 palabras por segundo hablando; con las pausas, N palabras ≈ N/2,43 + 9 s. Por tanto cada parte necesita **entre 160 y 200 palabras** (≈ 75-91 s) contando hook, resumen, narración y diálogos (`PALABRAS_MIN`/`PALABRAS_MAX` en `scripts/lib/guion.mjs`).
+- Medido con `eleven_v4` y etiquetas: unas 2,11 palabras por segundo hablando; con las pausas, N palabras ≈ N/2,11 + 9 s (con `eleven_multilingual_v2` eran 2,43). Por tanto cada parte necesita **entre 140 y 175 palabras** (≈ 75-92 s) contando hook, resumen, narración y diálogos, sin contar las etiquetas (`PALABRAS_MIN`/`PALABRAS_MAX` en `scripts/lib/guion.mjs`).
 - Antes de llamar a ElevenLabs, contar las palabras. Si una parte no llega, pedir a Claude que la alargue.
 - Después de generar el audio, comprobar su duración real. Si baja de 60 s, pedir a Claude que alargue esa parte sin cambiar lo que pasa y volver a generar el audio (máximo 2 intentos). Si aun así no llega, la ejecución falla. Nunca se publica un vídeo de menos de 60 s.
 
