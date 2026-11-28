@@ -2,10 +2,11 @@ name: Vídeo diario
 
 on:
   schedule:
-    # Cada hora en el minuto 17 (el minuto 0 es el que más se retrasa). El cron va en UTC y no
-    # puede leer variables: la hora de verdad la decide scripts/toca-hoy.mjs con
-    # HORA_GENERACION y ZONA_HORARIA.
-    - cron: "17 * * * *"
+    # Cada hora en el minuto 5: con HORA_GENERACION=11 el vídeo se genera a las 11:05 (y, si
+    # falla, se reintenta a las 12:05 y a las 13:05). El cron va en UTC y no puede leer
+    # variables: la hora de verdad la decide scripts/toca-hoy.mjs con HORA_GENERACION y
+    # ZONA_HORARIA. GitHub puede retrasar las ejecuciones programadas unos minutos.
+    - cron: "5 * * * *"
   workflow_dispatch:
 
 # Nunca dos ejecuciones a la vez. Una comprobación horaria que espere a que acabe un render

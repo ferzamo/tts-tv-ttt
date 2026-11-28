@@ -240,7 +240,7 @@ Los vídeos diarios **nunca** generan assets: solo usan los que ya existen. Todo
 
 El cron de GitHub no puede leer variables y va en UTC, así que:
 
-- El workflow se dispara **cada hora** (cron `17 * * * *`; el minuto 0 es el que más se retrasa).
+- El workflow se dispara **cada hora en el minuto 5** (cron `5 * * * *`): con `HORA_GENERACION=11` el vídeo sale a las 11:05 de España. El minuto se cambia en el workflow; la hora, en la variable.
 - Un primer job ligero (`scripts/toca-hoy.mjs`, con un checkout que solo baja `historias/registro.json`) decide si toca generar. Toca si la hora local en `ZONA_HORARIA` está entre `HORA_GENERACION` y `HORA_GENERACION + 2`, y además hoy (en esa zona horaria) todavía no se ha publicado ninguna parte. Si no toca, el workflow termina ahí.
 - Lanzado a mano (`workflow_dispatch`), genera siempre, sin mirar la hora.
 
