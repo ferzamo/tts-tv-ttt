@@ -3,7 +3,7 @@ name: Vídeo diario
 on:
   schedule:
     # Cada hora en el minuto 5: con HORAS_GENERACION=8,12,16 se genera un vídeo a las 8:05,
-    # 12:05 y 16:05 (y, si alguno falla, se reintenta en las 2 horas siguientes). El cron va
+    # 12:05 y 16:05 (y, si alguno falla, se reintenta en las 2 horas siguientes). El cron va 
     # en UTC y no puede leer variables: las horas de verdad las decide scripts/toca-hoy.mjs con
     # HORAS_GENERACION y ZONA_HORARIA. GitHub puede retrasar las ejecuciones programadas unos minutos.
     - cron: "5 * * * *"
