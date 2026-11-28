@@ -25,13 +25,18 @@ test("cada pista del catálogo tiene su mp3 y cada mp3 está en el catálogo", a
   }
 });
 
-test("el final propio de una pista cae donde acaba la última frase; las demás empiezan con el vídeo", () => {
+test("la música empieza con el vídeo y el final propio de una pista cae donde acaba la última frase", () => {
   // Sobra pista: se salta el principio.
-  assert.deepEqual(colocarMusica({ id: "a", ending: 99 }, 91.5), { desde: 7.5, retraso: 0, repetir: false });
-  // Falta pista: entra más tarde.
-  assert.deepEqual(colocarMusica({ id: "a", ending: 90 }, 95.65), { desde: 0, retraso: 5.65, repetir: false });
+  assert.deepEqual(colocarMusica({ id: "a", ending: 99 }, 91.5), { desde: 7.5, repetir: false, relevo: null });
+  // Falta pista: suena desde el principio y un relevo adelantado 5,65 s llega a su final en el cierre.
+  const { desde, relevo } = colocarMusica({ id: "a", ending: 90 }, 95.65);
+  assert.equal(desde, 0);
+  assert.equal(relevo.en, 17.65);
+  assert.equal(relevo.desde, 12);
+  const segundoDePistaAlAcabarLaVoz = relevo.desde + (95.65 - relevo.en);
+  assert.ok(Math.abs(segundoDePistaAlAcabarLaVoz - 90) < 0.01, "el relevo llega a su final cuando acaba la voz");
   // Recortada a 110 s, sin final propio: desde el principio y repitiéndose si hace falta.
-  assert.deepEqual(colocarMusica({ id: "b" }, 97.7), { desde: 0, retraso: 0, repetir: true });
+  assert.deepEqual(colocarMusica({ id: "b" }, 97.7), { desde: 0, repetir: true, relevo: null });
 });
 
 test("se usa la música que eligió Claude y, si falta, una fija por historia y parte", () => {

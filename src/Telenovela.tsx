@@ -27,34 +27,59 @@ export const SinDatos: React.FC = () => (
 /** Cuánto sube la música en el cierre, cuando ya nadie habla. */
 const SUBIDA_CIERRE = 1.8;
 
+/** Duración del fundido cruzado entre la pista y su relevo. */
+const CRUCE_S = 3;
+const LIMITAR = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
 /**
- * Música de fondo: entra con un fundido, se queda bajita mientras se habla, sube al acabar la
- * última línea (el "Continuará…") y se apaga en el último momento. Las pistas con final propio
- * vienen colocadas (desde/retraso) para que ese final caiga en el cierre; las demás se repiten
- * si el vídeo dura más que la pista.
+ * Música de fondo desde el primer fotograma: entra con un fundido, se queda bajita mientras se
+ * habla, sube al acabar la última línea (el "Continuará…") y se apaga en el último momento.
+ * Las pistas con final propio vienen colocadas (desde/relevo) para que ese final caiga en el
+ * cierre; las demás se repiten si el vídeo dura más que la pista.
  */
 const Musica: React.FC<{ datos: DatosVideo }> = ({ datos }) => {
   const { musica, tiempos } = datos;
   if (!musica) return null;
   const { fps, durationInFrames: fin } = tiempos;
-  const retraso = Math.round((musica.retraso ?? 0) * fps);
   const base = musica.volumen;
   const finVoz = Math.round((tiempos.lines[tiempos.lines.length - 1]?.end ?? 0) * fps);
   // Puntos de la curva en fotogramas del vídeo, siempre crecientes aunque el vídeo sea muy corto.
-  const marcas = [retraso, retraso + Math.round(0.6 * fps), finVoz, finVoz + Math.round(0.5 * fps), fin - Math.round(0.8 * fps), fin];
+  const marcas = [0, Math.round(0.6 * fps), finVoz, finVoz + Math.round(0.5 * fps), fin - Math.round(0.8 * fps), fin];
   for (let i = 1; i < marcas.length; i++) marcas[i] = Math.max(marcas[i], marcas[i - 1] + 1);
   const niveles = [0, base, base, base * SUBIDA_CIERRE, base * SUBIDA_CIERRE, 0];
-  return (
-    <Sequence from={retraso} name={`Música: ${musica.id}`}>
+  const curva = (frame: number) => interpolate(frame, marcas, niveles, LIMITAR);
+  const src = staticFile(musica.archivo);
+
+  if (!musica.relevo) {
+    return (
       <Html5Audio
-        src={staticFile(musica.archivo)}
+        src={src}
+        name={`Música: ${musica.id}`}
         trimBefore={Math.round((musica.desde ?? 0) * fps)}
         loop={musica.repetir ?? true}
         loopVolumeCurveBehavior="extend"
-        // f cuenta desde que entra la música; la curva va en fotogramas del vídeo.
-        volume={(f) => interpolate(f + retraso, marcas, niveles, { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+        volume={curva}
       />
-    </Sequence>
+    );
+  }
+  // Fundido cruzado de igual potencia: la primera copia se apaga mientras entra el relevo.
+  const en = Math.round(musica.relevo.en * fps);
+  const cruce = Math.round(CRUCE_S * fps);
+  const mezcla = (frame: number) => interpolate(frame, [en, en + cruce], [0, 1], LIMITAR) * (Math.PI / 2);
+  return (
+    <>
+      <Sequence durationInFrames={en + cruce} name={`Música: ${musica.id}`}>
+        <Html5Audio src={src} volume={(f) => curva(f) * Math.cos(mezcla(f))} />
+      </Sequence>
+      <Sequence from={en} name={`Música: ${musica.id} (relevo)`}>
+        <Html5Audio
+          src={src}
+          trimBefore={Math.round(musica.relevo.desde * fps)}
+          // f cuenta desde que entra el relevo; la curva va en fotogramas del vídeo.
+          volume={(f) => curva(f + en) * Math.sin(mezcla(f + en))}
+        />
+      </Sequence>
+    </>
   );
 };
 

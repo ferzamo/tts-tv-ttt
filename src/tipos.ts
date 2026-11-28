@@ -94,8 +94,11 @@ export type Musica = {
   volumen: number;
   /** Segundos de la pista que se saltan al empezar (para que su final caiga en el cierre). */
   desde?: number;
-  /** Segundos del vídeo antes de que entre la música. */
-  retraso?: number;
   /** Si se repite cuando el vídeo dura más que la pista. */
   repetir?: boolean;
+  /**
+   * Pistas con final propio más cortas que el vídeo: otra copia que entra en el segundo `en`
+   * del vídeo por el segundo `desde` de la pista, con un fundido cruzado.
+   */
+  relevo?: { en: number; desde: number } | null;
 };

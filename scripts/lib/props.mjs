@@ -38,17 +38,25 @@ export const elegirMusica = (catalogo, historia, parte) => {
 
 const r2 = (x) => Math.round(x * 100) / 100;
 
+/** Segundos de vídeo, después de que entre el relevo, en los que empieza el fundido cruzado. */
+export const RELEVO_TRAS = 12;
+
 /**
- * Dónde suena la pista dentro del vídeo. Las que tienen final propio (`ending`: segundo en que
- * empieza ese final; después solo queda la cola) se colocan para que caiga justo cuando acaba
- * la última frase y la cola suene bajo el "Continuará…": si sobra pista se salta su principio
- * (`desde`) y si falta entra más tarde (`retraso`). Las recortadas a 110 s (sin `ending`)
- * empiezan con el vídeo y se repiten si hiciera falta.
+ * Cómo suena la pista dentro del vídeo; la música empieza siempre con el vídeo.
+ * - Recortadas a 110 s (sin `ending`): desde su principio, repitiéndose si hiciera falta.
+ * - Con final propio (`ending`: segundo en que empieza ese final; después solo queda la cola):
+ *   ese final tiene que caer donde acaba la última frase, para que la cola suene bajo el
+ *   "Continuará…". Si sobra pista, se salta su principio (`desde`). Si falta, suena desde el
+ *   principio y a mitad de vídeo entra un relevo: otra copia adelantada (la que llega a su final
+ *   en el cierre), con un fundido cruzado bajo las voces. `relevo.en` es el segundo del vídeo
+ *   en que entra y `relevo.desde`, el segundo de la pista por el que entra.
  */
 export const colocarMusica = (pista, finVoz) => {
-  if (!pista?.ending) return { desde: 0, retraso: 0, repetir: true };
+  if (!pista?.ending) return { desde: 0, repetir: true, relevo: null };
   const sobra = pista.ending - finVoz;
-  return { desde: r2(Math.max(0, sobra)), retraso: r2(Math.max(0, -sobra)), repetir: false };
+  if (sobra >= 0) return { desde: r2(sobra), repetir: false, relevo: null };
+  const en = -sobra + RELEVO_TRAS;
+  return { desde: 0, repetir: false, relevo: { en: r2(en), desde: r2(en + sobra) } };
 };
 
 /** Copia la pista a salida/musica/ (la carpeta pública de Remotion) y devuelve su ruta relativa. */
