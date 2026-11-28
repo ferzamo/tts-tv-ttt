@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Html5Audio, Sequence, staticFile } from "remotion";
+import { AbsoluteFill, Html5Audio, Sequence, interpolate, staticFile } from "remotion";
 import { EscenaVideo, FUNDIDO } from "./Escena";
 import { Cierre, Portada } from "./Rotulos";
 import { Subtitulos } from "./Subtitulos";
@@ -23,6 +23,35 @@ export const SinDatos: React.FC = () => (
     No hay datos que previsualizar. Ejecuta `npm run studio` (prepara salida/props.json).
   </AbsoluteFill>
 );
+
+/** Cuánto sube la música en el cierre, cuando ya nadie habla. */
+const SUBIDA_CIERRE = 1.8;
+
+/**
+ * Música de fondo durante todo el vídeo: entra con un fundido, se queda bajita mientras se
+ * habla, sube al acabar la última línea (el "Continuará…") y se apaga en el último momento.
+ * Si el vídeo dura más que la pista, la repite.
+ */
+const Musica: React.FC<{ datos: DatosVideo }> = ({ datos }) => {
+  const { musica, tiempos } = datos;
+  if (!musica) return null;
+  const { fps, durationInFrames: fin } = tiempos;
+  const base = musica.volumen;
+  const finVoz = Math.round((tiempos.lines[tiempos.lines.length - 1]?.end ?? 0) * fps);
+  // Puntos de la curva, siempre crecientes aunque el vídeo sea muy corto.
+  const marcas = [0, Math.round(0.6 * fps), finVoz, finVoz + Math.round(0.5 * fps), fin - Math.round(0.8 * fps), fin];
+  for (let i = 1; i < marcas.length; i++) marcas[i] = Math.max(marcas[i], marcas[i - 1] + 1);
+  const niveles = [0, base, base, base * SUBIDA_CIERRE, base * SUBIDA_CIERRE, 0];
+  return (
+    <Html5Audio
+      src={staticFile(musica.archivo)}
+      name={`Música: ${musica.id}`}
+      loop
+      loopVolumeCurveBehavior="extend"
+      volume={(f) => interpolate(f, marcas, niveles, { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+    />
+  );
+};
 
 export const Telenovela: React.FC<PropsTelenovela> = ({ datos }) => {
   if (!datos) return <SinDatos />;
@@ -51,6 +80,7 @@ export const Telenovela: React.FC<PropsTelenovela> = ({ datos }) => {
           </Sequence>
         ) : null,
       )}
+      <Musica datos={datos} />
       <Subtitulos datos={datos} />
       <Portada datos={datos} />
       <Cierre datos={datos} />

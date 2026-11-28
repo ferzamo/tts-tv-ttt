@@ -130,6 +130,7 @@ Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en 
       "hook": "Mi mejor amiga llevaba MI vestido de novia",
       "recap": "",
       "caption": "Descripción y hashtags para publicar esta parte en TikTok",
+      "music": "the-drama",
       "scenes": [
         {
           "background": "iglesia",
@@ -229,7 +230,7 @@ Los vídeos diarios **nunca** generan assets: solo usan los que ya existen. Todo
 ## Vídeo (Remotion)
 
 - Composición vertical de 1080×1920 a 30 fps. La duración sale de `tiempos.json`.
-- Solo código y SVG (componentes React). Nada de imágenes ni vídeos externos.
+- Solo código y SVG (componentes React). Nada de imágenes ni vídeos externos. El único audio que no es de ElevenLabs es la música de fondo (ver "Música de fondo").
 - **Primeros 2 s**: el `hook` en letras grandes y "Parte X de N".
 - Cada escena pinta su fondo, los personajes en su posición, con su expresión y acción, y el movimiento de cámara. Fundido corto entre escenas.
 - Quien habla mueve la boca al ritmo de sus palabras y puede cambiar de expresión en su línea.
@@ -238,6 +239,13 @@ Los vídeos diarios **nunca** generan assets: solo usan los que ya existen. Todo
 - **Final**: "Continuará…" en todas las partes menos la última, que muestra "Fin".
 - **Zonas seguras de TikTok**: nada importante (subtítulos, rótulos) en el 20 % inferior ni pegado al lado derecho, donde TikTok pone sus botones y la descripción.
 - `npm run studio` permite previsualizar con el último audio y tiempos generados.
+
+## Música de fondo
+
+- Biblioteca fija en `assets/musica/`: 36 pistas descargadas una sola vez, sin coste por vídeo. Todas son **CC0 (dominio público)** de [FreePD](https://freepd.com), que cerró en 2025; se descargaron de su copia en [archive.org](https://archive.org/details/freepd) y se cotejaron con otra copia independiente. Por ser CC0 se pueden usar en vídeos monetizados, sin dar crédito, y pueden estar en un repo público. `catalogo.json` guarda de cada pista su ambiente (`romance`, `tristeza`, `emocion`, `tension`, `misterio`, `amenaza`, `esperanza`, `alegria`, `elegancia`, `latina`), una descripción para Claude y el título y autor originales.
+- Al crear la historia, Claude elige una pista para cada parte (`music`, solo puede ser un id del catálogo) según su ambiente, sin repetir la misma en partes seguidas. Las historias de antes de la música reciben una fija por historia y parte.
+- Todas las pistas están recortadas a 110 s (con fundido de salida) e igualadas a −20 LUFS con `scripts/musica.mjs`. En el vídeo suenan a 0,2 de volumen (unos 14 dB por debajo de las voces), entran con un fundido, suben en el "Continuará…" y se apagan al final. Si un vídeo dura más que la pista, se repite.
+- Para cambiar pistas: borra el mp3 y su entrada del catálogo, o prepara una nueva con `node scripts/musica.mjs <archivo.mp3> <id>` y añádela al catálogo. Comprueba la licencia antes: tiene que permitir redistribuir el archivo, porque el repo es público (Pixabay, por ejemplo, no lo permite). `npm test` comprueba que el catálogo y los mp3 coinciden.
 
 ## Ejecución diaria
 
@@ -308,11 +316,13 @@ scripts/
   marcar-publicada.mjs  actualiza registro.json
   github-sync.mjs       sube el .env a secrets y variables de GitHub
   preparar-studio.mjs   prepara salida/props.json para `npm run studio`
+  musica.mjs            prepara una pista de música para assets/musica/ (recorte y volumen)
   lib/                  config, guion, línea de tiempo, catálogos y schemas, validación, SVG, Claude, ElevenLabs
   test/                 pruebas (npm test)
 src/                    proyecto Remotion: Root, Telenovela, Escena, Personaje, Rasgos, Subtitulos, Rotulos, animacion
 src/catalogos.json      posiciones, expresiones, acciones y cámaras que sabe dibujar la plantilla
 assets/fondos/          biblioteca global de fondos SVG + catalogo.json (se commitea)
+assets/musica/          música de fondo CC0 (mp3) + catalogo.json (se commitea)
 assets/referencia/      2 personajes dibujados a mano: referencia de estilo para los SVG que dibuja Claude
 historias/
   registro.json         todas las historias y su progreso (se commitea)

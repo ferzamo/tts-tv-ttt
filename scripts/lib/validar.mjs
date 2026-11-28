@@ -52,6 +52,10 @@ export const validarParte = (parte, ctx) => {
   if (ctx.numero > 1 && !parte.recap?.trim()) err.push(`${p}: desde la parte 2 hace falta una frase de resumen en recap`);
   if (!parte.caption?.trim()) err.push(`${p}: falta caption`);
   if (etiquetasDe(parte.caption).length) err.push(`${p}: el caption no puede llevar etiquetas entre corchetes`);
+  // Sin "music" (historias de antes de la música) la elige props.mjs; el schema la exige en las nuevas.
+  if (parte.music != null && ctx.cat?.musica?.length && !ctx.cat.musica.some((m) => m.id === parte.music)) {
+    err.push(`${p}: la música "${parte.music}" no está en el catálogo`);
+  }
   err.push(...revisarEtiquetas(parte.hook, `${p}, hook`), ...revisarEtiquetas(parte.recap, `${p}, recap`));
   for (const campo of ["hook", "recap", "caption"]) {
     if (LLAMADAS_A_INTERACTUAR.test(parte[campo] ?? "")) err.push(`${p}: ${campo} pide interactuar al espectador; está prohibido`);

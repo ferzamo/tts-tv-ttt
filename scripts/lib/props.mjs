@@ -1,8 +1,9 @@
 // Construye los datos que recibe la plantilla de Remotion (ver src/tipos.ts).
 import fs from "node:fs/promises";
 import path from "node:path";
+import { cargarMusica } from "./catalogos.mjs";
 import { quitarEtiquetas } from "./etiquetas.mjs";
-import { DIR_FONDOS } from "./rutas.mjs";
+import { DIR_FONDOS, DIR_MUSICA, DIR_MUSICA_SALIDA } from "./rutas.mjs";
 
 /** Colores de la etiqueta con el nombre en los subtítulos (texto blanco encima). */
 export const COLORES_NOMBRE = ["#E0245E", "#2E86DE", "#8E44AD", "#16A085", "#D35400", "#B7950B", "#C0392B", "#2C3E50"];
@@ -15,6 +16,32 @@ const TRATAMIENTOS = /^(don|doña|dona|señor|señora|señorita|tía|tío|abuela
 export const nombreCorto = (nombre) => {
   const p = nombre.trim().split(/\s+/);
   return TRATAMIENTOS.test(p[0]) && p.length > 1 ? `${p[0]} ${p[1]}` : p[0];
+};
+
+/**
+ * Volumen de la música bajo las voces. Las pistas están igualadas a -20 LUFS (scripts/musica.mjs)
+ * y las voces de ElevenLabs salen a unos -20 LUFS: 0,2 la deja unos 14 dB por debajo.
+ */
+export const VOLUMEN_MUSICA = 0.2;
+
+/**
+ * Pista de la parte: la que eligió Claude, o, en historias de antes de la música (o si su
+ * pista ya no está en el catálogo), una fija según la historia y la parte.
+ */
+export const elegirMusica = (catalogo, historia, parte) => {
+  if (!catalogo.length) return null;
+  if (catalogo.some((m) => m.id === parte.music)) return parte.music;
+  let h = 0;
+  for (const c of `${historia.id}#${parte.part}`) h = (h * 31 + c.codePointAt(0)) >>> 0;
+  return catalogo[h % catalogo.length].id;
+};
+
+/** Copia la pista a salida/musica/ (la carpeta pública de Remotion) y devuelve su ruta relativa. */
+const prepararMusica = async (id) => {
+  await fs.rm(DIR_MUSICA_SALIDA, { recursive: true, force: true });
+  await fs.mkdir(DIR_MUSICA_SALIDA, { recursive: true });
+  await fs.copyFile(path.join(DIR_MUSICA, `${id}.mp3`), path.join(DIR_MUSICA_SALIDA, `${id}.mp3`));
+  return `musica/${id}.mp3`;
 };
 
 export const rutaFondo = (id) => path.join(DIR_FONDOS, `${id}.svg`);
@@ -51,6 +78,17 @@ export const construirProps = async ({ historia, numeroParte, tiempos, dir }) =>
     fondos[id] = await fs.readFile(rutaFondo(id), "utf8");
   }
 
+  // Sin música el vídeo sale igual: no merece la pena perder el día por una pista.
+  let musica = null;
+  const idMusica = elegirMusica(await cargarMusica(), historia, parte);
+  if (idMusica) {
+    try {
+      musica = { id: idMusica, archivo: await prepararMusica(idMusica), volumen: VOLUMEN_MUSICA };
+    } catch (e) {
+      console.warn(`  sin música: no se pudo preparar "${idMusica}" (${e.message})`);
+    }
+  }
+
   return {
     titulo: historia.title,
     parte: parte.part,
@@ -61,5 +99,6 @@ export const construirProps = async ({ historia, numeroParte, tiempos, dir }) =>
     fondos,
     escenas: parte.scenes,
     tiempos,
+    musica,
   };
 };

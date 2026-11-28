@@ -1,12 +1,16 @@
 // Catálogos que la plantilla sabe dibujar y JSON Schemas generados a partir de ellos.
 // Así Claude nunca puede pedir una expresión, acción, cámara o fondo que el render no conozca.
 import { leerJSON } from "./archivos.mjs";
-import { CATALOGOS, CATALOGO_FONDOS } from "./rutas.mjs";
+import { CATALOGOS, CATALOGO_FONDOS, CATALOGO_MUSICA } from "./rutas.mjs";
+
+/** Pistas de música de fondo (assets/musica/catalogo.json); [] si no hay catálogo. */
+export const cargarMusica = () => leerJSON(CATALOGO_MUSICA, []);
 
 export const cargarCatalogos = async () => {
   const base = await leerJSON(CATALOGOS);
   const fondos = await leerJSON(CATALOGO_FONDOS);
-  return { ...base, fondos };
+  const musica = await cargarMusica();
+  return { ...base, fondos, musica };
 };
 
 const texto = (description) => ({ type: "string", ...(description ? { description } : {}) });
@@ -33,6 +37,9 @@ export const esquemaParte = (cat, { fondos, personajes, hablantes } = {}) =>
     hook: texto("Primera frase: aparece en grande en pantalla y es lo primero que se oye"),
     recap: texto('Resumen de una frase para quien llega nuevo. "" en la parte 1'),
     caption: texto("Descripción para publicar en TikTok, con hashtags"),
+    music: cat.musica?.length
+      ? unoDe(cat.musica.map((m) => m.id), "Id de la música de fondo de esta parte")
+      : { type: "null" },
     scenes: lista(
       objeto({
         background: unoDe(fondos, "Id de un fondo del catálogo o de los fondos nuevos de esta historia"),

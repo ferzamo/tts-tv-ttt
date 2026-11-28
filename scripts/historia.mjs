@@ -86,7 +86,16 @@ ${cat.fondos.map((f) => `  - ${f.id}: ${f.description}`).join("\n")}`
 }
 - characters de cada escena: de 1 a 3 personajes, cada uno en una posición distinta (left, center, right), con su expresión y una acción:${describirAcciones}
 - expression: neutral, happy, sad, crying, angry, surprised, in-love o smug. En una línea, expression cambia la expresión de quien habla desde ese momento (null para no cambiarla; en las del narrador siempre null).
-- camera: static, zoom-in, zoom-out, pan-left, pan-right o dramatic-zoom (zoom rápido a la cara de cameraTarget cuando empieza a hablar, el clásico momento de telenovela: para las revelaciones, 1 o 2 veces por parte). cameraTarget es null salvo en dramatic-zoom.`;
+- camera: static, zoom-in, zoom-out, pan-left, pan-right o dramatic-zoom (zoom rápido a la cara de cameraTarget cuando empieza a hablar, el clásico momento de telenovela: para las revelaciones, 1 o 2 veces por parte). cameraTarget es null salvo en dramatic-zoom.${
+  cat.musica?.length
+    ? `
+
+## Música
+- music: cada parte lleva una pista de música de fondo que suena bajita durante todo el vídeo. Elige la que mejor encaje con el ambiente de esa parte, sobre todo con cómo termina. No repitas la misma pista en dos partes seguidas y varía a lo largo de la historia.
+- Pistas disponibles (id · ambiente · descripción):
+${cat.musica.map((m) => `  - ${m.id} · ${m.mood} · ${m.description}`).join("\n")}`
+    : ""
+}`;
 
 const resumenRegistro = (registro) =>
   registro.stories.map((s) => ({
@@ -235,6 +244,8 @@ La parte ${numeroParte} tiene ${actuales} palabras${motivo ? ` (${motivo})` : ""
   for (let intento = 0; ; intento++) {
     const { mensaje, datos } = await pedir({ system, messages, schema, effort: "medium", maxTokens: 32000, etiqueta: `alargar parte ${numeroParte}` });
     datos.part = numeroParte;
+    // La parte alargada conserva su música (si es de antes de que hubiera música, vale la que elija Claude).
+    if (parte.music) datos.music = parte.music;
     const errores = validarParte(datos, {
       cat,
       fondos: new Set(fondos),

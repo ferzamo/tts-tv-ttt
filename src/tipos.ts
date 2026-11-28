@@ -82,4 +82,14 @@ export type DatosVideo = {
   fondos: Record<string, string>;
   escenas: Escena[];
   tiempos: Tiempos;
+  /** Música de fondo; null (o ausente en props.json antiguos) si no hay. */
+  musica?: Musica | null;
+};
+
+export type Musica = {
+  id: string;
+  /** mp3 dentro de salida/ (p. ej. "musica/the-drama.mp3"). */
+  archivo: string;
+  /** Volumen base mientras se habla (0-1). */
+  volumen: number;
 };
