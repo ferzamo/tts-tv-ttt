@@ -31,8 +31,9 @@ const llamar = async (apiKey, ruta, init = {}) => {
     }
     if (res.ok) return res.json();
     const cuerpo = await res.text();
-    // 429 (límite de concurrencia) y 5xx se reintentan; el resto es un error de verdad.
-    if ((res.status === 429 || res.status >= 500) && intento < 5) {
+    // 429 (límite de concurrencia), 409 (ElevenLabs está añadiendo a la cuenta una voz de la
+    // Voice Library que se usa por primera vez) y 5xx se reintentan; el resto es un error de verdad.
+    if ((res.status === 429 || res.status === 409 || res.status >= 500) && intento < 5) {
       const espera = Number(res.headers.get("retry-after")) * 1000 || 2500 * intento;
       await esperar(espera);
       continue;
