@@ -34,6 +34,12 @@
           "part": 1,
           "date": "2026-11-28",
           "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46134034038"
+        },
+        {
+          "part": 2,
+          "date": "2026-11-28",
+          "hora": 16,
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46170646214"
         }
       ]
     }
