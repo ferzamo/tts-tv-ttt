@@ -1,3 +1,26 @@
 {
-  "stories": []
+  "stories": [
+    {
+      "id": "2026-11-28-cartas-entre-cafetales",
+      "title": "Cartas entre cafetales",
+      "synopsis": "En la hacienda cafetera La Esperanza, en el Quindío, Colombia, la recolectora Mariana lleva cinco años con el corazón roto. Sebastián, el heredero, se fue a estudiar a Bogotá prometiendo escribirle cada semana y nunca llegó ni una carta. Ahora él vuelve comprometido con Daniela, una mujer rica y arrogante. Al reencontrarse descubren la verdad: él sí le escribió, y a él le dijeron que ella se había casado. Esa noche Mariana ve a doña Victoria, la madre de Sebastián, contando en su caja fuerte las cincuenta y dos cartas escondidas. Durante la fiesta de compromiso, Mariana abre la caja fuerte y encuentra las cartas de él y también las suyas, que nunca se enviaron. Doña Victoria la descubre y la chantajea: la hacienda está en quiebra y solo el dinero de Daniela la salva. Para no arruinar a Sebastián, Mariana le miente y le dice que nunca lo esperó. Semanas después, Daniela le da una bofetada por celos y se le caen unos planos: su familia piensa arrancar el cafetal para construir un hotel de lujo. Doña Victoria no le cree. Esa noche, la cooperativa de recolectoras que fundó Mariana consigue un contrato de diez años con un comprador europeo, suficiente para pagar la deuda. En plena boda, Mariana se opone, entrega las cartas y revela el plan de Daniela. Sebastián cancela la boda, Daniela se va furiosa, y Mariana ofrece salvar La Esperanza con su cooperativa, como socias y no como sirvientas. Doña Victoria, avergonzada, le pide perdón. Sebastián besa a Mariana frente al altar y un año después se casan entre los cafetos, rodeados de recolectoras.",
+      "tropes": [
+        "La carta escondida",
+        "La suegra villana",
+        "El amor entre clases sociales",
+        "La boda interrumpida"
+      ],
+      "characters": [
+        "Mariana Restrepo",
+        "Sebastián Arango",
+        "Daniela Montoya",
+        "Doña Victoria Arango"
+      ],
+      "setting": "Colombia, Eje Cafetero: la hacienda cafetera La Esperanza, cerca de un pueblo de montaña del Quindío, entre cafetales, palmas de cera, una casa grande señorial y la pequeña iglesia del pueblo.",
+      "parts": 4,
+      "created": "2026-11-28",
+      "status": "in-progress",
+      "published": []
+    }
+  ]
 }

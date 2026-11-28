@@ -1,0 +1,1049 @@
+{
+  "id": "2026-11-28-cartas-entre-cafetales",
+  "title": "Cartas entre cafetales",
+  "synopsis": "En la hacienda cafetera La Esperanza, en el Quindío, Colombia, la recolectora Mariana lleva cinco años con el corazón roto. Sebastián, el heredero, se fue a estudiar a Bogotá prometiendo escribirle cada semana y nunca llegó ni una carta. Ahora él vuelve comprometido con Daniela, una mujer rica y arrogante. Al reencontrarse descubren la verdad: él sí le escribió, y a él le dijeron que ella se había casado. Esa noche Mariana ve a doña Victoria, la madre de Sebastián, contando en su caja fuerte las cincuenta y dos cartas escondidas. Durante la fiesta de compromiso, Mariana abre la caja fuerte y encuentra las cartas de él y también las suyas, que nunca se enviaron. Doña Victoria la descubre y la chantajea: la hacienda está en quiebra y solo el dinero de Daniela la salva. Para no arruinar a Sebastián, Mariana le miente y le dice que nunca lo esperó. Semanas después, Daniela le da una bofetada por celos y se le caen unos planos: su familia piensa arrancar el cafetal para construir un hotel de lujo. Doña Victoria no le cree. Esa noche, la cooperativa de recolectoras que fundó Mariana consigue un contrato de diez años con un comprador europeo, suficiente para pagar la deuda. En plena boda, Mariana se opone, entrega las cartas y revela el plan de Daniela. Sebastián cancela la boda, Daniela se va furiosa, y Mariana ofrece salvar La Esperanza con su cooperativa, como socias y no como sirvientas. Doña Victoria, avergonzada, le pide perdón. Sebastián besa a Mariana frente al altar y un año después se casan entre los cafetos, rodeados de recolectoras.",
+  "tropes": [
+    "La carta escondida",
+    "La suegra villana",
+    "El amor entre clases sociales",
+    "La boda interrumpida"
+  ],
+  "setting": "Colombia, Eje Cafetero: la hacienda cafetera La Esperanza, cerca de un pueblo de montaña del Quindío, entre cafetales, palmas de cera, una casa grande señorial y la pequeña iglesia del pueblo.",
+  "created": "2026-11-28",
+  "characters": [
+    {
+      "id": "mariana",
+      "name": "Mariana Restrepo",
+      "description": "Protagonista, 26 años. Recolectora de café en la hacienda La Esperanza y fundadora de una cooperativa de recolectoras. Humilde, orgullosa y valiente. Complexión delgada y fuerte, piel morena canela, ojos castaño oscuro, pelo negro largo recogido en una trenza gruesa sobre el hombro. Lleva una blusa campesina blanca con bordados de flores rojas y un pañuelo rojo atado en el pelo como accesorio distintivo.",
+      "gender": "female",
+      "colors": {
+        "skin": "#b97a52",
+        "hair": "#1a1210",
+        "outfit": "#f4f0e6",
+        "eyes": "#4a2c1a",
+        "lips": "#a84a4a"
+      },
+      "voiceSlot": "VOZ_1",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL"
+    },
+    {
+      "id": "sebastian",
+      "name": "Sebastián Arango",
+      "description": "Galán, 28 años. Heredero de la hacienda La Esperanza, recién llegado de Bogotá. Noble, apasionado y engañado por su madre. Alto y de hombros anchos, piel trigueña clara, ojos color miel, pelo castaño ondulado peinado hacia atrás y barba corta. Viste camisa celeste remangada con chaleco beige y lleva como accesorio distintivo el viejo reloj de cuero de su difunto padre.",
+      "gender": "male",
+      "colors": {
+        "skin": "#d9a77f",
+        "hair": "#5a3a22",
+        "outfit": "#8fb8de",
+        "eyes": "#b07a3a",
+        "lips": "#b5735f"
+      },
+      "voiceSlot": "VOZ_2",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ"
+    },
+    {
+      "id": "daniela",
+      "name": "Daniela Montoya",
+      "description": "Rival, 27 años. Prometida de Sebastián, de familia rica de la ciudad, caprichosa y calculadora; en secreto quiere la tierra para un hotel. Esbelta, piel clara, ojos verdes, pelo rubio platino liso y largo con raya al medio. Lleva un vestido ajustado fucsia y grandes aretes de oro en forma de aro como accesorio distintivo.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f1d2bd",
+        "hair": "#eadfb4",
+        "outfit": "#d6247a",
+        "eyes": "#4f8a5b",
+        "lips": "#c2185b"
+      },
+      "voiceSlot": "VOZ_3",
+      "voiceId": "FGY2WhTYpPnrIDTdsKH5"
+    },
+    {
+      "id": "dona-victoria",
+      "name": "Doña Victoria Arango",
+      "description": "Villana, 56 años. Madre de Sebastián y señora de la hacienda, elegante, fría y obsesionada con salvar el apellido. Complexión esbelta, piel clara, ojos grises, pelo gris plateado recogido en un moño alto impecable. Viste un vestido de seda verde esmeralda de cuello alto y lleva un collar de perlas de tres vueltas como accesorio distintivo.",
+      "gender": "female",
+      "colors": {
+        "skin": "#ecc9ad",
+        "hair": "#b8b8bc",
+        "outfit": "#1f6b4a",
+        "eyes": "#7d8590",
+        "lips": "#8e3b46"
+      },
+      "voiceSlot": "VOZ_4",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku"
+    }
+  ],
+  "backgrounds": [
+    "cafetal",
+    "salon-mansion",
+    "dormitorio",
+    "jardin-noche",
+    "cocina",
+    "iglesia"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "cafetal",
+      "description": "Ladera de un cafetal del Eje Cafetero colombiano de día: hileras de cafetos verdes cargados de granos rojos, palmas de cera altísimas, montañas verdes con neblina, cielo azul y al fondo una casa de hacienda blanca con balcones de madera roja.",
+      "closestExisting": "jardin-noche"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "Las cartas que nunca llegaron",
+      "hook": "Cinco años esperé una carta que nunca llegó.",
+      "recap": "",
+      "caption": "Él prometió escribirle cada semana... y volvió con otra. Parte 1/4 #telenovela #drama #storytime #amorimposible",
+      "scenes": [
+        {
+          "background": "cafetal",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En una hacienda cafetera del Quindío, Mariana recogía café con el corazón roto.",
+              "expression": null
+            },
+            {
+              "speaker": "mariana",
+              "text": "Él prometió escribirme cada semana... y nunca llegó ni una línea.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "cafetal",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "sebastian",
+              "position": "center",
+              "expression": "neutral",
+              "action": "enter-right"
+            },
+            {
+              "id": "daniela",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa mañana, Sebastián, el heredero, volvió de Bogotá. Y no venía solo.",
+              "expression": null
+            },
+            {
+              "speaker": "daniela",
+              "text": "Amor, ¿esta es la famosa finca? Huele a barro.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "sebastian",
+              "text": "Mariana... ella es Daniela. Mi prometida.",
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "background": "cafetal",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "sebastian",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa tarde, él la buscó entre los cafetos.",
+              "expression": null
+            },
+            {
+              "speaker": "sebastian",
+              "text": "Te escribí cada semana durante un año. Nunca me contestaste.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "mariana",
+              "text": "¿Cartas? Yo jamás recibí nada, Sebastián.",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "sebastian",
+              "text": "Mi mamá me dijo que te habías casado.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "cafetal",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "mariana",
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "sebastian",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "mariana",
+              "text": "¿Casada? Yo te esperé todas las noches como una tonta.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Los dos se quedaron en silencio. Alguien les había robado cinco años.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "dona-victoria",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "daniela",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la casa grande, doña Victoria servía café con una sonrisa helada.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-victoria",
+              "text": "Bienvenida, Daniela. Pronto serás la señora de La Esperanza.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "daniela",
+              "text": "Esa recolectora mira a Sebastián como si fuera suyo.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "dona-victoria",
+              "text": "Esa muchacha es un problema viejo, querida. Y yo lo resolví.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "dona-victoria",
+          "characters": [
+            {
+              "id": "dona-victoria",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, doña Victoria abrió su caja fuerte.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-victoria",
+              "text": "Cincuenta y dos cartas... Nadie las encontrará jamás.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero desde el jardín, Mariana lo había visto todo.",
+              "expression": null
+            },
+            {
+              "speaker": "mariana",
+              "text": "Mis cartas... ¡esa señora me robó mi vida!",
+              "expression": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "La caja fuerte",
+      "hook": "Cincuenta y dos cartas de amor, escondidas en una caja fuerte.",
+      "recap": "Sebastián volvió prometido. Mariana descubrió que doña Victoria escondía sus cartas.",
+      "caption": "Encontró las cartas... pero la verdad tenía un precio. Parte 2/4 #telenovela #drama #storytime #suegravillana",
+      "scenes": [
+        {
+          "background": "salon-mansion",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "center",
+              "expression": "neutral",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al día siguiente, en la fiesta de compromiso, Mariana se ofreció a servir café.",
+              "expression": null
+            },
+            {
+              "speaker": "mariana",
+              "text": "Nadie mira a la muchacha de la bandeja.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La clave de la caja fuerte era el cumpleaños de Sebastián.",
+              "expression": null
+            },
+            {
+              "speaker": "mariana",
+              "text": "Y también las mías... Ella nunca envió mis cartas.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "mariana",
+              "text": "Si no respondes, entenderé que ya no me amas... Sí te amaba, Sebastián.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "dona-victoria",
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "dona-victoria",
+              "position": "right",
+              "expression": "angry",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "dona-victoria",
+              "text": "Suelta eso, ladrona. Estás en mi casa.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "mariana",
+              "text": "¡La ladrona es usted! Me robó cinco años.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "dona-victoria",
+              "text": "Una recolectora jamás será la señora de La Esperanza.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "dona-victoria",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "mariana",
+              "text": "Voy a bajar ahora mismo y se lo contaré todo.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "dona-victoria",
+              "text": "Hazlo. Y mira cómo mi hijo lo pierde todo.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "dona-victoria",
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "dona-victoria",
+              "position": "right",
+              "expression": "neutral",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "dona-victoria",
+              "text": "La hacienda está en quiebra. Solo el dinero de Daniela la salva.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "dona-victoria",
+              "text": "Si hablas, Sebastián pierde la tierra de su padre.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "sebastian",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "daniela",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Abajo, Sebastián levantó su copa frente a todos los invitados.",
+              "expression": null
+            },
+            {
+              "speaker": "daniela",
+              "text": "¡Nos casamos en un mes, en la iglesia del pueblo!",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "sebastian",
+              "position": "right",
+              "expression": "sad",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sebastian",
+              "text": "Dime que me esperaste, Mariana. Una palabra y cancelo esta boda.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "mariana",
+              "text": "No te esperé, Sebastián. Cásate con ella.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Él se fue destrozado. Ella apretó las cartas contra su pecho.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "La bofetada entre los cafetos",
+      "hook": "Mentí para salvarlo... y lo empujé al altar con otra.",
+      "recap": "Mariana halló las cartas, pero doña Victoria la chantajeó: la hacienda está en quiebra.",
+      "caption": "Una bofetada, unos planos secretos y una boda a punto de empezar. Parte 3/4 #telenovela #drama #storytime #bodainterrumpida",
+      "scenes": [
+        {
+          "background": "cafetal",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "daniela",
+              "position": "right",
+              "expression": "angry",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pasaron las semanas, y Daniela no dejaba en paz a Mariana.",
+              "expression": null
+            },
+            {
+              "speaker": "daniela",
+              "text": "Te vi llorando en la fiesta. Aléjate de mi prometido.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "mariana",
+              "text": "Tranquila. Él ya es todo tuyo.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "cafetal",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "daniela",
+              "position": "right",
+              "expression": "angry",
+              "action": "slap"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "daniela",
+              "text": "No te hagas la santa conmigo, muerta de hambre.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "La bofetada sonó entre los cafetos. Del bolso de Daniela cayó un papel.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafetal",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "mariana",
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Eran planos. Un hotel de lujo... construido justo sobre el cafetal.",
+              "expression": null
+            },
+            {
+              "speaker": "mariana",
+              "text": "Van a arrancar los cafetos. Ella no lo ama... quiere la tierra.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "dona-victoria",
+              "position": "right",
+              "expression": "neutral",
+              "action": "turn-away"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Mariana corrió a la casa grande con los planos.",
+              "expression": null
+            },
+            {
+              "speaker": "mariana",
+              "text": "Su nuera piensa destruir la hacienda que usted tanto protege.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "dona-victoria",
+              "text": "Mentira. Eres capaz de todo por quedarte con mi hijo.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "cocina",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Mariana lloraba cuando llamó la cooperativa de recolectoras que ella fundó.",
+              "expression": null
+            },
+            {
+              "speaker": "mariana",
+              "text": "¿Un comprador en Europa? ¿Quiere todo nuestro café por diez años?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "cocina",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "center",
+              "expression": "happy",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "mariana",
+              "text": "Con ese contrato... podemos pagar la deuda de La Esperanza.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Pero la boda era a la mañana siguiente.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "mariana",
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "sebastian",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "daniela",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la iglesia, el padre preguntó si alguien se oponía.",
+              "expression": null
+            },
+            {
+              "speaker": "daniela",
+              "text": "Que nadie diga nada, amor. Ya casi eres mío.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "mariana",
+              "text": "¡Yo me opongo a esta boda!",
+              "expression": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Socias, no sirvientas",
+      "hook": "Detuve la boda con cincuenta y dos cartas en la mano.",
+      "recap": "Mariana descubrió el plan de Daniela y, en plena boda, gritó que se oponía.",
+      "caption": "Cinco años de mentiras terminan frente al altar. Parte 4/4 #telenovela #drama #storytime #finalfeliz",
+      "scenes": [
+        {
+          "background": "iglesia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "left",
+              "expression": "angry",
+              "action": "approach"
+            },
+            {
+              "id": "sebastian",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "dona-victoria",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Toda la iglesia se volteó. Mariana caminó hasta el altar.",
+              "expression": null
+            },
+            {
+              "speaker": "mariana",
+              "text": "Tú me escribiste cada semana. Aquí están todas tus cartas.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "mariana",
+              "text": "Tu madre las escondió. Y escondió también las mías.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "sebastian",
+          "characters": [
+            {
+              "id": "sebastian",
+              "position": "center",
+              "expression": "angry",
+              "action": "shake"
+            },
+            {
+              "id": "dona-victoria",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sebastian",
+              "text": "¿Es verdad, mamá? ¿Me dejaste creer que ella se había casado?",
+              "expression": "angry"
+            },
+            {
+              "speaker": "dona-victoria",
+              "text": "Lo hice para salvar la hacienda, hijo. Estamos en quiebra.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "sebastian",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "daniela",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "mariana",
+              "text": "Y Daniela iba a convertir el cafetal en un hotel.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "daniela",
+              "text": "¿Y qué? Un cafetal no da plata. Un hotel, sí.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "sebastian",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "daniela",
+              "position": "right",
+              "expression": "angry",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sebastian",
+              "text": "Se acabó, Daniela. Esta boda no existe.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "daniela",
+              "text": "Sin mi dinero, en un mes no tendrás ni las botas.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "mariana",
+          "characters": [
+            {
+              "id": "sebastian",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "mariana",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "dona-victoria",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "mariana",
+              "text": "No necesitan su dinero. Mi cooperativa firmó un contrato por diez años.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "mariana",
+              "text": "Las recolectoras vamos a salvar La Esperanza... como socias, no como sirvientas.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "dona-victoria",
+              "text": "Yo te humillé... y tú salvas mi casa. Perdóname, Mariana.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "sebastian",
+              "position": "left",
+              "expression": "in-love",
+              "action": "hug"
+            },
+            {
+              "id": "mariana",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sebastian",
+              "text": "Cinco años perdidos, Mariana. No pienso perder ni un día más.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y frente al mismo altar, la besó delante de todo el pueblo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafetal",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mariana",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "sebastian",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Un año después, se casaron entre los cafetos, rodeados de recolectoras.",
+              "expression": null
+            },
+            {
+              "speaker": "mariana",
+              "text": "Esta vez no hubo cartas escondidas. Solo un amor que esperó.",
+              "expression": "in-love"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

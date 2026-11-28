@@ -1,0 +1,264 @@
+// Claude → SVG de personajes y fondos nuevos, con validación y respaldo.
+//
+// Solo se ejecuta al crear una historia. Cada SVG se valida así:
+//   1. contrato (parseo, viewBox, grupos, elementos prohibidos, tamaño),
+//   2. fotograma de prueba con renderStill,
+//   3. revisión con visión: Claude mira el fotograma y confirma que se ve bien.
+// Tras 2 intentos fallidos: un fondo usa el más parecido del catálogo; un personaje,
+// una silueta genérica dibujada por código con sus colores.
+import fs from "node:fs/promises";
+import path from "node:path";
+import { enParalelo, escribirJSON, leerJSON } from "./lib/archivos.mjs";
+import { pedir } from "./lib/claude.mjs";
+import { COLORES_NOMBRE } from "./lib/props.mjs";
+import { CATALOGO_FONDOS, DIR_EJEMPLO, DIR_FONDOS, DIR_REVISION, dirHistoria, esPrincipal } from "./lib/rutas.mjs";
+import { siluetaGenerica, validarSvgFondo, validarSvgPersonaje } from "./lib/svg.mjs";
+import { empaquetar, renderizarFotograma } from "./render.mjs";
+
+const INTENTOS = 2;
+
+const ejemplos = async () => ({
+  personajes: await Promise.all(
+    ["valeria", "sebastian"].map((id) => fs.readFile(path.join(DIR_EJEMPLO, "personajes", `${id}.svg`), "utf8")),
+  ),
+  fondo: await fs.readFile(path.join(DIR_FONDOS, "salon-mansion.svg"), "utf8"),
+});
+
+const ESTILO = `Estilo de la serie: ilustración plana tipo cartoon para TikTok, colores cálidos y dramáticos, formas limpias con trazos curvos, sombras con uno o dos tonos más oscuros del mismo color y algún brillo suave. Sin degradados complicados (como mucho alguno lineal o radial sencillo). Todos los dibujos tienen que parecer de la misma serie que los ejemplos.`;
+
+const PROHIBIDO = `Prohibido: <script>, <style>, <image>, <foreignObject>, <a>, <text>, enlaces externos (todo href empieza por "#"), atributos on*, data: y url() que no apunte a un id propio. Usa atributos de presentación (fill, stroke, opacity…), no CSS. Máximo 30 KB: dibuja con pocas formas bien elegidas, no con cientos de puntos.`;
+
+const sistemaPersonaje = (ej) => `Eres ilustradora de una serie de telenovelas animadas para TikTok. Dibujas personajes en SVG escrito a mano que luego anima un programa.
+
+## Contrato (el programa depende de él)
+- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">: el personaje de cintura para arriba, de frente, centrado, con los hombros entre x≈100 y x≈500 y el cuerpo llegando al borde inferior (y=800).
+- Exactamente tres grupos hijos directos de <svg>, en este orden (antes solo puede haber un <defs>):
+  1. <g id="pelo-detras">: el pelo que queda detrás de la cabeza y los hombros.
+  2. <g id="cuerpo">: cuello, ropa, brazos, accesorios y, al final, la cabeza: un óvalo de piel SIN RASGOS exactamente <ellipse cx="300" cy="260" rx="90" ry="110" fill="(color de piel)"/>. Puede llevar orejas (detrás del óvalo) y alguna sombra suave sobre el cuello o la mandíbula.
+  3. <g id="pelo-delante">: flequillo, mechones y peinado que van por delante de la cara.
+- La cara no lleva ojos, cejas, nariz, boca, pestañas, maquillaje ni colorete: los dibuja el programa entre "cuerpo" y "pelo-delante" y los anima.
+- El pelo de delante NO puede entrar en la zona de los rasgos: el rectángulo x 222-378, y 196-372. El flequillo acaba por encima de y=196 en esa franja y los mechones laterales quedan fuera de x 222-378.
+- ${PROHIBIDO}
+
+## ${ESTILO}
+
+## Ejemplos de la serie (respeta el contrato igual que ellos)
+${ej.personajes.map((s, i) => `Ejemplo ${i + 1}:\n${s}`).join("\n\n")}`;
+
+const sistemaFondo = (ej) => `Eres ilustradora de escenarios de una serie de telenovelas animadas para TikTok. Dibujas fondos en SVG escrito a mano.
+
+## Contrato
+- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1920">. El vídeo es vertical (1080×1920) y enseña la franja central x 180-1260; los paneos llegan a ver de x 30 a x 1410, así que todo el ancho tiene que estar dibujado y sin bordes vacíos.
+- Los personajes tapan casi toda la mitad de abajo: lo importante del lugar (ventanas, muebles característicos, paisaje) tiene que verse entre y 150 e y 1050. Abajo, suelo o terreno.
+- Sin personas, siluetas humanas, animales protagonistas ni texto o letreros legibles.
+- ${PROHIBIDO}
+
+## ${ESTILO}
+
+## Ejemplo de la serie
+${ej.fondo}`;
+
+const ESQUEMA_SVG = {
+  type: "object",
+  additionalProperties: false,
+  required: ["svg"],
+  properties: { svg: { type: "string", description: "El SVG completo" } },
+};
+
+const ESQUEMA_REVISION = {
+  type: "object",
+  additionalProperties: false,
+  required: ["ok", "problemas"],
+  properties: {
+    ok: { type: "boolean" },
+    problemas: { type: "string", description: "Qué hay que corregir, o \"\" si está bien" },
+  },
+};
+
+/** Claude mira el fotograma de prueba y dice si se puede publicar. */
+const revisar = async ({ png, contexto, criterios, etiqueta }) => {
+  const imagen = (await fs.readFile(png)).toString("base64");
+  const { datos } = await pedir({
+    system:
+      "Revisas ilustraciones para una serie animada de TikTok antes de publicarlas. Apruebas lo que se ve bien aunque no sea perfecto; rechazas solo por problemas claros y visibles. Sé concreto al describir qué corregir.",
+    messages: [
+      {
+        role: "user",
+        content: [
+          { type: "image", source: { type: "base64", media_type: "image/png", data: imagen } },
+          { type: "text", text: `${contexto}\n\nComprueba:\n${criterios.map((c, i) => `${i + 1}. ${c}`).join("\n")}` },
+        ],
+      },
+    ],
+    schema: ESQUEMA_REVISION,
+    effort: "medium",
+    maxTokens: 16000,
+    etiqueta,
+  });
+  return datos;
+};
+
+const datosPersonaje = (c, svg, i = 0) => ({
+  id: c.id,
+  nombre: c.name,
+  color: COLORES_NOMBRE[i % COLORES_NOMBRE.length],
+  colores: c.colors,
+  genero: c.gender === "male" ? "male" : "female",
+  svg,
+});
+
+/** Dibuja un SVG con Claude, con hasta INTENTOS pasando por las tres validaciones. */
+const dibujar = async ({ system, pedido, validarContrato, probar, etiqueta }) => {
+  const messages = [{ role: "user", content: pedido }];
+  for (let intento = 1; intento <= INTENTOS; intento++) {
+    let respuesta;
+    try {
+      respuesta = await pedir({ system, messages, schema: ESQUEMA_SVG, effort: "high", maxTokens: 64000, etiqueta: `${etiqueta} ${intento}` });
+    } catch (e) {
+      console.warn(`  ${etiqueta}: ${e.message}`);
+      continue;
+    }
+    const svg = respuesta.datos.svg.trim();
+    let problemas = validarContrato(svg);
+    if (!problemas.length) {
+      try {
+        const r = await probar(svg, intento);
+        if (!r.ok) problemas = [r.problemas || "La revisión visual no lo aprueba"];
+      } catch (e) {
+        problemas = [`No se pudo renderizar: ${e.message.split("\n")[0]}`];
+      }
+    }
+    if (!problemas.length) return svg;
+    console.warn(`  ${etiqueta} (intento ${intento}) no vale:\n    - ${problemas.join("\n    - ")}`);
+    messages.push(
+      { role: "assistant", content: respuesta.mensaje.content },
+      { role: "user", content: `Hay que corregirlo:\n- ${problemas.join("\n- ")}\n\nDevuelve el SVG completo corregido.` },
+    );
+  }
+  return null;
+};
+
+export const generarPersonaje = async ({ c, indice, historia, serveUrl, ej }) => {
+  const otros = historia.characters.filter((o) => o.id !== c.id).map((o) => `${o.name}: ${o.description}`);
+  const svg = await dibujar({
+    system: sistemaPersonaje(ej),
+    pedido: `Dibuja a ${c.name} para la telenovela «${historia.title}» (${historia.setting}).
+
+${c.description}
+Género: ${c.gender === "male" ? "hombre" : "mujer"}. Colores: piel ${c.colors.skin}, pelo ${c.colors.hair}, ropa ${c.colors.outfit}.
+
+Tiene que distinguirse de un vistazo de los demás personajes:
+${otros.map((o) => `- ${o}`).join("\n")}`,
+    validarContrato: validarSvgPersonaje,
+    etiqueta: `personaje ${c.id}`,
+    probar: async (svg, intento) => {
+      const png = await renderizarFotograma({
+        serveUrl,
+        id: "RevisionPersonaje",
+        inputProps: { personaje: datosPersonaje(c, svg, indice) },
+        salida: path.join(DIR_REVISION, `${historia.id}-${c.id}-${intento}.png`),
+      });
+      return revisar({
+        png,
+        etiqueta: `revisión ${c.id}`,
+        contexto: `Ilustración de ${c.name} para una telenovela animada. Descripción: ${c.description}\nLos ojos, cejas, nariz y boca los dibuja el programa encima de la cara (aquí con expresión neutra).`,
+        criterios: [
+          "Se ve bien: un personaje de cintura para arriba sin formas rotas, piezas flotando o partes cortadas raras.",
+          "La cara está en su sitio y los rasgos quedan bien colocados; el pelo no tapa ojos, cejas ni boca.",
+          "Encaja con la descripción (pelo, ropa, colores y edad aproximada).",
+          "Estilo de ilustración plana, limpio y apto para todos los públicos, sin texto.",
+        ],
+      });
+    },
+  });
+  if (svg) return { svg, respaldo: false };
+  console.warn(`  ${c.name}: se usa la silueta genérica`);
+  return { svg: siluetaGenerica(c), respaldo: true };
+};
+
+export const generarFondo = async ({ f, historia, serveUrl, ej }) =>
+  dibujar({
+    system: sistemaFondo(ej),
+    pedido: `Dibuja este escenario para la telenovela «${historia.title}» (${historia.setting}):\n\n${f.description}`,
+    validarContrato: validarSvgFondo,
+    etiqueta: `fondo ${f.id}`,
+    probar: async (svg, intento) => {
+      const png = await renderizarFotograma({
+        serveUrl,
+        id: "RevisionFondo",
+        inputProps: { svg },
+        escala: 0.5,
+        salida: path.join(DIR_REVISION, `${historia.id}-fondo-${f.id}-${intento}.png`),
+      });
+      return revisar({
+        png,
+        etiqueta: `revisión fondo ${f.id}`,
+        contexto: `Fondo de escena para una telenovela animada vertical. Descripción: ${f.description}\nEl vídeo enseña la franja central y los personajes taparán la mitad de abajo.`,
+        criterios: [
+          "Se ve bien y se entiende qué lugar es, sin formas rotas ni zonas vacías raras.",
+          "Encaja con la descripción.",
+          "No hay personas ni texto.",
+          "Estilo de ilustración plana, coherente y apto para todos los públicos.",
+        ],
+      });
+    },
+  });
+
+/**
+ * Crea todo lo que necesita una historia nueva: un SVG por personaje (en
+ * historias/<id>/personajes/) y los fondos nuevos (en la biblioteca global).
+ * Si un fondo no sale, sus escenas pasan a usar el más parecido del catálogo.
+ * Devuelve la historia, actualizada si hubo que sustituir algún fondo.
+ */
+export const generarAssets = async (historia) => {
+  const dir = path.join(dirHistoria(historia.id), "personajes");
+  await fs.mkdir(dir, { recursive: true });
+  const serveUrl = await empaquetar();
+  const ej = await ejemplos();
+
+  const tareas = [
+    ...historia.characters.map((c, indice) => async () => {
+      const r = await generarPersonaje({ c, indice, historia, serveUrl, ej });
+      await fs.writeFile(path.join(dir, `${c.id}.svg`), r.svg);
+      return { tipo: "personaje", id: c.id, respaldo: r.respaldo };
+    }),
+    ...historia.newBackgrounds.map((f) => async () => {
+      const svg = await generarFondo({ f, historia, serveUrl, ej });
+      if (svg) await fs.writeFile(path.join(DIR_FONDOS, `${f.id}.svg`), svg);
+      return { tipo: "fondo", id: f.id, svg, f };
+    }),
+  ];
+  const resultados = await enParalelo(tareas, 6, (t) => t());
+
+  // Fondos nuevos: a la biblioteca global, o sustituidos por el más parecido.
+  const catalogo = await leerJSON(CATALOGO_FONDOS);
+  for (const r of resultados.filter((x) => x.tipo === "fondo")) {
+    if (r.svg) {
+      if (!catalogo.some((x) => x.id === r.id)) catalogo.push({ id: r.id, description: r.f.description, story: historia.id });
+    } else {
+      console.warn(`  fondo ${r.id}: se sustituye por ${r.f.closestExisting}`);
+      r.f.replacedBy = r.f.closestExisting;
+      for (const p of historia.parts) for (const e of p.scenes) if (e.background === r.id) e.background = r.f.closestExisting;
+    }
+  }
+  await escribirJSON(CATALOGO_FONDOS, catalogo);
+  historia.backgrounds = [...new Set(historia.parts.flatMap((p) => p.scenes.map((e) => e.background)))];
+  const respaldos = resultados.filter((r) => r.respaldo).map((r) => r.id);
+  console.log(
+    `  assets: ${historia.characters.length} personajes${respaldos.length ? ` (silueta genérica: ${respaldos.join(", ")})` : ""}, ` +
+      `${historia.newBackgrounds.length} fondos nuevos`,
+  );
+  return historia;
+};
+
+if (esPrincipal(import.meta)) {
+  // Prueba: node --env-file=.env scripts/assets.mjs <historia.json>   (genera los assets de esa historia)
+  const ruta = process.argv[2];
+  if (!ruta) {
+    console.error("Uso: node --env-file=.env scripts/assets.mjs <ruta a historia.json>");
+    process.exit(1);
+  }
+  const historia = await leerJSON(path.resolve(ruta));
+  await generarAssets(historia);
+  console.log(`Personajes en ${path.relative(process.cwd(), dirHistoria(historia.id))}/personajes; revisiones en salida/revision/`);
+}

@@ -23,6 +23,10 @@ export const normalizar = (s) =>
 
 export const slug = (s) => normalizar(s).replace(/ /g, "-").slice(0, 60);
 
+const TRATAMIENTOS = new Set(["don", "dona", "senor", "senora", "senorita", "tia", "tio", "abuela", "abuelo", "padre", "madre", "doctor", "doctora", "dr", "dra"]);
+/** Nombre de pila para comparar repeticiones: "Doña Victoria Arango" → "victoria". */
+export const nombreDePila = (nombre) => normalizar(nombre).split(" ").find((p) => !TRATAMIENTOS.has(p)) ?? normalizar(nombre);
+
 /**
  * Valida una parte. `ctx`: { cat, fondos: Set, personajes: Map(id → personaje), numero, total, comprobarPalabras }
  */
@@ -139,8 +143,8 @@ export const validarHistoria = (h, ctx) => {
   if (anteriores.some((s) => normalizar(s.title) === normalizar(h.title ?? ""))) {
     err.push(`El título "${h.title}" ya se usó; inventa otro`);
   }
-  const recientes = new Set(anteriores.slice(-20).flatMap((s) => s.characters.map(normalizar)));
-  const repetidos = h.characters.filter((c) => recientes.has(normalizar(c.name))).map((c) => c.name);
+  const recientes = new Set(anteriores.slice(-20).flatMap((s) => s.characters.map(nombreDePila)));
+  const repetidos = h.characters.filter((c) => recientes.has(nombreDePila(c.name))).map((c) => c.name);
   if (repetidos.length) err.push(`Estos nombres ya salieron en historias recientes: ${repetidos.join(", ")}. Usa otros`);
   return err;
 };
