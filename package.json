@@ -12,7 +12,7 @@
     "studio": "node scripts/preparar-studio.mjs && remotion studio src/index.ts",
     "render": "node scripts/render.mjs",
     "github:sync": "node scripts/github-sync.mjs",
-    "test": "node --test scripts/test/",
+    "test": "node --test \"scripts/test/*.test.mjs\"",
     "tipos": "tsc --noEmit"
   },
   "dependencies": {

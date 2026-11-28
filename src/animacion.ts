@@ -29,9 +29,14 @@ export const colocar = (escena: Escena) => {
       : n === 2
         ? { left: 300, center: 540, right: 780 }
         : { left: 225, center: 540, right: 855 };
+  // Con 2 o 3 personajes se reparten siempre por todo el ancho, respetando su orden
+  // de izquierda a derecha (dos en "center" y "right" se solaparían).
+  const orden = ["left", "center", "right"];
+  const huecos = n === 2 ? [tabla.left, tabla.right] : [tabla.left, tabla.center, tabla.right];
+  const ordenados = [...escena.characters].sort((a, b) => orden.indexOf(a.position) - orden.indexOf(b.position));
   const res: Record<string, { x: number; escala: number; caraY: number }> = {};
   for (const c of escena.characters) {
-    const x = tabla[c.position] ?? 540;
+    const x = n <= 1 ? (tabla[c.position] ?? 540) : huecos[ordenados.indexOf(c)];
     const top = BASE_Y - 800 * escala;
     res[c.id] = { x, escala, caraY: top + CARA.y * escala };
   }

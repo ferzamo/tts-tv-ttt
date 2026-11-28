@@ -8,6 +8,14 @@ export const COLORES_NOMBRE = ["#E0245E", "#2E86DE", "#8E44AD", "#16A085", "#D35
 
 const COLORES_POR_DEFECTO = { skin: "#e8b48f", hair: "#3b2418", outfit: "#7a1f3d", eyes: "#5b3a1e", lips: "#c0475a" };
 
+const TRATAMIENTOS = /^(don|doña|dona|señor|señora|señorita|tía|tío|abuela|abuelo|doctor|doctora|dr\.|dra\.)$/i;
+
+/** Nombre corto para la etiqueta de los subtítulos: "Doña Victoria Arango" → "Doña Victoria". */
+export const nombreCorto = (nombre) => {
+  const p = nombre.trim().split(/\s+/);
+  return TRATAMIENTOS.test(p[0]) && p.length > 1 ? `${p[0]} ${p[1]}` : p[0];
+};
+
 export const rutaFondo = (id) => path.join(DIR_FONDOS, `${id}.svg`);
 export const rutaPersonaje = (dir, id) => path.join(dir, "personajes", `${id}.svg`);
 
@@ -29,7 +37,7 @@ export const construirProps = async ({ historia, numeroParte, tiempos, dir }) =>
     if (!usados.has(c.id)) continue;
     personajes[c.id] = {
       id: c.id,
-      nombre: c.name,
+      nombre: nombreCorto(c.name),
       color: COLORES_NOMBRE[i % COLORES_NOMBRE.length],
       colores: { ...COLORES_POR_DEFECTO, ...(c.colors ?? {}) },
       genero: c.gender === "male" ? "male" : "female",
