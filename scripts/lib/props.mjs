@@ -1,6 +1,7 @@
 // Construye los datos que recibe la plantilla de Remotion (ver src/tipos.ts).
 import fs from "node:fs/promises";
 import path from "node:path";
+import { quitarEtiquetas } from "./etiquetas.mjs";
 import { DIR_FONDOS } from "./rutas.mjs";
 
 /** Colores de la etiqueta con el nombre en los subtítulos (texto blanco encima). */
@@ -54,7 +55,7 @@ export const construirProps = async ({ historia, numeroParte, tiempos, dir }) =>
     titulo: historia.title,
     parte: parte.part,
     totalPartes: historia.parts.length,
-    hook: parte.hook,
+    hook: quitarEtiquetas(parte.hook),
     esFinal: parte.part === historia.parts.length,
     personajes,
     fondos,

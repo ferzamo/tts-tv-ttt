@@ -1,4 +1,5 @@
 // Línea de tiempo del vídeo: las líneas una detrás de otra, con sus palabras en tiempo global.
+import { quitarEtiquetas } from "./etiquetas.mjs";
 import { lineasDeParte } from "./guion.mjs";
 
 export const FPS = 30;
@@ -14,12 +15,16 @@ const r3 = (x) => Math.round(x * 1000) / 1000;
 /**
  * Agrupa la alineación por caracteres de ElevenLabs (`alignment`, que respeta el texto
  * original) en palabras separadas por espacios: `{ text, start, end }` en segundos locales.
+ * Las etiquetas de interpretación ([crying]…) no se leen y se descartan.
  */
 export const palabrasDesdeAlineacion = (al) => {
   const palabras = [];
   let actual = null;
+  let enEtiqueta = false;
   al.characters.forEach((ch, i) => {
-    if (/\s/.test(ch)) {
+    if (ch === "[") enEtiqueta = true;
+    if (enEtiqueta || /\s/.test(ch)) {
+      if (ch === "]") enEtiqueta = false;
       if (actual) palabras.push(actual);
       actual = null;
       return;
@@ -36,7 +41,7 @@ export const palabrasDesdeAlineacion = (al) => {
 export const palabrasSimuladas = (texto) => {
   const palabras = [];
   let t = 0;
-  for (const w of texto.split(/\s+/).filter(Boolean)) {
+  for (const w of quitarEtiquetas(texto).split(/\s+/).filter(Boolean)) {
     const dur = 0.06 * w.length + 0.07;
     palabras.push({ text: w, start: r3(t), end: r3(t + dur) });
     t += dur + 0.03 + (/[.!?…]$/.test(w) ? 0.3 : /[,;:]$/.test(w) ? 0.15 : 0);
@@ -62,7 +67,7 @@ export const montarTiempos = (items, { fps = FPS, simulado = false } = {}) => {
       speaker: it.speaker,
       scene: it.scene,
       line: it.line,
-      text: it.text,
+      text: quitarEtiquetas(it.text),
       expression: it.expression ?? null,
       start: r3(start),
       end: r3(end),

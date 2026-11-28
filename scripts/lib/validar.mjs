@@ -1,4 +1,5 @@
 // Comprobaciones en código de lo que el JSON Schema no puede garantizar.
+import { ETIQUETA_VALIDA, MAX_ETIQUETAS_POR_LINEA, etiquetasDe, quitarEtiquetas } from "./etiquetas.mjs";
 import { contarPalabras, contarPalabrasTexto } from "./guion.mjs";
 
 export const ESCENAS_MIN = 6;
@@ -10,6 +11,18 @@ export const PALABRAS_DURO_MAX = 240;
 
 const SLUG = /^[a-z][a-z0-9-]{0,40}$/;
 const HEX = /^#[0-9a-fA-F]{6}$/;
+/** Problemas con las etiquetas de interpretación de un texto que se va a leer. */
+const revisarEtiquetas = (texto, donde) => {
+  const err = [];
+  const etiquetas = etiquetasDe(texto);
+  const malas = etiquetas.filter((e) => !ETIQUETA_VALIDA.test(e));
+  if (malas.length) err.push(`${donde}: etiqueta mal escrita ${malas.join(" ")} (en inglés y en minúsculas, p. ej. [crying])`);
+  if (etiquetas.length > MAX_ETIQUETAS_POR_LINEA) err.push(`${donde}: como mucho ${MAX_ETIQUETAS_POR_LINEA} etiquetas por línea`);
+  const sinEtiquetas = (texto ?? "").replace(/\[[^[\]]{1,40}\]/g, "");
+  if (/[[\]]/.test(sinEtiquetas)) err.push(`${donde}: corchetes sueltos; solo se usan para etiquetas como [whispers]`);
+  return err;
+};
+
 const LLAMADAS_A_INTERACTUAR = /\b(coment[ae]n?|comentarios?|s[ií]gueme|s[ií]ganme|dale like|suscr[ií]bete|link en)\b/i;
 
 export const normalizar = (s) =>
@@ -33,11 +46,13 @@ export const validarParte = (parte, ctx) => {
   const err = [];
   const p = `Parte ${ctx.numero}`;
   if (parte.part !== ctx.numero) err.push(`${p}: "part" debe valer ${ctx.numero}`);
-  if (!parte.hook?.trim()) err.push(`${p}: falta el hook`);
+  if (!quitarEtiquetas(parte.hook)) err.push(`${p}: falta el hook`);
   else if (contarPalabrasTexto(parte.hook) > 18) err.push(`${p}: el hook tiene que ser una frase corta (máximo 18 palabras)`);
   if (ctx.numero === 1 && parte.recap?.trim()) err.push(`${p}: la parte 1 no lleva resumen (recap debe ser "")`);
   if (ctx.numero > 1 && !parte.recap?.trim()) err.push(`${p}: desde la parte 2 hace falta una frase de resumen en recap`);
   if (!parte.caption?.trim()) err.push(`${p}: falta caption`);
+  if (etiquetasDe(parte.caption).length) err.push(`${p}: el caption no puede llevar etiquetas entre corchetes`);
+  err.push(...revisarEtiquetas(parte.hook, `${p}, hook`), ...revisarEtiquetas(parte.recap, `${p}, recap`));
   for (const campo of ["hook", "recap", "caption"]) {
     if (LLAMADAS_A_INTERACTUAR.test(parte[campo] ?? "")) err.push(`${p}: ${campo} pide interactuar al espectador; está prohibido`);
   }
@@ -66,7 +81,8 @@ export const validarParte = (parte, ctx) => {
     if (!e.lines?.length) err.push(`${s}: no tiene líneas`);
     (e.lines ?? []).forEach((l, j) => {
       const t = `${s}, línea ${j + 1}`;
-      if (!l.text?.trim()) err.push(`${t}: texto vacío`);
+      if (!quitarEtiquetas(l.text)) err.push(`${t}: texto vacío`);
+      err.push(...revisarEtiquetas(l.text, t));
       if (LLAMADAS_A_INTERACTUAR.test(l.text ?? "")) err.push(`${t}: pide interactuar al espectador; está prohibido`);
       if (l.speaker === "narrator") return;
       const pj = ctx.personajes.get(l.speaker);

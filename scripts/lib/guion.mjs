@@ -1,4 +1,5 @@
 // Del JSON de una parte a la lista ordenada de lo que se oye.
+import { quitarEtiquetas } from "./etiquetas.mjs";
 
 /**
  * Duración mínima de cada vídeo y palabras por parte. Medido con las voces reales:
@@ -19,12 +20,16 @@ export const lineasDeParte = (parte) => {
     lineas.push({ kind: "recap", speaker: "narrator", text: parte.recap.trim(), expression: null, scene: 0, line: null });
   }
   parte.scenes.forEach((escena, s) => {
+    // Expresión vigente de cada personaje en la escena (para la etiqueta automática).
+    const vigente = Object.fromEntries(escena.characters.map((c) => [c.id, c.expression]));
     escena.lines.forEach((l, i) => {
+      if (l.expression) vigente[l.speaker] = l.expression;
       lineas.push({
         kind: "line",
         speaker: l.speaker,
         text: l.text,
         expression: l.expression ?? null,
+        emocion: vigente[l.speaker] ?? null,
         scene: s,
         line: i,
       });
@@ -33,6 +38,7 @@ export const lineasDeParte = (parte) => {
   return lineas;
 };
 
-export const contarPalabrasTexto = (texto) => texto.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+export const contarPalabrasTexto = (texto) =>
+  quitarEtiquetas(texto).split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
 export const contarPalabras = (parte) => lineasDeParte(parte).reduce((n, l) => n + contarPalabrasTexto(l.text), 0);

@@ -43,7 +43,7 @@ En local todo está en `.env` (en `.gitignore`, **nunca** se sube). En GitHub va
 |---|---|---|
 | `ANTHROPIC_API_KEY` | Secret | Clave de Claude: platform.claude.com → Settings → API keys |
 | `ELEVENLABS_API_KEY` | Secret | Clave de ElevenLabs: elevenlabs.io → Developers → API keys |
-| `ELEVENLABS_MODEL_ID` | Variable | `eleven_multilingual_v2` (mejor en español) o `eleven_flash_v2_5` (mitad de créditos) |
+| `ELEVENLABS_MODEL_ID` | Variable | `eleven_v4` (por defecto: el más expresivo, entiende etiquetas de interpretación como `[crying]`) o `eleven_multilingual_v2` (sin etiquetas; se quitan antes de enviar el texto) |
 | `PARTES_MIN` / `PARTES_MAX` | Variable | Mínimo y máximo de partes por historia. Por defecto `2` y `6` |
 | `HORA_GENERACION` | Variable | Hora local (0-23) a la que se genera el vídeo cada día. Por defecto `9` |
 | `ZONA_HORARIA` | Variable | Zona horaria de esa hora. Por defecto `Europe/Madrid` |
@@ -190,6 +190,7 @@ El JSON Schema que se le pasa a Claude se genera **a partir de los catálogos qu
 En el prototipo anterior se probó con una sola voz. Con varias voces:
 
 - Una llamada al endpoint `with-timestamps` por cada línea (`output_format=mp3_44100_128`), con la voz de quien habla. Pasar `previous_text` y `next_text` con las líneas vecinas para que la entonación sea continua.
+- **Etiquetas de interpretación** (`scripts/lib/etiquetas.mjs`): con `eleven_v4` el texto puede llevar indicaciones en inglés entre corchetes que la voz interpreta sin leerlas (`[crying]`, `[whispers]`, `[shouts]`, `[sighs]`, `[gasps]`, `[mischievously]`…). Claude las escribe en los momentos fuertes (como mucho 2 por línea; se validan). Las líneas de personaje sin etiqueta reciben una según su `expression` (`crying` → `[crying]`, `angry` → `[angry]`, `smug` → `[mischievously]`…). Las etiquetas aparecen en la alineación con duración casi cero: se quitan de los subtítulos, del hook en pantalla y del recuento de palabras.
 - Usar `alignment` (sigue el texto original) y no `normalized_alignment` (reescribe números y abreviaturas). Agrupar caracteres en palabras separadas por espacios: `{ text, start, end }`.
 - Montar la línea de tiempo: las líneas una detrás de otra, con unos 0,3 s de pausa entre líneas y unos 0,6 s entre escenas. Las palabras pasan a tener tiempos globales. Tras la última palabra, unos 2 s de margen para el cierre.
 - Salida: un mp3 por línea en `salida/audio/` y `salida/tiempos.json` (fps, duración total en frames, inicio y frames de cada escena, y para cada línea su archivo, su inicio, quién habla y sus palabras con tiempos). Remotion coloca cada mp3 en su sitio con `<Sequence>` y `<Audio>`.

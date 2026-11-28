@@ -6,7 +6,8 @@ import path from "node:path";
 import { escribirJSON, existe } from "./lib/archivos.mjs";
 import { cargarCatalogos, esquemaHistoria, esquemaParte } from "./lib/catalogos.mjs";
 import { pedir } from "./lib/claude.mjs";
-import { configElevenLabs, configHorario, configPartes } from "./lib/config.mjs";
+import { configElevenLabs, configHorario, configPartes, modeloVoz } from "./lib/config.mjs";
+import { ETIQUETAS_SUGERIDAS, admiteEtiquetas } from "./lib/etiquetas.mjs";
 import { fechaLocal } from "./lib/dia.mjs";
 import { describirVoz } from "./lib/elevenlabs.mjs";
 import { PALABRAS_MAX, PALABRAS_MIN, contarPalabras } from "./lib/guion.mjs";
@@ -51,7 +52,12 @@ const promptSistema = ({ cat, voces, partes, narrador, plan }) => `Eres la guion
 - recap: en la parte 1 es "". Desde la parte 2, una frase corta (máximo 20 palabras) que resume lo anterior para quien llega nuevo.
 - Todas las partes menos la última terminan en suspense, con un giro o una revelación. La última cierra la historia de forma satisfactoria.
 - Mezcla narración y diálogo: el narrador cuenta en tercera persona con ritmo de storytime; los personajes con voz dicen frases cortas y dramáticas (máximo 15 palabras por línea).
-- Escribe para leer en voz alta: sin emojis, sin abreviaturas, sin acotaciones entre paréntesis ni asteriscos. Los puntos suspensivos y las exclamaciones ayudan a la interpretación.
+- Escribe para leer en voz alta: sin emojis, sin abreviaturas, sin acotaciones entre paréntesis ni asteriscos. Los puntos suspensivos y las exclamaciones ayudan a la interpretación.${
+  admiteEtiquetas(modeloVoz())
+    ? `
+- Etiquetas de interpretación: en hook, recap y líneas puedes poner indicaciones en inglés y en minúsculas entre corchetes, que la voz interpreta sin leerlas: ${ETIQUETAS_SUGERIDAS.map((e) => `[${e}]`).join(", ")}… Van justo antes del fragmento al que afectan ("¡Eres un mentiroso! [crying] Me robaste cinco años."). Úsalas en los momentos fuertes, como mucho 2 por línea y no en todas las líneas: el narrador casi siempre sin ellas, salvo para susurrar un secreto o un remate. No cuentan como palabras y nunca van en caption. Las líneas de personaje sin etiqueta reciben una automática según su expression.`
+    : ""
+}
 - caption: la descripción para publicar esa parte en TikTok: una frase intrigante, "Parte X/N" y de 3 a 5 hashtags (#telenovela #drama #storytime…). Sin preguntas al espectador.
 
 ## Personajes

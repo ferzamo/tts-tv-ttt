@@ -49,7 +49,7 @@ export const esquemaParte = (cat, { fondos, personajes, hablantes } = {}) =>
         lines: lista(
           objeto({
             speaker: unoDe(hablantes, '"narrator" o el id de un personaje con voz que esté en la escena'),
-            text: texto(),
+            text: texto("Lo que se dice; puede llevar etiquetas de interpretación como [crying]"),
             expression: nulable(unoDe(cat.expressions, "Cambio de expresión de quien habla, o null")),
           }),
         ),

@@ -20,9 +20,12 @@ export const exigir = (nombre) => {
   return v;
 };
 
+/** Modelo de voz. eleven_v4 entiende etiquetas de interpretación como [crying]. */
+export const modeloVoz = () => texto("ELEVENLABS_MODEL_ID") || "eleven_v4";
+
 export const configElevenLabs = () => ({
   apiKey: exigir("ELEVENLABS_API_KEY"),
-  modelo: texto("ELEVENLABS_MODEL_ID") || "eleven_multilingual_v2",
+  modelo: modeloVoz(),
 });
 
 export const configPartes = () => {

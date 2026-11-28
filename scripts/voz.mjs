@@ -6,6 +6,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { enParalelo, escribirJSON, leerJSON } from "./lib/archivos.mjs";
 import { configElevenLabs } from "./lib/config.mjs";
+import { quitarEtiquetas, textoParaVoz } from "./lib/etiquetas.mjs";
 import { duracionMp3, hablar } from "./lib/elevenlabs.mjs";
 import { contarPalabras, lineasDeParte } from "./lib/guion.mjs";
 import { construirProps } from "./lib/props.mjs";
@@ -43,9 +44,10 @@ export const generarAudio = async ({ historia, numeroParte, dir, cache = true })
       apiKey,
       modelo,
       voiceId: vozDe(historia, l.speaker),
-      texto: l.text,
-      anterior: lineas[i - 1]?.text,
-      siguiente: lineas[i + 1]?.text,
+      // Con eleven_v4 la línea lleva sus etiquetas de interpretación; las vecinas, solo el texto.
+      texto: textoParaVoz(l, modelo),
+      anterior: lineas[i - 1] ? quitarEtiquetas(lineas[i - 1].text) : undefined,
+      siguiente: lineas[i + 1] ? quitarEtiquetas(lineas[i + 1].text) : undefined,
       cache,
     });
     if (!r.cacheado) nuevas++;
