@@ -11,7 +11,7 @@
   "setting": "Colombia, Eje Cafetero: la hacienda cafetera La Esperanza, cerca de un pueblo de montaña del Quindío, entre cafetales, palmas de cera, una casa grande señorial y la pequeña iglesia del pueblo.",
   "created": "2026-11-28",
   "narrator": {
-    "voiceId": "CwhRBWXzGAHq8TQ4Fs17",
+    "voiceId": "hyKxCTlAqtnW188CgltM",
     "name": null,
     "gender": null
   },
@@ -29,7 +29,8 @@
         "lips": "#a84a4a"
       },
       "voiceSlot": "VOZ_1",
-      "voiceId": "EXAVITQu4vr4xnSDxMaL"
+      "voiceId": "J4vZAFDEcpenkMp3f3R9",
+      "voiceName": "Valentina"
     },
     {
       "id": "sebastian",
@@ -44,7 +45,8 @@
         "lips": "#b5735f"
       },
       "voiceSlot": "VOZ_2",
-      "voiceId": "TX3LPaxmHKxFdv7VOQHJ"
+      "voiceId": "bnes5tb6xZ5GxqUjhUSq",
+      "voiceName": "Sebastian"
     },
     {
       "id": "daniela",
@@ -59,7 +61,8 @@
         "lips": "#c2185b"
       },
       "voiceSlot": "VOZ_3",
-      "voiceId": "FGY2WhTYpPnrIDTdsKH5"
+      "voiceId": "5inFyqqaiwLzjXSTojIq",
+      "voiceName": "Juana"
     },
     {
       "id": "dona-victoria",
@@ -74,7 +77,8 @@
         "lips": "#8e3b46"
       },
       "voiceSlot": "VOZ_4",
-      "voiceId": "pFZP5JQG7iQjIQuC4Bku"
+      "voiceId": "x6LHvMgpXmty838MUqHh",
+      "voiceName": "Pilar Durán"
     }
   ],
   "backgrounds": [
