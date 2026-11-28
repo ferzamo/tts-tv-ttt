@@ -1,0 +1,317 @@
+# tts-tv-ttt
+
+Generador automático de series de vídeos animados y narrados para TikTok, al estilo telenovela.
+
+Este README es la especificación de lo que hay que construir. Si eres una IA trabajando en este repo, léelo entero antes de empezar y síguelo.
+
+## Objetivo
+
+Una vez al día, a la hora configurada y sin ningún ordenador encendido, GitHub Actions produce **un vídeo vertical de al menos 1 minuto** que es la siguiente parte de una historia por capítulos:
+
+1. Si no hay ninguna historia a medias, Claude **inventa una nueva por su cuenta**: tema, personajes y trama completa, repartida en **entre 2 y 6 partes**. Antes consulta el registro de historias ya contadas para no repetirse. En ese momento se crean también todos los assets (personajes y fondos) que la historia necesita.
+2. Se coge la siguiente parte pendiente de la historia en curso.
+3. ElevenLabs genera el audio: el narrador y, si hay voces configuradas, una voz distinta para cada personaje.
+4. Remotion renderiza el vídeo usando solo código y SVG, con el audio encima y subtítulos sincronizados.
+5. El vídeo se sube como artefacto de la ejecución, en la pestaña **Actions** del repo, para descargarlo y subirlo a TikTok a mano.
+6. La parte se marca como publicada y el estado se guarda con un commit.
+
+Cuando una historia termina, al día siguiente empieza otra. Nadie tiene que elegir temas ni escribir nada: todo es automático.
+
+### Fuera de alcance (no hacer)
+
+- **Nada interactivo.** Sin preguntas al espectador, sin "comenta A o B", sin opciones al final. Claude decide la historia entera al crearla.
+- Subir a TikTok automáticamente. De momento el vídeo se descarga a mano desde Actions.
+- Bases de datos o servicios extra (Supabase, etc.). El estado vive en el propio repo.
+- Que Claude escriba código de Remotion en cada ejecución. Claude solo produce datos: el JSON de la historia y SVG que cumplen un contrato fijo. La plantilla del vídeo es código fijo del repo, así una ejecución sin nadie mirando no puede romper el render.
+- Generar assets en los vídeos diarios. Los assets se crean una sola vez, al crear la historia (ver "Assets").
+
+## Stack
+
+| Pieza | Uso |
+|---|---|
+| Node 22, ESM | Todos los scripts |
+| Claude API (`@anthropic-ai/sdk`, modelo `claude-opus-5-5`) | Inventar la historia y dibujar los SVG que falten |
+| ElevenLabs, `POST /v1/text-to-speech/{voice_id}/with-timestamps` | Voces y tiempos de cada carácter |
+| Remotion 4 (React) | Render del vídeo: 1080×1920, 30 fps, H.264 |
+| GitHub Actions | Ejecución diaria y almacenamiento del vídeo (artefacto) |
+
+## Configuración
+
+En local todo está en `.env` (en `.gitignore`, **nunca** se sube). En GitHub va en Settings → Secrets and variables → Actions, o con `npm run github:sync` (ver más abajo). Esta tabla es la referencia de todas las variables:
+
+| Variable | En GitHub | Qué es |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Secret | Clave de Claude: platform.claude.com → Settings → API keys |
+| `ELEVENLABS_API_KEY` | Secret | Clave de ElevenLabs: elevenlabs.io → Developers → API keys |
+| `ELEVENLABS_MODEL_ID` | Variable | `eleven_multilingual_v2` (mejor en español) o `eleven_flash_v2_5` (mitad de créditos) |
+| `ELEVENLABS_VOZ_NARRADOR` | Secret | ID de la voz del narrador. **Obligatoria** |
+| `ELEVENLABS_VOZ_1` … `ELEVENLABS_VOZ_5` | Secret | IDs de voces para personajes. Opcionales: las vacías no se usan |
+| `ELEVENLABS_VOZ_1_PERFIL` … `_5_PERFIL` | Variable | Descripción de cada voz (p. ej. "mujer joven, dulce"). Si está vacía se usa la que tiene la voz en ElevenLabs |
+| `PARTES_MIN` / `PARTES_MAX` | Variable | Mínimo y máximo de partes por historia. Por defecto `2` y `6` |
+| `HORA_GENERACION` | Variable | Hora local (0-23) a la que se genera el vídeo cada día. Por defecto `9` |
+| `ZONA_HORARIA` | Variable | Zona horaria de esa hora. Por defecto `Europe/Madrid` |
+
+Los IDs de voz se copian en ElevenLabs → Voices → (la voz) → Copy voice ID.
+
+Los scripts leen siempre de `process.env`. En local se lanzan con `node --env-file=.env`; en Actions no existe `.env` y las variables las pone el workflow.
+
+## Temática y público
+
+- **Telenovela latina**: amores, traiciones, desengaños, celos, secretos, venganzas y giros inesperados. Drama intenso y emocional, contado con ritmo de *storytime* de TikTok.
+- **Público**: chicas jóvenes que ven TikTok durante el día. Cada vídeo tiene que engancharlas en los 2 primeros segundos y dejarlas con ganas de ver la siguiente parte.
+- **Español neutro con sabor latino**: nombres, lugares y expresiones latinoamericanas que se entiendan en toda Latinoamérica y España. Variar el país y el ambiente entre historias (México, Colombia, Venezuela, Argentina, Miami…; hacienda, ciudad, playa, empresa familiar…).
+- **Recursos clásicos** para combinar (sin repetir combinaciones, ver "Registro"): la mejor amiga traidora, el novio infiel, la boda interrumpida, el hijo secreto, la gemela perdida, la herencia, la suegra villana, el amor entre clases sociales, la carta escondida, la amnesia, la venganza años después, el bebé cambiado al nacer…
+- **Límites**, para que TikTok no limite el alcance: todos los personajes son adultos; nada de sexo explícito, violencia gráfica, autolesiones ni drogas; nada de personas, marcas o telenovelas reales. Besos, celos, bofetadas de telenovela y lágrimas sí.
+
+## Registro de historias (para no repetir)
+
+`historias/registro.json` guarda todas las historias contadas y su progreso. Se commitea en cada ejecución.
+
+```json
+{
+  "stories": [
+    {
+      "id": "2026-12-01-la-boda-de-valeria",
+      "title": "La boda de Valeria",
+      "synopsis": "Valeria descubre el día de su boda que su prometido y su mejor amiga…",
+      "tropes": ["mejor amiga traidora", "boda interrumpida", "hijo secreto"],
+      "characters": ["Valeria", "Sebastián", "Camila", "Doña Elvira"],
+      "setting": "Guadalajara, México; hacienda familiar",
+      "parts": 4,
+      "created": "2026-12-01",
+      "status": "in-progress",
+      "published": [
+        { "part": 1, "date": "2026-12-01", "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/..." }
+      ]
+    }
+  ]
+}
+```
+
+- La historia en curso es la que tiene `status: "in-progress"`. Al publicar su última parte pasa a `"finished"`. Si no hay ninguna en curso, toca crear una nueva.
+- Al crear una historia, Claude recibe el registro entero y tiene que inventar algo distinto: otra premisa, otra combinación de `tropes`, otro ambiente y nombres de protagonistas no usados en las últimas 20 historias.
+- El código lo comprueba después: si el título ya existe o se repiten nombres de protagonistas recientes, se le pide otra vez (máximo 2 reintentos).
+
+## Número de partes
+
+Claude decide cuántas partes tiene cada historia, entre `PARTES_MIN` (2) y `PARTES_MAX` (6), según la cantidad de trama: no se rellena para llegar a más partes ni se aprieta para hacer menos. Cada parte dura al menos 1 minuto (ver "Duración").
+
+## Formato de la historia
+
+Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en `historias/<id>/personajes/`. Lo escribe Claude al crear la historia y no se modifica, salvo para alargar una parte todavía no publicada.
+
+```json
+{
+  "id": "2026-12-01-la-boda-de-valeria",
+  "title": "La boda de Valeria",
+  "synopsis": "…",
+  "characters": [
+    {
+      "id": "valeria",
+      "name": "Valeria",
+      "description": "Protagonista, 27 años, ingenua y apasionada. Pelo largo castaño, vestido rojo.",
+      "voiceSlot": "VOZ_1",
+      "voiceId": "<se copia de ELEVENLABS_VOZ_1 al crear la historia>"
+    },
+    { "id": "camila", "name": "Camila", "description": "La mejor amiga traidora…", "voiceSlot": null, "voiceId": null }
+  ],
+  "backgrounds": ["salon-hacienda", "iglesia-boda"],
+  "parts": [
+    {
+      "part": 1,
+      "title": "El vestido equivocado",
+      "hook": "Mi mejor amiga llevaba MI vestido de novia",
+      "caption": "Descripción y hashtags para publicar esta parte en TikTok",
+      "scenes": [
+        {
+          "background": "iglesia-boda",
+          "camera": "zoom-in",
+          "characters": [
+            { "id": "valeria", "position": "left", "expression": "happy", "action": "idle" },
+            { "id": "camila", "position": "right", "expression": "smug", "action": "enter-right" }
+          ],
+          "lines": [
+            { "speaker": "narrator", "text": "El día de su boda, Valeria lo tenía todo: el vestido, la iglesia y al hombre de su vida." },
+            { "speaker": "valeria", "text": "¿Camila? ¿Qué haces vestida así?", "expression": "surprised" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Valores permitidos
+
+- `background`: los ids del catálogo de fondos (`assets/fondos/catalogo.json`) más los fondos nuevos creados para esa historia.
+- `characters[].id` y `speaker`: los personajes de la historia, o `narrator`.
+- `position`: `left`, `center`, `right`.
+- `expression`: `neutral`, `happy`, `sad`, `crying`, `angry`, `surprised`, `in-love`, `smug`.
+- `action`: `idle`, `enter-left`, `enter-right`, `exit-left`, `exit-right`, `shake`, `turn-away`, `approach`, `hug`, `slap`.
+- `camera`: `static`, `zoom-in`, `zoom-out`, `pan-left`, `pan-right`, `dramatic-zoom` (zoom rápido a la cara de un personaje para los momentos clave; lleva `cameraTarget` con el id del personaje).
+
+El JSON Schema que se le pasa a Claude se genera **a partir de los catálogos que existen en el código y de las voces configuradas**, con estos valores como `enum`. Así Claude nunca puede pedir algo que el render no sepa dibujar.
+
+### Reglas del guion
+
+- La primera frase de cada parte (`hook`) aparece en grande en pantalla y es lo primero que se oye. Tiene que enganchar en 2 segundos.
+- Desde la parte 2, una frase corta de resumen al principio para quien llega nuevo.
+- Todas las partes menos la última acaban en suspense. La última cierra la historia.
+- Mezcla de narración y diálogo: el narrador cuenta y los personajes con voz dicen frases cortas y dramáticas.
+- Sin preguntas al espectador ni llamadas a comentar.
+- Entre 6 y 10 escenas por parte.
+
+## Voces
+
+- El **narrador** usa `ELEVENLABS_VOZ_NARRADOR` y es obligatorio.
+- Las **voces de personajes** (`ELEVENLABS_VOZ_1` a `_5`) son opcionales. Al crear la historia, Claude hace el reparto: recibe el perfil de cada voz configurada (`_PERFIL` o, si está vacío, el nombre, las etiquetas y la descripción que da `GET /v1/voices/{voice_id}`) y asigna cada voz a como mucho un personaje de esa historia.
+- El `voiceId` se copia en `historia.json` al crear la historia, así un personaje suena igual en todas sus partes aunque se cambie el `.env` a mitad de historia.
+- Los personajes sin voz no hablan en directo: sus frases las cuenta el narrador en estilo indirecto. Si no hay ninguna voz de personaje configurada, todo lo cuenta el narrador.
+
+## Audio (ElevenLabs)
+
+En el prototipo anterior se probó con una sola voz. Con varias voces:
+
+- Una llamada al endpoint `with-timestamps` por cada línea (`output_format=mp3_44100_128`), con la voz de quien habla. Pasar `previous_text` y `next_text` con las líneas vecinas para que la entonación sea continua.
+- Usar `alignment` (sigue el texto original) y no `normalized_alignment` (reescribe números y abreviaturas). Agrupar caracteres en palabras separadas por espacios: `{ text, start, end }`.
+- Montar la línea de tiempo: las líneas una detrás de otra, con unos 0,3 s de pausa entre líneas y unos 0,6 s entre escenas. Las palabras pasan a tener tiempos globales. Tras la última palabra, unos 2 s de margen para el cierre.
+- Salida: un mp3 por línea en `salida/audio/` y `salida/tiempos.json` (fps, duración total en frames, inicio y frames de cada escena, y para cada línea su archivo, su inicio, quién habla y sus palabras con tiempos). Remotion coloca cada mp3 en su sitio con `<Sequence>` y `<Audio>`.
+
+## Duración: mínimo 1 minuto por vídeo
+
+- Cada vídeo debe durar **60 s o más** (requisito obligatorio), idealmente entre 65 y 90 s.
+- Medido con la voz actual: unas 2,7 palabras por segundo. Por tanto cada parte necesita **entre 180 y 230 palabras** contando narración y diálogos.
+- Antes de llamar a ElevenLabs, contar las palabras. Si una parte no llega, pedir a Claude que la alargue.
+- Después de generar el audio, comprobar su duración real. Si baja de 60 s, pedir a Claude que alargue esa parte sin cambiar lo que pasa y volver a generar el audio (máximo 2 intentos). Si aun así no llega, la ejecución falla. Nunca se publica un vídeo de menos de 60 s.
+
+## Assets: crear una vez, reutilizar siempre
+
+Los vídeos diarios **nunca** generan assets: solo usan los que ya existen. Todo se crea al crear la historia.
+
+- **Fondos**: biblioteca global en `assets/fondos/`, con un `catalogo.json` (id y descripción de cada fondo). Se reutilizan entre historias. La biblioteca inicial se dibuja a mano durante el desarrollo, con unos 10 escenarios de telenovela: salón de mansión, dormitorio, cocina, oficina, hospital, iglesia, restaurante, jardín de noche, calle con lluvia, playa al atardecer. Al crear una historia, Claude usa los que hay. Solo si una escena necesita un lugar que no existe puede pedir **como mucho 2 fondos nuevos**. Esos fondos se generan, se validan y se añaden a la biblioteca global para las historias siguientes.
+- **Personajes**: cada historia tiene su reparto, en `historias/<id>/personajes/<id>.svg`. Se dibujan todos una vez al crear la historia y se reutilizan en todas sus partes.
+- **Expresiones y boca por código**: los ojos, las cejas, la boca, las lágrimas y el rubor los dibuja Remotion encima de la cara. Así un solo SVG por personaje sirve para todas las expresiones, y la boca se mueve sincronizada con sus palabras.
+
+### Contrato de los SVG generados
+
+- **Personajes**: de cintura para arriba, `viewBox="0 0 600 800"`. La cara es un óvalo de piel **sin rasgos**, centrado en (300, 260) con un radio de unos 90×110. Tres grupos en este orden: `id="pelo-detras"`, `id="cuerpo"` (cuello, ropa y la cabeza sin rasgos) e `id="pelo-delante"`. Remotion dibuja los rasgos entre `cuerpo` y `pelo-delante`. El pelo no puede tapar ojos ni boca.
+- **Fondos**: `viewBox="0 0 1440 1920"`, más ancho que el encuadre para que los paneos no enseñen bordes. Sin personas ni texto.
+- **Estilo común**: ilustración plana, colores cálidos y dramáticos, sin degradados complicados. Todos los assets deben parecer de la misma serie.
+- **Prohibido**: `<script>`, `<image>`, `<foreignObject>`, enlaces externos y atributos `on*`. Máximo unos 30 KB por SVG.
+- **Validación** de cada SVG antes de guardarlo:
+  1. Parsearlo y comprobar el contrato (grupos, viewBox, elementos prohibidos).
+  2. Renderizar un fotograma de prueba con `renderStill`.
+  3. Enseñarle esa imagen a Claude (visión) para que confirme que se ve bien, que la cara está en su sitio y que encaja con la descripción.
+- Si un SVG no pasa la validación tras 2 intentos: para fondos, se usa el más parecido de la biblioteca; para personajes, una silueta genérica dibujada por código con los colores de su descripción.
+
+## Vídeo (Remotion)
+
+- Composición vertical de 1080×1920 a 30 fps. La duración sale de `tiempos.json`.
+- Solo código y SVG (componentes React). Nada de imágenes ni vídeos externos.
+- **Primeros 2 s**: el `hook` en letras grandes y "Parte X de N".
+- Cada escena pinta su fondo, los personajes en su posición, con su expresión y acción, y el movimiento de cámara. Fundido corto entre escenas.
+- Quien habla mueve la boca al ritmo de sus palabras y puede cambiar de expresión en su línea.
+- `dramatic-zoom`: zoom rápido a la cara del personaje, el clásico momento de telenovela.
+- **Subtítulos** palabra a palabra, sincronizados con `tiempos.json` y resaltando la palabra que suena. En los diálogos se ve el nombre de quien habla, con un color por personaje.
+- **Final**: "Continuará…" en todas las partes menos la última, que muestra "Fin".
+- **Zonas seguras de TikTok**: nada importante (subtítulos, rótulos) en el 20 % inferior ni pegado al lado derecho, donde TikTok pone sus botones y la descripción.
+- `npm run studio` permite previsualizar con el último audio y tiempos generados.
+
+## Ejecución diaria
+
+### Hora configurable
+
+El cron de GitHub no puede leer variables y va en UTC, así que:
+
+- El workflow se dispara **cada hora** (cron `17 * * * *`; el minuto 0 es el que más se retrasa).
+- Un primer job ligero (`scripts/toca-hoy.mjs`, con un checkout que solo baja `historias/registro.json`) decide si toca generar. Toca si la hora local en `ZONA_HORARIA` está entre `HORA_GENERACION` y `HORA_GENERACION + 2`, y además hoy (en esa zona horaria) todavía no se ha publicado ninguna parte. Si no toca, el workflow termina ahí.
+- Lanzado a mano (`workflow_dispatch`), genera siempre, sin mirar la hora.
+
+Así la hora se cambia desde las variables de GitHub sin tocar código, el horario de verano se respeta solo, un retraso de GitHub no hace perder el día y, si una ejecución falla, se reintenta sola en las 2 horas siguientes.
+
+Coste: en un repo privado GitHub cobra como mínimo 1 minuto por ejecución, así que las comprobaciones horarias gastan unos 700 de los 2.000 minutos gratis al mes. En un repo público no cuentan.
+
+### `scripts/diario.mjs`
+
+1. Busca la historia en curso en el registro. Si no hay, crea una: llama a Claude, valida el JSON, comprueba que no repite (ver "Registro"), genera y valida los assets que falten, y lo guarda todo en `historias/<id>/` con su entrada en `registro.json`.
+2. Elige la siguiente parte pendiente.
+3. Genera el audio y los tiempos, comprobando la duración mínima.
+4. Renderiza `salida/video.mp4`.
+5. Escribe `salida/descripcion.txt` con el `caption` de la parte.
+6. Escribe en `$GITHUB_OUTPUT` el nombre del artefacto: `tiktok-<id>-parte-<n>-de-<N>`.
+
+`diario.mjs` **no** marca la parte como publicada. Lo hace un paso posterior del workflow (`scripts/marcar-publicada.mjs`) solo después de subir el artefacto. Así, ejecutarlo en local para probar no avanza la historia.
+
+### Workflow `.github/workflows/diario.yml`
+
+- Disparadores: `schedule` cada hora y `workflow_dispatch`.
+- `concurrency` para que nunca haya dos ejecuciones a la vez. Si una comprobación horaria espera a que termine un render, al arrancar verá que hoy ya hay vídeo y no hará nada.
+- `permissions: contents: write`, para hacer commit del estado con el `GITHUB_TOKEN`.
+- `timeout-minutes: 30` en el job de render.
+- Pasos: checkout → setup-node 22 con caché de npm → `npm ci` → `node scripts/diario.mjs` → `actions/upload-artifact` (vídeo y descripción, `retention-days: 90`) → `node scripts/marcar-publicada.mjs` → commit y push de `historias/` y `assets/`.
+- Si se crea una historia nueva (con sus assets) pero el render falla, se commitea igualmente (paso con `if: always()`), para no pagar otra vez a Claude en el reintento. La parte no se marca, así que se reintenta.
+- Los commits los firma `github-actions[bot]`. Además de guardar el estado, mantienen el repo activo: GitHub desactiva los cron tras 60 días sin actividad.
+- Remotion necesita Chrome Headless Shell. Comprobar que se descarga bien en el runner (`npx remotion browser ensure`) y cachearlo si tarda.
+
+### Subir la configuración a GitHub
+
+`npm run github:sync` lee el `.env` y lo sube al repo con la CLI de GitHub (`gh`): las claves y los IDs de voz como secrets (`gh secret set`) y el resto como variables (`gh variable set`). Las variables vacías se saltan. Requiere `brew install gh` y `gh auth login` una vez. También se puede hacer a mano en Settings → Secrets and variables → Actions.
+
+## Claude API
+
+- Antes de escribir el código, consultar la documentación actual de la API de Claude (o el skill `claude-api` de Claude Code). La API cambia y lo que recuerdes puede estar desfasado.
+- SDK oficial `@anthropic-ai/sdk`, modelo `claude-opus-5-5`.
+- Solo se llama a Claude al crear una historia: una llamada para la historia, una por cada SVG que haya que dibujar y las revisiones con visión. Los días que solo continúan una historia no llaman a Claude, salvo para alargar una parte corta.
+- Salida estructurada (`output_config.format` con el JSON Schema generado desde los catálogos), para que el JSON siempre sea válido.
+- Son respuestas largas: usar streaming y `finalMessage()`.
+- Comprobar `stop_reason` (`refusal`, `max_tokens`) antes de usar la respuesta. Activar el fallback del servidor para rechazos (ver documentación).
+
+## Publicación (manual, de momento)
+
+1. Descargar el artefacto desde la pestaña Actions.
+2. Subir el vídeo a TikTok con el texto de `descripcion.txt`.
+3. Activar la etiqueta de contenido generado por IA de TikTok, porque las voces y la historia están generadas con IA.
+
+## Estructura del repo (propuesta)
+
+```
+.github/workflows/diario.yml
+scripts/
+  toca-hoy.mjs          decide si toca generar (hora y si ya hay vídeo hoy)
+  diario.mjs            orquesta un día completo
+  historia.mjs          Claude → historias/<id>/historia.json (+ comprobación de no repetir)
+  assets.mjs            Claude → SVG nuevos, con validación
+  voz.mjs               ElevenLabs → salida/audio/*.mp3 + salida/tiempos.json
+  render.mjs            Remotion → salida/video.mp4
+  marcar-publicada.mjs  actualiza registro.json
+  github-sync.mjs       sube el .env a secrets y variables de GitHub
+src/                    proyecto Remotion (index.ts, Root.tsx, escenas, rasgos faciales, animaciones)
+assets/fondos/          biblioteca global de fondos SVG + catalogo.json (se commitea)
+historias/
+  registro.json         todas las historias y su progreso (se commitea)
+  <id>/historia.json
+  <id>/personajes/*.svg
+salida/                 audio, tiempos y vídeo de cada ejecución (en .gitignore)
+```
+
+Scripts de npm: `diario` (un día completo en local con `--env-file=.env`), `studio`, `render` y `github:sync`.
+
+## Orden de implementación
+
+1. Plantilla Remotion y `render.mjs` con una historia de ejemplo escrita a mano, 2 personajes y 2 fondos dibujados a mano. Afinar el estilo, las expresiones y la boca con `npm run studio`.
+2. `voz.mjs`: varias voces, línea de tiempo y comprobación de los 60 s.
+3. Biblioteca inicial de fondos.
+4. `historia.mjs`: Claude, schema generado desde los catálogos, reparto de voces y registro.
+5. `assets.mjs`: personajes y fondos nuevos con validación y fallback.
+6. `diario.mjs`, `marcar-publicada.mjs` y `toca-hoy.mjs`.
+7. Workflow y `github:sync`. Probar con `workflow_dispatch` hasta completar una historia entera.
+
+## Está terminado cuando
+
+- `npm run diario` en local genera `salida/video.mp4` de 1080×1920, de 60 s o más, con narrador, voces de personajes y subtítulos sincronizados.
+- Lanzar el workflow a mano deja el vídeo como artefacto en la pestaña Actions y el registro avanza una parte.
+- Las comprobaciones horarias solo generan vídeo a la hora configurada y como mucho uno al día.
+- Una historia dura entre 2 y 6 partes. Al terminar, la siguiente ejecución crea una nueva distinta de todas las del registro.
+- Ninguna parte de una historia vuelve a generar personajes o fondos: solo los usa.
+- Una ejecución fallida no avanza la historia.
+- Ni `.env` ni ningún `.mp4` acaban en git.
