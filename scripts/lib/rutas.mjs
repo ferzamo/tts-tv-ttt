@@ -11,7 +11,8 @@ export const DIR_FONDOS = path.join(RAIZ, "assets", "fondos");
 export const CATALOGO_FONDOS = path.join(DIR_FONDOS, "catalogo.json");
 export const CATALOGOS = path.join(RAIZ, "src", "catalogos.json");
 
-export const DIR_EJEMPLO = path.join(RAIZ, "ejemplo");
+/** Personajes dibujados a mano que se le pasan a Claude como referencia de estilo. */
+export const DIR_REFERENCIA = path.join(RAIZ, "assets", "referencia");
 /** Narradores y voces de personaje entre los que se sortea en cada historia. */
 export const VOCES = path.join(RAIZ, "voces.json");
 

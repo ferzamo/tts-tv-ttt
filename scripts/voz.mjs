@@ -1,7 +1,6 @@
 // ElevenLabs → salida/audio/*.mp3 + salida/tiempos.json
 //
 // Uso en local (gasta créditos de ElevenLabs salvo lo que ya esté en .cache/elevenlabs):
-//   node --env-file=.env scripts/voz.mjs --ejemplo
 //   node --env-file=.env scripts/voz.mjs --historia <id> [--parte N]
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -10,7 +9,7 @@ import { configElevenLabs } from "./lib/config.mjs";
 import { duracionMp3, hablar } from "./lib/elevenlabs.mjs";
 import { contarPalabras, lineasDeParte } from "./lib/guion.mjs";
 import { construirProps } from "./lib/props.mjs";
-import { DIR_AUDIO, DIR_EJEMPLO, PROPS, RAIZ, TIEMPOS, ULTIMO, dirHistoria, esPrincipal } from "./lib/rutas.mjs";
+import { DIR_AUDIO, PROPS, RAIZ, TIEMPOS, ULTIMO, dirHistoria, esPrincipal } from "./lib/rutas.mjs";
 import { montarTiempos, palabrasDesdeAlineacion } from "./lib/tiempos.mjs";
 
 /** Voz de cada hablante: todas se fijan al crear la historia y viven en historia.json. */
@@ -71,13 +70,11 @@ const argumento = (nombre) => {
 };
 
 if (esPrincipal(import.meta)) {
-  let dir;
-  if (process.argv.includes("--ejemplo")) dir = DIR_EJEMPLO;
-  else if (argumento("--historia")) dir = dirHistoria(argumento("--historia"));
-  else {
-    console.error("Uso: node --env-file=.env scripts/voz.mjs --ejemplo | --historia <id> [--parte N]");
+  if (!argumento("--historia")) {
+    console.error("Uso: node --env-file=.env scripts/voz.mjs --historia <id> [--parte N]");
     process.exit(1);
   }
+  const dir = dirHistoria(argumento("--historia"));
   const historia = await leerJSON(path.join(dir, "historia.json"));
   const numeroParte = Number(argumento("--parte") ?? 1);
   const tiempos = await generarAudio({ historia, numeroParte, dir, cache: !process.argv.includes("--sin-cache") });

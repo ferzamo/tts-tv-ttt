@@ -153,7 +153,7 @@ Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en 
 - `gender` y `colors` los usa el render para los rasgos (pestañas, color de ojos y labios, cejas) y la silueta de respaldo.
 - `recap` es la frase de resumen desde la parte 2 (`""` en la parte 1); se oye justo después del hook.
 - `newBackgrounds` recuerda qué fondos creó esta historia; si alguno no pasó la validación lleva `replacedBy` con el fondo que lo sustituye.
-- Hay una historia de ejemplo escrita a mano en `ejemplo/` (no está en el registro) para afinar la plantilla sin gastar.
+- Los dos personajes dibujados a mano de `assets/referencia/` se le pasan a Claude como referencia de estilo al dibujar los personajes nuevos.
 
 ### Valores permitidos
 
@@ -308,7 +308,7 @@ scripts/
 src/                    proyecto Remotion: Root, Telenovela, Escena, Personaje, Rasgos, Subtitulos, Rotulos, animacion
 src/catalogos.json      posiciones, expresiones, acciones y cámaras que sabe dibujar la plantilla
 assets/fondos/          biblioteca global de fondos SVG + catalogo.json (se commitea)
-ejemplo/                historia de ejemplo escrita a mano con 2 personajes (referencia de estilo para Claude)
+assets/referencia/      2 personajes dibujados a mano: referencia de estilo para los SVG que dibuja Claude
 historias/
   registro.json         todas las historias y su progreso (se commitea)
   <id>/historia.json
@@ -322,10 +322,9 @@ salida/                 audio, tiempos, vídeo y revisiones de cada ejecución (
 ```bash
 npm ci
 npm test                                          # pruebas rápidas, sin gastar nada
-npm run studio                                    # previsualiza el último audio generado (o el ejemplo)
-npm run render -- --ejemplo                       # vídeo del ejemplo con tiempos simulados, sin audio
-node --env-file=.env scripts/voz.mjs --ejemplo    # audio real del ejemplo (gasta ElevenLabs)
-npm run diario                                    # un día completo en local (no avanza la historia)
+npm run studio                                    # previsualiza el último audio generado (o la historia en curso, sin audio)
+npm run render                                    # renderiza lo que se ve en Studio (salida/props.json)
+npm run diario                                    # un día completo en local (no avanza la historia; gasta ElevenLabs)
 npm run github:sync                               # sube el .env a GitHub (requiere gh)
 ```
 

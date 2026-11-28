@@ -1,17 +1,13 @@
 // Remotion → salida/video.mp4 (y fotogramas sueltos para validar assets).
 //
-// Uso:
-//   node scripts/render.mjs             renderiza salida/props.json (lo deja diario.mjs o preparar-studio.mjs)
-//   node scripts/render.mjs --ejemplo   renderiza la historia de ejemplo con tiempos simulados (sin audio)
+// Uso: npm run render   renderiza salida/props.json (lo dejan diario.mjs, voz.mjs o preparar-studio.mjs)
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { ensureBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
-import { escribirJSON, existe, leerJSON } from "./lib/archivos.mjs";
-import { construirProps } from "./lib/props.mjs";
-import { DIR_EJEMPLO, DIR_SALIDA, ENTRADA_REMOTION, PROPS, VIDEO, esPrincipal } from "./lib/rutas.mjs";
-import { tiemposSimulados } from "./lib/tiempos.mjs";
+import { existe, leerJSON } from "./lib/archivos.mjs";
+import { DIR_SALIDA, ENTRADA_REMOTION, PROPS, VIDEO, esPrincipal } from "./lib/rutas.mjs";
 
 /**
  * Empaqueta el proyecto de Remotion. La carpeta pública es salida/, así que el
@@ -63,24 +59,13 @@ export const renderizarFotograma = async ({ serveUrl, id, inputProps, salida, es
   return salida;
 };
 
-/** Datos de la historia de ejemplo (ejemplo/) con tiempos simulados, para afinar sin gastar audio. */
-export const propsEjemplo = async (numeroParte = 1) => {
-  const historia = await leerJSON(path.join(DIR_EJEMPLO, "historia.json"));
-  const parte = historia.parts.find((p) => p.part === numeroParte);
-  return construirProps({ historia, numeroParte, tiempos: tiemposSimulados(parte), dir: DIR_EJEMPLO });
-};
-
 if (esPrincipal(import.meta)) {
-  const ejemplo = process.argv.includes("--ejemplo");
-  let datos;
-  if (ejemplo || !(await existe(PROPS))) {
-    console.log("Renderizando la historia de ejemplo con tiempos simulados (sin audio)…");
-    datos = await propsEjemplo();
-    await escribirJSON(PROPS, datos);
-  } else {
-    datos = await leerJSON(PROPS);
-    console.log(`Renderizando «${datos.titulo}», parte ${datos.parte} de ${datos.totalPartes}…`);
+  if (!(await existe(PROPS))) {
+    console.error("No hay salida/props.json: ejecuta antes `npm run diario` o `npm run studio`.");
+    process.exit(1);
   }
+  const datos = await leerJSON(PROPS);
+  console.log(`Renderizando «${datos.titulo}», parte ${datos.parte} de ${datos.totalPartes}${datos.tiempos.simulado ? " (tiempos simulados, sin audio)" : ""}…`);
   const { salida, duracion } = await renderizarVideo({ datos });
   console.log(`Vídeo listo: ${path.relative(process.cwd(), salida)} (${duracion.toFixed(1)} s)`);
 }

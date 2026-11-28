@@ -11,7 +11,7 @@ import path from "node:path";
 import { enParalelo, escribirJSON, leerJSON } from "./lib/archivos.mjs";
 import { pedir } from "./lib/claude.mjs";
 import { COLORES_NOMBRE } from "./lib/props.mjs";
-import { CATALOGO_FONDOS, DIR_EJEMPLO, DIR_FONDOS, DIR_REVISION, dirHistoria, esPrincipal } from "./lib/rutas.mjs";
+import { CATALOGO_FONDOS, DIR_FONDOS, DIR_REFERENCIA, DIR_REVISION, dirHistoria, esPrincipal } from "./lib/rutas.mjs";
 import { siluetaGenerica, validarSvgFondo, validarSvgPersonaje } from "./lib/svg.mjs";
 import { empaquetar, renderizarFotograma } from "./render.mjs";
 
@@ -19,7 +19,7 @@ const INTENTOS = 2;
 
 const ejemplos = async () => ({
   personajes: await Promise.all(
-    ["valeria", "sebastian"].map((id) => fs.readFile(path.join(DIR_EJEMPLO, "personajes", `${id}.svg`), "utf8")),
+    ["valeria", "sebastian"].map((id) => fs.readFile(path.join(DIR_REFERENCIA, `${id}.svg`), "utf8")),
   ),
   fondo: await fs.readFile(path.join(DIR_FONDOS, "salon-mansion.svg"), "utf8"),
 });

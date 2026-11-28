@@ -5,8 +5,9 @@ import { contarPalabras, lineasDeParte } from "../lib/guion.mjs";
 import { siluetaGenerica, validarSvgFondo, validarSvgPersonaje } from "../lib/svg.mjs";
 import { montarTiempos, palabrasDesdeAlineacion, tiemposSimulados } from "../lib/tiempos.mjs";
 import { nombreDePila, validarParte } from "../lib/validar.mjs";
+import { historiaDePrueba } from "./datos.mjs";
 
-const ejemplo = JSON.parse(fs.readFileSync(new URL("../../ejemplo/historia.json", import.meta.url), "utf8"));
+const ejemplo = historiaDePrueba();
 const parte = ejemplo.parts[0];
 
 test("el hook se oye primero y el resumen solo desde la parte 2", () => {
@@ -15,7 +16,7 @@ test("el hook se oye primero y el resumen solo desde la parte 2", () => {
   assert.equal(l[1].kind, "line");
   const l2 = lineasDeParte({ ...parte, recap: "Antes: Sebastián dijo otro nombre." });
   assert.equal(l2[1].kind, "recap");
-  assert.ok(contarPalabras(parte) > 150);
+  assert.ok(contarPalabras(parte) > 60);
 });
 
 test("agrupa la alineación de ElevenLabs en palabras", () => {
@@ -59,7 +60,7 @@ test("pausa más larga entre escenas que entre líneas", () => {
 
 test("contrato SVG: acepta los del repo y rechaza lo prohibido", () => {
   for (const id of ["valeria", "sebastian"]) {
-    assert.deepEqual(validarSvgPersonaje(fs.readFileSync(new URL(`../../ejemplo/personajes/${id}.svg`, import.meta.url), "utf8")), []);
+    assert.deepEqual(validarSvgPersonaje(fs.readFileSync(new URL(`../../assets/referencia/${id}.svg`, import.meta.url), "utf8")), []);
   }
   assert.deepEqual(validarSvgPersonaje(siluetaGenerica({ colors: { skin: "#c98f68" }, gender: "female" })), []);
   assert.deepEqual(validarSvgFondo(fs.readFileSync(new URL("../../assets/fondos/iglesia.svg", import.meta.url), "utf8")), []);
