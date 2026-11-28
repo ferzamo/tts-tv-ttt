@@ -205,7 +205,11 @@ En el prototipo anterior se probó con una sola voz. Con varias voces:
 
 Los vídeos diarios **nunca** generan assets: solo usan los que ya existen. Todo se crea al crear la historia.
 
-- **Fondos**: biblioteca global en `assets/fondos/`, con un `catalogo.json` (id y descripción de cada fondo). Se reutilizan entre historias. La biblioteca inicial se dibuja a mano durante el desarrollo, con unos 10 escenarios de telenovela: salón de mansión, dormitorio, cocina, oficina, hospital, iglesia, restaurante, jardín de noche, calle con lluvia, playa al atardecer. Al crear una historia, Claude usa los que hay. Solo si una escena necesita un lugar que no existe puede pedir **como mucho 2 fondos nuevos**. Esos fondos se generan, se validan y se añaden a la biblioteca global para las historias siguientes.
+- **Fondos**: biblioteca global en `assets/fondos/`, con un `catalogo.json` (id y descripción de cada fondo). Se reutilizan entre historias, con rotación (ver abajo). La biblioteca inicial se dibuja a mano durante el desarrollo, con unos 10 escenarios de telenovela: salón de mansión, dormitorio, cocina, oficina, hospital, iglesia, restaurante, jardín de noche, calle con lluvia, playa al atardecer. Los fondos nuevos de cada historia se generan, se validan y se añaden a la biblioteca global para las siguientes.
+- **Rotación de fondos, para no repetirse** (`scripts/lib/rotacion.mjs`):
+  - Un fondo usado en una historia **descansa durante las 4 historias siguientes**: no se le ofrece a Claude. El registro guarda los `backgrounds` de cada historia.
+  - Cada historia usa entre 3 y 5 lugares y **crea fondos nuevos**: al menos 1, y más cuantos menos queden disponibles (con menos de 3 disponibles el mínimo sube; como mucho 4). Los nuevos tienen que ser lugares distintos de todos los del catálogo, también de los que descansan.
+  - Nada se borra: los fondos ocupan pocos KB y vuelven a estar disponibles cuando acaba su descanso. La biblioteca crece unos 1-3 fondos por historia.
 - **Personajes**: cada historia tiene su reparto, en `historias/<id>/personajes/<id>.svg`. Se dibujan todos una vez al crear la historia y se reutilizan en todas sus partes.
 - **Expresiones y boca por código**: los ojos, las cejas, la boca, las lágrimas y el rubor los dibuja Remotion encima de la cara. Así un solo SVG por personaje sirve para todas las expresiones, y la boca se mueve sincronizada con sus palabras.
 

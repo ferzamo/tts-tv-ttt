@@ -4,7 +4,6 @@ import { contarPalabras, contarPalabrasTexto } from "./guion.mjs";
 export const ESCENAS_MIN = 6;
 export const ESCENAS_MAX = 10;
 export const PERSONAJES_MAX = 6;
-export const FONDOS_NUEVOS_MAX = 2;
 /** Por debajo o por encima de esto se rehace al crear; entre esto y 160-200 se corrige al alargar. */
 export const PALABRAS_DURO_MIN = 120;
 export const PALABRAS_DURO_MAX = 240;
@@ -28,7 +27,7 @@ const TRATAMIENTOS = new Set(["don", "dona", "senor", "senora", "senorita", "tia
 export const nombreDePila = (nombre) => normalizar(nombre).split(" ").find((p) => !TRATAMIENTOS.has(p)) ?? normalizar(nombre);
 
 /**
- * Valida una parte. `ctx`: { cat, fondos: Set, personajes: Map(id → personaje), numero, total, comprobarPalabras }
+ * Valida una parte. `ctx`: { cat, fondos: Set, descansando?: Set, personajes: Map(id → personaje), numero, total, comprobarPalabras }
  */
 export const validarParte = (parte, ctx) => {
   const err = [];
@@ -47,7 +46,9 @@ export const validarParte = (parte, ctx) => {
 
   (parte.scenes ?? []).forEach((e, i) => {
     const s = `${p}, escena ${i + 1}`;
-    if (!ctx.fondos.has(e.background)) err.push(`${s}: el fondo "${e.background}" no existe`);
+    if (ctx.descansando?.has(e.background)) {
+      err.push(`${s}: el fondo "${e.background}" está descansando (salió en una de las últimas historias); usa uno disponible o uno nuevo`);
+    } else if (!ctx.fondos.has(e.background)) err.push(`${s}: el fondo "${e.background}" no existe`);
     const ids = e.characters.map((c) => c.id);
     if (e.characters.length < 1 || e.characters.length > 3) err.push(`${s}: tiene que haber entre 1 y 3 personajes en escena`);
     if (new Set(ids).size !== ids.length) err.push(`${s}: un personaje aparece dos veces`);
@@ -85,7 +86,7 @@ export const validarParte = (parte, ctx) => {
 
 /**
  * Valida una historia recién inventada.
- * ctx: { cat, voces: [{ slot, genero }], partes: {min,max}, registro }
+ * ctx: { cat, voces: [{ slot, genero }], partes: {min,max}, registro, plan: planFondos() }
  */
 export const validarHistoria = (h, ctx) => {
   const err = [];
@@ -116,12 +117,16 @@ export const validarHistoria = (h, ctx) => {
   const nombres = h.characters.map((c) => normalizar(c.name));
   if (new Set(nombres).size !== nombres.length) err.push("Dos personajes se llaman igual");
 
+  // Rotación: solo valen los fondos que no descansan y los nuevos de esta historia.
   const idsCatalogo = new Set(ctx.cat.fondos.map((f) => f.id));
-  const fondos = new Set(idsCatalogo);
-  if (h.newBackgrounds.length > FONDOS_NUEVOS_MAX) err.push(`Como mucho ${FONDOS_NUEVOS_MAX} fondos nuevos`);
+  const plan = ctx.plan;
+  const fondos = new Set(plan.disponibles.map((f) => f.id));
+  const descansando = new Set(plan.descansando.map((f) => f.id));
+  const n = h.newBackgrounds.length;
+  if (n < plan.min || n > plan.max) err.push(`Tiene ${n} fondos nuevos y deben ser entre ${plan.min} y ${plan.max}`);
   for (const f of h.newBackgrounds) {
     if (!SLUG.test(f.id)) err.push(`Id de fondo no válido: "${f.id}"`);
-    if (fondos.has(f.id)) err.push(`El fondo nuevo "${f.id}" ya existe; usa el del catálogo o elige otro id`);
+    if (idsCatalogo.has(f.id) || fondos.has(f.id)) err.push(`El fondo nuevo "${f.id}" ya existe; elige otro id`);
     fondos.add(f.id);
   }
   const usados = new Set(h.parts.flatMap((p) => p.scenes.map((e) => e.background)));
@@ -134,6 +139,7 @@ export const validarHistoria = (h, ctx) => {
       ...validarParte(parte, {
         cat: ctx.cat,
         fondos,
+        descansando,
         personajes,
         numero: i + 1,
         total: h.parts.length,

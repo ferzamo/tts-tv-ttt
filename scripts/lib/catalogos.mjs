@@ -85,7 +85,7 @@ export const esquemaHistoria = (cat, ranuras) =>
         description: texto("Descripción del lugar para el ilustrador, sin personas ni texto"),
         closestExisting: unoDe(cat.fondos.map((f) => f.id), "Fondo del catálogo más parecido (por si falla el dibujo)"),
       }),
-      "Como mucho 2, solo si ningún fondo del catálogo sirve",
+      "Lugares propios de esta historia, distintos de todos los del catálogo",
     ),
     parts: lista(esquemaParte(cat)),
   });

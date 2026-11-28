@@ -42,7 +42,8 @@ test("una voz solo puede ir a un personaje de su mismo género", () => {
     newBackgrounds: [],
     parts: [],
   };
-  const err = validarHistoria(h, { cat: { fondos: [] }, voces, partes: { min: 0, max: 6 }, registro: { stories: [] } });
+  const plan = { disponibles: [], descansando: [], min: 0, max: 4 };
+  const err = validarHistoria(h, { cat: { fondos: [] }, voces, partes: { min: 0, max: 6 }, registro: { stories: [] }, plan });
   assert.ok(err.some((e) => e.includes("Ana es mujer y la voz VOZ_2 es de hombre")));
   assert.ok(err.some((e) => e.includes("Luis es hombre y la voz VOZ_1 es de mujer")));
 });

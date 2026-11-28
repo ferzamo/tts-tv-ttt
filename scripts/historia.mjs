@@ -12,6 +12,7 @@ import { describirVoz } from "./lib/elevenlabs.mjs";
 import { PALABRAS_MAX, PALABRAS_MIN, contarPalabras } from "./lib/guion.mjs";
 import { guardarRegistro, leerRegistro } from "./lib/registro.mjs";
 import { dirHistoria, esPrincipal } from "./lib/rutas.mjs";
+import { DESCANSO_HISTORIAS, fondosRecientes, planFondos } from "./lib/rotacion.mjs";
 import { cargarVoces, elegirCandidatas, elegirNarrador } from "./lib/voces.mjs";
 import { PALABRAS_DURO_MAX, slug, validarHistoria, validarParte } from "./lib/validar.mjs";
 
@@ -28,7 +29,7 @@ const describirAcciones = `
   - hug: abraza al personaje más cercano.
   - slap: da una bofetada al personaje más cercano mientras dice su primera línea. Solo en momentos culminantes.`;
 
-const promptSistema = ({ cat, voces, partes, narrador }) => `Eres la guionista principal de una serie de telenovelas animadas para TikTok. Cada historia se publica por capítulos, un vídeo vertical al día, con un narrador y voces para algunos personajes. Inventas la historia completa, de principio a fin, y escribes el guion de todas sus partes. Nadie va a revisar ni elegir nada: lo que escribas se produce tal cual, así que tiene que estar listo para publicar.
+const promptSistema = ({ cat, voces, partes, narrador, plan }) => `Eres la guionista principal de una serie de telenovelas animadas para TikTok. Cada historia se publica por capítulos, un vídeo vertical al día, con un narrador y voces para algunos personajes. Inventas la historia completa, de principio a fin, y escribes el guion de todas sus partes. Nadie va a revisar ni elegir nada: lo que escribas se produce tal cual, así que tiene que estar listo para publicar.
 
 ## Tono y público
 - Telenovela latina: amores, traiciones, desengaños, celos, secretos, venganzas y giros inesperados. Drama intenso y emocional, contado con ritmo de storytime de TikTok.
@@ -66,9 +67,17 @@ const promptSistema = ({ cat, voces, partes, narrador }) => `Eres la guionista p
 - speaker de cada línea: "narrator" o el id de un personaje con voz que esté en esa escena.
 
 ## Puesta en escena
-- background: usa los fondos del catálogo. Solo si la trama necesita un lugar que no se parece a ninguno, crea como mucho 2 fondos nuevos en newBackgrounds (id, descripción del lugar para el ilustrador, sin personas ni texto, y el fondo del catálogo más parecido). Si no hacen falta, newBackgrounds es [].
-- Catálogo de fondos:
-${cat.fondos.map((f) => `  - ${f.id}: ${f.description}`).join("\n")}
+- Lugares: entre 3 y 5 lugares distintos en toda la historia, como en una telenovela que vuelve una y otra vez a sus decorados.
+- background: un fondo del catálogo disponible o uno de los que crees en newBackgrounds.
+${
+  plan
+    ? `- Crea entre ${plan.min} y ${plan.max} fondos nuevos en newBackgrounds con los lugares más propios de esta historia (id, descripción del lugar para el ilustrador, sin personas ni texto, y el fondo del catálogo más parecido por si falla el dibujo). Tienen que ser lugares distintos de todos los del catálogo, también de los que descansan, y cada uno tiene que salir en alguna escena.
+- Fondos del catálogo disponibles:
+${plan.disponibles.length ? plan.disponibles.map((f) => `  - ${f.id}: ${f.description}`).join("\n") : "  (ninguno: todos descansan, usa solo fondos nuevos)"}
+- Fondos que descansan porque salieron en las últimas ${DESCANSO_HISTORIAS} historias (no los uses ni crees uno parecido): ${plan.descansando.map((f) => f.id).join(", ") || "ninguno"}.`
+    : `- Fondos del catálogo:
+${cat.fondos.map((f) => `  - ${f.id}: ${f.description}`).join("\n")}`
+}
 - characters de cada escena: de 1 a 3 personajes, cada uno en una posición distinta (left, center, right), con su expresión y una acción:${describirAcciones}
 - expression: neutral, happy, sad, crying, angry, surprised, in-love o smug. En una línea, expression cambia la expresión de quien habla desde ese momento (null para no cambiarla; en las del narrador siempre null).
 - camera: static, zoom-in, zoom-out, pan-left, pan-right o dramatic-zoom (zoom rápido a la cara de cameraTarget cuando empieza a hablar, el clásico momento de telenovela: para las revelaciones, 1 o 2 veces por parte). cameraTarget es null salvo en dramatic-zoom.`;
@@ -113,6 +122,8 @@ export const inventarHistoria = async ({ registro, ahora = new Date() } = {}) =>
   registro ??= await leerRegistro();
   const cat = await cargarCatalogos();
   const { narrador, candidatas: voces } = await sortearVoces(registro);
+  const plan = planFondos(cat.fondos, await fondosRecientes(registro));
+  console.log(`  fondos: ${plan.disponibles.length} disponibles, ${plan.descansando.length} descansando; crear entre ${plan.min} y ${plan.max} nuevos`);
   const ranuras = voces.map((v) => v.slot);
   console.log(`  narrador: ${narrador.name ?? narrador.voiceId}; voces candidatas: ${voces.map((v) => v.nombre ?? v.id).join(", ")}`);
   const partes = configPartes();
@@ -127,12 +138,12 @@ ${registro.stories.length ? JSON.stringify(resumenRegistro(registro), null, 1) :
 
 ${recientes.length ? `Nombres que no puedes usar porque salieron en las últimas historias: ${recientes.join(", ")}.\n\n` : ""}Inventa una historia nueva, distinta de todas las anteriores: otra premisa, otra combinación de recursos, otro país o ambiente y otros nombres. Escribe el guion completo de todas sus partes.`;
 
-  const system = promptSistema({ cat, voces, partes, narrador });
+  const system = promptSistema({ cat, voces, partes, narrador, plan });
   const schema = esquemaHistoria(cat, ranuras);
   const messages = [{ role: "user", content: usuario }];
   for (let intento = 0; ; intento++) {
     const { mensaje, datos } = await pedir({ system, messages, schema, effort: "high", etiqueta: `historia ${intento + 1}` });
-    const errores = validarHistoria(datos, { cat, voces, partes, registro });
+    const errores = validarHistoria(datos, { cat, voces, partes, registro, plan });
     if (!errores.length) return completarHistoria(datos, { fecha, voces, narrador });
     console.warn(`  la historia no pasa la validación (${errores.length} problemas):\n    - ${errores.slice(0, 12).join("\n    - ")}`);
     if (intento >= REINTENTOS) throw new Error(`Claude no generó una historia válida tras ${REINTENTOS + 1} intentos`);
@@ -182,6 +193,8 @@ export const guardarHistoria = async (historia, registro) => {
     characters: historia.characters.map((c) => c.name),
     setting: historia.setting,
     narrator: historia.narrator?.voiceId ?? null,
+    // Para la rotación: estos fondos descansan durante las próximas historias.
+    backgrounds: historia.backgrounds,
     parts: historia.parts.length,
     created: historia.created,
     status: "in-progress",

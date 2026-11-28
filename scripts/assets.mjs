@@ -228,7 +228,7 @@ export const generarAssets = async (historia) => {
       return { tipo: "fondo", id: f.id, svg, f };
     }),
   ];
-  const resultados = await enParalelo(tareas, 6, (t) => t());
+  const resultados = await enParalelo(tareas, 9, (t) => t());
 
   // Fondos nuevos: a la biblioteca global, o sustituidos por el más parecido.
   const catalogo = await leerJSON(CATALOGO_FONDOS);
