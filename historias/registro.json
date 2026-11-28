@@ -21,7 +21,13 @@
       "parts": 4,
       "created": "2026-11-28",
       "status": "in-progress",
-      "published": []
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-11-28",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46134034038"
+        }
+      ]
     }
   ]
 }
