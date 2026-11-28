@@ -35,7 +35,14 @@ export const configPartes = () => {
   return { min, max };
 };
 
-export const configHorario = () => ({
-  hora: entero("HORA_GENERACION", 9, 0, 23),
-  zona: texto("ZONA_HORARIA") || "Europe/Madrid",
-});
+/** Horas locales (0-23) a las que se genera un vídeo cada día: HORAS_GENERACION="8,12,16". */
+export const HORAS_POR_DEFECTO = "8,12,16";
+
+export const configHorario = () => {
+  const bruto = texto("HORAS_GENERACION") || HORAS_POR_DEFECTO;
+  const horas = [...new Set(bruto.split(",").map((h) => h.trim()).filter(Boolean).map(Number))].sort((a, b) => a - b);
+  if (!horas.length || horas.some((h) => !Number.isInteger(h) || h < 0 || h > 23)) {
+    throw new Error(`HORAS_GENERACION tiene que ser una lista de horas entre 0 y 23 separadas por comas, p. ej. 8,12,16 (vale "${bruto}")`);
+  }
+  return { horas, zona: texto("ZONA_HORARIA") || "Europe/Madrid" };
+};

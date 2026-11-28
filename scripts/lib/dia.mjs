@@ -16,19 +16,36 @@ const partes = (fecha, zona) => {
 export const fechaLocal = (fecha, zona) => partes(fecha, zona).fecha;
 export const horaLocal = (fecha, zona) => partes(fecha, zona).hora;
 
-/** Horas transcurridas desde HORA_GENERACION (0-23), dando la vuelta a medianoche. */
-export const horasDesdeInicio = (fecha, hora, zona) => (horaLocal(fecha, zona) - hora + 24) % 24;
-
-/** La ventana de generación son la hora configurada y las 2 siguientes. */
+/** Cada franja dura la hora configurada y las 2 siguientes, para reintentar si algo falla. */
 export const VENTANA_HORAS = 2;
 
+/** Horas extra de la ventana de la franja `hora`: hasta VENTANA_HORAS, sin pisar la siguiente. */
+const margen = (hora, horas) => {
+  const i = horas.indexOf(hora);
+  const siguiente = i + 1 < horas.length ? horas[i + 1] : horas[0] + 24;
+  return Math.min(VENTANA_HORAS, siguiente - hora - 1);
+};
+
 /**
- * Día al que pertenece una ejecución. Normalmente es la fecha local, pero si la
- * ventana cruza la medianoche (p. ej. HORA_GENERACION=23) la ejecución de las 00:xx
- * cuenta como del día anterior, para no generar dos vídeos en la misma ventana.
+ * Franja de generación a la que pertenece un momento: `{ dia, hora }` si cae en la ventana de
+ * alguna de las horas configuradas (`horas`, ordenadas), o null. `dia` es la fecha local en
+ * que empezó la franja: si una ventana cruza la medianoche (p. ej. a las 23), la ejecución de
+ * las 00:xx sigue contando para el día anterior.
  */
-export const diaLogico = (fecha, hora, zona) => {
-  const desde = horasDesdeInicio(fecha, hora, zona);
-  if (desde <= VENTANA_HORAS) return fechaLocal(new Date(fecha.getTime() - desde * 3600_000), zona);
-  return fechaLocal(fecha, zona);
+export const franjaDe = (fecha, horas, zona) => {
+  const actual = horaLocal(fecha, zona);
+  let mejor = null;
+  for (const h of horas) {
+    const desde = (actual - h + 24) % 24;
+    if (desde <= margen(h, horas) && (!mejor || desde < mejor.desde)) mejor = { hora: h, desde };
+  }
+  if (!mejor) return null;
+  return { dia: fechaLocal(new Date(fecha.getTime() - mejor.desde * 3600_000), zona), hora: mejor.hora };
+};
+
+/** "2026-12-01 08" ↔ { dia, hora }: así pasa la franja de un job del workflow a otro. */
+export const franjaATexto = (f) => (f ? `${f.dia} ${String(f.hora).padStart(2, "0")}` : "");
+export const franjaDeTexto = (t) => {
+  const m = /^(\d{4}-\d{2}-\d{2}) (\d{2})$/.exec((t ?? "").trim());
+  return m ? { dia: m[1], hora: Number(m[2]) } : null;
 };

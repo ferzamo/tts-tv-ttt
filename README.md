@@ -6,7 +6,7 @@ Este README es la especificación de lo que hay que construir. Si eres una IA tr
 
 ## Objetivo
 
-Una vez al día, a la hora configurada y sin ningún ordenador encendido, GitHub Actions produce **un vídeo vertical de al menos 1 minuto** que es la siguiente parte de una historia por capítulos:
+Varias veces al día (por defecto a las 8:00, 12:00 y 16:00 de España) y sin ningún ordenador encendido, GitHub Actions produce **un vídeo vertical de al menos 1 minuto** que es la siguiente parte de una historia por capítulos:
 
 1. Si no hay ninguna historia a medias, Claude **inventa una nueva por su cuenta**: tema, personajes y trama completa, repartida en **entre 2 y 6 partes**. Antes consulta el registro de historias ya contadas para no repetirse. En ese momento se crean también todos los assets (personajes y fondos) que la historia necesita.
 2. Se coge la siguiente parte pendiente de la historia en curso.
@@ -15,7 +15,7 @@ Una vez al día, a la hora configurada y sin ningún ordenador encendido, GitHub
 5. El vídeo se sube como artefacto de la ejecución, en la pestaña **Actions** del repo, para descargarlo y subirlo a TikTok a mano.
 6. La parte se marca como publicada y el estado se guarda con un commit.
 
-Cuando una historia termina, al día siguiente empieza otra. Nadie tiene que elegir temas ni escribir nada: todo es automático.
+Cuando una historia termina, el siguiente vídeo empieza otra. Nadie tiene que elegir temas ni escribir nada: todo es automático.
 
 ### Fuera de alcance (no hacer)
 
@@ -45,8 +45,8 @@ En local todo está en `.env` (en `.gitignore`, **nunca** se sube). En GitHub va
 | `ELEVENLABS_API_KEY` | Secret | Clave de ElevenLabs: elevenlabs.io → Developers → API keys |
 | `ELEVENLABS_MODEL_ID` | Variable | `eleven_v4` (por defecto: el más expresivo, entiende etiquetas de interpretación como `[crying]`) o `eleven_multilingual_v2` (sin etiquetas; se quitan antes de enviar el texto) |
 | `PARTES_MIN` / `PARTES_MAX` | Variable | Mínimo y máximo de partes por historia. Por defecto `2` y `6` |
-| `HORA_GENERACION` | Variable | Hora local (0-23) a la que se genera el vídeo cada día. Por defecto `9` |
-| `ZONA_HORARIA` | Variable | Zona horaria de esa hora. Por defecto `Europe/Madrid` |
+| `HORAS_GENERACION` | Variable | Horas locales (0-23) a las que se genera un vídeo cada día, separadas por comas. Por defecto `8,12,16` |
+| `ZONA_HORARIA` | Variable | Zona horaria de esas horas. Por defecto `Europe/Madrid` |
 
 Las voces no van en el `.env`: los narradores y las voces de personaje están en `voces.json` (ver "Voces").
 
@@ -249,15 +249,15 @@ Los vídeos diarios **nunca** generan assets: solo usan los que ya existen. Todo
 
 ## Ejecución diaria
 
-### Hora configurable
+### Horas configurables
 
 El cron de GitHub no puede leer variables y va en UTC, así que:
 
-- El workflow se dispara **cada hora en el minuto 5** (cron `5 * * * *`): con `HORA_GENERACION=11` el vídeo sale a las 11:05 de España. El minuto se cambia en el workflow; la hora, en la variable.
-- Un primer job ligero (`scripts/toca-hoy.mjs`, con un checkout que solo baja `historias/registro.json`) decide si toca generar. Toca si la hora local en `ZONA_HORARIA` está entre `HORA_GENERACION` y `HORA_GENERACION + 2`, y además hoy (en esa zona horaria) todavía no se ha publicado ninguna parte. Si no toca, el workflow termina ahí.
-- Lanzado a mano (`workflow_dispatch`), genera siempre, sin mirar la hora.
+- El workflow se dispara **cada hora en el minuto 5** (cron `5 * * * *`): con `HORAS_GENERACION=8,12,16` los vídeos salen a las 8:05, 12:05 y 16:05 de España. El minuto se cambia en el workflow; las horas, en la variable.
+- Un primer job ligero (`scripts/toca-hoy.mjs`, con un checkout que solo baja `historias/registro.json`) decide si toca generar. Cada hora de `HORAS_GENERACION` es una **franja**, que dura esa hora y las 2 siguientes (menos si pisaría la siguiente franja). Toca si la hora local en `ZONA_HORARIA` cae en una franja que todavía no tiene vídeo. La franja viaja al job de render (`FRANJA`) y `marcar-publicada.mjs` la apunta en `published` (`date` y `hora`). Las partes publicadas antes de haber franjas no tienen `hora` y cuentan como la primera franja de su día. Si no toca, el workflow termina ahí.
+- Lanzado a mano (`workflow_dispatch`), genera siempre, sin mirar la hora. Si se lanza dentro de una franja, cuenta como el vídeo de esa franja; fuera de ellas, no ocupa ninguna (`hora: null`).
 
-Así la hora se cambia desde las variables de GitHub sin tocar código, el horario de verano se respeta solo, un retraso de GitHub no hace perder el día y, si una ejecución falla, se reintenta sola en las 2 horas siguientes.
+Así las horas se cambian desde las variables de GitHub sin tocar código, el horario de verano se respeta solo, un retraso de GitHub no hace perder un vídeo y, si una ejecución falla, se reintenta sola en las 2 horas siguientes. Generar los vídeos del día por separado no gasta más: Claude solo se paga al crear una historia y ElevenLabs por carácter, se generen juntos o no.
 
 Coste: en un repo privado GitHub cobra como mínimo 1 minuto por ejecución, así que las comprobaciones horarias gastan unos 700 de los 2.000 minutos gratis al mes. En un repo público no cuentan.
 
@@ -275,7 +275,7 @@ Coste: en un repo privado GitHub cobra como mínimo 1 minuto por ejecución, as�
 ### Workflow `.github/workflows/diario.yml`
 
 - Disparadores: `schedule` cada hora y `workflow_dispatch`.
-- `concurrency` para que nunca haya dos ejecuciones a la vez. Si una comprobación horaria espera a que termine un render, al arrancar verá que hoy ya hay vídeo y no hará nada.
+- `concurrency` para que nunca haya dos ejecuciones a la vez. Si una comprobación horaria espera a que termine un render, al arrancar verá que esa franja ya tiene vídeo y no hará nada.
 - `permissions: contents: write`, para hacer commit del estado con el `GITHUB_TOKEN`.
 - `timeout-minutes: 30` en el job de render.
 - Pasos: checkout → setup-node 22 con caché de npm → `npm ci` → `node scripts/diario.mjs` → `actions/upload-artifact` (vídeo y descripción, `retention-days: 90`) → `node scripts/marcar-publicada.mjs` → commit y push de `historias/` y `assets/`.
@@ -359,7 +359,7 @@ En la composición `Galeria` de Studio se ven las 8 expresiones de un personaje.
 
 - `npm run diario` en local genera `salida/video.mp4` de 1080×1920, de 60 s o más, con narrador, voces de personajes y subtítulos sincronizados.
 - Lanzar el workflow a mano deja el vídeo como artefacto en la pestaña Actions y el registro avanza una parte.
-- Las comprobaciones horarias solo generan vídeo a la hora configurada y como mucho uno al día.
+- Las comprobaciones horarias solo generan vídeo en las franjas configuradas y como mucho uno por franja.
 - Una historia dura entre 2 y 6 partes. Al terminar, la siguiente ejecución crea una nueva distinta de todas las del registro.
 - Ninguna parte de una historia vuelve a generar personajes o fondos: solo los usa.
 - Una ejecución fallida no avanza la historia.

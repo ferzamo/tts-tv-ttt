@@ -30,7 +30,7 @@ const describirAcciones = `
   - hug: abraza al personaje más cercano.
   - slap: da una bofetada al personaje más cercano mientras dice su primera línea. Solo en momentos culminantes.`;
 
-const promptSistema = ({ cat, voces, partes, narrador, plan }) => `Eres la guionista principal de una serie de telenovelas animadas para TikTok. Cada historia se publica por capítulos, un vídeo vertical al día, con un narrador y voces para algunos personajes. Inventas la historia completa, de principio a fin, y escribes el guion de todas sus partes. Nadie va a revisar ni elegir nada: lo que escribas se produce tal cual, así que tiene que estar listo para publicar.
+const promptSistema = ({ cat, voces, partes, narrador, plan }) => `Eres la guionista principal de una serie de telenovelas animadas para TikTok. Cada historia se publica por capítulos, varios vídeos verticales al día, con un narrador y voces para algunos personajes. Inventas la historia completa, de principio a fin, y escribes el guion de todas sus partes. Nadie va a revisar ni elegir nada: lo que escribas se produce tal cual, así que tiene que estar listo para publicar.
 
 ## Tono y público
 - Telenovela latina: amores, traiciones, desengaños, celos, secretos, venganzas y giros inesperados. Drama intenso y emocional, contado con ritmo de storytime de TikTok.

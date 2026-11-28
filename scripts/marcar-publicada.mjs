@@ -2,7 +2,7 @@
 // El workflow lo ejecuta solo después de subir el artefacto.
 import { leerJSON } from "./lib/archivos.mjs";
 import { configHorario } from "./lib/config.mjs";
-import { diaLogico } from "./lib/dia.mjs";
+import { fechaLocal, franjaDe, franjaDeTexto } from "./lib/dia.mjs";
 import { guardarRegistro, leerRegistro } from "./lib/registro.mjs";
 import { ESTADO } from "./lib/rutas.mjs";
 
@@ -14,12 +14,16 @@ if (!entrada) throw new Error(`La historia ${estado.historia} no está en el reg
 if (entrada.published.some((p) => p.part === estado.parte)) {
   console.log(`La parte ${estado.parte} de «${entrada.title}» ya estaba marcada.`);
 } else {
-  const { hora, zona } = configHorario();
-  const { GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID } = process.env;
+  const { horas, zona } = configHorario();
+  const { GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID, FRANJA } = process.env;
+  // La franja la decidió toca-hoy.mjs al empezar (el render puede acabar ya fuera de ella).
+  // En local, o lanzado a mano fuera de toda franja, la de ahora o ninguna (hora: null).
+  const ahora = new Date();
+  const franja = franjaDeTexto(FRANJA) ?? franjaDe(ahora, horas, zona);
   entrada.published.push({
     part: estado.parte,
-    // Mismo "día" que usa toca-hoy.mjs para saber si hoy ya hay vídeo.
-    date: diaLogico(new Date(), hora, zona),
+    date: franja?.dia ?? fechaLocal(ahora, zona),
+    hora: franja?.hora ?? null,
     run: GITHUB_RUN_ID ? `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}` : null,
   });
   entrada.published.sort((a, b) => a.part - b.part);
@@ -27,6 +31,6 @@ if (entrada.published.some((p) => p.part === estado.parte)) {
   await guardarRegistro(registro);
   console.log(
     `Publicada la parte ${estado.parte} de ${entrada.parts} de «${entrada.title}»` +
-      (entrada.status === "finished" ? ". Historia terminada: mañana empieza otra." : "."),
+      (entrada.status === "finished" ? ". Historia terminada: el próximo vídeo empieza otra." : "."),
   );
 }
