@@ -1,0 +1,91 @@
+// Catálogos que la plantilla sabe dibujar y JSON Schemas generados a partir de ellos.
+// Así Claude nunca puede pedir una expresión, acción, cámara o fondo que el render no conozca.
+import { leerJSON } from "./archivos.mjs";
+import { CATALOGOS, CATALOGO_FONDOS } from "./rutas.mjs";
+
+export const cargarCatalogos = async () => {
+  const base = await leerJSON(CATALOGOS);
+  const fondos = await leerJSON(CATALOGO_FONDOS);
+  return { ...base, fondos };
+};
+
+const texto = (description) => ({ type: "string", ...(description ? { description } : {}) });
+const unoDe = (valores, description) =>
+  valores ? { type: "string", enum: valores, ...(description ? { description } : {}) } : texto(description);
+const nulable = (s) => ({ anyOf: [s, { type: "null" }] });
+const objeto = (properties) => ({
+  type: "object",
+  additionalProperties: false,
+  required: Object.keys(properties),
+  properties,
+});
+const lista = (items, description) => ({ type: "array", items, ...(description ? { description } : {}) });
+
+/**
+ * Schema de una parte. Si se conocen los ids (al alargar una parte ya creada),
+ * los fondos, personajes y hablantes van como enum; al crear la historia aún no
+ * existen y se validan en código.
+ */
+export const esquemaParte = (cat, { fondos, personajes, hablantes } = {}) =>
+  objeto({
+    part: { type: "integer" },
+    title: texto("Título corto de esta parte"),
+    hook: texto("Primera frase: aparece en grande en pantalla y es lo primero que se oye"),
+    recap: texto('Resumen de una frase para quien llega nuevo. "" en la parte 1'),
+    caption: texto("Descripción para publicar en TikTok, con hashtags"),
+    scenes: lista(
+      objeto({
+        background: unoDe(fondos, "Id de un fondo del catálogo o de los fondos nuevos de esta historia"),
+        camera: unoDe(cat.cameras),
+        cameraTarget: nulable(unoDe(personajes, "Id del personaje al que hace zoom dramatic-zoom")),
+        characters: lista(
+          objeto({
+            id: unoDe(personajes, "Id de un personaje de la historia"),
+            position: unoDe(cat.positions),
+            expression: unoDe(cat.expressions),
+            action: unoDe(cat.actions),
+          }),
+        ),
+        lines: lista(
+          objeto({
+            speaker: unoDe(hablantes, '"narrator" o el id de un personaje con voz que esté en la escena'),
+            text: texto(),
+            expression: nulable(unoDe(cat.expressions, "Cambio de expresión de quien habla, o null")),
+          }),
+        ),
+      }),
+    ),
+  });
+
+export const esquemaHistoria = (cat, ranuras) =>
+  objeto({
+    title: texto(),
+    synopsis: texto("Sinopsis completa de la historia, con el final"),
+    tropes: lista(texto(), "Recursos clásicos que combina"),
+    setting: texto("País, ciudad y ambiente"),
+    characters: lista(
+      objeto({
+        id: texto("Slug en minúsculas, sin acentos ni espacios. Ej: valeria"),
+        name: texto(),
+        description: texto("Papel en la historia y aspecto físico detallado para el ilustrador"),
+        gender: unoDe(["female", "male"]),
+        colors: objeto({
+          skin: texto("Color hex de la piel, ej. #e8b48f"),
+          hair: texto("Color hex del pelo"),
+          outfit: texto("Color hex principal de la ropa"),
+          eyes: texto("Color hex de los ojos"),
+          lips: texto("Color hex de los labios"),
+        }),
+        voiceSlot: ranuras.length ? nulable(unoDe(ranuras)) : { type: "null" },
+      }),
+    ),
+    newBackgrounds: lista(
+      objeto({
+        id: texto("Slug en minúsculas, sin acentos"),
+        description: texto("Descripción del lugar para el ilustrador, sin personas ni texto"),
+        closestExisting: unoDe(cat.fondos.map((f) => f.id), "Fondo del catálogo más parecido (por si falla el dibujo)"),
+      }),
+      "Como mucho 2, solo si ningún fondo del catálogo sirve",
+    ),
+    parts: lista(esquemaParte(cat)),
+  });

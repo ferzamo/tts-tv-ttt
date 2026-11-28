@@ -1,0 +1,146 @@
+// Comprobaciones en código de lo que el JSON Schema no puede garantizar.
+import { contarPalabras, contarPalabrasTexto } from "./guion.mjs";
+
+export const ESCENAS_MIN = 6;
+export const ESCENAS_MAX = 10;
+export const PERSONAJES_MAX = 6;
+export const FONDOS_NUEVOS_MAX = 2;
+/** Por debajo o por encima de esto se rehace al crear; entre esto y 160-200 se corrige al alargar. */
+export const PALABRAS_DURO_MIN = 120;
+export const PALABRAS_DURO_MAX = 240;
+
+const SLUG = /^[a-z][a-z0-9-]{0,40}$/;
+const HEX = /^#[0-9a-fA-F]{6}$/;
+const LLAMADAS_A_INTERACTUAR = /\b(coment[ae]n?|comentarios?|s[ií]gueme|s[ií]ganme|dale like|suscr[ií]bete|link en)\b/i;
+
+export const normalizar = (s) =>
+  s
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+
+export const slug = (s) => normalizar(s).replace(/ /g, "-").slice(0, 60);
+
+/**
+ * Valida una parte. `ctx`: { cat, fondos: Set, personajes: Map(id → personaje), numero, total, comprobarPalabras }
+ */
+export const validarParte = (parte, ctx) => {
+  const err = [];
+  const p = `Parte ${ctx.numero}`;
+  if (parte.part !== ctx.numero) err.push(`${p}: "part" debe valer ${ctx.numero}`);
+  if (!parte.hook?.trim()) err.push(`${p}: falta el hook`);
+  else if (contarPalabrasTexto(parte.hook) > 18) err.push(`${p}: el hook tiene que ser una frase corta (máximo 18 palabras)`);
+  if (ctx.numero === 1 && parte.recap?.trim()) err.push(`${p}: la parte 1 no lleva resumen (recap debe ser "")`);
+  if (ctx.numero > 1 && !parte.recap?.trim()) err.push(`${p}: desde la parte 2 hace falta una frase de resumen en recap`);
+  if (!parte.caption?.trim()) err.push(`${p}: falta caption`);
+  for (const campo of ["hook", "recap", "caption"]) {
+    if (LLAMADAS_A_INTERACTUAR.test(parte[campo] ?? "")) err.push(`${p}: ${campo} pide interactuar al espectador; está prohibido`);
+  }
+  const n = parte.scenes?.length ?? 0;
+  if (n < ESCENAS_MIN || n > ESCENAS_MAX) err.push(`${p}: tiene ${n} escenas y deben ser entre ${ESCENAS_MIN} y ${ESCENAS_MAX}`);
+
+  (parte.scenes ?? []).forEach((e, i) => {
+    const s = `${p}, escena ${i + 1}`;
+    if (!ctx.fondos.has(e.background)) err.push(`${s}: el fondo "${e.background}" no existe`);
+    const ids = e.characters.map((c) => c.id);
+    if (e.characters.length < 1 || e.characters.length > 3) err.push(`${s}: tiene que haber entre 1 y 3 personajes en escena`);
+    if (new Set(ids).size !== ids.length) err.push(`${s}: un personaje aparece dos veces`);
+    const posiciones = e.characters.map((c) => c.position);
+    if (new Set(posiciones).size !== posiciones.length) err.push(`${s}: dos personajes en la misma posición`);
+    for (const c of e.characters) {
+      if (!ctx.personajes.has(c.id)) err.push(`${s}: el personaje "${c.id}" no existe`);
+      if ((c.action === "slap" || c.action === "hug") && e.characters.length < 2) {
+        err.push(`${s}: "${c.action}" necesita otro personaje en escena`);
+      }
+    }
+    if (e.camera === "dramatic-zoom" && !ids.includes(e.cameraTarget)) {
+      err.push(`${s}: dramatic-zoom necesita cameraTarget con un personaje que esté en la escena`);
+    }
+    if (!e.lines?.length) err.push(`${s}: no tiene líneas`);
+    (e.lines ?? []).forEach((l, j) => {
+      const t = `${s}, línea ${j + 1}`;
+      if (!l.text?.trim()) err.push(`${t}: texto vacío`);
+      if (LLAMADAS_A_INTERACTUAR.test(l.text ?? "")) err.push(`${t}: pide interactuar al espectador; está prohibido`);
+      if (l.speaker === "narrator") return;
+      const pj = ctx.personajes.get(l.speaker);
+      if (!pj) err.push(`${t}: el hablante "${l.speaker}" no existe`);
+      else if (!pj.voiceSlot) err.push(`${t}: ${pj.name} no tiene voz; sus frases las cuenta el narrador en estilo indirecto`);
+      else if (!ids.includes(l.speaker)) err.push(`${t}: ${pj.name} habla pero no está en la escena`);
+    });
+  });
+
+  if (ctx.comprobarPalabras) {
+    const palabras = contarPalabras(parte);
+    const [min, max] = ctx.comprobarPalabras;
+    if (palabras < min || palabras > max) err.push(`${p}: tiene ${palabras} palabras y deben ser entre ${min} y ${max}`);
+  }
+  return err;
+};
+
+/**
+ * Valida una historia recién inventada.
+ * ctx: { cat, ranuras: string[], partes: {min,max}, registro }
+ */
+export const validarHistoria = (h, ctx) => {
+  const err = [];
+  if (!h.title?.trim()) err.push("Falta el título");
+
+  const personajes = new Map();
+  if (h.characters.length < 2 || h.characters.length > PERSONAJES_MAX) {
+    err.push(`Tiene que haber entre 2 y ${PERSONAJES_MAX} personajes`);
+  }
+  const ranurasUsadas = new Set();
+  for (const c of h.characters) {
+    if (!SLUG.test(c.id) || c.id === "narrator") err.push(`Id de personaje no válido: "${c.id}" (minúsculas sin acentos)`);
+    if (personajes.has(c.id)) err.push(`Id de personaje repetido: ${c.id}`);
+    personajes.set(c.id, c);
+    for (const [k, v] of Object.entries(c.colors ?? {})) {
+      if (!HEX.test(v)) err.push(`${c.name}: el color ${k} "${v}" no es un hex #rrggbb`);
+    }
+    if (c.voiceSlot) {
+      if (!ctx.ranuras.includes(c.voiceSlot)) err.push(`${c.name}: la voz ${c.voiceSlot} no está configurada`);
+      if (ranurasUsadas.has(c.voiceSlot)) err.push(`La voz ${c.voiceSlot} está asignada a más de un personaje`);
+      ranurasUsadas.add(c.voiceSlot);
+    }
+  }
+  const nombres = h.characters.map((c) => normalizar(c.name));
+  if (new Set(nombres).size !== nombres.length) err.push("Dos personajes se llaman igual");
+
+  const idsCatalogo = new Set(ctx.cat.fondos.map((f) => f.id));
+  const fondos = new Set(idsCatalogo);
+  if (h.newBackgrounds.length > FONDOS_NUEVOS_MAX) err.push(`Como mucho ${FONDOS_NUEVOS_MAX} fondos nuevos`);
+  for (const f of h.newBackgrounds) {
+    if (!SLUG.test(f.id)) err.push(`Id de fondo no válido: "${f.id}"`);
+    if (fondos.has(f.id)) err.push(`El fondo nuevo "${f.id}" ya existe; usa el del catálogo o elige otro id`);
+    fondos.add(f.id);
+  }
+  const usados = new Set(h.parts.flatMap((p) => p.scenes.map((e) => e.background)));
+  for (const f of h.newBackgrounds) if (!usados.has(f.id)) err.push(`El fondo nuevo "${f.id}" no se usa en ninguna escena`);
+
+  const { min, max } = ctx.partes;
+  if (h.parts.length < min || h.parts.length > max) err.push(`Tiene ${h.parts.length} partes y deben ser entre ${min} y ${max}`);
+  h.parts.forEach((parte, i) => {
+    err.push(
+      ...validarParte(parte, {
+        cat: ctx.cat,
+        fondos,
+        personajes,
+        numero: i + 1,
+        total: h.parts.length,
+        comprobarPalabras: [PALABRAS_DURO_MIN, PALABRAS_DURO_MAX],
+      }),
+    );
+  });
+
+  // No repetir: título ya usado o nombres de personajes de las últimas 20 historias.
+  const anteriores = ctx.registro.stories;
+  if (anteriores.some((s) => normalizar(s.title) === normalizar(h.title ?? ""))) {
+    err.push(`El título "${h.title}" ya se usó; inventa otro`);
+  }
+  const recientes = new Set(anteriores.slice(-20).flatMap((s) => s.characters.map(normalizar)));
+  const repetidos = h.characters.filter((c) => recientes.has(normalizar(c.name))).map((c) => c.name);
+  if (repetidos.length) err.push(`Estos nombres ya salieron en historias recientes: ${repetidos.join(", ")}. Usa otros`);
+  return err;
+};

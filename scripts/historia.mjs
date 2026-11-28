@@ -1,0 +1,226 @@
+// Claude → historias/<id>/historia.json (+ comprobación de no repetir y alargado de partes cortas).
+//
+// Uso en local (gasta créditos de Claude):
+//   node --env-file=.env scripts/historia.mjs            inventa una historia y la muestra (no guarda nada)
+import path from "node:path";
+import { escribirJSON, existe } from "./lib/archivos.mjs";
+import { cargarCatalogos, esquemaHistoria, esquemaParte } from "./lib/catalogos.mjs";
+import { pedir } from "./lib/claude.mjs";
+import { configHorario, configPartes, configElevenLabs, vocesPersonaje } from "./lib/config.mjs";
+import { fechaLocal } from "./lib/dia.mjs";
+import { describirVoz } from "./lib/elevenlabs.mjs";
+import { PALABRAS_MAX, PALABRAS_MIN, contarPalabras } from "./lib/guion.mjs";
+import { guardarRegistro, leerRegistro } from "./lib/registro.mjs";
+import { dirHistoria, esPrincipal } from "./lib/rutas.mjs";
+import { PALABRAS_DURO_MAX, slug, validarHistoria, validarParte } from "./lib/validar.mjs";
+
+const REINTENTOS = 2;
+const OBJETIVO_PALABRAS = `entre ${PALABRAS_MIN + 15} y ${PALABRAS_MAX - 5}`;
+
+const describirAcciones = `
+  - idle: quieto (lo normal).
+  - enter-left / enter-right: entra por ese lado al empezar la escena.
+  - exit-left / exit-right: se va por ese lado al final de la escena.
+  - shake: tiembla de rabia o de impacto cuando empieza a hablar (o al empezar la escena si no habla).
+  - turn-away: da la espalda después de su última línea.
+  - approach: se acerca a cámara al empezar la escena.
+  - hug: abraza al personaje más cercano.
+  - slap: da una bofetada al personaje más cercano mientras dice su primera línea. Solo en momentos culminantes.`;
+
+const promptSistema = ({ cat, voces, partes }) => `Eres la guionista principal de una serie de telenovelas animadas para TikTok. Cada historia se publica por capítulos, un vídeo vertical al día, con un narrador y voces para algunos personajes. Inventas la historia completa, de principio a fin, y escribes el guion de todas sus partes. Nadie va a revisar ni elegir nada: lo que escribas se produce tal cual, así que tiene que estar listo para publicar.
+
+## Tono y público
+- Telenovela latina: amores, traiciones, desengaños, celos, secretos, venganzas y giros inesperados. Drama intenso y emocional, contado con ritmo de storytime de TikTok.
+- Público: chicas jóvenes que ven TikTok durante el día. Cada vídeo tiene que engancharlas en los 2 primeros segundos y dejarlas con ganas de ver la siguiente parte.
+- Español neutro con sabor latino: nombres, lugares y expresiones latinoamericanas que se entiendan en toda Latinoamérica y España. Varía el país y el ambiente respecto a las historias anteriores (México, Colombia, Venezuela, Argentina, Perú, Chile, República Dominicana, Miami…; hacienda, gran ciudad, pueblo costero, empresa familiar, mundo de la moda…).
+- Recursos clásicos para combinar, de 2 a 4 por historia y sin repetir una combinación ya usada: la mejor amiga traidora, el novio infiel, la boda interrumpida, el hijo secreto, la gemela perdida, la herencia, la suegra villana, el amor entre clases sociales, la carta escondida, la amnesia, la venganza años después, el bebé cambiado al nacer… Puedes usar otros del género.
+
+## Límites, para que TikTok no limite el alcance
+- Todos los personajes son adultos (18 años o más) y su edad aparece en la descripción.
+- Nada de sexo explícito, violencia gráfica, autolesiones ni drogas. Nada de personas, marcas o telenovelas reales.
+- Sí caben besos, celos, bofetadas de telenovela, gritos y lágrimas.
+- Nada interactivo: ni preguntas al espectador, ni "comenta", ni "sígueme", ni opciones al final. Tú decides la historia entera.
+
+## Estructura
+- Entre ${partes.min} y ${partes.max} partes. Tú decides cuántas según la cantidad de trama: no rellenes para llegar a más ni aprietes para hacer menos.
+- Cada parte es un vídeo de unos 80 segundos: entre 6 y 10 escenas, con 2 a 4 líneas cada una, y ${OBJETIVO_PALABRAS} palabras en total contando hook, recap y todas las líneas. Cuenta las palabras de cada parte antes de responder: con menos de ${PALABRAS_MIN} el vídeo se queda corto y con más de ${PALABRAS_MAX} se hace largo.
+- hook: la primera frase de la parte, que aparece en grande en pantalla y es lo primero que se oye. Corta (máximo 14 palabras) e impactante, que enganche en 2 segundos. Por ejemplo: "Mi mejor amiga llevaba MI vestido de novia."
+- recap: en la parte 1 es "". Desde la parte 2, una frase corta (máximo 20 palabras) que resume lo anterior para quien llega nuevo.
+- Todas las partes menos la última terminan en suspense, con un giro o una revelación. La última cierra la historia de forma satisfactoria.
+- Mezcla narración y diálogo: el narrador cuenta en tercera persona con ritmo de storytime; los personajes con voz dicen frases cortas y dramáticas (máximo 15 palabras por línea).
+- Escribe para leer en voz alta: sin emojis, sin abreviaturas, sin acotaciones entre paréntesis ni asteriscos. Los puntos suspensivos y las exclamaciones ayudan a la interpretación.
+- caption: la descripción para publicar esa parte en TikTok: una frase intrigante, "Parte X/N" y de 3 a 5 hashtags (#telenovela #drama #storytime…). Sin preguntas al espectador.
+
+## Personajes
+- Entre 2 y 5 personajes. id: slug en minúsculas sin acentos (p. ej. "valeria", "don-ernesto").
+- description: su papel y un retrato para el ilustrador, que los dibuja de cintura para arriba mirando a cámara: edad, complexión, tono de piel, peinado y color de pelo, ropa y un accesorio distintivo. Que se distingan bien entre sí de un vistazo (pelo, colores de la ropa).
+- colors: colores hex (#rrggbb) coherentes con la descripción.
+- voiceSlot: ${
+  voces.length
+    ? `hay estas voces de personaje:\n${voces.map((v) => `  - ${v.slot}: ${v.perfil}`).join("\n")}\n  Asigna cada voz a como mucho un personaje, al que mejor encaje con su perfil; los personajes con más diálogo deben tener voz.`
+    : "no hay voces de personaje configuradas: todos llevan voiceSlot null."
+}
+- Los personajes sin voz (voiceSlot null) no hablan en directo: lo que dicen lo cuenta el narrador en estilo indirecto ("Camila le juró que no sabía nada").
+- speaker de cada línea: "narrator" o el id de un personaje con voz que esté en esa escena.
+
+## Puesta en escena
+- background: usa los fondos del catálogo. Solo si la trama necesita un lugar que no se parece a ninguno, crea como mucho 2 fondos nuevos en newBackgrounds (id, descripción del lugar para el ilustrador, sin personas ni texto, y el fondo del catálogo más parecido). Si no hacen falta, newBackgrounds es [].
+- Catálogo de fondos:
+${cat.fondos.map((f) => `  - ${f.id}: ${f.description}`).join("\n")}
+- characters de cada escena: de 1 a 3 personajes, cada uno en una posición distinta (left, center, right), con su expresión y una acción:${describirAcciones}
+- expression: neutral, happy, sad, crying, angry, surprised, in-love o smug. En una línea, expression cambia la expresión de quien habla desde ese momento (null para no cambiarla; en las del narrador siempre null).
+- camera: static, zoom-in, zoom-out, pan-left, pan-right o dramatic-zoom (zoom rápido a la cara de cameraTarget cuando empieza a hablar, el clásico momento de telenovela: para las revelaciones, 1 o 2 veces por parte). cameraTarget es null salvo en dramatic-zoom.`;
+
+const resumenRegistro = (registro) =>
+  registro.stories.map((s) => ({
+    title: s.title,
+    synopsis: s.synopsis,
+    tropes: s.tropes,
+    setting: s.setting,
+    characters: s.characters,
+  }));
+
+/** Perfil de cada voz configurada: el _PERFIL o, si está vacío, lo que dice ElevenLabs. */
+export const perfilesVoces = async () => {
+  const voces = vocesPersonaje();
+  const sinPerfil = voces.filter((v) => !v.perfil);
+  if (sinPerfil.length) {
+    const { apiKey } = configElevenLabs();
+    for (const v of sinPerfil) v.perfil = await describirVoz(apiKey, v.id);
+  }
+  return voces;
+};
+
+/**
+ * Pide a Claude una historia nueva, la valida y comprueba que no repite.
+ * No guarda nada: devuelve el objeto listo para historia.json.
+ */
+export const inventarHistoria = async ({ registro, ahora = new Date() } = {}) => {
+  registro ??= await leerRegistro();
+  const cat = await cargarCatalogos();
+  const voces = await perfilesVoces();
+  const ranuras = voces.map((v) => v.slot);
+  const partes = configPartes();
+  const { zona } = configHorario();
+  const fecha = fechaLocal(ahora, zona);
+
+  const recientes = [...new Set(registro.stories.slice(-20).flatMap((s) => s.characters))];
+  const usuario = `Fecha de hoy: ${fecha}.
+
+Historias ya contadas (${registro.stories.length}), para no repetirte:
+${registro.stories.length ? JSON.stringify(resumenRegistro(registro), null, 1) : "(ninguna todavía)"}
+
+${recientes.length ? `Nombres que no puedes usar porque salieron en las últimas historias: ${recientes.join(", ")}.\n\n` : ""}Inventa una historia nueva, distinta de todas las anteriores: otra premisa, otra combinación de recursos, otro país o ambiente y otros nombres. Escribe el guion completo de todas sus partes.`;
+
+  const system = promptSistema({ cat, voces, partes });
+  const schema = esquemaHistoria(cat, ranuras);
+  const messages = [{ role: "user", content: usuario }];
+  for (let intento = 0; ; intento++) {
+    const { mensaje, datos } = await pedir({ system, messages, schema, effort: "high", etiqueta: `historia ${intento + 1}` });
+    const errores = validarHistoria(datos, { cat, ranuras, partes, registro });
+    if (!errores.length) return completarHistoria(datos, { fecha, voces });
+    console.warn(`  la historia no pasa la validación (${errores.length} problemas):\n    - ${errores.slice(0, 12).join("\n    - ")}`);
+    if (intento >= REINTENTOS) throw new Error(`Claude no generó una historia válida tras ${REINTENTOS + 1} intentos`);
+    messages.push(
+      { role: "assistant", content: mensaje.content },
+      {
+        role: "user",
+        content: `La historia tiene estos problemas:\n- ${errores.join("\n- ")}\n\nCorrígelos y devuelve la historia completa otra vez.`,
+      },
+    );
+  }
+};
+
+const completarHistoria = async (datos, { fecha, voces }) => {
+  let id = `${fecha}-${slug(datos.title)}`;
+  for (let n = 2; await existe(dirHistoria(id)); n++) id = `${fecha}-${slug(datos.title)}-${n}`;
+  const fondosUsados = [...new Set(datos.parts.flatMap((p) => p.scenes.map((e) => e.background)))];
+  return {
+    id,
+    title: datos.title,
+    synopsis: datos.synopsis,
+    tropes: datos.tropes,
+    setting: datos.setting,
+    created: fecha,
+    // El voiceId se copia ahora para que el personaje suene igual aunque cambie el .env.
+    characters: datos.characters.map((c) => ({
+      ...c,
+      voiceId: c.voiceSlot ? voces.find((v) => v.slot === c.voiceSlot)?.id ?? null : null,
+    })),
+    backgrounds: fondosUsados,
+    newBackgrounds: datos.newBackgrounds,
+    parts: datos.parts,
+  };
+};
+
+/** Guarda historia.json y añade la historia al registro como "in-progress". */
+export const guardarHistoria = async (historia, registro) => {
+  registro ??= await leerRegistro();
+  await escribirJSON(path.join(dirHistoria(historia.id), "historia.json"), historia);
+  registro.stories.push({
+    id: historia.id,
+    title: historia.title,
+    synopsis: historia.synopsis,
+    tropes: historia.tropes,
+    characters: historia.characters.map((c) => c.name),
+    setting: historia.setting,
+    parts: historia.parts.length,
+    created: historia.created,
+    status: "in-progress",
+    published: [],
+  });
+  await guardarRegistro(registro);
+};
+
+/**
+ * Pide a Claude que alargue una parte sin cambiar lo que pasa, y la sustituye en
+ * historia.json. `palabras` es el objetivo mínimo.
+ */
+export const alargarParte = async ({ historia, numeroParte, palabras = PALABRAS_MIN + 15, motivo }) => {
+  const cat = await cargarCatalogos();
+  const parte = historia.parts.find((p) => p.part === numeroParte);
+  const actuales = contarPalabras(parte);
+  const objetivo = Math.max(palabras, PALABRAS_MIN + 15);
+  const personajes = new Map(historia.characters.map((c) => [c.id, c]));
+  const hablantes = ["narrator", ...historia.characters.filter((c) => c.voiceSlot && c.voiceId).map((c) => c.id)];
+  const fondos = [...new Set([...historia.backgrounds, ...parte.scenes.map((e) => e.background)])];
+  const schema = esquemaParte(cat, { fondos, personajes: [...personajes.keys()], hablantes });
+  // Las voces ya están repartidas: se listan solo para que el prompt sea el mismo que al crear.
+  const voces = historia.characters.filter((c) => c.voiceSlot).map((c) => ({ slot: c.voiceSlot, perfil: `asignada a ${c.name}` }));
+  const total = historia.parts.length;
+  const system = promptSistema({ cat, voces, partes: { min: total, max: total } });
+  const usuario = `Esta es una historia ya escrita (no cambies nada que no sea la parte ${numeroParte}):
+${JSON.stringify({ title: historia.title, synopsis: historia.synopsis, characters: historia.characters.map(({ id, name, description, voiceSlot }) => ({ id, name, description, voiceSlot })), parts: historia.parts }, null, 1)}
+
+La parte ${numeroParte} tiene ${actuales} palabras${motivo ? ` (${motivo})` : ""} y necesita al menos ${objetivo} (como mucho ${PALABRAS_DURO_MAX}). Alárgala sin cambiar lo que pasa: mismo hook, mismos hechos en el mismo orden y el mismo final. Añade narración y diálogo (detalles, emociones, reacciones) o alguna escena intermedia si cabe (máximo 10 escenas). Usa solo los personajes y fondos que ya tiene la historia. Devuelve la parte ${numeroParte} completa.`;
+
+  const messages = [{ role: "user", content: usuario }];
+  for (let intento = 0; ; intento++) {
+    const { mensaje, datos } = await pedir({ system, messages, schema, effort: "medium", maxTokens: 32000, etiqueta: `alargar parte ${numeroParte}` });
+    datos.part = numeroParte;
+    const errores = validarParte(datos, {
+      cat,
+      fondos: new Set(fondos),
+      personajes,
+      numero: numeroParte,
+      total: historia.parts.length,
+      comprobarPalabras: [objetivo - 5, PALABRAS_DURO_MAX],
+    });
+    if (!errores.length) {
+      historia.parts = historia.parts.map((p) => (p.part === numeroParte ? datos : p));
+      await escribirJSON(path.join(dirHistoria(historia.id), "historia.json"), historia);
+      console.log(`  parte ${numeroParte} alargada: ${actuales} → ${contarPalabras(datos)} palabras`);
+      return historia;
+    }
+    console.warn(`  la parte alargada no pasa la validación:\n    - ${errores.join("\n    - ")}`);
+    if (intento >= 1) throw new Error(`No se pudo alargar la parte ${numeroParte}`);
+    messages.push({ role: "assistant", content: mensaje.content }, { role: "user", content: `Problemas:\n- ${errores.join("\n- ")}\n\nCorrígelos y devuelve la parte completa.` });
+  }
+};
+
+
+if (esPrincipal(import.meta)) {
+  const historia = await inventarHistoria();
+  console.log(JSON.stringify(historia, null, 2));
+  for (const p of historia.parts) console.log(`Parte ${p.part}: ${p.scenes.length} escenas, ${contarPalabras(p)} palabras — ${p.hook}`);
+}
