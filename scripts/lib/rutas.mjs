@@ -1,0 +1,36 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+export const DIR_HISTORIAS = path.join(RAIZ, "historias");
+export const REGISTRO = path.join(DIR_HISTORIAS, "registro.json");
+export const dirHistoria = (id) => path.join(DIR_HISTORIAS, id);
+
+export const DIR_FONDOS = path.join(RAIZ, "assets", "fondos");
+export const CATALOGO_FONDOS = path.join(DIR_FONDOS, "catalogo.json");
+export const CATALOGOS = path.join(RAIZ, "src", "catalogos.json");
+
+export const DIR_EJEMPLO = path.join(RAIZ, "ejemplo");
+
+export const DIR_SALIDA = path.join(RAIZ, "salida");
+export const DIR_AUDIO = path.join(DIR_SALIDA, "audio");
+export const TIEMPOS = path.join(DIR_SALIDA, "tiempos.json");
+/** Datos completos del último vídeo preparado (los lee `npm run studio`). */
+export const PROPS = path.join(DIR_SALIDA, "props.json");
+/** Qué historia y parte corresponden a salida/tiempos.json. */
+export const ULTIMO = path.join(DIR_SALIDA, "ultimo.json");
+/** Lo que diario.mjs deja para marcar-publicada.mjs. */
+export const ESTADO = path.join(DIR_SALIDA, "estado.json");
+export const VIDEO = path.join(DIR_SALIDA, "video.mp4");
+export const DESCRIPCION = path.join(DIR_SALIDA, "descripcion.txt");
+export const DIR_REVISION = path.join(DIR_SALIDA, "revision");
+
+/** Caché local de audios de ElevenLabs para no pagar dos veces la misma línea al probar. */
+export const DIR_CACHE_AUDIO = path.join(RAIZ, ".cache", "elevenlabs");
+
+export const ENTRADA_REMOTION = path.join(RAIZ, "src", "index.ts");
+
+/** true si el módulo se está ejecutando directamente con `node <fichero>`. */
+export const esPrincipal = (meta) =>
+  !!process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(meta.url);

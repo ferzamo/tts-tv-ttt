@@ -1,0 +1,78 @@
+// Composiciones auxiliares: fotogramas de prueba para validar los SVG generados
+// (scripts/assets.mjs los renderiza con renderStill) y una galería de expresiones
+// para afinar los rasgos en `npm run studio`.
+import React, { useMemo } from "react";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import catalogos from "./catalogos.json";
+import { MONTSERRAT } from "./fuentes";
+import { Personaje } from "./Personaje";
+import { prepararFondo } from "./svg";
+import type { DatosPersonaje } from "./tipos";
+
+export type PropsRevisionPersonaje = { personaje: DatosPersonaje | null };
+export type PropsRevisionFondo = { svg: string | null };
+
+const Vacio: React.FC<{ texto: string }> = ({ texto }) => (
+  <AbsoluteFill style={{ background: "#333", color: "#fff", fontFamily: MONTSERRAT, fontSize: 32, justifyContent: "center", textAlign: "center" }}>
+    {texto}
+  </AbsoluteFill>
+);
+
+/** El personaje con expresión neutra sobre un fondo liso, tal y como saldrá en el vídeo. */
+export const RevisionPersonaje: React.FC<PropsRevisionPersonaje> = ({ personaje }) => {
+  if (!personaje) return <Vacio texto="Sin personaje" />;
+  return (
+    <AbsoluteFill style={{ background: "linear-gradient(#d9cfc7, #a99b91)" }}>
+      <Personaje
+        personaje={personaje}
+        expresion="neutral"
+        habla={0}
+        apertura={1}
+        mirada={0}
+        tiempo={0}
+        bofetada={0}
+        deEspaldas={false}
+        prefijo="rev"
+        ancho={600}
+      />
+    </AbsoluteFill>
+  );
+};
+
+export const RevisionFondo: React.FC<PropsRevisionFondo> = ({ svg }) => {
+  const html = useMemo(() => (svg ? prepararFondo(svg, "rev") : null), [svg]);
+  if (!html) return <Vacio texto="Sin fondo" />;
+  return <AbsoluteFill dangerouslySetInnerHTML={{ __html: html }} />;
+};
+
+/** Todas las expresiones de un personaje, hablando, para afinar los rasgos. */
+export const Galeria: React.FC<PropsRevisionPersonaje> = ({ personaje }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (!personaje) return <Vacio texto="Sin personaje" />;
+  const t = frame / fps;
+  const habla = frame % 30 < 15 ? 0.2 + 0.8 * Math.abs(Math.sin(t * 9)) : 0;
+  return (
+    <AbsoluteFill style={{ background: "linear-gradient(#e8ddd4, #b9aaa0)", flexDirection: "row", flexWrap: "wrap" }}>
+      {catalogos.expressions.map((e) => (
+        <div key={e} style={{ width: 600, height: 850, position: "relative" }}>
+          <Personaje
+            personaje={personaje}
+            expresion={e}
+            habla={habla}
+            apertura={1}
+            mirada={0}
+            tiempo={t}
+            bofetada={0}
+            deEspaldas={false}
+            prefijo={`gal-${e}`}
+            ancho={600}
+          />
+          <div style={{ position: "absolute", bottom: 10, width: "100%", textAlign: "center", fontFamily: MONTSERRAT, fontWeight: 800, fontSize: 40, color: "#fff", WebkitTextStroke: "8px #000", paintOrder: "stroke fill" }}>
+            {e}
+          </div>
+        </div>
+      ))}
+    </AbsoluteFill>
+  );
+};

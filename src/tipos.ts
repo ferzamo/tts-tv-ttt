@@ -1,0 +1,85 @@
+// Tipos de los datos que recibe la plantilla. Los construye scripts/lib/props.mjs
+// a partir de historia.json, la parte que toca y salida/tiempos.json.
+
+export type Colores = {
+  skin: string;
+  hair: string;
+  outfit: string;
+  eyes: string;
+  lips: string;
+};
+
+export type DatosPersonaje = {
+  id: string;
+  nombre: string;
+  /** Color del nombre en los subtítulos. */
+  color: string;
+  colores: Colores;
+  genero: "female" | "male";
+  /** SVG completo que cumple el contrato (viewBox 0 0 600 800, 3 grupos). */
+  svg: string;
+};
+
+export type PersonajeEnEscena = {
+  id: string;
+  position: string;
+  expression: string;
+  action: string;
+};
+
+export type LineaGuion = {
+  speaker: string;
+  text: string;
+  expression?: string | null;
+};
+
+export type Escena = {
+  background: string;
+  camera: string;
+  cameraTarget?: string | null;
+  characters: PersonajeEnEscena[];
+  lines: LineaGuion[];
+};
+
+export type Palabra = { text: string; start: number; end: number };
+
+export type LineaTiempo = {
+  /** mp3 dentro de salida/audio/, o null con tiempos simulados (sin audio). */
+  file: string | null;
+  kind: "hook" | "recap" | "line";
+  speaker: string;
+  /** Escena a la que pertenece (el hook y el resumen van con la escena 0). */
+  scene: number;
+  /** Índice de la línea dentro de la escena, o null para hook/resumen. */
+  line: number | null;
+  text: string;
+  expression: string | null;
+  /** Segundos globales. */
+  start: number;
+  end: number;
+  words: Palabra[];
+};
+
+export type Tiempos = {
+  fps: number;
+  durationInFrames: number;
+  /** Fotograma en el que termina la portada con el hook. */
+  hookEndFrame: number;
+  /** Fotograma en el que aparece "Continuará…" o "Fin". */
+  finalStartFrame: number;
+  scenes: { start: number; frames: number }[];
+  lines: LineaTiempo[];
+  simulado?: boolean;
+};
+
+export type DatosVideo = {
+  titulo: string;
+  parte: number;
+  totalPartes: number;
+  hook: string;
+  esFinal: boolean;
+  personajes: Record<string, DatosPersonaje>;
+  fondos: Record<string, string>;
+  escenas: Escena[];
+  tiempos: Tiempos;
+};

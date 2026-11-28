@@ -1,0 +1,6 @@
+{
+  "positions": ["left", "center", "right"],
+  "expressions": ["neutral", "happy", "sad", "crying", "angry", "surprised", "in-love", "smug"],
+  "actions": ["idle", "enter-left", "enter-right", "exit-left", "exit-right", "shake", "turn-away", "approach", "hug", "slap"],
+  "cameras": ["static", "zoom-in", "zoom-out", "pan-left", "pan-right", "dramatic-zoom"]
+}

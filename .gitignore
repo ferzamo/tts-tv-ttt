@@ -3,3 +3,4 @@ node_modules/
 salida/
 *.mp4
 .DS_Store
+.cache/

@@ -1,0 +1,34 @@
+{
+  "name": "tts-tv-ttt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generador automático de telenovelas animadas y narradas para TikTok",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "diario": "node --env-file=.env scripts/diario.mjs",
+    "studio": "node scripts/preparar-studio.mjs && remotion studio src/index.ts",
+    "render": "node scripts/render.mjs",
+    "github:sync": "node scripts/github-sync.mjs",
+    "test": "node --test scripts/test/",
+    "tipos": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "@remotion/bundler": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "fast-xml-parser": "5.12.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
