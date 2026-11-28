@@ -4,9 +4,10 @@ import { MONTSERRAT } from "./fuentes";
 import type { DatosVideo, LineaTiempo, Palabra } from "./tipos";
 
 // Zona segura de TikTok: nada importante en el 20 % inferior (y > 1536) ni pegado a la
-// derecha (botones). Los subtítulos van en la franja media-alta, por encima de las cabezas.
-export const SUB_IZQ = 60;
-export const SUB_ANCHO = 860;
+// derecha. Los subtítulos van en la franja media-alta, por encima de las cabezas y de la
+// columna de botones (que empieza más abajo), centrados con 100 px de margen a cada lado.
+export const SUB_IZQ = 100;
+export const SUB_ANCHO = 880;
 export const SUB_BASE = 935;
 
 type Pagina = { palabras: Palabra[]; start: number; end: number };
