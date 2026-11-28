@@ -1,7 +1,6 @@
 // Toda la configuración sale de process.env (en local, de .env con --env-file;
 // en GitHub Actions, de los secrets y variables que pone el workflow).
-
-export const RANURAS_VOZ = ["VOZ_1", "VOZ_2", "VOZ_3", "VOZ_4", "VOZ_5"];
+// Las voces no van aquí: están en voces.json (ver scripts/lib/voces.mjs).
 
 const texto = (nombre) => (process.env[nombre] ?? "").trim();
 
@@ -21,18 +20,9 @@ export const exigir = (nombre) => {
   return v;
 };
 
-/** Voces de personaje configuradas (las vacías no se usan). */
-export const vocesPersonaje = () =>
-  RANURAS_VOZ.map((slot) => ({
-    slot,
-    id: texto(`ELEVENLABS_${slot}`),
-    perfil: texto(`ELEVENLABS_${slot}_PERFIL`),
-  })).filter((v) => v.id);
-
 export const configElevenLabs = () => ({
   apiKey: exigir("ELEVENLABS_API_KEY"),
   modelo: texto("ELEVENLABS_MODEL_ID") || "eleven_multilingual_v2",
-  narrador: exigir("ELEVENLABS_VOZ_NARRADOR"),
 });
 
 export const configPartes = () => {

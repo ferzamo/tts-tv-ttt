@@ -44,14 +44,11 @@ En local todo está en `.env` (en `.gitignore`, **nunca** se sube). En GitHub va
 | `ANTHROPIC_API_KEY` | Secret | Clave de Claude: platform.claude.com → Settings → API keys |
 | `ELEVENLABS_API_KEY` | Secret | Clave de ElevenLabs: elevenlabs.io → Developers → API keys |
 | `ELEVENLABS_MODEL_ID` | Variable | `eleven_multilingual_v2` (mejor en español) o `eleven_flash_v2_5` (mitad de créditos) |
-| `ELEVENLABS_VOZ_NARRADOR` | Secret | ID de la voz del narrador. **Obligatoria** |
-| `ELEVENLABS_VOZ_1` … `ELEVENLABS_VOZ_5` | Secret | IDs de voces para personajes. Opcionales: las vacías no se usan |
-| `ELEVENLABS_VOZ_1_PERFIL` … `_5_PERFIL` | Variable | Descripción de cada voz (p. ej. "mujer joven, dulce"). Si está vacía se usa la que tiene la voz en ElevenLabs |
 | `PARTES_MIN` / `PARTES_MAX` | Variable | Mínimo y máximo de partes por historia. Por defecto `2` y `6` |
 | `HORA_GENERACION` | Variable | Hora local (0-23) a la que se genera el vídeo cada día. Por defecto `9` |
 | `ZONA_HORARIA` | Variable | Zona horaria de esa hora. Por defecto `Europe/Madrid` |
 
-Los IDs de voz se copian en ElevenLabs → Voices → (la voz) → Copy voice ID.
+Las voces no van en el `.env`: los narradores y las voces de personaje están en `voces.json` (ver "Voces").
 
 Los scripts leen siempre de `process.env`. En local se lanzan con `node --env-file=.env`; en Actions no existe `.env` y las variables las pone el workflow.
 
@@ -108,6 +105,7 @@ Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en 
   "tropes": ["mejor amiga traidora", "boda interrumpida"],
   "setting": "Guadalajara, México; hacienda familiar",
   "created": "2026-12-01",
+  "narrator": { "voiceId": "<sorteado de voces.json al crear la historia>", "name": "Lizy", "gender": "female" },
   "characters": [
     {
       "id": "valeria",
@@ -116,7 +114,8 @@ Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en 
       "gender": "female",
       "colors": { "skin": "#f2c4a2", "hair": "#5a3220", "outfit": "#c8102e", "eyes": "#6b3e1f", "lips": "#c2303f" },
       "voiceSlot": "VOZ_1",
-      "voiceId": "<se copia de ELEVENLABS_VOZ_1 al crear la historia>"
+      "voiceId": "<se copia de la voz sorteada al crear la historia>",
+      "voiceName": "Malena"
     },
     { "id": "camila", "name": "Camila", "description": "La mejor amiga traidora…", "gender": "female", "colors": { "…": "…" }, "voiceSlot": null, "voiceId": null }
   ],
@@ -178,10 +177,13 @@ El JSON Schema que se le pasa a Claude se genera **a partir de los catálogos qu
 
 ## Voces
 
-- El **narrador** usa `ELEVENLABS_VOZ_NARRADOR` y es obligatorio.
-- Las **voces de personajes** (`ELEVENLABS_VOZ_1` a `_5`) son opcionales. Al crear la historia, Claude hace el reparto: recibe el perfil de cada voz configurada (`_PERFIL` o, si está vacío, el nombre, las etiquetas y la descripción que da `GET /v1/voices/{voice_id}`) y asigna cada voz a como mucho un personaje de esa historia.
-- El `voiceId` se copia en `historia.json` al crear la historia, así un personaje suena igual en todas sus partes aunque se cambie el `.env` a mitad de historia.
-- Los personajes sin voz no hablan en directo: sus frases las cuenta el narrador en estilo indirecto. Si no hay ninguna voz de personaje configurada, todo lo cuenta el narrador.
+- `voces.json` tiene dos listas: `narrators` y `voices`, cada voz con `name`, `gender` (`F`/`M`), `accent`, `profile` y `voice_id` (ElevenLabs → Voices → la voz → Copy voice ID; valen voces de la Voice Library aunque no estén en "My Voices"). Los campos que falten se completan, si se puede, con `GET /v1/voices/{voice_id}`.
+- Al crear cada historia se sortea:
+  - el **narrador**, al azar entre `narrators` y distinto del de la historia anterior;
+  - **10 voces candidatas** (5 de mujer y 5 de hombre) al azar entre `voices`. Claude hace el reparto: asigna cada voz a como mucho un personaje de su mismo género, por edad y carácter, procurando que los acentos encajen con el país de la historia.
+- El narrador (`narrator`) y el `voiceId` de cada personaje se copian en `historia.json`: el narrador y cada personaje suenan igual en todas las partes aunque cambie `voces.json` a mitad de historia.
+- Claude sabe el género del narrador sorteado: si el hook o la narración van en primera persona, concuerdan con él.
+- Los personajes sin voz no hablan en directo: sus frases las cuenta el narrador en estilo indirecto.
 
 ## Audio (ElevenLabs)
 
@@ -270,7 +272,7 @@ Coste: en un repo privado GitHub cobra como mínimo 1 minuto por ejecución, as�
 
 ### Subir la configuración a GitHub
 
-`npm run github:sync` lee el `.env` y lo sube al repo con la CLI de GitHub (`gh`): las claves y los IDs de voz como secrets (`gh secret set`) y el resto como variables (`gh variable set`). Las variables vacías se saltan. Requiere `brew install gh` y `gh auth login` una vez. También se puede hacer a mano en Settings → Secrets and variables → Actions.
+`npm run github:sync` lee el `.env` y lo sube al repo con la CLI de GitHub (`gh`): las claves como secrets (`gh secret set`) y el resto como variables (`gh variable set`). Las variables vacías se saltan. Requiere la CLI de GitHub (`gh`) y `gh auth login` una vez (en Mac Intel, Homebrew ya no la instala: vale el binario oficial de github.com/cli/cli/releases). También se puede hacer a mano en Settings → Secrets and variables → Actions.
 
 ## Claude API
 

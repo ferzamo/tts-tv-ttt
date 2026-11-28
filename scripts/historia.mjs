@@ -6,12 +6,13 @@ import path from "node:path";
 import { escribirJSON, existe } from "./lib/archivos.mjs";
 import { cargarCatalogos, esquemaHistoria, esquemaParte } from "./lib/catalogos.mjs";
 import { pedir } from "./lib/claude.mjs";
-import { configHorario, configPartes, configElevenLabs, vocesPersonaje } from "./lib/config.mjs";
+import { configElevenLabs, configHorario, configPartes } from "./lib/config.mjs";
 import { fechaLocal } from "./lib/dia.mjs";
 import { describirVoz } from "./lib/elevenlabs.mjs";
 import { PALABRAS_MAX, PALABRAS_MIN, contarPalabras } from "./lib/guion.mjs";
 import { guardarRegistro, leerRegistro } from "./lib/registro.mjs";
 import { dirHistoria, esPrincipal } from "./lib/rutas.mjs";
+import { cargarVoces, elegirCandidatas, elegirNarrador } from "./lib/voces.mjs";
 import { PALABRAS_DURO_MAX, slug, validarHistoria, validarParte } from "./lib/validar.mjs";
 
 const REINTENTOS = 2;
@@ -27,7 +28,7 @@ const describirAcciones = `
   - hug: abraza al personaje más cercano.
   - slap: da una bofetada al personaje más cercano mientras dice su primera línea. Solo en momentos culminantes.`;
 
-const promptSistema = ({ cat, voces, partes }) => `Eres la guionista principal de una serie de telenovelas animadas para TikTok. Cada historia se publica por capítulos, un vídeo vertical al día, con un narrador y voces para algunos personajes. Inventas la historia completa, de principio a fin, y escribes el guion de todas sus partes. Nadie va a revisar ni elegir nada: lo que escribas se produce tal cual, así que tiene que estar listo para publicar.
+const promptSistema = ({ cat, voces, partes, narrador }) => `Eres la guionista principal de una serie de telenovelas animadas para TikTok. Cada historia se publica por capítulos, un vídeo vertical al día, con un narrador y voces para algunos personajes. Inventas la historia completa, de principio a fin, y escribes el guion de todas sus partes. Nadie va a revisar ni elegir nada: lo que escribas se produce tal cual, así que tiene que estar listo para publicar.
 
 ## Tono y público
 - Telenovela latina: amores, traiciones, desengaños, celos, secretos, venganzas y giros inesperados. Drama intenso y emocional, contado con ritmo de storytime de TikTok.
@@ -45,6 +46,7 @@ const promptSistema = ({ cat, voces, partes }) => `Eres la guionista principal d
 - Entre ${partes.min} y ${partes.max} partes. Tú decides cuántas según la cantidad de trama: no rellenes para llegar a más ni aprietes para hacer menos.
 - Cada parte es un vídeo de unos 80 segundos: entre 6 y 10 escenas, con 2 a 4 líneas cada una, y ${OBJETIVO_PALABRAS} palabras en total contando hook, recap y todas las líneas. Cuenta las palabras de cada parte antes de responder: con menos de ${PALABRAS_MIN} el vídeo se queda corto y con más de ${PALABRAS_MAX} se hace largo.
 - hook: la primera frase de la parte, que aparece en grande en pantalla y es lo primero que se oye. Corta (máximo 14 palabras) e impactante, que enganche en 2 segundos. Por ejemplo: "Mi mejor amiga llevaba MI vestido de novia."
+- Todo lo que no dicen los personajes (hook, recap y líneas "narrator") lo lee ${narrador?.gender === "female" ? "una narradora" : narrador?.gender === "male" ? "un narrador" : "una voz de narrador"}. Si una de esas frases va en primera persona, que concuerde con ese género; si no, usa la tercera persona.
 - recap: en la parte 1 es "". Desde la parte 2, una frase corta (máximo 20 palabras) que resume lo anterior para quien llega nuevo.
 - Todas las partes menos la última terminan en suspense, con un giro o una revelación. La última cierra la historia de forma satisfactoria.
 - Mezcla narración y diálogo: el narrador cuenta en tercera persona con ritmo de storytime; los personajes con voz dicen frases cortas y dramáticas (máximo 15 palabras por línea).
@@ -57,8 +59,8 @@ const promptSistema = ({ cat, voces, partes }) => `Eres la guionista principal d
 - colors: colores hex (#rrggbb) coherentes con la descripción.
 - voiceSlot: ${
   voces.length
-    ? `hay estas voces de personaje:\n${voces.map((v) => `  - ${v.slot}: ${v.perfil}`).join("\n")}\n  Asigna cada voz a como mucho un personaje, al que mejor encaje con su perfil; los personajes con más diálogo deben tener voz.`
-    : "no hay voces de personaje configuradas: todos llevan voiceSlot null."
+    ? `para esta historia hay estas voces de personaje:\n${voces.map((v) => `  - ${v.slot}: ${v.perfil}`).join("\n")}\n  Asigna cada voz a como mucho un personaje de su mismo género, al que mejor encaje por edad y carácter; los personajes con más diálogo deben tener voz. Que los acentos encajen con el país de la historia: como el lugar lo eliges tú, puedes ambientarla donde mejor suenen las voces disponibles.`
+    : "no hay voces de personaje: todos llevan voiceSlot null."
 }
 - Los personajes sin voz (voiceSlot null) no hablan en directo: lo que dicen lo cuenta el narrador en estilo indirecto ("Camila le juró que no sabía nada").
 - speaker de cada línea: "narrator" o el id de un personaje con voz que esté en esa escena.
@@ -80,15 +82,27 @@ const resumenRegistro = (registro) =>
     characters: s.characters,
   }));
 
-/** Perfil de cada voz configurada: el _PERFIL o, si está vacío, lo que dice ElevenLabs. */
-export const perfilesVoces = async () => {
-  const voces = vocesPersonaje();
-  const sinPerfil = voces.filter((v) => !v.perfil);
-  if (sinPerfil.length) {
-    const { apiKey } = configElevenLabs();
-    for (const v of sinPerfil) v.perfil = await describirVoz(apiKey, v.id);
-  }
-  return voces;
+/**
+ * Sortea las voces de una historia nueva (voces.json): el narrador, distinto del de la
+ * historia anterior, y las voces candidatas que Claude reparte entre los personajes.
+ * Lo que falte en el catálogo (nombre, perfil) se completa con lo que dice ElevenLabs.
+ */
+export const sortearVoces = async (registro) => {
+  const catalogo = await cargarVoces();
+  const n = elegirNarrador(catalogo, registro.stories.at(-1)?.narrator ?? null);
+  const candidatas = elegirCandidatas(catalogo);
+  const describir = async (id) => {
+    try {
+      return await describirVoz(configElevenLabs().apiKey, id);
+    } catch (e) {
+      console.warn(`  no se pudo describir la voz ${id}: ${e.message}`);
+      return null;
+    }
+  };
+  for (const v of candidatas) if (!v.genero || !v.nombre) v.perfil = (await describir(v.id)) ?? v.perfil;
+  const nombre = n.name ?? (await describir(n.voice_id))?.split(" · ")[0] ?? null;
+  const genero = n.gender === "F" ? "female" : n.gender === "M" ? "male" : null;
+  return { narrador: { voiceId: n.voice_id, name: nombre, gender: genero }, candidatas };
 };
 
 /**
@@ -98,8 +112,9 @@ export const perfilesVoces = async () => {
 export const inventarHistoria = async ({ registro, ahora = new Date() } = {}) => {
   registro ??= await leerRegistro();
   const cat = await cargarCatalogos();
-  const voces = await perfilesVoces();
+  const { narrador, candidatas: voces } = await sortearVoces(registro);
   const ranuras = voces.map((v) => v.slot);
+  console.log(`  narrador: ${narrador.name ?? narrador.voiceId}; voces candidatas: ${voces.map((v) => v.nombre ?? v.id).join(", ")}`);
   const partes = configPartes();
   const { zona } = configHorario();
   const fecha = fechaLocal(ahora, zona);
@@ -112,13 +127,13 @@ ${registro.stories.length ? JSON.stringify(resumenRegistro(registro), null, 1) :
 
 ${recientes.length ? `Nombres que no puedes usar porque salieron en las últimas historias: ${recientes.join(", ")}.\n\n` : ""}Inventa una historia nueva, distinta de todas las anteriores: otra premisa, otra combinación de recursos, otro país o ambiente y otros nombres. Escribe el guion completo de todas sus partes.`;
 
-  const system = promptSistema({ cat, voces, partes });
+  const system = promptSistema({ cat, voces, partes, narrador });
   const schema = esquemaHistoria(cat, ranuras);
   const messages = [{ role: "user", content: usuario }];
   for (let intento = 0; ; intento++) {
     const { mensaje, datos } = await pedir({ system, messages, schema, effort: "high", etiqueta: `historia ${intento + 1}` });
-    const errores = validarHistoria(datos, { cat, ranuras, partes, registro });
-    if (!errores.length) return completarHistoria(datos, { fecha, voces });
+    const errores = validarHistoria(datos, { cat, voces, partes, registro });
+    if (!errores.length) return completarHistoria(datos, { fecha, voces, narrador });
     console.warn(`  la historia no pasa la validación (${errores.length} problemas):\n    - ${errores.slice(0, 12).join("\n    - ")}`);
     if (intento >= REINTENTOS) throw new Error(`Claude no generó una historia válida tras ${REINTENTOS + 1} intentos`);
     messages.push(
@@ -131,7 +146,7 @@ ${recientes.length ? `Nombres que no puedes usar porque salieron en las últimas
   }
 };
 
-const completarHistoria = async (datos, { fecha, voces }) => {
+const completarHistoria = async (datos, { fecha, voces, narrador }) => {
   let id = `${fecha}-${slug(datos.title)}`;
   for (let n = 2; await existe(dirHistoria(id)); n++) id = `${fecha}-${slug(datos.title)}-${n}`;
   const fondosUsados = [...new Set(datos.parts.flatMap((p) => p.scenes.map((e) => e.background)))];
@@ -142,11 +157,13 @@ const completarHistoria = async (datos, { fecha, voces }) => {
     tropes: datos.tropes,
     setting: datos.setting,
     created: fecha,
-    // El voiceId se copia ahora para que el personaje suene igual aunque cambie el .env.
-    characters: datos.characters.map((c) => ({
-      ...c,
-      voiceId: c.voiceSlot ? voces.find((v) => v.slot === c.voiceSlot)?.id ?? null : null,
-    })),
+    // Las voces se copian ahora: el narrador y cada personaje suenan igual en todas las
+    // partes aunque cambie voces.json.
+    narrator: narrador,
+    characters: datos.characters.map((c) => {
+      const v = c.voiceSlot ? voces.find((x) => x.slot === c.voiceSlot) : null;
+      return { ...c, voiceId: v?.id ?? null, voiceName: v?.nombre ?? null };
+    }),
     backgrounds: fondosUsados,
     newBackgrounds: datos.newBackgrounds,
     parts: datos.parts,
@@ -164,6 +181,7 @@ export const guardarHistoria = async (historia, registro) => {
     tropes: historia.tropes,
     characters: historia.characters.map((c) => c.name),
     setting: historia.setting,
+    narrator: historia.narrator?.voiceId ?? null,
     parts: historia.parts.length,
     created: historia.created,
     status: "in-progress",
@@ -188,7 +206,7 @@ export const alargarParte = async ({ historia, numeroParte, palabras = PALABRAS_
   // Las voces ya están repartidas: se listan solo para que el prompt sea el mismo que al crear.
   const voces = historia.characters.filter((c) => c.voiceSlot).map((c) => ({ slot: c.voiceSlot, perfil: `asignada a ${c.name}` }));
   const total = historia.parts.length;
-  const system = promptSistema({ cat, voces, partes: { min: total, max: total } });
+  const system = promptSistema({ cat, voces, partes: { min: total, max: total }, narrador: historia.narrator });
   const usuario = `Esta es una historia ya escrita (no cambies nada que no sea la parte ${numeroParte}):
 ${JSON.stringify({ title: historia.title, synopsis: historia.synopsis, characters: historia.characters.map(({ id, name, description, voiceSlot }) => ({ id, name, description, voiceSlot })), parts: historia.parts }, null, 1)}
 

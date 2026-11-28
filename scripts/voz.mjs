@@ -13,15 +13,16 @@ import { construirProps } from "./lib/props.mjs";
 import { DIR_AUDIO, DIR_EJEMPLO, PROPS, RAIZ, TIEMPOS, ULTIMO, dirHistoria, esPrincipal } from "./lib/rutas.mjs";
 import { montarTiempos, palabrasDesdeAlineacion } from "./lib/tiempos.mjs";
 
-/** Voz de cada hablante: el narrador y los personajes con voz asignada en historia.json. */
-export const vozDe = (historia, speaker, narrador) => {
-  if (speaker === "narrator") return narrador;
+/** Voz de cada hablante: todas se fijan al crear la historia y viven en historia.json. */
+export const vozDe = (historia, speaker) => {
+  if (speaker === "narrator") {
+    if (!historia.narrator?.voiceId) throw new Error(`La historia ${historia.id} no tiene narrador (narrator.voiceId)`);
+    return historia.narrator.voiceId;
+  }
   const c = historia.characters.find((x) => x.id === speaker);
   if (!c) throw new Error(`Hablante desconocido: ${speaker}`);
-  // El voiceId se copia al crear la historia; la ranura solo se usa si falta (historia de ejemplo).
-  const id = c.voiceId || (c.voiceSlot ? process.env[`ELEVENLABS_${c.voiceSlot}`] : null);
-  if (!id) throw new Error(`${c.name} habla pero no tiene voz asignada`);
-  return id;
+  if (!c.voiceId) throw new Error(`${c.name} habla pero no tiene voz asignada`);
+  return c.voiceId;
 };
 
 /**
@@ -29,7 +30,7 @@ export const vozDe = (historia, speaker, narrador) => {
  * @returns {Promise<object>} el contenido de tiempos.json
  */
 export const generarAudio = async ({ historia, numeroParte, dir, cache = true }) => {
-  const { apiKey, modelo, narrador } = configElevenLabs();
+  const { apiKey, modelo } = configElevenLabs();
   const parte = historia.parts.find((p) => p.part === numeroParte);
   if (!parte) throw new Error(`No existe la parte ${numeroParte}`);
   const lineas = lineasDeParte(parte);
@@ -42,7 +43,7 @@ export const generarAudio = async ({ historia, numeroParte, dir, cache = true })
     const r = await hablar({
       apiKey,
       modelo,
-      voiceId: vozDe(historia, l.speaker, narrador),
+      voiceId: vozDe(historia, l.speaker),
       texto: l.text,
       anterior: lineas[i - 1]?.text,
       siguiente: lineas[i + 1]?.text,

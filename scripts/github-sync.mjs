@@ -1,6 +1,7 @@
 // Sube la configuración del .env a GitHub (Settings → Secrets and variables → Actions)
-// con la CLI de GitHub: claves e IDs de voz como secrets y el resto como variables.
-// Las vacías se saltan. Requiere `brew install gh` y `gh auth login` una vez.
+// con la CLI de GitHub: las claves como secrets y el resto como variables. Las voces
+// no van aquí: están en voces.json, dentro del repo.
+// Las vacías se saltan. Requiere la CLI de GitHub (gh) y `gh auth login` una vez.
 //
 // Uso: npm run github:sync
 import { spawnSync } from "node:child_process";
@@ -9,15 +10,9 @@ import path from "node:path";
 import { parseEnv } from "node:util";
 import { RAIZ } from "./lib/rutas.mjs";
 
-const SECRETOS = [
-  "ANTHROPIC_API_KEY",
-  "ELEVENLABS_API_KEY",
-  "ELEVENLABS_VOZ_NARRADOR",
-  ...[1, 2, 3, 4, 5].map((n) => `ELEVENLABS_VOZ_${n}`),
-];
+const SECRETOS = ["ANTHROPIC_API_KEY", "ELEVENLABS_API_KEY"];
 const VARIABLES = [
   "ELEVENLABS_MODEL_ID",
-  ...[1, 2, 3, 4, 5].map((n) => `ELEVENLABS_VOZ_${n}_PERFIL`),
   "PARTES_MIN",
   "PARTES_MAX",
   "HORA_GENERACION",

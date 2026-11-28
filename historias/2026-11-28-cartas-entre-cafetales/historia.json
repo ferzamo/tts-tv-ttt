@@ -10,6 +10,11 @@
   ],
   "setting": "Colombia, Eje Cafetero: la hacienda cafetera La Esperanza, cerca de un pueblo de montaña del Quindío, entre cafetales, palmas de cera, una casa grande señorial y la pequeña iglesia del pueblo.",
   "created": "2026-11-28",
+  "narrator": {
+    "voiceId": "CwhRBWXzGAHq8TQ4Fs17",
+    "name": null,
+    "gender": null
+  },
   "characters": [
     {
       "id": "mariana",

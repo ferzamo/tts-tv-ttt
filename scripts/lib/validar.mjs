@@ -85,7 +85,7 @@ export const validarParte = (parte, ctx) => {
 
 /**
  * Valida una historia recién inventada.
- * ctx: { cat, ranuras: string[], partes: {min,max}, registro }
+ * ctx: { cat, voces: [{ slot, genero }], partes: {min,max}, registro }
  */
 export const validarHistoria = (h, ctx) => {
   const err = [];
@@ -104,7 +104,11 @@ export const validarHistoria = (h, ctx) => {
       if (!HEX.test(v)) err.push(`${c.name}: el color ${k} "${v}" no es un hex #rrggbb`);
     }
     if (c.voiceSlot) {
-      if (!ctx.ranuras.includes(c.voiceSlot)) err.push(`${c.name}: la voz ${c.voiceSlot} no está configurada`);
+      const voz = ctx.voces.find((v) => v.slot === c.voiceSlot);
+      if (!voz) err.push(`${c.name}: la voz ${c.voiceSlot} no está entre las disponibles`);
+      else if (voz.genero && voz.genero !== c.gender) {
+        err.push(`${c.name} es ${c.gender === "male" ? "hombre" : "mujer"} y la voz ${c.voiceSlot} es de ${voz.genero === "male" ? "hombre" : "mujer"}`);
+      }
       if (ranurasUsadas.has(c.voiceSlot)) err.push(`La voz ${c.voiceSlot} está asignada a más de un personaje`);
       ranurasUsadas.add(c.voiceSlot);
     }
