@@ -37,35 +37,187 @@
     }
   ],
   "voices": [
-    { "name": "Carolina Ruiz", "gender": "F", "accent": "castellano", "profile": "madura, nasal, natural", "voice_id": "h2cd3gvcqTp3m65Dysk7" },
-    { "name": "Sara Martin 3", "gender": "F", "accent": "castellano", "profile": "joven, diálogos y personajes", "voice_id": "gD1IexrzCvsXPHUuT0s3" },
-    { "name": "Laura López", "gender": "F", "accent": "castellano", "profile": "joven, viva", "voice_id": "yiWEefwu5z3DQCM79clN" },
-    { "name": "David Martin. 1", "gender": "M", "accent": "castellano", "profile": "joven, seguro", "voice_id": "Nh2zY9kknu6z4pZy6FhD" },
-    { "name": "Hernán Cortés", "gender": "M", "accent": "castellano", "profile": "grave, aterciopelado (villano)", "voice_id": "sDuUJMeNJR828mXTRrDh" },
-    { "name": "María", "gender": "F", "accent": "andaluz", "profile": "cálida y expresiva", "voice_id": "GszuzIPs4fVZTjP0EXrv" },
-    { "name": "Mateo", "gender": "M", "accent": "andaluz", "profile": "narrador cálido del sur", "voice_id": "LcMajEnHqf3tUTha5ppa" },
-    { "name": "Helmut", "gender": "M", "accent": "andaluz", "profile": "maduro, claro y cálido", "voice_id": "sAGvECw4aXyojkGBisG4" },
-    { "name": "Gabriela", "gender": "F", "accent": "mexicano", "profile": "madura, profesional", "voice_id": "hHjbwzYZW17oh0p05AKv" },
-    { "name": "Adri", "gender": "F", "accent": "mexicano", "profile": "ronca, creíble", "voice_id": "z1ngDYs2H24Xsd8ts3az" },
-    { "name": "Alejandro", "gender": "M", "accent": "mexicano", "profile": "expresivo, pulido", "voice_id": "NWqMOQLlMBaUbjKYdhbW" },
-    { "name": "Benjamin", "gender": "M", "accent": "mexicano", "profile": "mayor, grave (abuelo)", "voice_id": "80lPKtzJMPh1vjYMUgwe" },
-    { "name": "Carlos Corella", "gender": "M", "accent": "mexicano", "profile": "autoritario y profundo (patriarca)", "voice_id": "LnGOA2SxH2fX1e1iNzEp" },
-    { "name": "Pilar Durán", "gender": "F", "accent": "colombiano", "profile": "madura, dulce, resonante", "voice_id": "x6LHvMgpXmty838MUqHh" },
-    { "name": "Valentina", "gender": "F", "accent": "colombiano", "profile": "joven, alegre", "voice_id": "J4vZAFDEcpenkMp3f3R9" },
-    { "name": "El Faraón", "gender": "M", "accent": "colombiano", "profile": "profunda y potente pero cercana", "voice_id": "W1hAcdh0RNsPYUA7fkJh" },
-    { "name": "Sebastian", "gender": "M", "accent": "colombiano", "profile": "joven, desenfadado", "voice_id": "bnes5tb6xZ5GxqUjhUSq" },
-    { "name": "Malena", "gender": "F", "accent": "argentino", "profile": "joven, cálida, dinámica", "voice_id": "p7AwDmKvTdoHTBuueGvP" },
-    { "name": "Valeria", "gender": "F", "accent": "argentino", "profile": "madura", "voice_id": "9oPKasc15pfAbMr7N6Gs" },
-    { "name": "Agustín", "gender": "M", "accent": "argentino", "profile": "maduro", "voice_id": "ByVRQtaK1WDOvTmP1PKO" },
-    { "name": "Dante", "gender": "M", "accent": "argentino (rioplatense)", "profile": "joven, expresivo", "voice_id": "DzZyY3xqjLUXGaT9wykC" },
-    { "name": "Camila", "gender": "F", "accent": "chileno", "profile": "joven", "voice_id": "oJIuRMopN0sojGjwD6rQ" },
-    { "name": "Cristian Cornejo", "gender": "M", "accent": "chileno", "profile": "maduro", "voice_id": "ClNifCEVq1smkl4M3aTk" },
-    { "name": "Edgar", "gender": "M", "accent": "chileno", "profile": "rico, serio y firme", "voice_id": "6ZDFxWiAykFxCoe683WK" },
-    { "name": "Andrea", "gender": "F", "accent": "venezolano", "profile": "madura, pulida, cálida", "voice_id": "O5hbneAmtjLMgfg5UFIm" },
-    { "name": "Juana", "gender": "F", "accent": "venezolano", "profile": "joven", "voice_id": "5inFyqqaiwLzjXSTojIq" },
-    { "name": "Joseph Corona", "gender": "M", "accent": "venezolano", "profile": "joven, claro", "voice_id": "SIpDYvpsUzCaJ0WmnSA8" },
-    { "name": "Gaby", "gender": "F", "accent": "peruano", "profile": "joven, vibrante", "voice_id": "5vkxOzoz40FrElmLP4P7" },
-    { "name": "Diego Cárdenas", "gender": "M", "accent": "peruano", "profile": "joven", "voice_id": "dF1Qg3iMRirscWEMtEKb" },
-    { "name": "Melissa", "gender": "F", "accent": "costarricense", "profile": "joven", "voice_id": "kjHz50TasdqbpbfK4uaN" }
+    {
+      "name": "Carolina Ruiz",
+      "gender": "F",
+      "accent": "castellano",
+      "profile": "madura, nasal, natural",
+      "voice_id": "h2cd3gvcqTp3m65Dysk7"
+    },
+    {
+      "name": "Laura López",
+      "gender": "F",
+      "accent": "castellano",
+      "profile": "joven, viva",
+      "voice_id": "yiWEefwu5z3DQCM79clN"
+    },
+    {
+      "name": "David Martin. 1",
+      "gender": "M",
+      "accent": "castellano",
+      "profile": "joven, seguro",
+      "voice_id": "Nh2zY9kknu6z4pZy6FhD"
+    },
+    {
+      "name": "Hernán Cortés",
+      "gender": "M",
+      "accent": "castellano",
+      "profile": "grave, aterciopelado (villano)",
+      "voice_id": "sDuUJMeNJR828mXTRrDh"
+    },
+    {
+      "name": "Carmelo",
+      "gender": "M",
+      "accent": "castellano",
+      "profile": "maduro, misterioso, cálido y rasgado",
+      "voice_id": "5egO01tkUjEzu7xSSE8M"
+    },
+    {
+      "name": "Sara Martin",
+      "gender": "F",
+      "accent": "castellano",
+      "profile": "madura, suave, amable",
+      "voice_id": "KHCvMklQZZo0O30ERnVn"
+    },
+    {
+      "name": "María",
+      "gender": "F",
+      "accent": "andaluz",
+      "profile": "cálida y expresiva",
+      "voice_id": "GszuzIPs4fVZTjP0EXrv"
+    },
+    {
+      "name": "Mateo",
+      "gender": "M",
+      "accent": "andaluz",
+      "profile": "narrador cálido del sur",
+      "voice_id": "LcMajEnHqf3tUTha5ppa"
+    },
+    {
+      "name": "Adri",
+      "gender": "F",
+      "accent": "mexicano",
+      "profile": "ronca, creíble",
+      "voice_id": "z1ngDYs2H24Xsd8ts3az"
+    },
+    {
+      "name": "Alejandro",
+      "gender": "M",
+      "accent": "mexicano",
+      "profile": "expresivo, pulido",
+      "voice_id": "NWqMOQLlMBaUbjKYdhbW"
+    },
+    {
+      "name": "Carlos Corella",
+      "gender": "M",
+      "accent": "mexicano",
+      "profile": "autoritario y profundo (patriarca)",
+      "voice_id": "LnGOA2SxH2fX1e1iNzEp"
+    },
+    {
+      "name": "Enrique M. Nieto",
+      "gender": "M",
+      "accent": "mexicano",
+      "profile": "maduro, creíble, rico",
+      "voice_id": "gbTn1bmCvNgk0QEAVyfM"
+    },
+    {
+      "name": "Pilar Durán",
+      "gender": "F",
+      "accent": "colombiano",
+      "profile": "madura, dulce, resonante",
+      "voice_id": "x6LHvMgpXmty838MUqHh"
+    },
+    {
+      "name": "Valentina",
+      "gender": "F",
+      "accent": "colombiano",
+      "profile": "joven, alegre",
+      "voice_id": "J4vZAFDEcpenkMp3f3R9"
+    },
+    {
+      "name": "El Faraón",
+      "gender": "M",
+      "accent": "colombiano",
+      "profile": "profunda y potente pero cercana",
+      "voice_id": "W1hAcdh0RNsPYUA7fkJh"
+    },
+    {
+      "name": "Malena",
+      "gender": "F",
+      "accent": "argentino",
+      "profile": "joven, cálida, dinámica",
+      "voice_id": "p7AwDmKvTdoHTBuueGvP"
+    },
+    {
+      "name": "Valeria",
+      "gender": "F",
+      "accent": "argentino",
+      "profile": "madura",
+      "voice_id": "9oPKasc15pfAbMr7N6Gs"
+    },
+    {
+      "name": "Agustín",
+      "gender": "M",
+      "accent": "argentino",
+      "profile": "maduro",
+      "voice_id": "ByVRQtaK1WDOvTmP1PKO"
+    },
+    {
+      "name": "Cristian Cornejo",
+      "gender": "M",
+      "accent": "chileno",
+      "profile": "maduro",
+      "voice_id": "ClNifCEVq1smkl4M3aTk"
+    },
+    {
+      "name": "Joseph Corona",
+      "gender": "M",
+      "accent": "venezolano",
+      "profile": "joven, claro",
+      "voice_id": "SIpDYvpsUzCaJ0WmnSA8"
+    },
+    {
+      "name": "Gaby",
+      "gender": "F",
+      "accent": "peruano",
+      "profile": "joven, vibrante",
+      "voice_id": "5vkxOzoz40FrElmLP4P7"
+    },
+    {
+      "name": "Melissa",
+      "gender": "F",
+      "accent": "costarricense",
+      "profile": "joven",
+      "voice_id": "kjHz50TasdqbpbfK4uaN"
+    },
+    {
+      "name": "Alberto Rodríguez",
+      "gender": "M",
+      "accent": "latinoamericano",
+      "profile": "maduro, serio, narrativo",
+      "voice_id": "l1zE9xgNpUTaQCZzpNJa"
+    },
+    {
+      "name": "Fernando Martínez",
+      "gender": "M",
+      "accent": "latinoamericano",
+      "profile": "maduro, rápido, persuasivo",
+      "voice_id": "dlGxemPxFMTY7iXagmOj"
+    },
+    {
+      "name": "Miguel",
+      "gender": "M",
+      "accent": "latinoamericano",
+      "profile": "maduro, grave, cinematográfico (voz de tráiler)",
+      "voice_id": "k8cFOyAg7B9qwBlDDNTC"
+    },
+    {
+      "name": "Dan",
+      "gender": "M",
+      "accent": "latino de EE. UU.",
+      "profile": "joven, enérgico, dinámico y cercano",
+      "voice_id": "9F4C8ztpNUmXkdDDbz3J"
+    }
   ]
 }
