@@ -105,33 +105,43 @@ Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en 
   "id": "2026-12-01-la-boda-de-valeria",
   "title": "La boda de Valeria",
   "synopsis": "…",
+  "tropes": ["mejor amiga traidora", "boda interrumpida"],
+  "setting": "Guadalajara, México; hacienda familiar",
+  "created": "2026-12-01",
   "characters": [
     {
       "id": "valeria",
       "name": "Valeria",
       "description": "Protagonista, 27 años, ingenua y apasionada. Pelo largo castaño, vestido rojo.",
+      "gender": "female",
+      "colors": { "skin": "#f2c4a2", "hair": "#5a3220", "outfit": "#c8102e", "eyes": "#6b3e1f", "lips": "#c2303f" },
       "voiceSlot": "VOZ_1",
       "voiceId": "<se copia de ELEVENLABS_VOZ_1 al crear la historia>"
     },
-    { "id": "camila", "name": "Camila", "description": "La mejor amiga traidora…", "voiceSlot": null, "voiceId": null }
+    { "id": "camila", "name": "Camila", "description": "La mejor amiga traidora…", "gender": "female", "colors": { "…": "…" }, "voiceSlot": null, "voiceId": null }
   ],
-  "backgrounds": ["salon-hacienda", "iglesia-boda"],
+  "backgrounds": ["salon-hacienda", "iglesia"],
+  "newBackgrounds": [
+    { "id": "salon-hacienda", "description": "Para el ilustrador, sin personas ni texto", "closestExisting": "salon-mansion" }
+  ],
   "parts": [
     {
       "part": 1,
       "title": "El vestido equivocado",
       "hook": "Mi mejor amiga llevaba MI vestido de novia",
+      "recap": "",
       "caption": "Descripción y hashtags para publicar esta parte en TikTok",
       "scenes": [
         {
-          "background": "iglesia-boda",
+          "background": "iglesia",
           "camera": "zoom-in",
+          "cameraTarget": null,
           "characters": [
             { "id": "valeria", "position": "left", "expression": "happy", "action": "idle" },
             { "id": "camila", "position": "right", "expression": "smug", "action": "enter-right" }
           ],
           "lines": [
-            { "speaker": "narrator", "text": "El día de su boda, Valeria lo tenía todo: el vestido, la iglesia y al hombre de su vida." },
+            { "speaker": "narrator", "text": "El día de su boda, Valeria lo tenía todo: el vestido, la iglesia y al hombre de su vida.", "expression": null },
             { "speaker": "valeria", "text": "¿Camila? ¿Qué haces vestida así?", "expression": "surprised" }
           ]
         }
@@ -140,6 +150,11 @@ Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en 
   ]
 }
 ```
+
+- `gender` y `colors` los usa el render para los rasgos (pestañas, color de ojos y labios, cejas) y la silueta de respaldo.
+- `recap` es la frase de resumen desde la parte 2 (`""` en la parte 1); se oye justo después del hook.
+- `newBackgrounds` recuerda qué fondos creó esta historia; si alguno no pasó la validación lleva `replacedBy` con el fondo que lo sustituye.
+- Hay una historia de ejemplo escrita a mano en `ejemplo/` (no está en el registro) para afinar la plantilla sin gastar.
 
 ### Valores permitidos
 
@@ -180,7 +195,7 @@ En el prototipo anterior se probó con una sola voz. Con varias voces:
 ## Duración: mínimo 1 minuto por vídeo
 
 - Cada vídeo debe durar **60 s o más** (requisito obligatorio), idealmente entre 65 y 90 s.
-- Medido con la voz actual: unas 2,7 palabras por segundo. Por tanto cada parte necesita **entre 180 y 230 palabras** contando narración y diálogos.
+- Medido con las voces actuales: unas 2,43 palabras por segundo hablando; con las pausas, N palabras ≈ N/2,43 + 9 s. Por tanto cada parte necesita **entre 160 y 200 palabras** (≈ 75-91 s) contando hook, resumen, narración y diálogos (`PALABRAS_MIN`/`PALABRAS_MAX` en `scripts/lib/guion.mjs`).
 - Antes de llamar a ElevenLabs, contar las palabras. Si una parte no llega, pedir a Claude que la alargue.
 - Después de generar el audio, comprobar su duración real. Si baja de 60 s, pedir a Claude que alargue esa parte sin cambiar lo que pasa y volver a generar el audio (máximo 2 intentos). Si aun así no llega, la ejecución falla. Nunca se publica un vídeo de menos de 60 s.
 
@@ -194,10 +209,10 @@ Los vídeos diarios **nunca** generan assets: solo usan los que ya existen. Todo
 
 ### Contrato de los SVG generados
 
-- **Personajes**: de cintura para arriba, `viewBox="0 0 600 800"`. La cara es un óvalo de piel **sin rasgos**, centrado en (300, 260) con un radio de unos 90×110. Tres grupos en este orden: `id="pelo-detras"`, `id="cuerpo"` (cuello, ropa y la cabeza sin rasgos) e `id="pelo-delante"`. Remotion dibuja los rasgos entre `cuerpo` y `pelo-delante`. El pelo no puede tapar ojos ni boca.
+- **Personajes**: de cintura para arriba, `viewBox="0 0 600 800"`. La cara es un óvalo de piel **sin rasgos**: `<ellipse cx="300" cy="260" rx="90" ry="110">` dentro de `cuerpo`. Tres grupos hijos directos de `<svg>` en este orden (antes solo puede haber `<defs>`): `id="pelo-detras"`, `id="cuerpo"` (cuello, ropa y la cabeza sin rasgos) e `id="pelo-delante"`. Remotion dibuja los rasgos entre `cuerpo` y `pelo-delante`. El pelo no puede tapar ojos ni boca: `pelo-delante` no entra en el rectángulo x 222-378, y 196-372.
 - **Fondos**: `viewBox="0 0 1440 1920"`, más ancho que el encuadre para que los paneos no enseñen bordes. Sin personas ni texto.
 - **Estilo común**: ilustración plana, colores cálidos y dramáticos, sin degradados complicados. Todos los assets deben parecer de la misma serie.
-- **Prohibido**: `<script>`, `<image>`, `<foreignObject>`, enlaces externos y atributos `on*`. Máximo unos 30 KB por SVG.
+- **Prohibido**: `<script>`, `<image>`, `<foreignObject>`, `<style>` (varios SVG conviven en la misma página y el CSS se mezclaría: solo atributos de presentación), `<text>`, enlaces externos y atributos `on*`. Máximo unos 30 KB por SVG. Los `id` internos se prefijan al incrustarlos, así que dos SVG pueden usar el mismo nombre de degradado.
 - **Validación** de cada SVG antes de guardarlo:
   1. Parsearlo y comprobar el contrato (grupos, viewBox, elementos prohibidos).
   2. Renderizar un fotograma de prueba con `renderStill`.
@@ -272,29 +287,47 @@ Coste: en un repo privado GitHub cobra como mínimo 1 minuto por ejecución, as�
 2. Subir el vídeo a TikTok con el texto de `descripcion.txt`.
 3. Activar la etiqueta de contenido generado por IA de TikTok, porque las voces y la historia están generadas con IA.
 
-## Estructura del repo (propuesta)
+## Estructura del repo
 
 ```
 .github/workflows/diario.yml
 scripts/
   toca-hoy.mjs          decide si toca generar (hora y si ya hay vídeo hoy)
   diario.mjs            orquesta un día completo
-  historia.mjs          Claude → historias/<id>/historia.json (+ comprobación de no repetir)
-  assets.mjs            Claude → SVG nuevos, con validación
+  historia.mjs          Claude → historias/<id>/historia.json (+ no repetir, + alargar partes)
+  assets.mjs            Claude → SVG nuevos, con validación y respaldo
   voz.mjs               ElevenLabs → salida/audio/*.mp3 + salida/tiempos.json
-  render.mjs            Remotion → salida/video.mp4
+  render.mjs            Remotion → salida/video.mp4 (y fotogramas de revisión)
   marcar-publicada.mjs  actualiza registro.json
   github-sync.mjs       sube el .env a secrets y variables de GitHub
-src/                    proyecto Remotion (index.ts, Root.tsx, escenas, rasgos faciales, animaciones)
+  preparar-studio.mjs   prepara salida/props.json para `npm run studio`
+  lib/                  config, guion, línea de tiempo, catálogos y schemas, validación, SVG, Claude, ElevenLabs
+  test/                 pruebas (npm test)
+src/                    proyecto Remotion: Root, Telenovela, Escena, Personaje, Rasgos, Subtitulos, Rotulos, animacion
+src/catalogos.json      posiciones, expresiones, acciones y cámaras que sabe dibujar la plantilla
 assets/fondos/          biblioteca global de fondos SVG + catalogo.json (se commitea)
+ejemplo/                historia de ejemplo escrita a mano con 2 personajes (referencia de estilo para Claude)
 historias/
   registro.json         todas las historias y su progreso (se commitea)
   <id>/historia.json
   <id>/personajes/*.svg
-salida/                 audio, tiempos y vídeo de cada ejecución (en .gitignore)
+salida/                 audio, tiempos, vídeo y revisiones de cada ejecución (en .gitignore)
+.cache/elevenlabs/      audios ya generados, para no pagarlos dos veces al probar en local (en .gitignore)
 ```
 
-Scripts de npm: `diario` (un día completo en local con `--env-file=.env`), `studio`, `render` y `github:sync`.
+## Uso
+
+```bash
+npm ci
+npm test                                          # pruebas rápidas, sin gastar nada
+npm run studio                                    # previsualiza el último audio generado (o el ejemplo)
+npm run render -- --ejemplo                       # vídeo del ejemplo con tiempos simulados, sin audio
+node --env-file=.env scripts/voz.mjs --ejemplo    # audio real del ejemplo (gasta ElevenLabs)
+npm run diario                                    # un día completo en local (no avanza la historia)
+npm run github:sync                               # sube el .env a GitHub (requiere gh)
+```
+
+En la composición `Galeria` de Studio se ven las 8 expresiones de un personaje. Remotion es gratis para personas y empresas pequeñas (hasta 3 empleados); a partir de ahí necesita licencia de empresa.
 
 ## Orden de implementación
 

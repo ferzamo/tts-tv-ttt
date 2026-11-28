@@ -1,0 +1,126 @@
+name: Vídeo diario
+
+on:
+  schedule:
+    # Cada hora en el minuto 17 (el minuto 0 es el que más se retrasa). El cron va en UTC y no
+    # puede leer variables: la hora de verdad la decide scripts/toca-hoy.mjs con
+    # HORA_GENERACION y ZONA_HORARIA.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+# Nunca dos ejecuciones a la vez. Una comprobación horaria que espere a que acabe un render
+# verá al arrancar que hoy ya hay vídeo y no hará nada.
+concurrency:
+  group: video-diario
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  comprobar:
+    name: ¿Toca hoy?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      toca: ${{ steps.toca.outputs.toca }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # La punta de la rama, no el commit que había al dispararse: si esta ejecución
+          # esperó a otra, tiene que ver el registro que esa acaba de guardar.
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            scripts
+            historias/registro.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - id: toca
+        run: node scripts/toca-hoy.mjs
+        env:
+          EVENTO: ${{ github.event_name }}
+          HORA_GENERACION: ${{ vars.HORA_GENERACION }}
+          ZONA_HORARIA: ${{ vars.ZONA_HORARIA }}
+
+  generar:
+    name: Generar el vídeo
+    needs: comprobar
+    if: needs.comprobar.outputs.toca == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
+      ELEVENLABS_VOZ_NARRADOR: ${{ secrets.ELEVENLABS_VOZ_NARRADOR }}
+      ELEVENLABS_VOZ_1: ${{ secrets.ELEVENLABS_VOZ_1 }}
+      ELEVENLABS_VOZ_2: ${{ secrets.ELEVENLABS_VOZ_2 }}
+      ELEVENLABS_VOZ_3: ${{ secrets.ELEVENLABS_VOZ_3 }}
+      ELEVENLABS_VOZ_4: ${{ secrets.ELEVENLABS_VOZ_4 }}
+      ELEVENLABS_VOZ_5: ${{ secrets.ELEVENLABS_VOZ_5 }}
+      ELEVENLABS_VOZ_1_PERFIL: ${{ vars.ELEVENLABS_VOZ_1_PERFIL }}
+      ELEVENLABS_VOZ_2_PERFIL: ${{ vars.ELEVENLABS_VOZ_2_PERFIL }}
+      ELEVENLABS_VOZ_3_PERFIL: ${{ vars.ELEVENLABS_VOZ_3_PERFIL }}
+      ELEVENLABS_VOZ_4_PERFIL: ${{ vars.ELEVENLABS_VOZ_4_PERFIL }}
+      ELEVENLABS_VOZ_5_PERFIL: ${{ vars.ELEVENLABS_VOZ_5_PERFIL }}
+      PARTES_MIN: ${{ vars.PARTES_MIN }}
+      PARTES_MAX: ${{ vars.PARTES_MAX }}
+      HORA_GENERACION: ${{ vars.HORA_GENERACION }}
+      ZONA_HORARIA: ${{ vars.ZONA_HORARIA }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # npm ci borra node_modules, así que la caché del navegador se restaura después.
+      - name: Caché de Chrome Headless Shell
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.remotion
+          key: chrome-headless-shell-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Chrome Headless Shell para Remotion
+        run: npx remotion browser ensure
+
+      - name: Generar la siguiente parte
+        id: diario
+        run: node scripts/diario.mjs
+
+      - name: Subir el vídeo y la descripción
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.diario.outputs.artefacto }}
+          path: |
+            salida/video.mp4
+            salida/descripcion.txt
+          retention-days: 90
+          if-no-files-found: error
+
+      # Solo después de subir el artefacto: si algo falla antes, la parte no avanza.
+      - name: Marcar la parte como publicada
+        run: node scripts/marcar-publicada.mjs
+
+      # Siempre, aunque falle el render: si se creó una historia nueva (con sus assets),
+      # se guarda para no volver a pagar a Claude en el reintento.
+      - name: Guardar el estado en el repo
+        if: always()
+        env:
+          ARTEFACTO: ${{ steps.diario.outputs.artefacto }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historias assets
+          if git diff --cached --quiet; then
+            echo "No hay cambios que guardar."
+            exit 0
+          fi
+          git commit -m "Estado del vídeo diario: ${ARTEFACTO:-historia nueva, vídeo pendiente}"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
