@@ -239,6 +239,7 @@ Los vídeos diarios **nunca** generan assets: solo usan los que ya existen. Todo
 - `dramatic-zoom`: zoom rápido a la cara del personaje, el clásico momento de telenovela.
 - **Subtítulos** palabra a palabra, sincronizados con `tiempos.json` y resaltando la palabra que suena. En los diálogos se ve el nombre de quien habla, con un color por personaje.
 - **Final**: "Continuará…" en todas las partes menos la última, que muestra "Fin".
+- **Volumen**: al terminar el render, `render.mjs` iguala todo el audio del vídeo a −14 LUFS (el habitual en redes; las voces de ElevenLabs salen a unos −20) con `loudnorm` en dos pasadas, sin tocar la mezcla de voces y música ni volver a codificar la imagen. Usa el ffmpeg que trae Remotion (`scripts/lib/ffmpeg.mjs`).
 - **Zonas seguras de TikTok**: nada importante (subtítulos, rótulos) en el 20 % inferior ni pegado al lado derecho, donde TikTok pone sus botones y la descripción.
 - `npm run studio` permite previsualizar con el último audio y tiempos generados.
 

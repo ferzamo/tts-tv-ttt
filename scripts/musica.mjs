@@ -6,9 +6,10 @@
 //
 // Uso: node scripts/musica.mjs <entrada.mp3> <id> [<entrada.mp3> <id>…]
 // Usa el ffmpeg que trae Remotion (npx remotion ffmpeg), así que no hace falta instalarlo.
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { duracion, filtroVolumen, medirVolumen, remotion } from "./lib/ffmpeg.mjs";
 import { DIR_MUSICA, RAIZ, esPrincipal } from "./lib/rutas.mjs";
 
 /** Ningún vídeo pasa de ~100 s; si alguno dura más, la plantilla repite la pista. */
@@ -18,26 +19,8 @@ export const VOLUMEN_LUFS = -20;
 const FUNDIDO = 3;
 const ID = /^[a-z0-9][a-z0-9-]{0,60}$/;
 
-const remotion = (herramienta, args) =>
-  execFileSync("npx", ["remotion", herramienta, "-hide_banner", ...args], {
-    cwd: RAIZ,
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "pipe"],
-    maxBuffer: 1 << 26,
-  });
-
-/** ffmpeg escribe las medidas de loudnorm en stderr. */
-const ffmpegStderr = (args) => {
-  const r = spawnSync("npx", ["remotion", "ffmpeg", "-hide_banner", "-nostats", ...args], { cwd: RAIZ, encoding: "utf8", maxBuffer: 1 << 26 });
-  if (r.status !== 0) throw new Error(`ffmpeg falló: ${(r.stderr ?? r.error?.message ?? "").slice(-400)}`);
-  return r.stderr;
-};
-
-const medir = (archivo) => {
-  const salida = ffmpegStderr(["-t", String(DURACION_MAX), "-i", archivo, "-vn", "-af", `loudnorm=I=${VOLUMEN_LUFS}:TP=-1.5:LRA=20:print_format=json`, "-f", "null", "-"]);
-  const json = salida.slice(salida.lastIndexOf("{"), salida.lastIndexOf("}") + 1);
-  return JSON.parse(json);
-};
+const OBJETIVO = { lufs: VOLUMEN_LUFS, pico: -1.5, lra: 20 };
+const medir = (archivo) => medirVolumen(archivo, { ...OBJETIVO, segundos: DURACION_MAX });
 
 const VENTANA = 0.5;
 
@@ -76,9 +59,6 @@ export const finalPropio = (archivo) => {
   return n.length * VENTANA - ending >= 1.5 ? ending : null;
 };
 
-export const duracion = (archivo) =>
-  Number(remotion("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", archivo]).trim());
-
 export const prepararPista = async (entrada, id) => {
   if (!ID.test(id)) throw new Error(`id no válido: "${id}" (minúsculas, números y guiones)`);
   const destino = path.join(DIR_MUSICA, `${id}.mp3`);
@@ -86,7 +66,7 @@ export const prepararPista = async (entrada, id) => {
   const original = duracion(entrada);
   const m = medir(entrada);
   const filtros = [
-    `loudnorm=I=${VOLUMEN_LUFS}:TP=-1.5:LRA=20:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`,
+    filtroVolumen(m, OBJETIVO),
     "aresample=44100",
   ];
   if (original > DURACION_MAX) {
