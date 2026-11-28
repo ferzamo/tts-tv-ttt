@@ -92,4 +92,10 @@ export type Musica = {
   archivo: string;
   /** Volumen base mientras se habla (0-1). */
   volumen: number;
+  /** Segundos de la pista que se saltan al empezar (para que su final caiga en el cierre). */
+  desde?: number;
+  /** Segundos del vídeo antes de que entre la música. */
+  retraso?: number;
+  /** Si se repite cuando el vídeo dura más que la pista. */
+  repetir?: boolean;
 };

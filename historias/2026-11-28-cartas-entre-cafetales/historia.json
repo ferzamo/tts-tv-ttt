@@ -45,8 +45,8 @@
         "lips": "#b5735f"
       },
       "voiceSlot": "VOZ_2",
-      "voiceId": "bnes5tb6xZ5GxqUjhUSq",
-      "voiceName": "Sebastian"
+      "voiceId": "SIpDYvpsUzCaJ0WmnSA8",
+      "voiceName": "Joseph Corona"
     },
     {
       "id": "daniela",
@@ -61,8 +61,8 @@
         "lips": "#c2185b"
       },
       "voiceSlot": "VOZ_3",
-      "voiceId": "5inFyqqaiwLzjXSTojIq",
-      "voiceName": "Juana"
+      "voiceId": "5vkxOzoz40FrElmLP4P7",
+      "voiceName": "Gaby"
     },
     {
       "id": "dona-victoria",
@@ -103,6 +103,7 @@
       "hook": "Cinco años esperé una carta que nunca llegó.",
       "recap": "",
       "caption": "Él prometió escribirle cada semana... y volvió con otra. Parte 1/4 #telenovela #drama #storytime #amorimposible",
+      "music": "hidden-truth",
       "scenes": [
         {
           "background": "cafetal",
@@ -342,6 +343,7 @@
       "hook": "Cincuenta y dos cartas de amor, escondidas en una caja fuerte.",
       "recap": "Sebastián volvió prometido. Mariana descubrió que doña Victoria escondía sus cartas.",
       "caption": "Encontró las cartas... pero la verdad tenía un precio. Parte 2/4 #telenovela #drama #storytime #suegravillana",
+      "music": "dreams-of-vain",
       "scenes": [
         {
           "background": "salon-mansion",
@@ -577,6 +579,7 @@
       "hook": "Mentí para salvarlo... y lo empujé al altar con otra.",
       "recap": "Mariana halló las cartas, pero doña Victoria la chantajeó: la hacienda está en quiebra.",
       "caption": "Una bofetada, unos planos secretos y una boda a punto de empezar. Parte 3/4 #telenovela #drama #storytime #bodainterrumpida",
+      "music": "the-drama",
       "scenes": [
         {
           "background": "cafetal",
@@ -806,6 +809,7 @@
       "hook": "Detuve la boda con cincuenta y dos cartas en la mano.",
       "recap": "Mariana descubrió el plan de Daniela y, en plena boda, gritó que se oponía.",
       "caption": "Cinco años de mentiras terminan frente al altar. Parte 4/4 #telenovela #drama #storytime #finalfeliz",
+      "music": "finally-see-the-light",
       "scenes": [
         {
           "background": "iglesia",

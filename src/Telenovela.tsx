@@ -28,28 +28,33 @@ export const SinDatos: React.FC = () => (
 const SUBIDA_CIERRE = 1.8;
 
 /**
- * Música de fondo durante todo el vídeo: entra con un fundido, se queda bajita mientras se
- * habla, sube al acabar la última línea (el "Continuará…") y se apaga en el último momento.
- * Si el vídeo dura más que la pista, la repite.
+ * Música de fondo: entra con un fundido, se queda bajita mientras se habla, sube al acabar la
+ * última línea (el "Continuará…") y se apaga en el último momento. Las pistas con final propio
+ * vienen colocadas (desde/retraso) para que ese final caiga en el cierre; las demás se repiten
+ * si el vídeo dura más que la pista.
  */
 const Musica: React.FC<{ datos: DatosVideo }> = ({ datos }) => {
   const { musica, tiempos } = datos;
   if (!musica) return null;
   const { fps, durationInFrames: fin } = tiempos;
+  const retraso = Math.round((musica.retraso ?? 0) * fps);
   const base = musica.volumen;
   const finVoz = Math.round((tiempos.lines[tiempos.lines.length - 1]?.end ?? 0) * fps);
-  // Puntos de la curva, siempre crecientes aunque el vídeo sea muy corto.
-  const marcas = [0, Math.round(0.6 * fps), finVoz, finVoz + Math.round(0.5 * fps), fin - Math.round(0.8 * fps), fin];
+  // Puntos de la curva en fotogramas del vídeo, siempre crecientes aunque el vídeo sea muy corto.
+  const marcas = [retraso, retraso + Math.round(0.6 * fps), finVoz, finVoz + Math.round(0.5 * fps), fin - Math.round(0.8 * fps), fin];
   for (let i = 1; i < marcas.length; i++) marcas[i] = Math.max(marcas[i], marcas[i - 1] + 1);
   const niveles = [0, base, base, base * SUBIDA_CIERRE, base * SUBIDA_CIERRE, 0];
   return (
-    <Html5Audio
-      src={staticFile(musica.archivo)}
-      name={`Música: ${musica.id}`}
-      loop
-      loopVolumeCurveBehavior="extend"
-      volume={(f) => interpolate(f, marcas, niveles, { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
-    />
+    <Sequence from={retraso} name={`Música: ${musica.id}`}>
+      <Html5Audio
+        src={staticFile(musica.archivo)}
+        trimBefore={Math.round((musica.desde ?? 0) * fps)}
+        loop={musica.repetir ?? true}
+        loopVolumeCurveBehavior="extend"
+        // f cuenta desde que entra la música; la curva va en fotogramas del vídeo.
+        volume={(f) => interpolate(f + retraso, marcas, niveles, { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+      />
+    </Sequence>
   );
 };
 

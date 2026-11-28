@@ -36,6 +36,21 @@ export const elegirMusica = (catalogo, historia, parte) => {
   return catalogo[h % catalogo.length].id;
 };
 
+const r2 = (x) => Math.round(x * 100) / 100;
+
+/**
+ * Dónde suena la pista dentro del vídeo. Las que tienen final propio (`ending`: segundo en que
+ * empieza ese final; después solo queda la cola) se colocan para que caiga justo cuando acaba
+ * la última frase y la cola suene bajo el "Continuará…": si sobra pista se salta su principio
+ * (`desde`) y si falta entra más tarde (`retraso`). Las recortadas a 110 s (sin `ending`)
+ * empiezan con el vídeo y se repiten si hiciera falta.
+ */
+export const colocarMusica = (pista, finVoz) => {
+  if (!pista?.ending) return { desde: 0, retraso: 0, repetir: true };
+  const sobra = pista.ending - finVoz;
+  return { desde: r2(Math.max(0, sobra)), retraso: r2(Math.max(0, -sobra)), repetir: false };
+};
+
 /** Copia la pista a salida/musica/ (la carpeta pública de Remotion) y devuelve su ruta relativa. */
 const prepararMusica = async (id) => {
   await fs.rm(DIR_MUSICA_SALIDA, { recursive: true, force: true });
@@ -80,10 +95,18 @@ export const construirProps = async ({ historia, numeroParte, tiempos, dir }) =>
 
   // Sin música el vídeo sale igual: no merece la pena perder el día por una pista.
   let musica = null;
-  const idMusica = elegirMusica(await cargarMusica(), historia, parte);
+  const catalogo = await cargarMusica();
+  const idMusica = elegirMusica(catalogo, historia, parte);
   if (idMusica) {
     try {
-      musica = { id: idMusica, archivo: await prepararMusica(idMusica), volumen: VOLUMEN_MUSICA };
+      const pista = catalogo.find((m) => m.id === idMusica);
+      const finVoz = tiempos.lines.at(-1)?.end ?? 0;
+      musica = {
+        id: idMusica,
+        archivo: await prepararMusica(idMusica),
+        volumen: VOLUMEN_MUSICA,
+        ...colocarMusica(pista, finVoz),
+      };
     } catch (e) {
       console.warn(`  sin música: no se pudo preparar "${idMusica}" (${e.message})`);
     }

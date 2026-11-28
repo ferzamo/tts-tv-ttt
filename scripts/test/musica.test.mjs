@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
 import { cargarCatalogos, cargarMusica, esquemaParte } from "../lib/catalogos.mjs";
-import { elegirMusica } from "../lib/props.mjs";
+import { colocarMusica, elegirMusica } from "../lib/props.mjs";
 import { DIR_MUSICA } from "../lib/rutas.mjs";
 import { validarParte } from "../lib/validar.mjs";
 import { historiaDePrueba } from "./datos.mjs";
@@ -21,7 +21,17 @@ test("cada pista del catálogo tiene su mp3 y cada mp3 está en el catálogo", a
     assert.ok(AMBIENTES.includes(m.mood), `${m.id}: ambiente desconocido "${m.mood}"`);
     assert.ok(m.description?.trim(), `${m.id}: falta la descripción`);
     assert.ok(m.title?.trim(), `${m.id}: falta el título original`);
+    if (m.ending !== undefined) assert.ok(m.ending > 60 && m.ending < 110, `${m.id}: "ending" fuera de rango`);
   }
+});
+
+test("el final propio de una pista cae donde acaba la última frase; las demás empiezan con el vídeo", () => {
+  // Sobra pista: se salta el principio.
+  assert.deepEqual(colocarMusica({ id: "a", ending: 99 }, 91.5), { desde: 7.5, retraso: 0, repetir: false });
+  // Falta pista: entra más tarde.
+  assert.deepEqual(colocarMusica({ id: "a", ending: 90 }, 95.65), { desde: 0, retraso: 5.65, repetir: false });
+  // Recortada a 110 s, sin final propio: desde el principio y repitiéndose si hace falta.
+  assert.deepEqual(colocarMusica({ id: "b" }, 97.7), { desde: 0, retraso: 0, repetir: true });
 });
 
 test("se usa la música que eligió Claude y, si falta, una fija por historia y parte", () => {
