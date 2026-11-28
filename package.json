@@ -12,6 +12,7 @@
     "studio": "node scripts/preparar-studio.mjs && remotion studio src/index.ts",
     "render": "node scripts/render.mjs",
     "github:sync": "node scripts/github-sync.mjs",
+    "telegram:configurar": "node --env-file=.env scripts/telegram.mjs configurar",
     "test": "node --test \"scripts/test/*.test.mjs\"",
     "tipos": "tsc --noEmit"
   },

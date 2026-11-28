@@ -47,6 +47,8 @@ En local todo está en `.env` (en `.gitignore`, **nunca** se sube). En GitHub va
 | `PARTES_MIN` / `PARTES_MAX` | Variable | Mínimo y máximo de partes por historia. Por defecto `2` y `6` |
 | `HORAS_GENERACION` | Variable | Horas locales (0-23) a las que se genera un vídeo cada día, separadas por comas. Por defecto `8,12,16` |
 | `ZONA_HORARIA` | Variable | Zona horaria de esas horas. Por defecto `Europe/Madrid` |
+| `TELEGRAM_BOT_TOKEN` | Secret | Opcional. Token del bot que manda los vídeos por Telegram (lo da @BotFather) |
+| `TELEGRAM_CHAT_ID` | Secret | Opcional. Chat al que llegan; lo rellena `npm run telegram:configurar` |
 
 Las voces no van en el `.env`: los narradores y las voces de personaje están en `voces.json` (ver "Voces").
 
@@ -298,9 +300,13 @@ Coste: en un repo privado GitHub cobra como mínimo 1 minuto por ejecución, as�
 
 ## Publicación (manual, de momento)
 
-1. Descargar el artefacto desde la pestaña Actions.
-2. Subir el vídeo a TikTok con el texto de `descripcion.txt`.
+Cada vídeo llega por **Telegram** (`scripts/telegram.mjs`, paso del workflow después de subir el artefacto): un bot lo manda a tu chat con el título, la parte y la descripción para TikTok en monoespaciada, que en el móvil se copia con un toque. El chat hace de cola: los vídeos llegan en orden y se suben del más antiguo al más nuevo.
+
+1. Guardar el vídeo del chat en el móvil (o descargar el artefacto desde la pestaña Actions).
+2. Subirlo a TikTok con la descripción del mensaje (es la de `descripcion.txt`).
 3. Activar la etiqueta de contenido generado por IA de TikTok, porque las voces y la historia están generadas con IA.
+
+Configurarlo, una vez: crear un bot con @BotFather, poner su token en `TELEGRAM_BOT_TOKEN` (`.env`), escribirle un mensaje al bot, `npm run telegram:configurar` (guarda `TELEGRAM_CHAT_ID` y manda un mensaje de prueba) y `npm run github:sync`. Sin esas dos claves el paso no hace nada. Si el envío falla, el vídeo sigue en Actions y la historia avanza igual; si pasa de 50 MB (el límite de los bots), llega un aviso con el enlace a la ejecución.
 
 ## Estructura del repo
 
@@ -315,6 +321,7 @@ scripts/
   render.mjs            Remotion → salida/video.mp4 (y fotogramas de revisión)
   marcar-publicada.mjs  actualiza registro.json
   github-sync.mjs       sube el .env a secrets y variables de GitHub
+  telegram.mjs          manda cada vídeo por Telegram (y `configurar`, para guardar el chat)
   preparar-studio.mjs   prepara salida/props.json para `npm run studio`
   musica.mjs            prepara una pista de música para assets/musica/ (recorte y volumen)
   lib/                  config, guion, línea de tiempo, catálogos y schemas, validación, SVG, Claude, ElevenLabs
@@ -341,6 +348,7 @@ npm run studio                                    # previsualiza el último audi
 npm run render                                    # renderiza lo que se ve en Studio (salida/props.json)
 npm run diario                                    # un día completo en local (no avanza la historia; gasta ElevenLabs)
 npm run github:sync                               # sube el .env a GitHub (requiere gh)
+npm run telegram:configurar                       # guarda el chat de Telegram al que llegan los vídeos
 ```
 
 En la composición `Galeria` de Studio se ven las 8 expresiones de un personaje. Remotion es gratis para personas y empresas pequeñas (hasta 3 empleados); a partir de ahí necesita licencia de empresa.

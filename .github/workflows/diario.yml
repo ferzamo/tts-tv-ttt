@@ -96,6 +96,15 @@ jobs:
           retention-days: 90
           if-no-files-found: error
 
+      # El vídeo y su descripción te llegan por Telegram (el chat hace de cola para subirlos a
+      # TikTok a mano). Si falla o no está configurado, el vídeo sigue en Actions y la historia avanza.
+      - name: Enviar el vídeo por Telegram
+        continue-on-error: true
+        run: node scripts/telegram.mjs enviar
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
       # Solo después de subir el artefacto: si algo falla antes, la parte no avanza.
       - name: Marcar la parte como publicada
         run: node scripts/marcar-publicada.mjs
