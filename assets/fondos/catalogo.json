@@ -1,0 +1,12 @@
+[
+  { "id": "salon-mansion", "description": "Salón de una mansión de familia rica: paredes granate, lámpara de araña dorada, ventanal con cortinas doradas de noche, chimenea encendida y suelo de mármol." },
+  { "id": "dormitorio", "description": "Dormitorio elegante de noche: cama con cabecero de terciopelo granate, lámparas de mesilla encendidas, ventana con luna y cortinas rosadas." },
+  { "id": "cocina", "description": "Cocina familiar de día: azulejos de colores, armarios de madera, ollas de cobre, ventana con jardín y frutero." },
+  { "id": "oficina", "description": "Despacho de dirección de una empresa familiar: gran ventanal con rascacielos al atardecer, escritorio de madera oscura con ordenador." },
+  { "id": "hospital", "description": "Habitación de hospital: cama con sábanas blancas, monitor de constantes, gotero, cortina azul y ventana con persianas." },
+  { "id": "iglesia", "description": "Interior de iglesia preparada para una boda: vidriera de colores, altar con velas y flores blancas, alfombra roja entre los bancos." },
+  { "id": "restaurante", "description": "Restaurante elegante de noche: mesas con mantel blanco y velas, ventanales con la ciudad, guirnalda de luces cálidas y botellero." },
+  { "id": "jardin-noche", "description": "Jardín de una mansión de noche: luna llena, fuente de piedra, rosales rojos, farolas encendidas y la casa iluminada al fondo." },
+  { "id": "calle-lluvia", "description": "Calle de ciudad de noche bajo la lluvia: farolas, escaparates iluminados, toldos de colores, edificios con ventanas encendidas y charcos." },
+  { "id": "playa-atardecer", "description": "Playa al atardecer: sol enorme sobre el mar, cielo naranja y morado, palmeras a contraluz y arena dorada." }
+]

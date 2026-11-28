@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1920">
+  <rect width="1440" height="1920" fill="#cfe5de"/>
+  <rect x="0" y="1000" width="1440" height="300" fill="#a9cfc4"/>
+  <rect x="0" y="990" width="1440" height="14" fill="#8fbcb0"/>
+  <rect x="0" y="0" width="1440" height="50" fill="#eef5f2"/>
+  <g fill="#f8fbfa">
+    <rect x="300" y="60" width="300" height="40" rx="6"/>
+    <rect x="840" y="60" width="300" height="40" rx="6"/>
+  </g>
+  <g>
+    <rect x="780" y="200" width="460" height="560" fill="#e9f1ee"/>
+    <rect x="800" y="220" width="420" height="520" fill="#a8d1ea"/>
+    <path fill="#8fbf86" d="M800 600 C900 560 1000 590 1100 550 C1150 540 1200 550 1220 545 L1220 740 L800 740 Z"/>
+    <g fill="#f3f7f6">
+      <rect x="800" y="220" width="420" height="20"/><rect x="800" y="270" width="420" height="20"/><rect x="800" y="320" width="420" height="20"/>
+      <rect x="800" y="370" width="420" height="20"/><rect x="800" y="420" width="420" height="20"/><rect x="800" y="470" width="420" height="20"/>
+    </g>
+    <rect x="1206" y="220" width="6" height="320" fill="#b8c8c3"/>
+  </g>
+  <g>
+    <rect x="80" y="110" width="12" height="1200" fill="#b8c8c3"/>
+    <rect x="60" y="110" width="520" height="14" rx="7" fill="#9aaeaa"/>
+    <path fill="#7fb2d6" d="M80 124 L560 124 C540 400 560 700 540 1300 L80 1300 Z"/>
+    <path fill="#6da2c8" d="M150 124 L200 124 C190 500 200 900 190 1300 L140 1300 C150 900 140 500 150 124 Z M300 124 L350 124 C340 500 350 900 340 1300 L290 1300 C300 900 290 500 300 124 Z M450 124 L500 124 C490 500 500 900 490 1300 L440 1300 C450 900 440 500 450 124 Z"/>
+  </g>
+  <g>
+    <rect x="620" y="420" width="12" height="40" fill="#8a9a96"/>
+    <rect x="560" y="460" width="190" height="140" rx="12" fill="#2b3a3a"/>
+    <rect x="575" y="475" width="160" height="110" fill="#0e1a18"/>
+    <path fill="none" stroke="#39e07a" stroke-width="5" d="M580 540 L620 540 L632 505 L646 570 L660 525 L672 540 L730 540"/>
+    <circle cx="715" cy="495" r="6" fill="#ff5a5a"/>
+  </g>
+  <g>
+    <rect x="1240" y="380" width="10" height="900" fill="#b0bdb9"/>
+    <rect x="1215" y="380" width="60" height="8" fill="#b0bdb9"/>
+    <path fill="#e6f3fb" opacity="0.9" d="M1220 390 L1270 390 L1268 470 C1260 490 1230 490 1222 470 Z"/>
+    <path fill="none" stroke="#b0bdb9" stroke-width="4" d="M1245 480 C1245 560 1200 600 1150 640"/>
+  </g>
+  <rect x="0" y="1300" width="1440" height="620" fill="#d9dfde"/>
+  <g fill="#c8d0cf">
+    <rect x="0" y="1460" width="1440" height="8"/><rect x="0" y="1660" width="1440" height="10"/>
+    <path d="M360 1300 L366 1300 L250 1920 L240 1920 Z M720 1300 L726 1300 L726 1920 L716 1920 Z M1080 1300 L1086 1300 L1200 1920 L1190 1920 Z"/>
+  </g>
+  <g>
+    <rect x="660" y="880" width="20" height="380" fill="#9aa9a5"/>
+    <rect x="1180" y="980" width="20" height="300" fill="#9aa9a5"/>
+    <path fill="#c4d0cd" d="M650 870 L700 870 L700 1000 L650 1000 Z"/>
+    <path fill="#ffffff" d="M690 1040 L1200 1040 L1220 1180 L670 1180 Z"/>
+    <path fill="#e7f0f3" d="M700 980 L860 980 C880 980 890 1000 880 1040 L700 1040 Z"/>
+    <path fill="#a9c9df" d="M840 1060 L1210 1060 L1230 1200 L820 1200 Z"/>
+    <rect x="660" y="1180" width="580" height="40" fill="#8a9a96"/>
+    <path fill="none" stroke="#c9d3d1" stroke-width="10" d="M740 1110 L1150 1110"/>
+  </g>
+</svg>

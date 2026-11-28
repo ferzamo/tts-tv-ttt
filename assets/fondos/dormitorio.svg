@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1920">
+  <defs>
+    <pattern id="papel" width="120" height="1920" patternUnits="userSpaceOnUse">
+      <rect width="120" height="1920" fill="#c4868c"/>
+      <rect x="0" width="60" height="1920" fill="#bd7e85"/>
+    </pattern>
+    <radialGradient id="luz" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd99a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffd99a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="1920" fill="url(#papel)"/>
+  <rect x="0" y="0" width="1440" height="60" fill="#e8d3c8"/>
+  <rect x="0" y="60" width="1440" height="14" fill="#a8696f"/>
+  <g>
+    <rect x="80" y="240" width="330" height="560" fill="#f1e2d6"/>
+    <rect x="100" y="260" width="290" height="520" fill="#24345e"/>
+    <circle cx="300" cy="370" r="44" fill="#f6ecc8"/>
+    <circle cx="320" cy="358" r="40" fill="#24345e"/>
+    <g fill="#f6ecc8">
+      <circle cx="160" cy="320" r="4"/><circle cx="220" cy="460" r="3"/><circle cx="350" cy="520" r="4"/><circle cx="140" cy="600" r="3"/>
+    </g>
+    <path fill="none" stroke="#f1e2d6" stroke-width="12" d="M245 260 L245 780 M100 520 L390 520"/>
+    <path fill="#f7d6dc" opacity="0.85" d="M50 220 L170 220 C150 400 140 600 175 820 L50 820 Z M440 220 L320 220 C340 400 350 600 315 820 L440 820 Z"/>
+    <rect x="40" y="206" width="410" height="24" rx="10" fill="#d6b06a"/>
+  </g>
+  <g>
+    <rect x="560" y="300" width="320" height="400" fill="#d6b06a"/>
+    <rect x="580" y="320" width="280" height="360" fill="#fbeee4"/>
+    <circle cx="690" cy="470" r="60" fill="#e5788d"/>
+    <circle cx="760" cy="430" r="46" fill="#f19aac"/>
+    <circle cx="740" cy="530" r="50" fill="#c9475f"/>
+    <path fill="#6d9a5c" d="M640 600 C680 560 720 560 760 600 C720 610 680 610 640 600 Z"/>
+  </g>
+  <path fill="#7e1f36" d="M470 1180 L470 820 C470 760 520 720 600 720 L840 720 C920 720 970 760 970 820 L970 1180 Z"/>
+  <g fill="#651829">
+    <circle cx="560" cy="820" r="9"/><circle cx="660" cy="800" r="9"/><circle cx="780" cy="800" r="9"/><circle cx="880" cy="820" r="9"/>
+    <circle cx="560" cy="960" r="9"/><circle cx="660" cy="940" r="9"/><circle cx="780" cy="940" r="9"/><circle cx="880" cy="960" r="9"/>
+    <circle cx="610" cy="880" r="9"/><circle cx="720" cy="870" r="9"/><circle cx="830" cy="880" r="9"/>
+  </g>
+  <rect x="0" y="1280" width="1440" height="640" fill="#6b4430"/>
+  <path fill="#5c3a28" d="M0 1400 L1440 1400 L1440 1416 L0 1416 Z M0 1580 L1440 1580 L1440 1600 L0 1600 Z M0 1790 L1440 1790 L1440 1814 L0 1814 Z"/>
+  <path fill="#f4e4cf" d="M420 1050 L1020 1050 L1180 1700 L260 1700 Z"/>
+  <path fill="#d9a64e" d="M380 1250 L1060 1250 L1190 1720 L250 1720 Z"/>
+  <path fill="#c18f3b" d="M380 1250 L1060 1250 L1070 1290 L370 1290 Z"/>
+  <rect x="520" y="1000" width="180" height="110" rx="40" fill="#ffffff"/>
+  <rect x="740" y="1000" width="180" height="110" rx="40" fill="#ffffff"/>
+  <rect x="600" y="1060" width="240" height="90" rx="36" fill="#e9a3b4"/>
+  <g>
+    <rect x="200" y="1060" width="200" height="240" fill="#5b2c20"/>
+    <rect x="200" y="1060" width="200" height="22" fill="#7a4030"/>
+    <rect x="220" y="1150" width="160" height="10" fill="#7a4030"/>
+    <circle cx="300" cy="900" r="200" fill="url(#luz)"/>
+    <rect x="288" y="960" width="24" height="100" fill="#d6b06a"/>
+    <path fill="#f7e3c4" d="M230 960 L370 960 L340 860 L260 860 Z"/>
+    <rect x="1040" y="1060" width="200" height="240" fill="#5b2c20"/>
+    <rect x="1040" y="1060" width="200" height="22" fill="#7a4030"/>
+    <rect x="1060" y="1150" width="160" height="10" fill="#7a4030"/>
+    <circle cx="1140" cy="900" r="200" fill="url(#luz)"/>
+    <rect x="1128" y="960" width="24" height="100" fill="#d6b06a"/>
+    <path fill="#f7e3c4" d="M1070 960 L1210 960 L1180 860 L1100 860 Z"/>
+  </g>
+  <g>
+    <path fill="#f3eee6" d="M1110 1030 L1150 1030 L1145 1060 L1115 1060 Z"/>
+    <circle cx="1120" cy="1018" r="14" fill="#c9475f"/>
+    <circle cx="1142" cy="1012" r="14" fill="#e5788d"/>
+  </g>
+  <g>
+    <rect x="1150" y="300" width="230" height="760" fill="#8a5a3c"/>
+    <rect x="1170" y="330" width="190" height="330" fill="#b98a66"/>
+    <rect x="1170" y="690" width="190" height="340" fill="#b98a66"/>
+    <circle cx="1190" cy="690" r="9" fill="#d6b06a"/>
+    <circle cx="1340" cy="690" r="9" fill="#d6b06a"/>
+  </g>
+</svg>
