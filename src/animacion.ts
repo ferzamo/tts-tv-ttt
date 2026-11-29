@@ -19,9 +19,29 @@ export const suaveIO = (v: number) => Easing.inOut(Easing.cubic)(sujetar(v));
 export const ACCIONES = new Set(catalogos.actions);
 export const CAMARAS = new Set(catalogos.cameras);
 
-/** Posición X (centro) y escala de cada personaje según cuántos hay en la escena. */
+/** Escala extra de quien está en primer plano (front) o al fondo (back). */
+export const ESCALA_FRONT = 1.2;
+export const ESCALA_BACK = 0.8;
+
+export type Colocacion = {
+  x: number;
+  escala: number;
+  caraY: number;
+  /** Línea de la cintura (los de atrás un poco más arriba). */
+  baseY: number;
+  depth: string;
+};
+
+/**
+ * Posición X (centro) y escala de cada personaje según cuántos hay en la escena y su profundidad.
+ * Los de primer plano (front) van pegados a un borde y medio fuera de cuadro; los demás se
+ * reparten el resto como si no estuvieran, apartándose un poco de ese lado.
+ */
 export const colocar = (escena: Escena) => {
-  const n = escena.characters.length;
+  const profundidad = (c: PersonajeEnEscena) => (c.depth === "front" && c.position !== "center" ? "front" : c.depth === "back" ? "back" : "normal");
+  const delante = escena.characters.filter((c) => profundidad(c) === "front");
+  const resto = escena.characters.filter((c) => profundidad(c) !== "front");
+  const n = resto.length;
   const escala = n <= 1 ? 1.48 : n === 2 ? 1.34 : 1.12;
   const tabla: Record<string, number> =
     n <= 1
@@ -33,12 +53,29 @@ export const colocar = (escena: Escena) => {
   // de izquierda a derecha (dos en "center" y "right" se solaparían).
   const orden = ["left", "center", "right"];
   const huecos = n === 2 ? [tabla.left, tabla.right] : [tabla.left, tabla.center, tabla.right];
-  const ordenados = [...escena.characters].sort((a, b) => orden.indexOf(a.position) - orden.indexOf(b.position));
-  const res: Record<string, { x: number; escala: number; caraY: number }> = {};
+  const ordenados = [...resto].sort((a, b) => orden.indexOf(a.position) - orden.indexOf(b.position));
+  // Si hay alguien en primer plano, el resto se aparta de su lado.
+  const ladoDelante = delante.length === 1 ? (delante[0].position === "left" ? -1 : 1) : 0;
+  const res: Record<string, Colocacion> = {};
   for (const c of escena.characters) {
-    const x = n <= 1 ? (tabla[c.position] ?? 540) : huecos[ordenados.indexOf(c)];
-    const top = BASE_Y - 800 * escala;
-    res[c.id] = { x, escala, caraY: top + CARA.y * escala };
+    const depth = profundidad(c);
+    let x: number;
+    let esc = escala;
+    let baseY = BASE_Y;
+    if (depth === "front") {
+      esc = 1.34 * ESCALA_FRONT;
+      x = c.position === "left" ? 130 : ANCHO - 130;
+    } else {
+      x = n <= 1 ? (tabla[c.position] ?? 540) : huecos[ordenados.indexOf(c)];
+      if (n <= 1 && ladoDelante) x = 540 - ladoDelante * 110;
+      else x -= ladoDelante * 70;
+      if (depth === "back") {
+        esc = escala * ESCALA_BACK;
+        baseY = BASE_Y - 40;
+      }
+    }
+    const top = baseY - 800 * esc;
+    res[c.id] = { x, escala: esc, caraY: top + CARA.y * esc, baseY, depth };
   }
   return res;
 };
@@ -99,6 +136,20 @@ export type EstadoPersonaje = {
   ojos: number | null;
   /** Expresión forzada por una acción (sollozar, besar); null: la del guion. */
   expresion: string | null;
+  /** Mirada vertical forzada (-1 arriba, 1 abajo); null: la decide la actuación. */
+  miradaY: number | null;
+  /** Cejas levantadas (+) o fruncidas (−), en unidades del dibujo. */
+  cejas: number;
+  /** Párpado superior caído extra (0-1). */
+  parpado: number;
+  /** Ojos más abiertos (>1) por un susto. */
+  ojo: number;
+  /** Opacidad (0 antes de una aparición). */
+  visible: number;
+  /** Silueta a contraluz (0-1). */
+  silueta: number;
+  /** Puerta de luz detrás (0-1). */
+  puerta: number;
 };
 
 export type Contexto = {
@@ -147,6 +198,7 @@ export const estadoPersonaje = (ctx: Contexto, c: PersonajeEnEscena, t: number):
   const e: EstadoPersonaje = {
     dx: 0, dy: 0, escala: 1, estirar: 1, rot: 0, volteo: 1, aplastar: 1,
     deEspaldas: false, bofetada: 0, encima: false, mirada: null, ojos: null, expresion: null,
+    miradaY: null, cejas: 0, parpado: 0, ojo: 1, visible: 1, silueta: 0, puerta: 0,
   };
 
   // Respiración en reposo.
@@ -205,10 +257,9 @@ export const estadoPersonaje = (ctx: Contexto, c: PersonajeEnEscena, t: number):
       const o = objetivo(ctx, c);
       if (o) {
         const dir = Math.sign((ctx.pos[o.id]?.x ?? 540) - x) || 1;
-        const k = t - tm;
-        if (k >= 0 && k < 0.12) e.dx += dir * 110 * (k / 0.12);
-        else if (k >= 0.12 && k < 0.5) e.dx += dir * 110 * (1 - suave((k - 0.12) / 0.38));
-        if (k >= 0 && k < 0.5) e.rot += dir * 6 * Math.sin((k / 0.5) * Math.PI);
+        const f = curvaBofetada(t - tm);
+        e.dx += dir * 110 * f;
+        e.rot += dir * 6 * f;
         e.encima = true;
       }
       break;
@@ -223,23 +274,62 @@ export const estadoPersonaje = (ctx: Contexto, c: PersonajeEnEscena, t: number):
     const k = t - golpe;
     if (k >= 0) {
       const dirGolpe = Math.sign(x - (ctx.pos[otro.id]?.x ?? 540)) || 1;
-      if (k < 0.6) {
-        e.dx += dirGolpe * 40 * Math.sin(Math.min(1, k / 0.15) * Math.PI / 2) * (1 - k / 0.6);
-        e.rot += dirGolpe * 9 * (1 - k / 0.6);
-      }
+      const f = curvaGolpeRecibido(k);
+      e.dx += dirGolpe * 45 * f;
+      e.rot += dirGolpe * 10 * f;
       e.bofetada = interpolate(k, [0, 0.1, 2.5], [0, 1, 0.55], { extrapolateRight: "clamp" });
     }
   }
   return e;
 };
 
+/** Lo que dura el impacto a cámara lenta después de una bofetada. */
+export const CAMARA_LENTA = 0.45;
+
+/** Avance (0-1) de quien da la bofetada, desde que arranca: golpe rápido, impacto a cámara lenta y vuelta. */
+export const curvaBofetada = (k: number) => {
+  if (k < 0) return 0;
+  if (k < 0.1) return k / 0.1;
+  if (k < 0.1 + CAMARA_LENTA) return 1 - 0.12 * ((k - 0.1) / CAMARA_LENTA);
+  if (k < 0.95) return 0.88 * (1 - suave((k - 0.1 - CAMARA_LENTA) / 0.4));
+  return 0;
+};
+
+/** Sacudida (0-1) de quien la recibe, desde el impacto: lenta al principio (cámara lenta) y luego de golpe. */
+export const curvaGolpeRecibido = (kk: number) => {
+  if (kk < 0) return 0;
+  if (kk < CAMARA_LENTA) return 0.4 * suave(kk / CAMARA_LENTA);
+  if (kk < CAMARA_LENTA + 0.15) return 0.4 + 0.6 * suave((kk - CAMARA_LENTA) / 0.15);
+  if (kk < CAMARA_LENTA + 0.85) return 1 - suave((kk - CAMARA_LENTA - 0.15) / 0.7);
+  return 0;
+};
+
 /** Instantes de bofetada en la escena (para el destello y la sacudida de cámara). */
-export const golpesEscena = (ctx: Contexto) =>
-  ctx.escena.characters.filter((c) => c.action === "slap" && objetivo(ctx, c)).map((c) => momentoAccion(ctx, c) + 0.1);
+export type Golpe = { t: number; quien: string; objetivo: string };
+
+export const golpesEscena = (ctx: Contexto): Golpe[] =>
+  ctx.escena.characters
+    .filter((c) => c.action === "slap" && objetivo(ctx, c))
+    .map((c) => ({ t: momentoAccion(ctx, c) + 0.1, quien: c.id, objetivo: objetivo(ctx, c)!.id }));
 
 // ───────────────────────── Cámara ─────────────────────────
 
-export type EstadoCamara = { transform: string; fondoX: number; vineta: number };
+/** Transformación de la escena a la pantalla: pantalla = s · mundo + t. */
+export type Afin = { s: number; tx: number; ty: number };
+export type Punto = { x: number; y: number };
+
+export const aplicarAfin = (a: Afin, p: Punto): Punto => ({ x: a.s * p.x + a.tx, y: a.s * p.y + a.ty });
+
+/** Zoom extra de factor z alrededor del punto de pantalla P, que además se lleva a Q. */
+export const zoomEn = (a: Afin, z: number, P: Punto, Q: Punto = P): Afin => ({
+  s: a.s * z,
+  tx: Q.x + z * (a.tx - P.x),
+  ty: Q.y + z * (a.ty - P.y),
+});
+
+export const cssAfin = (a: Afin) => `translate(${a.tx}px, ${a.ty}px) scale(${a.s})`;
+
+export type EstadoCamara = { afin: Afin; fondoX: number; vineta: number };
 
 export const camara = (ctx: Contexto, t: number): EstadoCamara => {
   const { escena, ts, te } = ctx;
@@ -282,5 +372,5 @@ export const camara = (ctx: Contexto, t: number): EstadoCamara => {
   const fp = { x: F.x + (destino.x - F.x) * k, y: F.y + (destino.y - F.y) * k };
   const tx = fp.x - z * F.x;
   const ty = fp.y - z * F.y;
-  return { transform: `translate(${tx}px, ${ty}px) scale(${z})`, fondoX, vineta };
+  return { afin: { s: z, tx, ty }, fondoX, vineta };
 };

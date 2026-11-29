@@ -136,20 +136,22 @@ Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en 
       "scenes": [
         {
           "background": "iglesia",
+          "transition": null,
           "camera": "zoom-in",
           "cameraTarget": null,
           "characters": [
-            { "id": "valeria", "position": "left", "expression": "happy", "action": "idle" },
-            { "id": "camila", "position": "right", "expression": "smug", "action": "enter-right" }
+            { "id": "valeria", "position": "left", "depth": "normal", "expression": "happy", "action": "idle" },
+            { "id": "camila", "position": "right", "depth": "normal", "expression": "smug", "action": "enter-right" }
           ],
           "lines": [
-            { "speaker": "narrator", "text": "El día de su boda, Valeria lo tenía todo: el vestido, la iglesia y al hombre de su vida.", "expression": null, "action": null, "prop": { "character": "valeria", "item": "bouquet" } },
+            { "speaker": "narrator", "text": "El día de su boda, Valeria lo tenía todo: el vestido, la iglesia y al hombre de su vida.", "expression": null, "action": null, "prop": { "character": "valeria", "item": "bouquet" }, "reaction": null },
             {
               "speaker": "valeria",
               "text": "¿Camila? ¿Qué haces vestida así?",
               "expression": "surprised",
               "action": { "character": "valeria", "action": "step-back", "target": "camila" },
-              "prop": null
+              "prop": null,
+              "reaction": { "character": "camila", "expression": "smug" }
             }
           ]
         }
@@ -169,15 +171,20 @@ Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en 
 - `background`: los ids del catálogo de fondos (`assets/fondos/catalogo.json`) más los fondos nuevos creados para esa historia.
 - `characters[].id` y `speaker`: los personajes de la historia, o `narrator`.
 - `position`: `left`, `center`, `right`.
+- `depth`: `normal`; `front` (en primer plano, de espaldas y desenfocado a un lado del encuadre: plano por encima del hombro); `back` (al fondo, más pequeño y desenfocado).
+- `transition` de cada escena: cómo se entra desde la anterior: `fade`, `cut`, `black` (fundido a negro, para los saltos de tiempo), `flash` (destello), `swipe` (barrido). Con `null` o sin el campo se elige sola (negro si el narrador empieza con «Esa noche…», «Años después…»; destello en las escenas con bofetada o `dramatic-zoom`; barrido al cambiar de lugar; fundido en lo demás).
 - `expression`: `neutral`, `happy`, `sad`, `crying`, `angry`, `surprised`, `in-love`, `smug`.
 - `action`: `idle`, `enter-left`, `enter-right`, `exit-left`, `exit-right`, `shake`, `turn-away`, `approach`, `hug`, `slap`.
-- `lines[].action`: lo que hace un personaje de la escena cuando empieza a sonar esa línea (también en las del narrador), o `null`. `{ character, action, target }`, con `action` entre `nod`, `shake-head`, `laugh`, `sob`, `tremble`, `lean-in`, `step-back`, `walk-to`, `leave`, `turn-away`, `kneel`, `faint`, `push`, `slap`, `hug`, `kiss`, y `target` el personaje al que va dirigida (`null`: el más cercano).
+- `lines[].action`: lo que hace un personaje de la escena cuando empieza a sonar esa línea (también en las del narrador), o `null`. `{ character, action, target }`, con `action` entre `nod`, `shake-head`, `laugh`, `sob`, `tremble`, `lean-in`, `step-back`, `walk-to`, `leave`, `turn-away`, `kneel`, `faint`, `push`, `slap`, `hug`, `kiss`, `enter` (entra caminando a mitad de escena), `appear` (aparición sorpresa: se abre una puerta de luz y se le ve a contraluz antes de iluminarse), y `target` el personaje al que va dirigida (`null`: el más cercano).
+- `lines[].reaction`: plano de reacción, o `null`. `{ character, expression }`: al final de la línea la cámara corta a la cara de quien escucha, que cambia a esa expresión.
 - `lines[].prop`: un objeto que un personaje saca en esa línea y sostiene hasta el final de la escena, o `null`. `{ character, item }`, con `item` entre `letter`, `document`, `photo`, `phone`, `ring`, `wine-glass`, `bouquet`, `baby` (dibujados por código en `src/Objetos.tsx`).
 - `camera`: `static`, `zoom-in`, `zoom-out`, `pan-left`, `pan-right`, `dramatic-zoom` (zoom rápido a la cara de un personaje para los momentos clave; lleva `cameraTarget` con el id del personaje).
 
-Además de lo que dice el guion, los personajes actúan solos (`src/actuacion.ts`): cambian de postura según la expresión (encogidos si están tristes, echados hacia delante si están enfadados…), reaccionan cuando les cambia la expresión, gesticulan al hablar inclinándose hacia quien escucha, quien escucha asiente de vez en cuando y todos se balancean un poco en reposo.
+Además de lo que dice el guion, los personajes actúan solos (`src/actuacion.ts`): cambian de postura según la expresión (encogidos si están tristes, echados hacia delante si están enfadados…), reaccionan cuando les cambia la expresión, gesticulan al hablar inclinándose hacia quien escucha, quien escucha asiente de vez en cuando y todos se balancean un poco en reposo. Los ojos miran hacia abajo cuando están tristes y de vez en cuando apartan la vista, las cejas suben en las palabras con énfasis (o se fruncen si están enfadados) y los párpados se entornan según con qué cara escuchan.
 
-Las partes escritas antes de que existieran `action` y `prop` en las líneas pasan por `scripts/direccion.mjs` antes de generar el audio: Claude decide, sin tocar el texto, qué hace cada personaje en cada línea, y se guarda en `historia.json`. Si falla, el vídeo sale igual, solo con la actuación automática.
+Efectos de tensión (`src/Escena.tsx`): la cámara se acerca despacio mientras alguien dice una línea dramática (enfadado, llorando, sorprendido o gritando); la viñeta se tiñe de rojo con los enfados, empujones y bofetadas; las bofetadas tienen un impacto a cámara lenta con líneas de impacto y golpe de cámara; y los gritos (una exclamación corta que ocupa toda la línea, o la etiqueta `[shouting]`) salen con líneas de impacto y subtítulos grandes en mayúsculas.
+
+Las partes escritas antes de que existieran `action`, `prop` y `reaction` en las líneas o `transition` en las escenas pasan por `scripts/direccion.mjs` antes de generar el audio: Claude completa lo que falta sin tocar el texto ni lo que ya estaba decidido, y se guarda en `historia.json`. Si falla, el vídeo sale igual, solo con la actuación automática.
 
 El JSON Schema que se le pasa a Claude se genera **a partir de los catálogos que existen en el código y de las voces configuradas**, con estos valores como `enum`. Así Claude nunca puede pedir algo que el render no sepa dibujar.
 

@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, random, spring, useCurrentFrame } from "remotion";
+import { esGrito } from "./actuacion";
 import { MONTSERRAT } from "./fuentes";
 import type { DatosVideo, LineaTiempo, Palabra } from "./tipos";
 
@@ -15,7 +16,13 @@ type Pagina = { palabras: Palabra[]; start: number; end: number };
 const MAX_PALABRAS = 6;
 const MAX_CARACTERES = 26;
 
-export const paginar = (linea: LineaTiempo): Pagina[] => {
+/** Los gritos van en letra más grande: caben menos por página. */
+const MAX_PALABRAS_GRITO = 4;
+const MAX_CARACTERES_GRITO = 17;
+
+export const paginar = (linea: LineaTiempo, grito = false): Pagina[] => {
+  const maxPalabras = grito ? MAX_PALABRAS_GRITO : MAX_PALABRAS;
+  const maxCaracteres = grito ? MAX_CARACTERES_GRITO : MAX_CARACTERES;
   const paginas: Pagina[] = [];
   let actual: Palabra[] = [];
   let chars = 0;
@@ -25,7 +32,7 @@ export const paginar = (linea: LineaTiempo): Pagina[] => {
     chars = 0;
   };
   for (const w of linea.words) {
-    if (actual.length && (actual.length >= MAX_PALABRAS || chars + w.text.length > MAX_CARACTERES)) cerrar();
+    if (actual.length && (actual.length >= maxPalabras || chars + w.text.length > maxCaracteres)) cerrar();
     actual.push(w);
     chars += w.text.length + 1;
     if (/[.!?…]["»”]?$/.test(w.text) && actual.length >= 2) cerrar();
@@ -53,15 +60,22 @@ export const Subtitulos: React.FC<{ datos: DatosVideo }> = ({ datos }) => {
   const t = frame / fps;
 
   const lineas = useMemo(
-    () => tiempos.lines.filter((l) => l.kind !== "hook").map((l) => ({ linea: l, paginas: paginar(l) })),
-    [tiempos],
+    () =>
+      tiempos.lines
+        .filter((l) => l.kind !== "hook")
+        .map((l) => {
+          const original = l.kind === "line" && l.line !== null ? datos.escenas[l.scene]?.lines[l.line]?.text : null;
+          const grito = l.speaker !== "narrator" && !!original && esGrito(original);
+          return { linea: l, grito, paginas: paginar(l, grito) };
+        }),
+    [tiempos, datos.escenas],
   );
 
   if (frame < tiempos.hookEndFrame || frame >= tiempos.finalStartFrame) return null;
 
   const activa = lineas.find(({ linea }) => t >= linea.start - 0.05 && t <= linea.end + 0.35);
   if (!activa) return null;
-  const { linea, paginas } = activa;
+  const { linea, paginas, grito } = activa;
   let indice = paginas.findIndex((p, i) => t < (paginas[i + 1]?.start ?? Infinity) - 0.02);
   if (indice < 0) indice = paginas.length - 1;
   const pagina = paginas[indice];
@@ -74,6 +88,21 @@ export const Subtitulos: React.FC<{ datos: DatosVideo }> = ({ datos }) => {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
+  // Gritos: letra grande en mayúsculas que entra de golpe y tiembla al principio.
+  const temblor = grito ? Math.max(0, 1 - (frame - inicioPag) / (0.5 * fps)) : 0;
+  const jx = temblor * (random(`sub-x-${frame}`) - 0.5) * 14;
+  const jy = temblor * (random(`sub-y-${frame}`) - 0.5) * 10;
+  const estiloTexto: React.CSSProperties = grito
+    ? {
+        ...TEXTO_BASE,
+        fontWeight: 900,
+        fontSize: 96,
+        lineHeight: 1.08,
+        textTransform: "uppercase",
+        WebkitTextStroke: "18px #5a0012",
+        transform: `translate(${jx}px, ${jy}px) rotate(-2deg) scale(${0.7 + 0.3 * entrada})`,
+      }
+    : { ...TEXTO_BASE, transform: `scale(${0.88 + 0.12 * entrada})` };
 
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
@@ -109,7 +138,7 @@ export const Subtitulos: React.FC<{ datos: DatosVideo }> = ({ datos }) => {
             {personaje.nombre}
           </div>
         )}
-        <div style={{ ...TEXTO_BASE, transform: `scale(${0.88 + 0.12 * entrada})` }}>
+        <div style={estiloTexto}>
           {pagina.palabras.map((w, i) => {
             const suena = t >= w.start - 0.03 && t <= (pagina.palabras[i + 1]?.start ?? w.end + 0.3);
             return (
@@ -117,7 +146,7 @@ export const Subtitulos: React.FC<{ datos: DatosVideo }> = ({ datos }) => {
                 key={i}
                 style={{
                   display: "inline-block",
-                  margin: "0 15px",
+                  margin: grito ? "0 12px" : "0 15px",
                   color: suena ? "#FFE14D" : "#fff",
                   transform: suena ? "scale(1.08)" : undefined,
                 }}

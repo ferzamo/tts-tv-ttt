@@ -17,6 +17,11 @@ export type PropsPersonaje = {
   /** Prefijo único para los ids (dos copias del mismo personaje no pueden compartirlo). */
   prefijo: string;
   ancho: number;
+  /** Ojos y cejas (ver Rasgos). */
+  miradaY?: number;
+  cejas?: number;
+  parpado?: number;
+  ojo?: number;
   /** Objeto que sostiene: cuál, segundos desde que lo sacó y hacia qué lado lo enseña. */
   objeto?: { item: string; k: number; lado: number } | null;
 };
@@ -42,6 +47,10 @@ export const Personaje: React.FC<PropsPersonaje> = (p) => {
           habla={p.habla}
           apertura={p.apertura}
           mirada={p.mirada}
+          miradaY={p.miradaY}
+          cejas={p.cejas}
+          parpado={p.parpado}
+          ojo={p.ojo}
           tiempo={p.tiempo}
           bofetada={p.bofetada}
           prefijo={p.prefijo}

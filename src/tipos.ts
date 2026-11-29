@@ -23,6 +23,8 @@ export type DatosPersonaje = {
 export type PersonajeEnEscena = {
   id: string;
   position: string;
+  /** normal, front (en primer plano, de espaldas a cámara a un lado) o back (al fondo). Ausente: normal. */
+  depth?: string;
   expression: string;
   action: string;
 };
@@ -48,10 +50,19 @@ export type LineaGuion = {
   /** Ausente en las historias de antes de las acciones por línea. */
   action?: AccionLinea | null;
   prop?: ObjetoLinea | null;
+  /** Plano de reacción: la cámara corta a la cara de quien escucha, que cambia de expresión. */
+  reaction?: ReaccionLinea | null;
+};
+
+export type ReaccionLinea = {
+  character: string;
+  expression: string;
 };
 
 export type Escena = {
   background: string;
+  /** Cómo se entra en esta escena desde la anterior; ausente o null: se elige sola. */
+  transition?: string | null;
   camera: string;
   cameraTarget?: string | null;
   characters: PersonajeEnEscena[];

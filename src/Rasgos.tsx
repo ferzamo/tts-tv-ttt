@@ -102,14 +102,20 @@ type PropsOjo = {
   genero: "female" | "male";
   apertura: number;
   mirada: number;
+  miradaY: number;
+  /** Párpado caído extra (0-1). */
+  parpado: number;
+  /** Ojo más abierto (>1). */
+  ojo: number;
   prefijo: string;
 };
 
-const Ojo: React.FC<PropsOjo> = ({ lado, def, colores, genero, apertura, mirada, prefijo }) => {
+const Ojo: React.FC<PropsOjo> = ({ lado, def: base, colores, genero, apertura, mirada, miradaY, parpado, ojo, prefijo }) => {
+  const def = parpado ? { ...base, parpado: Math.min(0.8, base.parpado + parpado) } : base;
   const cx = 300 + lado * OJO_DX;
   const cy = OJO_Y;
   const rx = OJO_RX;
-  const ry = Math.max(0.6, OJO_RY * def.ojo * apertura);
+  const ry = Math.max(0.6, OJO_RY * def.ojo * ojo * apertura);
   const linea = "#2a1a1a";
   const pielOscura = oscurecer(colores.skin, 0.28);
   const clip = `${prefijo}-ojo-${lado}`;
@@ -118,7 +124,7 @@ const Ojo: React.FC<PropsOjo> = ({ lado, def, colores, genero, apertura, mirada,
   const cerrado = apertura < 0.25;
   const irisR = def.ojo > 1.15 ? 9.6 : 11;
   const ix = cx + mirada * 5;
-  const iy = cy + 1.5;
+  const iy = cy + 1.5 + miradaY * 4.5;
   const enamorado = !!def.corazones;
 
   return (
@@ -196,10 +202,12 @@ const Ojo: React.FC<PropsOjo> = ({ lado, def, colores, genero, apertura, mirada,
   );
 };
 
-const Ceja: React.FC<{ lado: -1 | 1; def: DefExpresion; color: string }> = ({ lado, def, color }) => {
+const Ceja: React.FC<{ lado: -1 | 1; def: DefExpresion; color: string; extra: number }> = ({ lado, def, color, extra }) => {
   const cx = 300 + lado * OJO_DX;
-  const { altura, angulo, arco, asim } = def.cejas;
-  const base = 218 + altura + (lado === 1 ? -asim : asim * 0.3);
+  const { altura, angulo: anguloBase, arco, asim } = def.cejas;
+  // extra > 0 levanta las cejas; < 0 las frunce (bajan y se juntan por dentro).
+  const base = 218 + altura - extra + (lado === 1 ? -asim : asim * 0.3);
+  const angulo = anguloBase + (extra < 0 ? -extra * 1.2 : 0);
   const interiorX = cx - lado * 19;
   const exteriorX = cx + lado * 24;
   const interiorY = base + angulo * 0.5;
@@ -292,6 +300,14 @@ export type PropsRasgos = {
   apertura: number;
   /** Hacia dónde mira (-1 izquierda, 1 derecha). */
   mirada: number;
+  /** Mirada vertical (-1 arriba, 1 abajo). */
+  miradaY?: number;
+  /** Cejas levantadas (+) o fruncidas (−). */
+  cejas?: number;
+  /** Párpado superior caído extra (0-1). */
+  parpado?: number;
+  /** Ojos más abiertos (>1). */
+  ojo?: number;
   /** Segundos, para animar lágrimas. */
   tiempo: number;
   /** Marca roja de una bofetada en la mejilla (0-1). */
@@ -319,10 +335,23 @@ export const Rasgos: React.FC<PropsRasgos> = (p) => {
           <rect x={356} y={266} width={9} height={30} rx={4} />
         </g>
       )}
-      <Ceja lado={-1} def={def} color={colorCejas} />
-      <Ceja lado={1} def={def} color={colorCejas} />
-      <Ojo lado={-1} def={def} colores={p.colores} genero={p.genero} apertura={p.apertura} mirada={p.mirada} prefijo={p.prefijo} />
-      <Ojo lado={1} def={def} colores={p.colores} genero={p.genero} apertura={p.apertura} mirada={p.mirada} prefijo={p.prefijo} />
+      <Ceja lado={-1} def={def} color={colorCejas} extra={p.cejas ?? 0} />
+      <Ceja lado={1} def={def} color={colorCejas} extra={p.cejas ?? 0} />
+      {([-1, 1] as const).map((lado) => (
+        <Ojo
+          key={lado}
+          lado={lado}
+          def={def}
+          colores={p.colores}
+          genero={p.genero}
+          apertura={p.apertura}
+          mirada={p.mirada}
+          miradaY={p.miradaY ?? 0}
+          parpado={p.parpado ?? 0}
+          ojo={p.ojo ?? 1}
+          prefijo={p.prefijo}
+        />
+      ))}
       <path d="M 297 284 Q 303 298 310 293" fill="none" stroke={pielOscura} strokeWidth={3.5} strokeLinecap="round" />
       <Boca def={def} habla={p.habla} colores={p.colores} genero={p.genero} prefijo={p.prefijo} />
       {def.lagrimas && <Lagrimas tiempo={p.tiempo} />}

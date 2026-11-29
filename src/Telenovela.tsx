@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Html5Audio, Sequence, interpolate, staticFile } from "remotion";
-import { EscenaVideo, FUNDIDO } from "./Escena";
+import { EscenaVideo, TRANSICION } from "./Escena";
 import { Cierre, Portada } from "./Rotulos";
 import { Subtitulos } from "./Subtitulos";
 import { MONTSERRAT } from "./fuentes";
@@ -96,7 +96,7 @@ export const Telenovela: React.FC<PropsTelenovela> = ({ datos }) => {
           <Sequence
             key={i}
             from={tramo.start}
-            durationInFrames={Math.max(1, tramo.frames + (i === ultima ? 0 : FUNDIDO))}
+            durationInFrames={Math.max(1, tramo.frames + (i === ultima ? 0 : TRANSICION))}
             name={`Escena ${i + 1}`}
           >
             <EscenaVideo datos={datos} indice={i} />

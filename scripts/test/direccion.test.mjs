@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { aplicarDireccion, sinDireccion } from "../direccion.mjs";
+import { aplicarDireccion, faltaDireccion } from "../direccion.mjs";
 import { cargarCatalogos } from "../lib/catalogos.mjs";
 import { validarDireccion, validarParte } from "../lib/validar.mjs";
 import { historiaDePrueba } from "./datos.mjs";
@@ -15,17 +15,30 @@ const ctxParte = (h) => ({
   total: 1,
 });
 
-test("las partes sin acciones por línea se reconocen y se pueden dirigir", () => {
+test("a las partes antiguas se les completa la dirección sin tocar lo que ya tenían", () => {
   const parte = nueva();
-  assert.ok(sinDireccion(parte));
+  assert.ok(faltaDireccion(parte));
+  // Una línea ya dirigida (de antes de las reacciones): su acción se respeta.
+  parte.scenes[3].lines[0].action = { character: "valeria", action: "tremble", target: null };
+  parte.scenes[3].lines[0].prop = null;
   const direccion = {
-    scenes: parte.scenes.map((e) => ({ lines: e.lines.map(() => ({ action: null, prop: null })) })),
+    scenes: parte.scenes.map(() => ({ transition: null, lines: [] })),
   };
-  direccion.scenes[3].lines[0] = { action: { character: "valeria", action: "step-back", target: "sebastian" }, prop: null };
+  parte.scenes.forEach((e, i) => {
+    direccion.scenes[i].lines = e.lines.map(() => ({ action: null, prop: null, reaction: null }));
+  });
+  direccion.scenes[2].transition = "flash";
+  direccion.scenes[3].lines[0] = {
+    action: { character: "valeria", action: "step-back", target: "sebastian" },
+    prop: null,
+    reaction: { character: "sebastian", expression: "surprised" },
+  };
   const dirigida = aplicarDireccion(parte, direccion);
-  assert.equal(dirigida.scenes[3].lines[0].action.action, "step-back");
+  assert.equal(dirigida.scenes[3].lines[0].action.action, "tremble");
+  assert.equal(dirigida.scenes[3].lines[0].reaction.expression, "surprised");
+  assert.equal(dirigida.scenes[2].transition, "flash");
   assert.equal(dirigida.scenes[3].lines[0].text, parte.scenes[3].lines[0].text);
-  assert.ok(!sinDireccion(dirigida));
+  assert.ok(!faltaDireccion(dirigida));
   assert.deepEqual(validarDireccion(dirigida, cat), []);
   // Si no cuadran escenas o líneas, no se aplica.
   assert.equal(aplicarDireccion(parte, { scenes: direccion.scenes.slice(1) }), null);
@@ -53,8 +66,33 @@ test("las acciones y objetos de línea tienen que ser de personajes de la escena
 test("cada objeto y acción de línea del catálogo es distinto y el schema los admite", async () => {
   const { esquemaParte } = await import("../lib/catalogos.mjs");
   const linea = esquemaParte(cat).properties.scenes.items.properties.lines.items;
-  assert.deepEqual(linea.required, ["speaker", "text", "expression", "action", "prop"]);
+  assert.deepEqual(linea.required, ["speaker", "text", "expression", "action", "prop", "reaction"]);
+  const escena = esquemaParte(cat).properties.scenes.items;
+  assert.ok(escena.required.includes("transition"));
+  assert.deepEqual(escena.properties.characters.items.properties.depth.enum, cat.depths);
   assert.deepEqual(linea.properties.action.anyOf[0].properties.action.enum, cat.lineActions);
   assert.deepEqual(linea.properties.prop.anyOf[0].properties.item.enum, cat.props);
   assert.equal(new Set(cat.lineActions).size, cat.lineActions.length);
+});
+
+test("reacciones, profundidad y entradas a mitad de escena", () => {
+  const h = historiaDePrueba();
+  const parte = h.parts[0];
+  // Escena 2: Valeria (left) y Sebastián (right).
+  parte.scenes[1].lines[1].reaction = { character: "sebastian", expression: "sad" }; // habla él mismo
+  parte.scenes[1].characters[0].depth = "front";
+  parte.scenes[1].lines[0].reaction = { character: "valeria", expression: "sad" }; // está de espaldas
+  // Escena 4: Sebastián entra en la línea 2, pero ya reacciona en la 1.
+  parte.scenes[3].lines[1].action = { character: "sebastian", action: "enter", target: null };
+  parte.scenes[3].lines[0].reaction = { character: "sebastian", expression: "surprised" };
+  // Escena 6: todos al fondo y una transición inventada.
+  parte.scenes[5].characters.forEach((c) => (c.depth = "back"));
+  parte.scenes[5].transition = "zoom";
+  const err = validarParte(parte, ctxParte(h)).join("\n");
+  assert.match(err, /escena 2, línea 2: la reacción es de quien escucha/);
+  assert.match(err, /escena 2, línea 1: valeria está en primer plano y de espaldas/);
+  assert.match(err, /escena 4, línea 1: sebastian reacciona antes de entrar/);
+  assert.doesNotMatch(err, /escena 4, línea 2/); // habla en la misma línea en la que entra: vale
+  assert.match(err, /escena 6: no pueden estar todos al fondo/);
+  assert.match(err, /escena 6: la transición "zoom" no existe/);
 });

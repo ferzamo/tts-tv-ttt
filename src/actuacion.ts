@@ -8,8 +8,20 @@
 // Todo son funciones puras del tiempo: el mismo fotograma se dibuja siempre igual.
 import { interpolate, random } from "remotion";
 import catalogos from "./catalogos.json";
-import { ANCHO, aperturaHabla, sujetar, suave, suaveIO, type Contexto, type EstadoPersonaje } from "./animacion";
-import type { PersonajeEnEscena } from "./tipos";
+import {
+  ANCHO,
+  CAMARA_LENTA,
+  aperturaHabla,
+  curvaBofetada,
+  curvaGolpeRecibido,
+  sujetar,
+  suave,
+  suaveIO,
+  type Contexto,
+  type EstadoPersonaje,
+  type Golpe,
+} from "./animacion";
+import type { LineaTiempo, PersonajeEnEscena } from "./tipos";
 
 export const ACCIONES_LINEA = new Set(catalogos.lineActions);
 export const OBJETOS = new Set(catalogos.props);
@@ -112,9 +124,49 @@ const hacia = (ctx: ContextoActuacion, de: string, a: string | null, t: number) 
 /** Pasos al andar: un pequeño bote. */
 const pasos = (k: number, dur: number) => (k >= 0 && k <= dur ? Math.abs(Math.sin(k * Math.PI * 4.4)) * 12 : 0);
 
-/** Instantes en que alguien recibe una bofetada por una línea (destello y sacudida de cámara). */
-export const golpesLinea = (ctx: ContextoActuacion) =>
-  ctx.eventos.filter((ev) => ev.accion === "slap" && ev.objetivo).map((ev) => inicio(ev) + 0.1);
+/** Bofetadas de las líneas: instante del impacto, quién la da y quién la recibe. */
+export const golpesLinea = (ctx: ContextoActuacion): Golpe[] =>
+  ctx.eventos
+    .filter((ev) => ev.accion === "slap" && ev.objetivo)
+    .map((ev) => ({ t: inicio(ev) + 0.1, quien: ev.quien, objetivo: ev.objetivo! }));
+
+/** Empujones de las líneas (para la tensión): instante en que llega el empujón. */
+export const empujonesLinea = (ctx: ContextoActuacion) =>
+  ctx.eventos.filter((ev) => ev.accion === "push" && ev.objetivo).map((ev) => inicio(ev) + 0.3);
+
+/** Entrada a mitad de escena de un personaje (enter o appear), si la tiene. */
+export const entradaDe = (ctx: ContextoActuacion, id: string) =>
+  ctx.eventos.find((ev) => ev.quien === id && (ev.accion === "enter" || ev.accion === "appear")) ?? null;
+
+/** Lado por el que entra quien hace "enter": el de su posición (center, por la derecha). */
+const ladoEntrada = (ctx: Contexto, id: string) => (xBase(ctx, id) < 540 ? -1 : 1);
+
+/** Antes de entrar no se ve; al entrar camina desde fuera o aparece a contraluz. */
+const aplicarEntrada = (ctx: ContextoActuacion, id: string, t: number, e: EstadoPersonaje) => {
+  const ev = entradaDe(ctx, id);
+  if (!ev) return;
+  const k = t - ev.t0;
+  if (ev.accion === "enter") {
+    const lado = ladoEntrada(ctx, id);
+    const x = xBase(ctx, id);
+    const fuera = lado < 0 ? x + 450 : ANCHO - x + 450;
+    e.dx += lado * fuera * (1 - suaveIO(k / 1.0));
+    e.dy -= pasos(k, 1.0);
+    if (k < 1.0) e.mirada = -lado;
+    if (k < 0) e.visible = 0;
+    e.encima = e.encima || (k >= 0 && k < 1.0);
+    return;
+  }
+  // appear: se abre una puerta de luz, se ve la silueta a contraluz y luego se ilumina.
+  if (k < 0) {
+    e.visible = 0;
+    return;
+  }
+  e.puerta = suave(k / 0.35) * (1 - suave((k - 1.5) / 0.6));
+  e.visible = suave((k - 0.12) / 0.3);
+  e.silueta = 1 - suave((k - 1.5) / 0.5);
+  e.escala *= 0.95 + 0.05 * suave(k / 0.7);
+};
 
 /** Siguiente línea que dice un personaje después de un instante (para volver a darse la vuelta). */
 const siguienteLinea = (ctx: Contexto, id: string, despues: number) =>
@@ -124,6 +176,7 @@ const siguienteLinea = (ctx: Contexto, id: string, despues: number) =>
 export const accionesLinea = (ctx: ContextoActuacion, c: PersonajeEnEscena, t: number, e: EstadoPersonaje) => {
   const id = c.id;
   e.dx += desplazamiento(ctx, id, t);
+  aplicarEntrada(ctx, id, t, e);
 
   for (const ev of ctx.eventos) {
     const t0 = inicio(ev);
@@ -229,6 +282,8 @@ export const accionesLinea = (ctx: ContextoActuacion, c: PersonajeEnEscena, t: n
           const p = suave(k / 0.5) * (fin ? 1 - suave((t - inicio(fin)) / 0.5) : 1);
           e.dy += 190 * p;
           e.rot += dir * 3 * p;
+          // De rodillas mira hacia arriba, a quien tiene delante.
+          if (p > 0.05) e.miradaY = -0.8 * p;
           break;
         }
         case "faint": {
@@ -248,9 +303,9 @@ export const accionesLinea = (ctx: ContextoActuacion, c: PersonajeEnEscena, t: n
         }
         case "slap": {
           if (!ev.objetivo) break;
-          if (k < 0.12) e.dx += dir * 110 * (k / 0.12);
-          else if (k < 0.5) e.dx += dir * 110 * (1 - suave((k - 0.12) / 0.38));
-          if (k < 0.5) e.rot += dir * 6 * Math.sin((k / 0.5) * Math.PI);
+          const f = curvaBofetada(k);
+          e.dx += dir * 110 * f;
+          e.rot += dir * 6 * f;
           e.encima = true;
           break;
         }
@@ -284,10 +339,11 @@ export const accionesLinea = (ctx: ContextoActuacion, c: PersonajeEnEscena, t: n
       if (ev.accion === "slap") {
         const kk = k - 0.1;
         if (kk >= 0) {
-          if (kk < 0.6) {
-            e.dx += de * 40 * Math.sin((Math.min(1, kk / 0.15) * Math.PI) / 2) * (1 - kk / 0.6);
-            e.rot += de * 9 * (1 - kk / 0.6);
-          }
+          const f = curvaGolpeRecibido(kk);
+          e.dx += de * 45 * f;
+          e.rot += de * 10 * f;
+          // Aprieta los ojos durante el impacto a cámara lenta.
+          if (kk < CAMARA_LENTA) e.ojos = 0.15;
           e.bofetada = Math.max(e.bofetada, interpolate(kk, [0, 0.1, 2.5], [0, 1, 0.55], { extrapolateRight: "clamp" }));
         }
       }
@@ -327,14 +383,48 @@ const ENERGIA: Record<string, number> = { angry: 1.8, surprised: 1.4, happy: 1.3
 
 export type CambioExpresion = { t: number; expresion: string };
 
-/** Expresiones de un personaje a lo largo de la escena: la inicial y la de cada línea suya que la cambia. */
+// ───────────────────────── Planos de reacción ─────────────────────────
+
+export type Reaccion = {
+  quien: string;
+  expresion: string;
+  /** Corte a su cara (y cambio de expresión) y vuelta al plano de la escena. */
+  t0: number;
+  t1: number;
+};
+
+/**
+ * Reacciones de quien escucha: al final de la línea, y el plano se mantiene hasta un poco
+ * después de que empiece la siguiente (o al menos 1,2 s), sin pasarse del final de la escena.
+ */
+export const reacciones = (ctx: Contexto): Reaccion[] => {
+  const ids = new Set(ctx.escena.characters.map((c) => c.id));
+  const lineas = ctx.lineas.filter((l) => l.kind === "line" && l.line !== null);
+  const res: Reaccion[] = [];
+  lineas.forEach((l, i) => {
+    const r = ctx.escena.lines[l.line!]?.reaction;
+    if (!r || !ids.has(r.character) || r.character === l.speaker) return;
+    const t0 = Math.max(l.start + 0.5, l.end - 0.55);
+    const siguiente = lineas[i + 1]?.start ?? ctx.te;
+    const t1 = Math.min(ctx.te - 0.15, Math.max(t0 + 1.2, siguiente + 0.35));
+    if (t1 > t0 + 0.3) res.push({ quien: r.character, expresion: r.expression, t0, t1 });
+  });
+  return res;
+};
+
+/**
+ * Expresiones de un personaje a lo largo de la escena: la inicial, la de cada línea suya que la
+ * cambia y la de cada plano de reacción suyo.
+ */
 export const cambiosExpresion = (ctx: Contexto, c: PersonajeEnEscena): CambioExpresion[] => {
-  const res: CambioExpresion[] = [{ t: -Infinity, expresion: c.expression }];
+  const marcas: CambioExpresion[] = [];
   for (const l of ctx.lineas) {
-    if (l.speaker === c.id && l.expression && l.expression !== res[res.length - 1].expresion) {
-      res.push({ t: l.start - 0.1, expresion: l.expression });
-    }
+    if (l.speaker === c.id && l.expression) marcas.push({ t: l.start - 0.1, expresion: l.expression });
   }
+  for (const r of reacciones(ctx)) if (r.quien === c.id) marcas.push({ t: r.t0, expresion: r.expresion });
+  marcas.sort((a, b) => a.t - b.t);
+  const res: CambioExpresion[] = [{ t: -Infinity, expresion: c.expression }];
+  for (const m of marcas) if (m.expresion !== res[res.length - 1].expresion) res.push(m);
   return res;
 };
 
@@ -385,6 +475,8 @@ export const actuacionAutomatica = (
         e.dy -= 34 * p;
         e.escala *= 1 + 0.03 * p;
         e.dx -= dir * 22 * p;
+        e.ojo *= 1 + 0.3 * p;
+        e.cejas += 6 * p;
         break;
       case "angry":
         e.dx += dir * 30 * p;
@@ -436,6 +528,117 @@ export const actuacionAutomatica = (
       if (kk >= 0 && kk < 0.6) e.dy += 6 * Math.abs(Math.sin((kk / 0.3) * Math.PI));
     }
   }
+
+  rostro(ctx, id, t, e, expr, propia ?? null, hablando ?? null);
+};
+
+const SIN_LETRAS = /[^\p{L}]/gu;
+
+/**
+ * Ojos y cejas: mirada vertical (abajo si está triste, miradas fugaces cuando no habla),
+ * cejas que suben en las palabras con énfasis (o se fruncen si está enfadado) y párpados
+ * a media asta según con qué cara escucha.
+ */
+const rostro = (
+  ctx: ContextoActuacion,
+  id: string,
+  t: number,
+  e: EstadoPersonaje,
+  expr: string,
+  propia: LineaTiempo | null,
+  hablando: LineaTiempo | null,
+) => {
+  let my = expr === "sad" || expr === "crying" ? 0.55 : expr === "smug" ? 0.2 : 0;
+  if (!propia) {
+    // Cada pocos segundos, a veces baja o aparta la vista un momento.
+    const periodo = 3.2 + random(`${id}-periodo`) * 2.2;
+    const tt = t + random(`${id}-fase`) * periodo;
+    const n = Math.floor(tt / periodo);
+    const kk = tt - n * periodo;
+    if (kk < 0.75 && random(`${id}-mira-${n}`) < 0.5) {
+      const env = sujetar(kk / 0.1) * sujetar((0.75 - kk) / 0.12);
+      my += (random(`${id}-abajo-${n}`) < 0.65 ? 0.8 : -0.6) * env;
+    }
+  }
+  if (e.miradaY === null) e.miradaY = Math.max(-1, Math.min(1, my));
+
+  if (propia) {
+    let enfasis = 0;
+    for (const w of propia.words) {
+      const pregunta = /[?¿]/.test(w.text);
+      const fuerte = pregunta || /[!¡]/.test(w.text) || (w.text.replace(SIN_LETRAS, "").length >= 7 && random(`${id}-enf-${w.start}`) < 0.4);
+      if (!fuerte) continue;
+      const dur = Math.max(0.15, w.end - w.start);
+      const kk = t - w.start;
+      if (kk < -0.05 || kk > dur + 0.3) continue;
+      const env = sujetar((kk + 0.05) / 0.1) * sujetar((dur + 0.3 - kk) / 0.3);
+      enfasis = Math.max(enfasis, env * (pregunta ? 1.3 : 1));
+    }
+    e.cejas += (expr === "angry" ? -5 : 7) * enfasis;
+    if (expr === "smug") e.parpado += 0.1;
+  } else if (hablando && hablando.speaker !== id) {
+    if (expr === "angry") e.parpado += 0.15;
+    if (expr === "sad" || expr === "crying") e.parpado += 0.12;
+    if (expr === "smug") e.parpado += 0.08;
+  }
+};
+
+// ───────────────────────── Tensión ─────────────────────────
+
+const ETIQUETA_GRITO = /\[(shouting|shouts|yelling|yells|screaming|screams|furious)\]/i;
+
+/** ¿Es un grito? Con etiqueta de grito, o una exclamación corta que ocupa toda la línea. */
+export const esGrito = (texto: string) => {
+  if (ETIQUETA_GRITO.test(texto)) return true;
+  const limpio = texto.replace(/\[[^\]]*\]/g, "").trim();
+  const palabras = limpio.split(/\s+/).filter(Boolean).length;
+  return /^¡[^¡!]+!$/.test(limpio) && palabras <= 8;
+};
+
+const EXPRESIONES_TENSAS = new Set(["angry", "crying", "surprised"]);
+
+/** Línea dramática de un personaje: la cámara se le acerca despacio mientras la dice. */
+export const lineaTensa = (ctx: Contexto, l: LineaTiempo, cambios: Record<string, CambioExpresion[]>) => {
+  if (l.kind !== "line" || l.line === null || !cambios[l.speaker]) return false;
+  const texto = ctx.escena.lines[l.line]?.text ?? l.text;
+  return esGrito(texto) || EXPRESIONES_TENSAS.has(expresionEn(cambios[l.speaker], l.start + 0.05));
+};
+
+/** Gritos de la escena (línea del personaje en pantalla). */
+export const gritos = (ctx: Contexto) =>
+  ctx.lineas.filter(
+    (l) => l.kind === "line" && l.line !== null && l.speaker !== "narrator" && ctx.pos[l.speaker] && esGrito(ctx.escena.lines[l.line]?.text ?? ""),
+  );
+
+/** Tensión de la escena en el instante t (0-1): golpes, empujones, enfados y gritos. Tiñe de rojo la viñeta. */
+export const nivelTension = (
+  ctx: ContextoActuacion,
+  cambios: Record<string, CambioExpresion[]>,
+  golpes: Golpe[],
+  t: number,
+) => {
+  let n = 0;
+  for (const g of golpes) {
+    const k = t - g.t;
+    if (k >= 0) n = Math.max(n, 0.9 * (1 - suave((k - 0.4) / 2)));
+  }
+  for (const tp of empujonesLinea(ctx)) {
+    const k = t - tp;
+    if (k >= 0) n = Math.max(n, 0.6 * (1 - suave((k - 0.2) / 1.5)));
+  }
+  for (const lista of Object.values(cambios)) {
+    let i = 0;
+    for (let j = 0; j < lista.length; j++) if (lista[j].t <= t) i = j;
+    const ahora = lista[i].expresion === "angry";
+    const antes = i > 0 && lista[i - 1].expresion === "angry";
+    const w = i === 0 ? 1 : suave((t - lista[i].t) / 0.6);
+    n = Math.max(n, 0.45 * (ahora ? (antes ? 1 : w) : antes ? 1 - w : 0));
+  }
+  for (const l of gritos(ctx)) {
+    const env = sujetar((t - l.start) / 0.2) * sujetar((l.end + 0.4 - t) / 0.4);
+    n = Math.max(n, 0.6 * env);
+  }
+  return n;
 };
 
 // ───────────────────────── Objetos ─────────────────────────

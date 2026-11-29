@@ -40,7 +40,16 @@ export const esquemaDireccion = (cat, personajes) => ({
       item: unoDe(cat.props),
     }),
   ),
+  reaction: nulable(
+    objeto({
+      character: unoDe(personajes, "Id del personaje de la escena que reacciona (no quien habla)"),
+      expression: unoDe(cat.expressions, "Expresión con la que reacciona"),
+    }),
+  ),
 });
+
+/** Transición de entrada a una escena (null: la elige el render). */
+export const esquemaTransicion = (cat) => nulable(unoDe(cat.transitions, "Cómo se entra en esta escena desde la anterior"));
 
 /**
  * Schema de una parte. Si se conocen los ids (al alargar una parte ya creada),
@@ -60,12 +69,14 @@ export const esquemaParte = (cat, { fondos, personajes, hablantes } = {}) =>
     scenes: lista(
       objeto({
         background: unoDe(fondos, "Id de un fondo del catálogo o de los fondos nuevos de esta historia"),
+        transition: esquemaTransicion(cat),
         camera: unoDe(cat.cameras),
         cameraTarget: nulable(unoDe(personajes, "Id del personaje al que hace zoom dramatic-zoom")),
         characters: lista(
           objeto({
             id: unoDe(personajes, "Id de un personaje de la historia"),
             position: unoDe(cat.positions),
+            depth: unoDe(cat.depths),
             expression: unoDe(cat.expressions),
             action: unoDe(cat.actions),
           }),

@@ -26,7 +26,10 @@ const revisarEtiquetas = (texto, donde) => {
 /** Acciones de línea que necesitan a otro personaje en la escena. */
 export const ACCIONES_CON_OBJETIVO = new Set(["walk-to", "push", "slap", "hug", "kiss"]);
 
-/** Problemas con la acción y el objeto de una línea (los dos son opcionales). */
+/** Acciones de línea con las que un personaje entra a mitad de escena. */
+export const ACCIONES_ENTRADA = new Set(["enter", "appear"]);
+
+/** Problemas con la acción, el objeto y la reacción de una línea (los tres son opcionales). */
 export const validarDireccionLinea = (l, ids, donde, cat) => {
   const err = [];
   const a = l.action;
@@ -44,16 +47,71 @@ export const validarDireccionLinea = (l, ids, donde, cat) => {
     if (!ids.includes(o.character)) err.push(`${donde}: el objeto lo saca "${o.character}", que no está en la escena`);
     if (cat?.props && !cat.props.includes(o.item)) err.push(`${donde}: el objeto "${o.item}" no existe`);
   }
+  const r = l.reaction;
+  if (r) {
+    if (!ids.includes(r.character)) err.push(`${donde}: reacciona "${r.character}", que no está en la escena`);
+    else if (r.character === l.speaker) err.push(`${donde}: la reacción es de quien escucha, no de quien habla`);
+    if (cat?.expressions && !cat.expressions.includes(r.expression)) err.push(`${donde}: la expresión "${r.expression}" no existe`);
+  }
   return err;
 };
 
-/** Solo la dirección (acciones y objetos) de una parte, para la que se añade a partes ya escritas. */
+/** Profundidad, transición, entradas a mitad de escena y la dirección de cada línea. */
+export const validarDireccionEscena = (e, donde, cat) => {
+  const err = [];
+  const ids = e.characters.map((c) => c.id);
+  if (e.transition != null && cat?.transitions && !cat.transitions.includes(e.transition)) {
+    err.push(`${donde}: la transición "${e.transition}" no existe`);
+  }
+  for (const c of e.characters) {
+    const depth = c.depth ?? "normal";
+    if (cat?.depths && !cat.depths.includes(depth)) err.push(`${donde}: la profundidad "${depth}" no existe`);
+    if (depth === "front") {
+      if (c.position === "center") err.push(`${donde}: "front" (primer plano) va a un lado, left o right, no en center`);
+      if (!e.characters.some((o) => o.id !== c.id && (o.depth ?? "normal") !== "front")) {
+        err.push(`${donde}: "front" necesita a otro personaje en escena que no esté en primer plano`);
+      }
+    }
+  }
+  if (e.characters.length && e.characters.every((c) => c.depth === "back")) err.push(`${donde}: no pueden estar todos al fondo (back)`);
+  // En primer plano se le ve de espaldas: no se le puede ver la cara.
+  const deEspaldas = new Set(e.characters.filter((c) => c.depth === "front" && c.position !== "center").map((c) => c.id));
+  if (deEspaldas.has(e.cameraTarget)) err.push(`${donde}: dramatic-zoom no puede ir a ${e.cameraTarget}, que está en primer plano y de espaldas`);
+  (e.lines ?? []).forEach((l, j) => {
+    if (l.reaction && deEspaldas.has(l.reaction.character)) {
+      err.push(`${donde}, línea ${j + 1}: ${l.reaction.character} está en primer plano y de espaldas; su reacción no se vería`);
+    }
+  });
+
+  // Quien entra a mitad de escena (enter/appear) no hace nada antes de entrar, y entra una sola vez.
+  const entra = new Map();
+  (e.lines ?? []).forEach((l, j) => {
+    const a = l.action;
+    if (a && ACCIONES_ENTRADA.has(a.action)) {
+      if (entra.has(a.character)) err.push(`${donde}, línea ${j + 1}: ${a.character} ya había entrado en la escena`);
+      else entra.set(a.character, j);
+      const c = e.characters.find((x) => x.id === a.character);
+      if (c && c.action !== "idle") err.push(`${donde}: ${a.character} entra con "${a.action}" en una línea; su acción de escena tiene que ser "idle"`);
+    }
+  });
+  (e.lines ?? []).forEach((l, j) => {
+    const t = `${donde}, línea ${j + 1}`;
+    err.push(...validarDireccionLinea(l, ids, t, cat));
+    const antes = (id) => entra.has(id) && j < entra.get(id);
+    if (antes(l.speaker)) err.push(`${t}: ${l.speaker} habla antes de entrar en la escena`);
+    if (l.action && antes(l.action.character)) err.push(`${t}: ${l.action.character} actúa antes de entrar en la escena`);
+    if (l.action?.target && entra.has(l.action.target) && j < entra.get(l.action.target)) {
+      err.push(`${t}: ${l.action.target} todavía no ha entrado en la escena`);
+    }
+    if (l.prop && antes(l.prop.character)) err.push(`${t}: ${l.prop.character} saca un objeto antes de entrar en la escena`);
+    if (l.reaction && antes(l.reaction.character)) err.push(`${t}: ${l.reaction.character} reacciona antes de entrar en la escena`);
+  });
+  return err;
+};
+
+/** Solo la dirección de una parte, para la que se añade a partes ya escritas. */
 export const validarDireccion = (parte, cat) =>
-  (parte.scenes ?? []).flatMap((e, i) =>
-    (e.lines ?? []).flatMap((l, j) =>
-      validarDireccionLinea(l, e.characters.map((c) => c.id), `Escena ${i + 1}, línea ${j + 1}`, cat),
-    ),
-  );
+  (parte.scenes ?? []).flatMap((e, i) => validarDireccionEscena(e, `Escena ${i + 1}`, cat));
 
 const LLAMADAS_A_INTERACTUAR = /\b(coment[ae]n?|comentarios?|s[ií]gueme|s[ií]ganme|dale like|suscr[ií]bete|link en)\b/i;
 
@@ -115,9 +173,9 @@ export const validarParte = (parte, ctx) => {
       err.push(`${s}: dramatic-zoom necesita cameraTarget con un personaje que esté en la escena`);
     }
     if (!e.lines?.length) err.push(`${s}: no tiene líneas`);
+    err.push(...validarDireccionEscena(e, s, ctx.cat));
     (e.lines ?? []).forEach((l, j) => {
       const t = `${s}, línea ${j + 1}`;
-      err.push(...validarDireccionLinea(l, ids, t, ctx.cat));
       if (!quitarEtiquetas(l.text)) err.push(`${t}: texto vacío`);
       err.push(...revisarEtiquetas(l.text, t));
       if (LLAMADAS_A_INTERACTUAR.test(l.text ?? "")) err.push(`${t}: pide interactuar al espectador; está prohibido`);
