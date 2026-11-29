@@ -1,0 +1,1151 @@
+{
+  "id": "2026-11-29-el-anillo-de-escorpio",
+  "theme": "horoscopo",
+  "title": "El anillo de Escorpio",
+  "synopsis": "En Ciudad de México, Capricornio, un joyero práctico y ahorrador de la colonia Roma, decide pedirle matrimonio a su novia Leo en la gran fiesta de sus treinta años. Se lo cuenta en secreto a Géminis, la mejor amiga de Leo, que jura ser una tumba. Diez minutos después, Géminis ya se lo está contando a Escorpio, su compañero de oficina y exnovio de Leo, y le enseña una foto del anillo. Escorpio lo reconoce al instante: es el anillo que él le dio a Leo hace tres años, cuando ella le dijo que no porque se declaró en un parque vacío, sin público. Escorpio, que no olvida, va a la joyería y Capricornio le confiesa sin inmutarse que Leo le vendió ese anillo hace tres años y que así se conocieron. Escorpio planea su venganza para el sábado. Géminis intenta avisar a Leo, pero solo consigue arruinarle la sorpresa de la propuesta: Leo, encantada, prepara su gran momento sin escuchar lo del anillo. En la azotea, Capricornio se arrodilla, Leo finge sorpresa y Escorpio toma el micrófono y la obliga a leer el grabado: Para siempre, E. Leo estalla delante de todos. Pero Capricornio saca su libreta: le ofrecieron comprar ese anillo cinco veces, una por el triple, y dijo que no siempre, porque es el día en que la conoció. Para un Capricornio, eso es amor eterno. Leo llora, dice que sí, la propuesta se hace viral y ella le da las gracias a Escorpio con sarcasmo: su venganza le salió al revés. Escorpio se va bajo la lluvia, Géminis corre tras él y, sin poder callarse, le confiesa que le gusta desde hace dos años. Escorpio la besa y, como buen Escorpio, jamás lo olvida.",
+  "tropes": [
+    "El secreto que Géminis no sabe guardar",
+    "La venganza de Escorpio, que nunca olvida",
+    "Leo necesita ser el centro de todo",
+    "Capricornio piensa en el dinero",
+    "El ex que vuelve en el peor momento",
+    "La propuesta de matrimonio interrumpida",
+    "El anillo con grabado que delata el pasado",
+    "La amiga enamorada en silencio"
+  ],
+  "setting": "México, Ciudad de México, colonia Roma, en la actualidad: una pequeña joyería de barrio, un restaurante elegante, las calles mojadas por la lluvia y una azotea con vista a los rascacielos donde se celebra la fiesta de cumpleaños de Leo.",
+  "created": "2026-11-29",
+  "narrator": {
+    "voiceId": "K3TeN3ZVK8WnOeJ0NYqZ",
+    "name": "David",
+    "gender": "male"
+  },
+  "characters": [
+    {
+      "id": "leo",
+      "name": "Leo",
+      "kind": "human",
+      "description": "La cumpleañera, 29 años a punto de cumplir 30. Necesita ser el centro de todo y dejó a Escorpio porque se le declaró sin público. Mujer de complexión curvilínea, piel morena clara dorada, melena rizada color miel recogida en un moño alto voluminoso que deja el pecho despejado, maquillaje brillante. Camiseta lisa naranja intenso sin dibujos, enormes aros dorados y una pulsera de oro.",
+      "gender": "female",
+      "colors": {
+        "skin": "#d9a77c",
+        "hair": "#c98a2e",
+        "outfit": "#ff7a1a",
+        "eyes": "#6b4226",
+        "lips": "#c2413b"
+      },
+      "shirtText": "LEO",
+      "voiceSlot": "VOZ_1",
+      "voiceId": "z1ngDYs2H24Xsd8ts3az",
+      "voiceName": "Adri"
+    },
+    {
+      "id": "geminis",
+      "name": "Géminis",
+      "kind": "human",
+      "description": "La mejor amiga de Leo, 27 años, incapaz de guardar un secreto y enamorada en silencio de Escorpio. Mujer menuda y expresiva, piel clara oliva, pelo castaño con mechas lilas peinado en dos moñitos altos, sin mechones por delante del pecho. Camiseta lisa turquesa sin dibujos, gafas redondas de montura transparente y el celular siempre en la mano con funda de brillos.",
+      "gender": "female",
+      "colors": {
+        "skin": "#e6c09a",
+        "hair": "#6e4a3a",
+        "outfit": "#2ec4b6",
+        "eyes": "#4a3222",
+        "lips": "#d9727f"
+      },
+      "shirtText": "GÉMINIS",
+      "voiceSlot": "VOZ_7",
+      "voiceId": "5vkxOzoz40FrElmLP4P7",
+      "voiceName": "Gaby"
+    },
+    {
+      "id": "escorpio",
+      "name": "Escorpio",
+      "kind": "human",
+      "description": "Exnovio de Leo y compañero de oficina de Géminis, 32 años. No olvida nada y planea su venganza. Hombre alto y delgado, piel clara, pelo negro peinado hacia atrás, barba de dos días, mirada intensa de ojos oscuros. Camiseta lisa color vino sin dibujos bajo una chaqueta de cuero negra abierta, anillo de plata en la mano.",
+      "gender": "male",
+      "colors": {
+        "skin": "#e2b99a",
+        "hair": "#141414",
+        "outfit": "#7a0f2e",
+        "eyes": "#2b1a12",
+        "lips": "#a8665a"
+      },
+      "shirtText": "ESCORPIO",
+      "voiceSlot": "VOZ_3",
+      "voiceId": "k8cFOyAg7B9qwBlDDNTC",
+      "voiceName": "Miguel"
+    },
+    {
+      "id": "capricornio",
+      "name": "Capricornio",
+      "kind": "human",
+      "description": "Novio de Leo, 35 años, dueño de una joyería seria y rentable; todo lo mide en dinero y lo apunta en una libreta. Hombre robusto, piel morena oscura, pelo muy corto, barba recortada, lentes de montura negra. Camiseta lisa verde oscuro sin dibujos bajo un blazer gris abierto, reloj dorado clásico.",
+      "gender": "male",
+      "colors": {
+        "skin": "#7a4e34",
+        "hair": "#1c1410",
+        "outfit": "#2f5d3a",
+        "eyes": "#3a2416",
+        "lips": "#6e3e30"
+      },
+      "shirtText": "CAPRICORNIO",
+      "voiceSlot": "VOZ_6",
+      "voiceId": "l1zE9xgNpUTaQCZzpNJa",
+      "voiceName": "Alberto Rodríguez"
+    }
+  ],
+  "backgrounds": [
+    "joyeria",
+    "calle-lluvia",
+    "restaurante",
+    "azotea-fiesta"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "joyeria",
+      "description": "Interior de una pequeña joyería elegante de barrio: vitrinas de cristal iluminadas con anillos y collares sobre terciopelo azul, una caja fuerte antigua de metal verde en la pared del fondo, mostrador de madera oscura con lámpara de latón y suelo de baldosas antiguas.",
+      "closestExisting": "oficina"
+    },
+    {
+      "id": "azotea-fiesta",
+      "description": "Azotea de un edificio de noche decorada para una fiesta de cumpleaños: guirnaldas de bombillas cálidas, globos dorados y naranjas, mesa con un pastel de varios pisos, plantas en macetas, barandilla de metal y al fondo los rascacielos iluminados de una gran ciudad.",
+      "closestExisting": "restaurante"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "El secreto de diez minutos",
+      "hook": "Géminis juró guardar un secreto. Le duró diez minutos.",
+      "recap": "",
+      "caption": "Le confió el secreto de su propuesta a la persona equivocada. Parte 1/4 #horoscopo #signos #zodiaco #storytime #geminis",
+      "music": "mysterious-lights",
+      "scenes": [
+        {
+          "background": "joyeria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "capricornio",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle",
+              "depth": "normal"
+            },
+            {
+              "id": "geminis",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Ciudad de México. Capricornio, el joyero más serio de la colonia Roma, cerró con llave.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "capricornio",
+              "text": "Géminis, el sábado le pido matrimonio a Leo. En su fiesta de treinta.",
+              "expression": "in-love",
+              "action": {
+                "character": "capricornio",
+                "action": "lean-in",
+                "target": "geminis"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "geminis",
+                "expression": "surprised"
+              }
+            },
+            {
+              "speaker": "geminis",
+              "text": "[gasps] ¿¡Qué!? ¡Ay, no, no, no! ¡Qué emoción!",
+              "expression": "surprised",
+              "action": {
+                "character": "geminis",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null
+            }
+          ],
+          "transition": "fade"
+        },
+        {
+          "background": "joyeria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "capricornio",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle",
+              "depth": "front"
+            },
+            {
+              "id": "geminis",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "capricornio",
+              "text": "Es un secreto. Nadie puede saberlo. Júramelo.",
+              "expression": "neutral",
+              "action": null,
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "Te lo juro. Soy una tumba.",
+              "expression": "happy",
+              "action": {
+                "character": "geminis",
+                "action": "nod",
+                "target": "capricornio"
+              },
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Géminis nunca ha sido una tumba.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "geminis",
+                "expression": "smug"
+              }
+            }
+          ],
+          "transition": "cut"
+        },
+        {
+          "background": "joyeria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "capricornio",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle",
+              "depth": "normal"
+            },
+            {
+              "id": "geminis",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Capricornio sacó de la caja fuerte un anillo antiguo.",
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "capricornio",
+                "item": "ring"
+              },
+              "reaction": {
+                "character": "geminis",
+                "expression": "surprised"
+              }
+            },
+            {
+              "speaker": "capricornio",
+              "text": "Este. Ya está pagado desde hace años. Cero gasto extra.",
+              "expression": "smug",
+              "action": {
+                "character": "capricornio",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "[sarcastic] Qué romántico... y qué tacaño. Muy tú.",
+              "expression": "smug",
+              "action": {
+                "character": "geminis",
+                "action": "shake-head",
+                "target": "capricornio"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "capricornio",
+                "expression": "neutral"
+              }
+            },
+            {
+              "speaker": "narrator",
+              "text": "Géminis le tomó una foto. Solo para ella. Claro.",
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "geminis",
+                "item": "phone"
+              },
+              "reaction": null
+            }
+          ],
+          "transition": "cut"
+        },
+        {
+          "background": "calle-lluvia",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "center",
+              "expression": "surprised",
+              "action": "enter-left",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Diez minutos después, Géminis no aguantó más.",
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "geminis",
+                "item": "phone"
+              },
+              "reaction": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "[whispers] Si no se lo cuento a alguien, exploto.",
+              "expression": "surprised",
+              "action": {
+                "character": "geminis",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y, como buena Géminis, corrió a buscar a la peor persona posible.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
+            }
+          ],
+          "transition": "swipe"
+        },
+        {
+          "background": "calle-lluvia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle",
+              "depth": "normal"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Escorpio. Su compañero de oficina. Y el exnovio de Leo.",
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "geminis",
+                "item": "phone"
+              },
+              "reaction": {
+                "character": "geminis",
+                "expression": "in-love"
+              }
+            },
+            {
+              "speaker": "geminis",
+              "text": "¡Capricornio le va a pedir matrimonio a Leo! Mira, te mando el anillo.",
+              "expression": "happy",
+              "action": {
+                "character": "geminis",
+                "action": "walk-to",
+                "target": "escorpio"
+              },
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "escorpio",
+              "text": "No me interesa nada de Leo.",
+              "expression": "neutral",
+              "action": {
+                "character": "escorpio",
+                "action": "turn-away",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "geminis",
+                "expression": "sad"
+              }
+            }
+          ],
+          "transition": "fade"
+        },
+        {
+          "background": "calle-lluvia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "escorpio",
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle",
+              "depth": "front"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero Escorpio miró la foto... y se quedó helado.",
+              "expression": null,
+              "action": {
+                "character": "escorpio",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "escorpio",
+                "expression": "surprised"
+              }
+            },
+            {
+              "speaker": "escorpio",
+              "text": "[whispers] Ese anillo... es mío.",
+              "expression": "angry",
+              "action": {
+                "character": "escorpio",
+                "action": "lean-in",
+                "target": "geminis"
+              },
+              "prop": null,
+              "reaction": null
+            }
+          ],
+          "transition": "cut"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "El anillo que volvió",
+      "hook": "Hace tres años, Escorpio le dio ese anillo a Leo.",
+      "recap": "Capricornio pedirá matrimonio a Leo y Géminis le enseñó el anillo a Escorpio, el ex.",
+      "caption": "Escorpio reconoció el anillo... y el joyero sabía mucho más de lo que parecía. Parte 2/4 #horoscopo #signos #zodiaco #storytime #escorpio",
+      "music": "hidden-truth",
+      "scenes": [
+        {
+          "background": "calle-lluvia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "escorpio",
+              "text": "Se lo di de rodillas. En un parque. Solos ella y yo.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Leo, como buena Leo, dijo que no. Sin público no había propuesta.",
+              "expression": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "¿Y nunca te devolvió el anillo?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "calle-lluvia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "escorpio",
+              "text": "Nunca. Tiene grabado por dentro: Para siempre, E.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Escorpio, como buen Escorpio, no había olvidado ni un solo día.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "calle-lluvia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "smug",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "geminis",
+              "text": "[nervous] Ay, no... ¿qué vas a hacer?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "escorpio",
+              "text": "Primero, hablar con ese joyero.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "joyeria",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "escorpio",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "capricornio",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "A la mañana siguiente, Escorpio entró en la joyería de Capricornio.",
+              "expression": null
+            },
+            {
+              "speaker": "capricornio",
+              "text": "Buenos días. ¿Busca algo para regalar?",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "escorpio",
+              "text": "Busco el anillo que vas a usar el sábado.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "joyeria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "escorpio",
+              "position": "left",
+              "expression": "angry",
+              "action": "shake"
+            },
+            {
+              "id": "capricornio",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Capricornio no se inmutó.",
+              "expression": null
+            },
+            {
+              "speaker": "capricornio",
+              "text": "Ese anillo no está a la venta. Ni por el triple.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "escorpio",
+              "text": "¿Sabes siquiera de dónde salió?",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "joyeria",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "capricornio",
+          "characters": [
+            {
+              "id": "escorpio",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "capricornio",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "capricornio",
+              "text": "Claro que lo sé. Me lo vendió Leo... hace tres años.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Así se conocieron. Ella vendía el anillo de su ex... y salió con una cita.",
+              "expression": null
+            },
+            {
+              "speaker": "escorpio",
+              "text": "[angry] Entonces el sábado... yo también tendré una sorpresa.",
+              "expression": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "La sorpresa equivocada",
+      "hook": "Géminis quiso avisar a Leo. Y arruinó la sorpresa equivocada.",
+      "recap": "Escorpio descubrió que Leo vendió su anillo de compromiso... y que Capricornio lo usará para pedirle matrimonio.",
+      "caption": "La propuesta perfecta de Leo... hasta que alguien tomó el micrófono. Parte 3/4 #horoscopo #signos #zodiaco #storytime #leo",
+      "music": "the-drama",
+      "scenes": [
+        {
+          "background": "restaurante",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "leo",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Viernes. Géminis citó a Leo para advertirla.",
+              "expression": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "Leo, mañana en tu fiesta Capricornio va a...",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "leo",
+              "text": "[excited] ¿Pedirme matrimonio? ¡Lo sabía! ¡Lo sabía!",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "leo",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leo",
+              "text": "Necesito vestido nuevo, fotógrafo y una pantalla gigante.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "geminis",
+              "text": "¡Espera, hay algo más... es sobre el anillo!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Pero Leo ya estaba llamando a su estilista.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leo",
+              "position": "center",
+              "expression": "happy",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Sábado. Leo llegó tarde a su fiesta, a propósito, para que todos la miraran.",
+              "expression": null
+            },
+            {
+              "speaker": "leo",
+              "text": "[laughs] ¡Ay, no se hubieran molestado!",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "capricornio",
+              "position": "left",
+              "expression": "in-love",
+              "action": "approach"
+            },
+            {
+              "id": "leo",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Capricornio apagó la música, se arrodilló y abrió la cajita.",
+              "expression": null
+            },
+            {
+              "speaker": "capricornio",
+              "text": "Leo, eres mi mejor inversión. ¿Te casas conmigo?",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "leo",
+              "text": "[gasps] ¡Ay, no puede ser! ¡Qué sorpresa!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Una sorpresa que Leo llevaba ensayando desde ayer.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "escorpio",
+          "characters": [
+            {
+              "id": "capricornio",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "leo",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y entonces, alguien le arrebató el micrófono al animador.",
+              "expression": null
+            },
+            {
+              "speaker": "escorpio",
+              "text": "Antes de contestar, Leo... lee lo que dice por dentro.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "leo",
+          "characters": [
+            {
+              "id": "capricornio",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "leo",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Leo giró el anillo. Y palideció.",
+              "expression": null
+            },
+            {
+              "speaker": "leo",
+              "text": "[whispers] Para siempre... E.",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "escorpio",
+              "text": "Ese anillo te lo di yo. Y tú lo vendiste.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "leo",
+              "text": "[shouts] ¿Me estás pidiendo matrimonio... con el anillo de mi ex?",
+              "expression": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Para siempre",
+      "hook": "Capricornio tenía una respuesta. Y, como buen Capricornio, estaba por escrito.",
+      "recap": "Escorpio reveló en plena propuesta que el anillo era el que él le dio a Leo.",
+      "caption": "La venganza de Escorpio terminó de la forma que nadie esperaba. Parte 4/4 #horoscopo #signos #zodiaco #storytime #capricornio",
+      "music": "romantic-inspiration",
+      "scenes": [
+        {
+          "background": "azotea-fiesta",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "capricornio",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "leo",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Capricornio se levantó y sacó una libreta.",
+              "expression": null
+            },
+            {
+              "speaker": "capricornio",
+              "text": "Cinco personas quisieron comprarme este anillo. Una ofreció el triple.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "capricornio",
+              "text": "Dije que no las cinco veces.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "capricornio",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "leo",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leo",
+              "text": "¿Tú? ¿Rechazando dinero?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "capricornio",
+              "text": "Es el día que te conocí. Lo único que nunca quise vender.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Para un Capricornio, eso es una declaración de amor eterno.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "capricornio",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "leo",
+              "position": "center",
+              "expression": "crying",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leo",
+              "text": "[crying] ¡Sí! ¡Claro que sí, mi amor!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Cien celulares grabando y Leo en el centro. Nunca fue tan feliz.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "capricornio",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "leo",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "sad",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leo",
+              "text": "[sarcastic] Escorpio, gracias. Mi propuesta acaba de hacerse viral.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "La venganza perfecta de Escorpio... le había salido al revés.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "calle-lluvia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "geminis",
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "in-love",
+              "action": "enter-left"
+            },
+            {
+              "id": "escorpio",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Escorpio bajó a la calle. Géminis corrió tras él.",
+              "expression": null
+            },
+            {
+              "speaker": "escorpio",
+              "text": "Vete, Géminis. No necesito que nadie me consuele.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "geminis",
+              "text": "[desperate] ¡No vengo a consolarte! ¡Me gustas desde hace dos años!",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "calle-lluvia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "center",
+              "expression": "in-love",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "geminis",
+              "text": "[gasps] Ay, no... ese secreto tampoco lo supe guardar.",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "escorpio",
+              "text": "[tenderly] Esto, Géminis... no lo voy a olvidar jamás.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y la besó bajo la lluvia. Y Escorpio, como buen Escorpio, jamás lo olvidó.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

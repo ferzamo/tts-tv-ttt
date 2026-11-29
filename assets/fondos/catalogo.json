@@ -43,5 +43,15 @@
     "id": "cafetal",
     "description": "Ladera de un cafetal del Eje Cafetero colombiano de día: hileras de cafetos verdes cargados de granos rojos, palmas de cera altísimas, montañas verdes con neblina, cielo azul y al fondo una casa de hacienda blanca con balcones de madera roja.",
     "story": "2026-11-28-cartas-entre-cafetales"
+  },
+  {
+    "id": "joyeria",
+    "description": "Interior de una pequeña joyería elegante de barrio: vitrinas de cristal iluminadas con anillos y collares sobre terciopelo azul, una caja fuerte antigua de metal verde en la pared del fondo, mostrador de madera oscura con lámpara de latón y suelo de baldosas antiguas.",
+    "story": "2026-11-29-el-anillo-de-escorpio"
+  },
+  {
+    "id": "azotea-fiesta",
+    "description": "Azotea de un edificio de noche decorada para una fiesta de cumpleaños: guirnaldas de bombillas cálidas, globos dorados y naranjas, mesa con un pastel de varios pisos, plantas en macetas, barandilla de metal y al fondo los rascacielos iluminados de una gran ciudad.",
+    "story": "2026-11-29-el-anillo-de-escorpio"
   }
 ]

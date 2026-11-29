@@ -42,6 +42,48 @@
           "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46170646214"
         }
       ]
+    },
+    {
+      "id": "2026-11-29-el-anillo-de-escorpio",
+      "theme": "horoscopo",
+      "title": "El anillo de Escorpio",
+      "synopsis": "En Ciudad de México, Capricornio, un joyero práctico y ahorrador de la colonia Roma, decide pedirle matrimonio a su novia Leo en la gran fiesta de sus treinta años. Se lo cuenta en secreto a Géminis, la mejor amiga de Leo, que jura ser una tumba. Diez minutos después, Géminis ya se lo está contando a Escorpio, su compañero de oficina y exnovio de Leo, y le enseña una foto del anillo. Escorpio lo reconoce al instante: es el anillo que él le dio a Leo hace tres años, cuando ella le dijo que no porque se declaró en un parque vacío, sin público. Escorpio, que no olvida, va a la joyería y Capricornio le confiesa sin inmutarse que Leo le vendió ese anillo hace tres años y que así se conocieron. Escorpio planea su venganza para el sábado. Géminis intenta avisar a Leo, pero solo consigue arruinarle la sorpresa de la propuesta: Leo, encantada, prepara su gran momento sin escuchar lo del anillo. En la azotea, Capricornio se arrodilla, Leo finge sorpresa y Escorpio toma el micrófono y la obliga a leer el grabado: Para siempre, E. Leo estalla delante de todos. Pero Capricornio saca su libreta: le ofrecieron comprar ese anillo cinco veces, una por el triple, y dijo que no siempre, porque es el día en que la conoció. Para un Capricornio, eso es amor eterno. Leo llora, dice que sí, la propuesta se hace viral y ella le da las gracias a Escorpio con sarcasmo: su venganza le salió al revés. Escorpio se va bajo la lluvia, Géminis corre tras él y, sin poder callarse, le confiesa que le gusta desde hace dos años. Escorpio la besa y, como buen Escorpio, jamás lo olvida.",
+      "tropes": [
+        "El secreto que Géminis no sabe guardar",
+        "La venganza de Escorpio, que nunca olvida",
+        "Leo necesita ser el centro de todo",
+        "Capricornio piensa en el dinero",
+        "El ex que vuelve en el peor momento",
+        "La propuesta de matrimonio interrumpida",
+        "El anillo con grabado que delata el pasado",
+        "La amiga enamorada en silencio"
+      ],
+      "characters": [
+        "Leo",
+        "Géminis",
+        "Escorpio",
+        "Capricornio"
+      ],
+      "setting": "México, Ciudad de México, colonia Roma, en la actualidad: una pequeña joyería de barrio, un restaurante elegante, las calles mojadas por la lluvia y una azotea con vista a los rascacielos donde se celebra la fiesta de cumpleaños de Leo.",
+      "narrator": "K3TeN3ZVK8WnOeJ0NYqZ",
+      "backgrounds": [
+        "joyeria",
+        "calle-lluvia",
+        "restaurante",
+        "azotea-fiesta"
+      ],
+      "parts": 4,
+      "created": "2026-11-29",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-11-29",
+          "hora": 8,
+          "at": "2026-11-29T09:44:19.382Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46248006064"
+        }
+      ]
     }
   ]
 }
