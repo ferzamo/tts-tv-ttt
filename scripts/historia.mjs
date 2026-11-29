@@ -31,25 +31,6 @@ const describirAcciones = `
   - hug: abraza al personaje más cercano.
   - slap: da una bofetada al personaje más cercano mientras dice su primera línea. Solo en momentos culminantes.`;
 
-/** Acciones y objetos por línea: también los usa la dirección que se añade a partes ya escritas. */
-export const describirDireccion = `
-- action de cada línea: lo que hace un personaje de la escena justo cuando empieza a sonar esa línea, para que el vídeo muestre lo que cuenta el guion. Es { character, action, target } o null. character es quien actúa (puede ser quien habla u otro de la escena, también en las líneas del narrador: "Mariana le dio la espalda" → character "mariana", action "turn-away"); target es a quién va dirigida (null para el más cercano). Acciones:
-  - nod / shake-head: asiente / niega con la cabeza.
-  - laugh: se ríe a carcajadas. sob: solloza con los hombros temblando.
-  - tremble: tiembla de rabia, miedo o impacto.
-  - lean-in: se inclina hacia target (confidencia, amenaza, seducción).
-  - step-back: retrocede, se aparta de target (miedo, rechazo, sorpresa).
-  - walk-to: camina hasta ponerse junto a target y se queda ahí.
-  - leave: se va de la escena (si la línea es suya, al acabar de decirla) y ya no vuelve en esa escena.
-  - turn-away: da la espalda (si la línea es suya, al acabar de decirla) hasta su siguiente línea.
-  - kneel: cae de rodillas o se derrumba (súplica, dolor) y se queda abajo.
-  - faint: se desmaya y cae; no vuelve a hablar en esa escena.
-  - push: empuja a target. slap: le da una bofetada a target. hug: abraza a target. kiss: besa a target.
-  - enter: entra caminando a mitad de escena por su lado. appear: aparición sorpresa: se abre una puerta de luz y aparece a contraluz, como una silueta, antes de verse (para el que llega en el peor momento, el muerto que vuelve, el invitado inesperado). Con enter o appear, el personaje está en characters de la escena (con acción de escena "idle") pero no se ve ni habla, actúa o reacciona antes de esa línea; entra una sola vez.
-  Pon acción en la mayoría de las líneas en las que alguien hace algo o reacciona (el vídeo es más vivo cuanto más pasa), pero no en todas: muchas líneas tranquilas quedan mejor en null. Que encajen con el texto y con lo que pasa: no hagas actuar a un personaje que se fue o se desmayó. slap, push, faint y kneel solo en momentos fuertes, como mucho un par por parte.
-- prop de cada línea: un objeto que un personaje de la escena saca o enseña cuando empieza esa línea y que sostiene hasta el final de la escena, o null (casi siempre). Es { character, item } con item: letter (carta), document (papel oficial: prueba de ADN, testamento, contrato), photo (foto), phone (móvil con mensajes), ring (anillo de compromiso en su cajita), wine-glass (copa de vino), bouquet (ramo de flores), baby (bebé en brazos). Úsalos cuando el objeto importa en la trama (la carta escondida, el resultado de la prueba, el anillo), no de adorno.
-- reaction de cada línea: plano de reacción, el clásico de las telenovelas: al final de la línea la cámara corta a la cara de un personaje que escucha, que cambia a esa expresión (y la mantiene). Es { character, expression } o null. character no puede ser quien habla. Úsalo en las revelaciones, insultos, confesiones y golpes: cuando lo importante es cómo le cae a quien lo oye ("Él es tu padre" → reaction de la hija con surprised). Entre 2 y 4 por parte, no más: si se abusa pierde fuerza.`;
-
 export const promptSistema = ({ cat, voces, partes, narrador, plan, tema }) => `Eres la guionista principal de una serie de historias animadas para TikTok. Cada historia se publica por capítulos, varios vídeos verticales al día, con un narrador y voces para algunos personajes. Inventas la historia completa, de principio a fin, y escribes el guion de todas sus partes. Nadie va a revisar ni elegir nada: lo que escribas se produce tal cual, así que tiene que estar listo para publicar.
 
 ## Tema de esta historia: ${tema.nombre}
@@ -87,7 +68,7 @@ ${tema.texto}
 - kind: "human" para las personas y "animal" para los animales antropomórficos (de pie, de cintura para arriba, con cara expresiva), si el tema los tiene.
 - description: su papel y un retrato para el ilustrador, que los dibuja de cintura para arriba mirando a cámara: edad, complexión, tono de piel, peinado y color de pelo, ropa y un accesorio distintivo (en los animales: especie, pelaje, orejas y si llevan alguna prenda o accesorio). Que se distingan bien entre sí de un vistazo (pelo, colores de la ropa).
 - colors: colores hex (#rrggbb) coherentes con la descripción (en los animales, skin es el pelaje de la cara y hair el de las orejas y la cabeza).
-- shirtText: texto corto en mayúsculas (máximo 12 letras) que el programa escribe en el pecho de su camiseta, solo si el tema lo pide; si no, null.
+- shirtText: texto corto en mayúsculas (máximo 12 letras) que el programa escribe en el pecho de su camiseta, solo si el tema lo pide; si no, "".
 - voiceSlot: ${
   voces.length
     ? `para esta historia hay estas voces de personaje:\n${voces.map((v) => `  - ${v.slot}: ${v.perfil}`).join("\n")}\n  Asigna cada voz a como mucho un personaje de su mismo género, al que mejor encaje por edad y carácter; los personajes con más diálogo deben tener voz. Que los acentos encajen con el país de la historia: como el lugar lo eliges tú, puedes ambientarla donde mejor suenen las voces disponibles.`
@@ -109,10 +90,8 @@ ${plan.disponibles.length ? plan.disponibles.map((f) => `  - ${f.id}: ${f.descri
 ${cat.fondos.map((f) => `  - ${f.id}: ${f.description}`).join("\n")}`
 }
 - characters de cada escena: de 1 a 3 personajes, cada uno en una posición distinta (left, center, right), con su profundidad, su expresión y una acción:${describirAcciones}
-- depth: normal casi siempre. front: en primer plano, de espaldas a la cámara, muy cerca y medio cortado por un lado del encuadre y desenfocado (plano por encima del hombro: vemos la cara de con quien habla; solo left o right, con otro personaje que no esté en front, y sin reaction ni dramatic-zoom suyos porque no se le ve la cara). back: al fondo, más pequeño y un poco desenfocado (el que espía, la suegra que observa, el que escucha sin que lo vean). Úsalas para variar los planos, una o dos escenas por parte.
-- La acción de escena es una sola por personaje; para lo que pasa durante la escena, usa la acción de cada línea:${describirDireccion}
+- Lo que hace cada personaje en cada línea (gestos, objetos que saca, reacciones, planos y transiciones) lo decide después la dirección de escena a partir de tu guion. Escribe la narración visual y concreta ("Mariana le arrancó la carta de las manos", "Esa noche…", "En la puerta apareció…") para que se pueda representar.
 - expression: neutral, happy, sad, crying, angry, surprised, in-love o smug. En una línea, expression cambia la expresión de quien habla desde ese momento (null para no cambiarla; en las del narrador siempre null).
-- transition: cómo se entra en la escena desde la anterior (en la primera escena da igual). fade (fundido, lo normal), cut (corte seco: misma conversación que sigue, o golpe de efecto), black (fundido a negro: pasa el tiempo, "Esa noche…", "Años después…"), flash (destello blanco: revelación, recuerdo o golpe), swipe (barrido: cambio de lugar con ritmo). null para que se elija sola.
 - camera: static, zoom-in, zoom-out, pan-left, pan-right o dramatic-zoom (zoom rápido a la cara de cameraTarget cuando empieza a hablar, el clásico momento de telenovela: para las revelaciones, 1 o 2 veces por parte). cameraTarget es null salvo en dramatic-zoom.${
   cat.musica?.length
     ? `
@@ -227,7 +206,7 @@ const completarHistoria = async (datos, { fecha, voces, narrador, tema }) => {
     narrator: narrador,
     characters: datos.characters.map((c) => {
       const v = c.voiceSlot ? voces.find((x) => x.slot === c.voiceSlot) : null;
-      return { ...c, voiceId: v?.id ?? null, voiceName: v?.nombre ?? null };
+      return { ...c, shirtText: c.shirtText?.trim() || null, voiceId: v?.id ?? null, voiceName: v?.nombre ?? null };
     }),
     backgrounds: fondosUsados,
     newBackgrounds: datos.newBackgrounds,

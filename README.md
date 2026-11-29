@@ -194,7 +194,7 @@ Además de lo que dice el guion, los personajes actúan solos (`src/actuacion.ts
 
 Efectos de tensión (`src/Escena.tsx`): la cámara se acerca despacio mientras alguien dice una línea dramática (enfadado, llorando, sorprendido o gritando); la viñeta se tiñe de rojo con los enfados, empujones y bofetadas; las bofetadas tienen un impacto a cámara lenta con líneas de impacto y golpe de cámara; y los gritos (una exclamación corta que ocupa toda la línea, o la etiqueta `[shouting]`) salen con líneas de impacto y subtítulos grandes en mayúsculas.
 
-Las partes escritas antes de que existieran `action`, `prop` y `reaction` en las líneas o `transition` en las escenas pasan por `scripts/direccion.mjs` antes de generar el audio: Claude completa lo que falta sin tocar el texto ni lo que ya estaba decidido, y se guarda en `historia.json`. Si falla, el vídeo sale igual, solo con la actuación automática.
+La puesta en escena (`action`, `prop` y `reaction` de cada línea; `transition` y `depth` de cada escena) no la escribe Claude al inventar la historia, sino en una llamada aparte por parte (`scripts/direccion.mjs`), después de generar el audio y antes del render: así el schema de la historia no crece (la API rechaza las gramáticas demasiado grandes) y el de la dirección puede ser plano. Claude completa lo que falta sin tocar el texto ni lo que ya estaba decidido, y se guarda en `historia.json`. Si falla, el vídeo sale igual, solo con la actuación automática.
 
 El JSON Schema que se le pasa a Claude se genera **a partir de los catálogos que existen en el código y de las voces configuradas**, con estos valores como `enum`. Así Claude nunca puede pedir algo que el render no sepa dibujar.
 

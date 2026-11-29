@@ -68,14 +68,6 @@ export const diario = async () => {
     historia = await alargarParte({ historia, numeroParte: numero, motivo: "no llega al mínimo de palabras" });
   }
 
-  // Partes escritas antes de las acciones por línea: Claude decide qué hace cada personaje.
-  // Si falla, el vídeo sale igual, solo con la acción de escena y la actuación automática.
-  try {
-    historia = await dirigirParte({ historia, numeroParte: numero });
-  } catch (e) {
-    console.warn(`  sin dirección por línea: ${e.message}`);
-  }
-
   // 2. Audio, y comprobación de la duración real.
   let tiempos = await generarAudio({ historia, numeroParte: numero, dir });
   for (let intento = 1; tiempos.duration < DURACION_MINIMA; intento++) {
@@ -93,14 +85,23 @@ export const diario = async () => {
     tiempos = await generarAudio({ historia, numeroParte: numero, dir });
   }
 
-  // 3. Vídeo.
+  // 3. Dirección de escena (acciones, objetos, reacciones, planos): no cambia el audio, así que
+  //    va después, cuando la parte ya no se va a alargar. Si falla, el vídeo sale igual, con la
+  //    acción de escena y la actuación automática.
+  try {
+    historia = await dirigirParte({ historia, numeroParte: numero });
+  } catch (e) {
+    console.warn(`  sin dirección de escena: ${e.message}`);
+  }
+
+  // 4. Vídeo.
   const datos = await construirProps({ historia, numeroParte: numero, tiempos, dir });
   await escribirJSON(PROPS, datos);
   console.log("Renderizando…");
   const { duracion } = await renderizarVideo({ datos });
   if (duracion < DURACION_MINIMA) throw new Error(`El vídeo dura ${duracion.toFixed(1)} s: no se publica`);
 
-  // 4. Descripción para TikTok y estado para marcar-publicada.mjs.
+  // 5. Descripción para TikTok y estado para marcar-publicada.mjs.
   const parte = historia.parts.find((p) => p.part === numero);
   await fs.writeFile(DESCRIPCION, `${parte.caption.trim()}\n`);
   await escribirJSON(ESTADO, { historia: historia.id, parte: numero, total, duracion: tiempos.duration });

@@ -17,7 +17,7 @@ Telenovela latina: amores, traiciones, desengaños, celos, secretos, venganzas y
 
 - Ambientación: nombres, lugares y expresiones latinoamericanas. Varía el país y el ambiente respecto a las historias anteriores (México, Colombia, Venezuela, Argentina, Perú, Chile, República Dominicana, Miami…; hacienda, gran ciudad, pueblo costero, empresa familiar, mundo de la moda…).
 - Recursos clásicos para combinar, de 2 a 4 por historia y sin repetir una combinación ya usada: la mejor amiga traidora, el novio infiel, la boda interrumpida, el hijo secreto, la gemela perdida, la herencia, la suegra villana, el amor entre clases sociales, la carta escondida, la amnesia, la venganza años después, el bebé cambiado al nacer… Puedes usar otros del género.
-- Personajes: personas adultas (kind "human"), con shirtText null.
+- Personajes: personas adultas (kind "human"), con shirtText "".
 - Hashtags del caption: #telenovela #drama #storytime y alguno más de la historia.
 
 ## Horóscopo
@@ -30,7 +30,7 @@ Una telenovela protagonizada por los signos del zodiaco: cada protagonista ES un
 - Elige entre 3 y 5 signos que choquen bien entre sí, y varía los protagonistas respecto a las historias de horóscopo anteriores.
 - Tono: drama de telenovela con humor y complicidad. El narrador comenta los tópicos ("Y Escorpio, como buen Escorpio, no olvidó.").
 - Ambientación: actual, en una ciudad de Latinoamérica o de España (piso compartido, oficina, boda, discoteca, playa, cafetería…).
-- Personajes: personas adultas de entre 20 y 40 años (kind "human"), de cualquier género, cada una con un estilo propio que encaje con su signo. Cada signo lleva una camiseta lisa, sin dibujos ni letras en el pecho, de un color propio (colors.outfit, distinto para cada uno), y su shirtText es el nombre del signo en mayúsculas (ARIES, TAURO, GÉMINIS…): el programa lo escribe en el pecho para que se sepa quién es quién. En la descripción, que el pelo no caiga por delante del pecho. Puede haber algún personaje que no sea un signo (la jefa, el exnovio, la madre) con nombre normal, ropa normal y shirtText null, pero los protagonistas son signos.
+- Personajes: personas adultas de entre 20 y 40 años (kind "human"), de cualquier género, cada una con un estilo propio que encaje con su signo. Cada signo lleva una camiseta lisa, sin dibujos ni letras en el pecho, de un color propio (colors.outfit, distinto para cada uno), y su shirtText es el nombre del signo en mayúsculas (ARIES, TAURO, GÉMINIS…): el programa lo escribe en el pecho para que se sepa quién es quién. En la descripción, que el pelo no caiga por delante del pecho. Puede haber algún personaje que no sea un signo (la jefa, el exnovio, la madre) con nombre normal, ropa normal y shirtText "", pero los protagonistas son signos.
 - Hashtags del caption: #horoscopo #signos #zodiaco #storytime y los de los signos protagonistas (#aries #escorpio…).
 
 ## Animal con mala suerte
@@ -39,7 +39,7 @@ La historia de un animal protagonista, de una especie elegida al azar (perro, ga
 
 - Tono: tierno y dramático a la vez, para emocionar. Que dé pena, que enganche ("¿qué más le puede pasar?") y que el final haga llorar de alegría. Las desgracias son tristes pero no crueles: lo abandonan, se pierde bajo la lluvia, lo separan de su familia, nadie lo adopta, se burlan de él, le quitan la comida, se lastima una pata, pasa frío, pierde a su único amigo… Nada de maltrato explícito, sangre ni muerte de animales.
 - Cada parte termina con una desgracia nueva o un giro que deje en vilo; la última es el final feliz (encuentra un hogar, a su familia, un amigo de verdad, el reconocimiento que merecía…).
-- Personajes: el protagonista y otros animales son animales antropomórficos, como de película de animación: de pie, de cintura para arriba, con cara expresiva, y pueden llevar algo de ropa o un accesorio (bufanda, collar, lazo, chaleco). Para ellos kind es "animal" y la descripción dice la especie, el color del pelaje y las orejas (colors.skin es el color del pelaje de la cara y colors.hair el de las orejas y el pelo de la cabeza). Puede haber algún humano (la niña que lo adopta, el dueño, el veterinario), con kind "human". shirtText siempre null.
+- Personajes: el protagonista y otros animales son animales antropomórficos, como de película de animación: de pie, de cintura para arriba, con cara expresiva, y pueden llevar algo de ropa o un accesorio (bufanda, collar, lazo, chaleco). Para ellos kind es "animal" y la descripción dice la especie, el color del pelaje y las orejas (colors.skin es el color del pelaje de la cara y colors.hair el de las orejas y el pelo de la cabeza). Puede haber algún humano (la niña que lo adopta, el dueño, el veterinario), con kind "human". shirtText siempre "".
 - Los animales hablan, con voz, como personajes de cuento; el narrador cuenta con ritmo de storytime. Su edad en la descripción, como la de un animal ("perrito de dos años").
 - Lugares: calle bajo la lluvia, refugio, granja, parque, mercado, bosque, casa con chimenea…
 - Hashtags del caption: #animales #historiasdeanimales #storytime #finalfeliz y el de la especie.

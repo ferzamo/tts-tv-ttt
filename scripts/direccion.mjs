@@ -1,67 +1,118 @@
-// Dirección de partes escritas antes de que existieran algunos campos de puesta en escena
-// (acción, objeto y reacción de cada línea; transición de cada escena): Claude lee la parte y
-// decide lo que falta. No cambia nada del texto ni de las escenas (el audio no cambia) y respeta
-// lo que ya estaba decidido. Las historias nuevas traen todo desde historia.mjs y no pasan por aquí.
+// Dirección de escena de una parte: Claude lee el guion ya escrito y decide, línea a línea, qué
+// hace cada personaje, qué objeto saca y a quién se ve reaccionar, y en cada escena la transición
+// y quién va en primer plano o al fondo. No cambia nada del texto (el audio no cambia) y respeta
+// lo que ya estuviera decidido.
+//
+// Va en una llamada aparte de la historia porque la API compila el schema en una gramática con
+// un tamaño máximo, y el de la historia entera con todo esto dentro lo pasaba. Por lo mismo, este
+// schema es plano: sin objetos anidados ni anyOf, con "" o "none" para "nada".
 import path from "node:path";
 import { escribirJSON } from "./lib/archivos.mjs";
-import { cargarCatalogos, esquemaDireccion, esquemaTransicion } from "./lib/catalogos.mjs";
+import { cargarCatalogos } from "./lib/catalogos.mjs";
 import { pedir } from "./lib/claude.mjs";
 import { dirHistoria } from "./lib/rutas.mjs";
 import { validarDireccion } from "./lib/validar.mjs";
-import { describirDireccion } from "./historia.mjs";
 
 const CAMPOS_LINEA = ["action", "prop", "reaction"];
+const NADA = "none";
+const AUTO = "auto";
 
-/** ¿Le falta a la parte algún campo de dirección? (partes de antes de que existiera). */
+/** Qué puede hacer cada personaje en una línea (para el prompt). */
+export const describirDireccion = `
+## Cada línea
+Lo que pasa justo cuando empieza a sonar esa línea, para que el vídeo muestre lo que cuenta el guion. Lo hace un personaje de la escena (puede ser quien habla u otro, también en las líneas del narrador: "Mariana le dio la espalda" → actor "mariana", action "turn-away").
+- action / actor / target: la acción, quién la hace y a quién va dirigida ("" para el más cercano). action "none" y actor "" si no pasa nada. Acciones:
+  - nod / shake-head: asiente / niega con la cabeza.
+  - laugh: se ríe a carcajadas. sob: solloza con los hombros temblando.
+  - tremble: tiembla de rabia, miedo o impacto.
+  - lean-in: se inclina hacia target (confidencia, amenaza, seducción).
+  - step-back: retrocede, se aparta de target (miedo, rechazo, sorpresa).
+  - walk-to: camina hasta ponerse junto a target y se queda ahí.
+  - leave: se va de la escena (si la línea es suya, al acabar de decirla) y ya no vuelve en esa escena.
+  - turn-away: da la espalda (si la línea es suya, al acabar de decirla) hasta su siguiente línea.
+  - kneel: cae de rodillas o se derrumba (súplica, dolor) y se queda abajo.
+  - faint: se desmaya y cae; no vuelve a hablar en esa escena.
+  - push: empuja a target. slap: le da una bofetada a target. hug: abraza a target. kiss: besa a target.
+  - enter: entra caminando a mitad de escena. appear: aparición sorpresa: se abre una puerta de luz y aparece a contraluz (el que llega en el peor momento, el que todos daban por muerto). Con enter o appear el personaje no se ve, ni habla, ni actúa, ni reacciona antes de esa línea, y su acción de escena tiene que ser "idle".
+  Pon acción en la mayoría de las líneas en las que alguien hace algo o reacciona (el vídeo es más vivo cuanto más pasa), pero no en todas: muchas líneas tranquilas quedan mejor sin nada. Que encajen con el texto y con lo que pasa: nadie actúa después de irse o desmayarse. slap, push, faint y kneel solo en momentos fuertes, como mucho un par por parte.
+- prop / propCharacter: un objeto que ese personaje saca o enseña cuando empieza la línea y sostiene hasta el final de la escena ("none" y "" casi siempre): letter (carta), document (papel oficial: prueba de ADN, testamento, contrato), photo (foto), phone (móvil con mensajes), ring (anillo de compromiso en su cajita), wine-glass (copa de vino), bouquet (ramo de flores), baby (bebé en brazos). Solo cuando el objeto importa en la trama.
+- reaction / reactor: plano de reacción, el clásico de las telenovelas: al final de la línea la cámara corta a la cara de reactor, que cambia a esa expresión (neutral, happy, sad, crying, angry, surprised, in-love, smug) y la mantiene. reactor nunca es quien habla. En las revelaciones, insultos, confesiones y golpes; entre 2 y 4 por parte. "none" y "" si no hay.
+
+## Cada escena
+- transition: cómo se entra desde la escena anterior: fade (fundido, lo normal), cut (corte seco: la misma conversación sigue, o golpe de efecto), black (fundido a negro: pasa el tiempo, "Esa noche…", "Años después…"), flash (destello: revelación, recuerdo o golpe), swipe (barrido: cambio de lugar con ritmo), o auto para que se elija sola.
+- front: id del personaje en primer plano, de espaldas a la cámara y desenfocado a un lado (plano por encima del hombro: se ve la cara de con quien habla). Solo uno en posición left o right, con otro personaje en escena, y sin reacciones suyas. "" casi siempre.
+- back: id del personaje al fondo, más pequeño y desenfocado (el que espía, la suegra que observa). "" casi siempre.
+Usa front y back en una o dos escenas por parte, para variar los planos.`;
+
+const enumero = (valores, description) => ({ type: "string", enum: valores, ...(description ? { description } : {}) });
+const objeto = (properties) => ({ type: "object", additionalProperties: false, required: Object.keys(properties), properties });
+
+/** Schema plano de la dirección de una parte: ids y valores como enum, "" o "none" para nada. */
+export const esquemaDireccion = (cat, personajes) => {
+  const id = enumero(["", ...personajes]);
+  return objeto({
+    scenes: {
+      type: "array",
+      items: objeto({
+        transition: enumero([AUTO, ...cat.transitions]),
+        front: id,
+        back: id,
+        lines: {
+          type: "array",
+          items: objeto({
+            action: enumero([NADA, ...cat.lineActions]),
+            actor: id,
+            target: id,
+            prop: enumero([NADA, ...cat.props]),
+            propCharacter: id,
+            reaction: enumero([NADA, ...cat.expressions]),
+            reactor: id,
+          }),
+        },
+      }),
+    },
+  });
+};
+
+/** La dirección plana de una línea en el formato de historia.json (objetos o null). */
+export const lineaDesdePlano = (d) => ({
+  action: d.action && d.action !== NADA ? { character: d.actor ?? "", action: d.action, target: d.target || null } : null,
+  prop: d.prop && d.prop !== NADA ? { character: d.propCharacter ?? "", item: d.prop } : null,
+  reaction: d.reaction && d.reaction !== NADA ? { character: d.reactor ?? "", expression: d.reaction } : null,
+});
+
+/** ¿Le falta a la parte algún campo de dirección? (partes nuevas o de antes de que existiera). */
 export const faltaDireccion = (parte) =>
   parte.scenes.some((e) => !("transition" in e) || e.lines.some((l) => CAMPOS_LINEA.some((k) => !(k in l))));
 
-const esquema = (cat, personajes) => ({
-  type: "object",
-  additionalProperties: false,
-  required: ["scenes"],
-  properties: {
-    scenes: {
-      type: "array",
-      items: {
-        type: "object",
-        additionalProperties: false,
-        required: ["transition", "lines"],
-        properties: {
-          transition: esquemaTransicion(cat),
-          lines: {
-            type: "array",
-            items: {
-              type: "object",
-              additionalProperties: false,
-              required: CAMPOS_LINEA,
-              properties: esquemaDireccion(cat, personajes),
-            },
-          },
-        },
-      },
-    },
-  },
-});
-
 /**
- * Junta la dirección con la parte, sin tocar los campos que ya tenía.
+ * Junta la dirección (en formato plano) con la parte, sin tocar los campos que ya tenía.
  * null si Claude no devolvió las mismas escenas y líneas.
  */
 export const aplicarDireccion = (parte, direccion) => {
   if (direccion.scenes?.length !== parte.scenes.length) return null;
   if (parte.scenes.some((e, i) => direccion.scenes[i].lines?.length !== e.lines.length)) return null;
-  const completar = (original, nuevo, campos) => {
-    const res = { ...original };
-    for (const k of campos) if (!(k in original)) res[k] = nuevo[k] ?? null;
-    return res;
-  };
   return {
     ...parte,
-    scenes: parte.scenes.map((e, i) => ({
-      ...completar(e, direccion.scenes[i], ["transition"]),
-      lines: e.lines.map((l, j) => completar(l, direccion.scenes[i].lines[j], CAMPOS_LINEA)),
-    })),
+    scenes: parte.scenes.map((e, i) => {
+      const d = direccion.scenes[i];
+      const res = { ...e };
+      if (!("transition" in e)) res.transition = d.transition && d.transition !== AUTO ? d.transition : null;
+      // La profundidad solo se decide aquí si la escena no la tenía.
+      if (e.characters.every((c) => !("depth" in c))) {
+        res.characters = e.characters.map((c) => ({
+          ...c,
+          depth: c.id === d.front ? "front" : c.id === d.back ? "back" : "normal",
+        }));
+      }
+      res.lines = e.lines.map((l, j) => {
+        const nuevo = lineaDesdePlano(d.lines[j]);
+        const linea = { ...l };
+        for (const k of CAMPOS_LINEA) if (!(k in l)) linea[k] = nuevo[k];
+        return linea;
+      });
+      return res;
+    }),
   };
 };
 
@@ -75,14 +126,13 @@ export const dirigirParte = async ({ historia, numeroParte }) => {
   const cat = await cargarCatalogos();
   const personajes = historia.characters.map((c) => c.id);
   const system = `Eres la directora de escena de una serie de historias animadas para TikTok. El guion ya está escrito y grabado: no cambias ni una palabra. Tu trabajo es decidir qué hacen los personajes en cada línea, qué objetos sacan, a quién se ve reaccionar y cómo se pasa de una escena a otra, para que el vídeo muestre lo que cuenta el guion.
-${describirDireccion}
-- transition de cada escena: fade (fundido, lo normal), cut (corte seco), black (fundido a negro: pasa el tiempo), flash (destello: revelación o golpe), swipe (barrido: cambio de lugar). null para que se elija sola.`;
+${describirDireccion}`;
   const escenas = parte.scenes.map((e, i) => ({
     escena: i + 1,
     fondo: e.background,
-    personajesEnEscena: e.characters.map((c) => ({ id: c.id, accionDeEscena: c.action })),
+    personajesEnEscena: e.characters.map((c) => ({ id: c.id, posicion: c.position, accionDeEscena: c.action })),
     lineas: e.lines.map((l, j) => {
-      const yaDecidido = Object.fromEntries(CAMPOS_LINEA.filter((k) => k in l).map((k) => [k, l[k]]));
+      const yaDecidido = Object.fromEntries(CAMPOS_LINEA.filter((k) => l[k]).map((k) => [k, l[k]]));
       return { linea: j + 1, speaker: l.speaker, text: l.text, ...(Object.keys(yaDecidido).length ? { yaDecidido } : {}) };
     }),
   }));
@@ -92,14 +142,14 @@ ${historia.characters.map((c) => `- ${c.id}: ${c.name}. ${c.description}`).join(
 Parte ${numeroParte}, escena a escena:
 ${JSON.stringify(escenas, null, 1)}
 
-Devuelve, para cada una de las ${parte.scenes.length} escenas en el mismo orden, su transition y una entrada por cada una de sus líneas en el mismo orden, con su action, su prop y su reaction (o null). Lo que una línea trae en yaDecidido devuélvelo tal cual. Los personajes de cada acción, objeto y reacción tienen que estar en personajesEnEscena de esa escena. No uses enter ni appear: los personajes ya están en escena desde el principio.`;
+Devuelve, para cada una de las ${parte.scenes.length} escenas en el mismo orden, su transition, front y back, y una entrada por cada una de sus líneas en el mismo orden. Si una línea trae algo en yaDecidido, repítelo igual. Todos los personajes que nombres tienen que estar en personajesEnEscena de esa escena.`;
 
   const messages = [{ role: "user", content: usuario }];
   for (let intento = 0; ; intento++) {
     const { mensaje, datos } = await pedir({
       system,
       messages,
-      schema: esquema(cat, personajes),
+      schema: esquemaDireccion(cat, personajes),
       effort: "medium",
       maxTokens: 16000,
       etiqueta: `dirección parte ${numeroParte}`,

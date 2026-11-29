@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { aplicarDireccion, faltaDireccion } from "../direccion.mjs";
+import { aplicarDireccion, esquemaDireccion, faltaDireccion } from "../direccion.mjs";
 import { cargarCatalogos } from "../lib/catalogos.mjs";
 import { validarDireccion, validarParte } from "../lib/validar.mjs";
 import { historiaDePrueba } from "./datos.mjs";
@@ -15,31 +15,43 @@ const ctxParte = (h) => ({
   total: 1,
 });
 
-test("a las partes antiguas se les completa la dirección sin tocar lo que ya tenían", () => {
+const vacia = () => ({ action: "none", actor: "", target: "", prop: "none", propCharacter: "", reaction: "none", reactor: "" });
+
+test("la dirección (en formato plano) se completa sin tocar lo que la parte ya tenía", () => {
   const parte = nueva();
   assert.ok(faltaDireccion(parte));
   // Una línea ya dirigida (de antes de las reacciones): su acción se respeta.
   parte.scenes[3].lines[0].action = { character: "valeria", action: "tremble", target: null };
   parte.scenes[3].lines[0].prop = null;
   const direccion = {
-    scenes: parte.scenes.map(() => ({ transition: null, lines: [] })),
+    scenes: parte.scenes.map((e) => ({ transition: "auto", front: "", back: "", lines: e.lines.map(vacia) })),
   };
-  parte.scenes.forEach((e, i) => {
-    direccion.scenes[i].lines = e.lines.map(() => ({ action: null, prop: null, reaction: null }));
-  });
   direccion.scenes[2].transition = "flash";
+  direccion.scenes[1].front = "valeria";
   direccion.scenes[3].lines[0] = {
-    action: { character: "valeria", action: "step-back", target: "sebastian" },
-    prop: null,
-    reaction: { character: "sebastian", expression: "surprised" },
+    ...vacia(),
+    action: "step-back",
+    actor: "valeria",
+    target: "sebastian",
+    reaction: "surprised",
+    reactor: "sebastian",
   };
+  direccion.scenes[4].lines[1] = { ...vacia(), prop: "ring", propCharacter: "valeria" };
   const dirigida = aplicarDireccion(parte, direccion);
   assert.equal(dirigida.scenes[3].lines[0].action.action, "tremble");
-  assert.equal(dirigida.scenes[3].lines[0].reaction.expression, "surprised");
+  assert.deepEqual(dirigida.scenes[3].lines[0].reaction, { character: "sebastian", expression: "surprised" });
+  assert.deepEqual(dirigida.scenes[4].lines[1].prop, { character: "valeria", item: "ring" });
+  assert.equal(dirigida.scenes[0].lines[0].action, null);
   assert.equal(dirigida.scenes[2].transition, "flash");
+  assert.equal(dirigida.scenes[0].transition, null); // auto
+  assert.deepEqual(dirigida.scenes[1].characters.map((c) => c.depth), ["front", "normal"]);
   assert.equal(dirigida.scenes[3].lines[0].text, parte.scenes[3].lines[0].text);
   assert.ok(!faltaDireccion(dirigida));
   assert.deepEqual(validarDireccion(dirigida, cat), []);
+  // Una acción sin actor no pasa la validación.
+  direccion.scenes[0].lines[0] = { ...vacia(), action: "nod" };
+  const mal = aplicarDireccion(nueva(), direccion);
+  assert.match(validarDireccion(mal, cat).join("\n"), /Escena 1, línea 1: la acción es de ""/);
   // Si no cuadran escenas o líneas, no se aplica.
   assert.equal(aplicarDireccion(parte, { scenes: direccion.scenes.slice(1) }), null);
   direccion.scenes[0].lines.pop();
@@ -63,15 +75,35 @@ test("las acciones y objetos de línea tienen que ser de personajes de la escena
   assert.doesNotMatch(err, /escena 2, línea 1/);
 });
 
-test("cada objeto y acción de línea del catálogo es distinto y el schema los admite", async () => {
-  const { esquemaParte } = await import("../lib/catalogos.mjs");
+/** Cuántas alternativas (anyOf) y objetos tiene un schema: lo que más agranda la gramática compilada. */
+const complejidad = (n) => {
+  if (Array.isArray(n)) return n.reduce((a, x) => { const c = complejidad(x); return { anyOf: a.anyOf + c.anyOf, objetos: a.objetos + c.objetos }; }, { anyOf: 0, objetos: 0 });
+  if (!n || typeof n !== "object") return { anyOf: 0, objetos: 0 };
+  let res = { anyOf: n.anyOf ? 1 : 0, objetos: n.type === "object" ? 1 : 0 };
+  for (const v of Object.values(n)) {
+    const c = complejidad(v);
+    res = { anyOf: res.anyOf + c.anyOf, objetos: res.objetos + c.objetos };
+  }
+  return res;
+};
+
+test("los schemas no crecen: la API rechaza gramáticas demasiado grandes", async () => {
+  const { esquemaHistoria, esquemaParte } = await import("../lib/catalogos.mjs");
+  // La historia vuelve a ser la que funcionaba: las líneas solo llevan quién habla, el texto y la expresión.
   const linea = esquemaParte(cat).properties.scenes.items.properties.lines.items;
-  assert.deepEqual(linea.required, ["speaker", "text", "expression", "action", "prop", "reaction"]);
+  assert.deepEqual(linea.required, ["speaker", "text", "expression"]);
   const escena = esquemaParte(cat).properties.scenes.items;
-  assert.ok(escena.required.includes("transition"));
-  assert.deepEqual(escena.properties.characters.items.properties.depth.enum, cat.depths);
-  assert.deepEqual(linea.properties.action.anyOf[0].properties.action.enum, cat.lineActions);
-  assert.deepEqual(linea.properties.prop.anyOf[0].properties.item.enum, cat.props);
+  assert.ok(!escena.required.includes("transition"));
+  assert.ok(!("depth" in escena.properties.characters.items.properties));
+  const h = complejidad(esquemaHistoria(cat, ["VOZ_1", "VOZ_2"]));
+  assert.ok(h.anyOf <= 3 && h.objetos <= 8, `schema de la historia: ${JSON.stringify(h)}`);
+  // La dirección es plana: ni un anyOf, y solo los objetos imprescindibles.
+  const d = esquemaDireccion(cat, ["valeria", "sebastian"]);
+  assert.deepEqual(complejidad(d), { anyOf: 0, objetos: 3 });
+  const lineaD = d.properties.scenes.items.properties.lines.items.properties;
+  assert.deepEqual(lineaD.action.enum, ["none", ...cat.lineActions]);
+  assert.deepEqual(lineaD.prop.enum, ["none", ...cat.props]);
+  assert.deepEqual(lineaD.actor.enum, ["", "valeria", "sebastian"]);
   assert.equal(new Set(cat.lineActions).size, cat.lineActions.length);
 });
 

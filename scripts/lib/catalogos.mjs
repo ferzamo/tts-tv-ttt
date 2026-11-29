@@ -1,5 +1,9 @@
 // Catálogos que la plantilla sabe dibujar y JSON Schemas generados a partir de ellos.
 // Así Claude nunca puede pedir una expresión, acción, cámara o fondo que el render no conozca.
+//
+// Ojo: la API compila cada schema en una gramática con un tamaño máximo. El de la historia
+// entera (partes → escenas → líneas) ya está cerca: la puesta en escena de cada línea (acciones,
+// objetos, reacciones, planos) va en una llamada aparte con un schema plano (scripts/direccion.mjs).
 import { leerJSON } from "./archivos.mjs";
 import { CATALOGOS, CATALOGO_FONDOS, CATALOGO_MUSICA } from "./rutas.mjs";
 
@@ -25,32 +29,6 @@ const objeto = (properties) => ({
 });
 const lista = (items, description) => ({ type: "array", items, ...(description ? { description } : {}) });
 
-/** Acción y objeto de una línea: lo que hace un personaje de la escena cuando empieza a sonar. */
-export const esquemaDireccion = (cat, personajes) => ({
-  action: nulable(
-    objeto({
-      character: unoDe(personajes, "Id del personaje de la escena que actúa"),
-      action: unoDe(cat.lineActions),
-      target: nulable(unoDe(personajes, "Id del personaje al que va dirigida, o null para el más cercano")),
-    }),
-  ),
-  prop: nulable(
-    objeto({
-      character: unoDe(personajes, "Id del personaje de la escena que saca o enseña el objeto"),
-      item: unoDe(cat.props),
-    }),
-  ),
-  reaction: nulable(
-    objeto({
-      character: unoDe(personajes, "Id del personaje de la escena que reacciona (no quien habla)"),
-      expression: unoDe(cat.expressions, "Expresión con la que reacciona"),
-    }),
-  ),
-});
-
-/** Transición de entrada a una escena (null: la elige el render). */
-export const esquemaTransicion = (cat) => nulable(unoDe(cat.transitions, "Cómo se entra en esta escena desde la anterior"));
-
 /**
  * Schema de una parte. Si se conocen los ids (al alargar una parte ya creada),
  * los fondos, personajes y hablantes van como enum; al crear la historia aún no
@@ -69,14 +47,12 @@ export const esquemaParte = (cat, { fondos, personajes, hablantes } = {}) =>
     scenes: lista(
       objeto({
         background: unoDe(fondos, "Id de un fondo del catálogo o de los fondos nuevos de esta historia"),
-        transition: esquemaTransicion(cat),
         camera: unoDe(cat.cameras),
         cameraTarget: nulable(unoDe(personajes, "Id del personaje al que hace zoom dramatic-zoom")),
         characters: lista(
           objeto({
             id: unoDe(personajes, "Id de un personaje de la historia"),
             position: unoDe(cat.positions),
-            depth: unoDe(cat.depths),
             expression: unoDe(cat.expressions),
             action: unoDe(cat.actions),
           }),
@@ -86,7 +62,6 @@ export const esquemaParte = (cat, { fondos, personajes, hablantes } = {}) =>
             speaker: unoDe(hablantes, '"narrator" o el id de un personaje con voz que esté en la escena'),
             text: texto("Lo que se dice; puede llevar etiquetas de interpretación como [crying]"),
             expression: nulable(unoDe(cat.expressions, "Cambio de expresión de quien habla, o null")),
-            ...esquemaDireccion(cat, personajes),
           }),
         ),
       }),
@@ -113,7 +88,7 @@ export const esquemaHistoria = (cat, ranuras) =>
           eyes: texto("Color hex de los ojos"),
           lips: texto("Color hex de los labios"),
         }),
-        shirtText: nulable(texto("Texto en mayúsculas que el programa escribe en el pecho de su camiseta (solo si el tema lo pide)")),
+        shirtText: texto('Texto en mayúsculas que el programa escribe en el pecho de su camiseta (solo si el tema lo pide); "" si no lleva'),
         voiceSlot: ranuras.length ? nulable(unoDe(ranuras)) : { type: "null" },
       }),
     ),
