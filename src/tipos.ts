@@ -16,6 +16,10 @@ export type DatosPersonaje = {
   color: string;
   colores: Colores;
   genero: "female" | "male";
+  /** Animal antropomórfico: el programa le dibuja hocico y nariz de animal. */
+  animal?: boolean;
+  /** Texto en el pecho de su camiseta (p. ej. el signo del zodiaco), o null. */
+  camiseta?: string | null;
   /** SVG completo que cumple el contrato (viewBox 0 0 600 800, 3 grupos). */
   svg: string;
 };

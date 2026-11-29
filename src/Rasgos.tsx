@@ -293,6 +293,8 @@ const Boca: React.FC<{
 export type PropsRasgos = {
   colores: Colores;
   genero: "female" | "male";
+  /** Animal: hocico claro y nariz de animal en vez de nariz y labios humanos. */
+  animal?: boolean;
   expresion: string;
   /** Apertura de la boca por el habla (0-1). */
   habla: number;
@@ -313,6 +315,20 @@ export type PropsRasgos = {
   /** Marca roja de una bofetada en la mejilla (0-1). */
   bofetada: number;
   prefijo: string;
+};
+
+/** Hocico claro y nariz redondeada de animal (por debajo de la boca, que se dibuja encima). */
+const Hocico: React.FC<{ colores: Colores }> = ({ colores }) => {
+  const claro = mezclar(colores.skin, "#ffffff", 0.5);
+  const nariz = oscurecer(colores.skin, 0.7);
+  return (
+    <g>
+      <ellipse cx={300} cy={314} rx={50} ry={36} fill={claro} />
+      <path d="M 280 284 Q 300 278 320 284 Q 318 300 300 306 Q 282 300 280 284 Z" fill={nariz} />
+      <ellipse cx={293} cy={287} rx={6} ry={3} fill="#ffffff" opacity={0.55} />
+      <path d="M 300 306 L 300 318" stroke={nariz} strokeWidth={3} strokeLinecap="round" />
+    </g>
+  );
 };
 
 export const Rasgos: React.FC<PropsRasgos> = (p) => {
@@ -352,8 +368,19 @@ export const Rasgos: React.FC<PropsRasgos> = (p) => {
           prefijo={p.prefijo}
         />
       ))}
-      <path d="M 297 284 Q 303 298 310 293" fill="none" stroke={pielOscura} strokeWidth={3.5} strokeLinecap="round" />
-      <Boca def={def} habla={p.habla} colores={p.colores} genero={p.genero} prefijo={p.prefijo} />
+      {p.animal ? (
+        <Hocico colores={p.colores} />
+      ) : (
+        <path d="M 297 284 Q 303 298 310 293" fill="none" stroke={pielOscura} strokeWidth={3.5} strokeLinecap="round" />
+      )}
+      <Boca
+        def={def}
+        habla={p.habla}
+        // Los animales no llevan los labios pintados: boca del color oscuro del hocico.
+        colores={p.animal ? { ...p.colores, lips: oscurecer(p.colores.skin, 0.55) } : p.colores}
+        genero={p.animal ? "female" : p.genero}
+        prefijo={p.prefijo}
+      />
       {def.lagrimas && <Lagrimas tiempo={p.tiempo} />}
     </g>
   );

@@ -11,6 +11,7 @@ export const PALABRAS_DURO_MAX = 210;
 
 const SLUG = /^[a-z][a-z0-9-]{0,40}$/;
 const HEX = /^#[0-9a-fA-F]{6}$/;
+const TEXTO_CAMISETA = /^[A-ZÁÉÍÓÚÜÑ]{1,12}( [A-ZÁÉÍÓÚÜÑ]{1,12})?$/u;
 /** Problemas con las etiquetas de interpretación de un texto que se va a leer. */
 const revisarEtiquetas = (texto, donde) => {
   const err = [];
@@ -197,7 +198,7 @@ export const validarParte = (parte, ctx) => {
 
 /**
  * Valida una historia recién inventada.
- * ctx: { cat, voces: [{ slot, genero }], partes: {min,max}, registro, plan: planFondos() }
+ * ctx: { cat, voces: [{ slot, genero }], partes: {min,max}, registro, plan: planFondos(), tema }
  */
 export const validarHistoria = (h, ctx) => {
   const err = [];
@@ -212,6 +213,9 @@ export const validarHistoria = (h, ctx) => {
     if (!SLUG.test(c.id) || c.id === "narrator") err.push(`Id de personaje no válido: "${c.id}" (minúsculas sin acentos)`);
     if (personajes.has(c.id)) err.push(`Id de personaje repetido: ${c.id}`);
     personajes.set(c.id, c);
+    if (c.shirtText != null && !TEXTO_CAMISETA.test(c.shirtText)) {
+      err.push(`${c.name}: shirtText "${c.shirtText}" tiene que ser una palabra corta en mayúsculas (máximo 12 letras)`);
+    }
     for (const [k, v] of Object.entries(c.colors ?? {})) {
       if (!HEX.test(v)) err.push(`${c.name}: el color ${k} "${v}" no es un hex #rrggbb`);
     }
@@ -264,8 +268,10 @@ export const validarHistoria = (h, ctx) => {
   if (anteriores.some((s) => normalizar(s.title) === normalizar(h.title ?? ""))) {
     err.push(`El título "${h.title}" ya se usó; inventa otro`);
   }
-  const recientes = new Set(anteriores.slice(-20).flatMap((s) => s.characters.map(nombreDePila)));
-  const repetidos = h.characters.filter((c) => recientes.has(nombreDePila(c.name))).map((c) => c.name);
-  if (repetidos.length) err.push(`Estos nombres ya salieron en historias recientes: ${repetidos.join(", ")}. Usa otros`);
+  if (!ctx.tema?.opciones?.nombresRepetibles) {
+    const recientes = new Set(anteriores.slice(-20).flatMap((s) => s.characters.map(nombreDePila)));
+    const repetidos = h.characters.filter((c) => recientes.has(nombreDePila(c.name))).map((c) => c.name);
+    if (repetidos.length) err.push(`Estos nombres ya salieron en historias recientes: ${repetidos.join(", ")}. Usa otros`);
+  }
   return err;
 };

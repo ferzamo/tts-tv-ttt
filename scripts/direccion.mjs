@@ -74,7 +74,7 @@ export const dirigirParte = async ({ historia, numeroParte }) => {
   if (!parte || !faltaDireccion(parte)) return historia;
   const cat = await cargarCatalogos();
   const personajes = historia.characters.map((c) => c.id);
-  const system = `Eres la directora de escena de una serie de telenovelas animadas para TikTok. El guion ya está escrito y grabado: no cambias ni una palabra. Tu trabajo es decidir qué hacen los personajes en cada línea, qué objetos sacan, a quién se ve reaccionar y cómo se pasa de una escena a otra, para que el vídeo muestre lo que cuenta el guion.
+  const system = `Eres la directora de escena de una serie de historias animadas para TikTok. El guion ya está escrito y grabado: no cambias ni una palabra. Tu trabajo es decidir qué hacen los personajes en cada línea, qué objetos sacan, a quién se ve reaccionar y cómo se pasa de una escena a otra, para que el vídeo muestre lo que cuenta el guion.
 ${describirDireccion}
 - transition de cada escena: fade (fundido, lo normal), cut (corte seco), black (fundido a negro: pasa el tiempo), flash (destello: revelación o golpe), swipe (barrido: cambio de lugar). null para que se elija sola.`;
   const escenas = parte.scenes.map((e, i) => ({

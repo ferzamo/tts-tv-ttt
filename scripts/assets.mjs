@@ -28,7 +28,7 @@ const ESTILO = `Estilo de la serie: ilustración plana tipo cartoon para TikTok,
 
 const PROHIBIDO = `Prohibido: <script>, <style>, <image>, <foreignObject>, <a>, <text>, enlaces externos (todo href empieza por "#"), atributos on*, data: y url() que no apunte a un id propio. Usa atributos de presentación (fill, stroke, opacity…), no CSS. Máximo 30 KB: dibuja con pocas formas bien elegidas, no con cientos de puntos.`;
 
-const sistemaPersonaje = (ej) => `Eres ilustradora de una serie de telenovelas animadas para TikTok. Dibujas personajes en SVG escrito a mano que luego anima un programa.
+const sistemaPersonaje = (ej) => `Eres ilustradora de una serie de historias animadas para TikTok. Dibujas personajes en SVG escrito a mano que luego anima un programa.
 
 ## Contrato (el programa depende de él)
 - <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">: el personaje de cintura para arriba, de frente, centrado, con los hombros entre x≈100 y x≈500 y el cuerpo llegando al borde inferior (y=800).
@@ -40,12 +40,18 @@ const sistemaPersonaje = (ej) => `Eres ilustradora de una serie de telenovelas a
 - El pelo de delante NO puede entrar en la zona de los rasgos: el rectángulo x 222-378, y 196-372. El flequillo acaba por encima de y=196 en esa franja y los mechones laterales quedan fuera de x 222-378.
 - ${PROHIBIDO}
 
+## Animales
+Si el personaje es un animal, es un animal antropomórfico como de película de animación, con el mismo contrato: de pie, de cintura para arriba, con hombros, brazos y, si la descripción lo dice, alguna prenda o accesorio. El óvalo de la cabeza es su cara, del color de su pelaje (el que se da como piel): sin hocico, nariz, ojos ni boca, porque el programa dibuja encima un hocico claro, la nariz, los ojos y la boca. Las orejas, cuernos o crestas van en "pelo-detras" (detrás de la cabeza) o en "pelo-delante" si asoman por delante, pero siempre fuera del rectángulo de los rasgos. Puede llevar mechones o un tupé de pelaje como si fuera pelo, y manchas de pelaje en el cuerpo.
+
+## Camiseta con texto
+Si se pide, el personaje lleva una camiseta lisa en la que el programa escribe un texto en el pecho: deja la zona del pecho (x 180-420, y 540-650) de un solo color, sin estampados, collares largos, pelo ni brazos por delante.
+
 ## ${ESTILO}
 
 ## Ejemplos de la serie (respeta el contrato igual que ellos)
 ${ej.personajes.map((s, i) => `Ejemplo ${i + 1}:\n${s}`).join("\n\n")}`;
 
-const sistemaFondo = (ej) => `Eres ilustradora de escenarios de una serie de telenovelas animadas para TikTok. Dibujas fondos en SVG escrito a mano.
+const sistemaFondo = (ej) => `Eres ilustradora de escenarios de una serie de historias animadas para TikTok. Dibujas fondos en SVG escrito a mano.
 
 ## Contrato
 - <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1920">. El vídeo es vertical (1080×1920) y enseña la franja central x 180-1260; los paneos llegan a ver de x 30 a x 1410, así que todo el ancho tiene que estar dibujado y sin bordes vacíos.
@@ -104,6 +110,8 @@ const datosPersonaje = (c, svg, i = 0) => ({
   color: COLORES_NOMBRE[i % COLORES_NOMBRE.length],
   colores: c.colors,
   genero: c.gender === "male" ? "male" : "female",
+  animal: c.kind === "animal",
+  camiseta: c.shirtText ?? null,
   svg,
 });
 
@@ -142,10 +150,14 @@ export const generarPersonaje = async ({ c, indice, historia, serveUrl, ej }) =>
   const otros = historia.characters.filter((o) => o.id !== c.id).map((o) => `${o.name}: ${o.description}`);
   const svg = await dibujar({
     system: sistemaPersonaje(ej),
-    pedido: `Dibuja a ${c.name} para la telenovela «${historia.title}» (${historia.setting}).
+    pedido: `Dibuja a ${c.name} para la historia «${historia.title}» (${historia.setting}).
 
 ${c.description}
-Género: ${c.gender === "male" ? "hombre" : "mujer"}. Colores: piel ${c.colors.skin}, pelo ${c.colors.hair}, ropa ${c.colors.outfit}.
+${
+  c.kind === "animal"
+    ? `Es un animal antropomórfico (${c.gender === "male" ? "macho" : "hembra"}). Colores: pelaje de la cara ${c.colors.skin}, orejas y pelo de la cabeza ${c.colors.hair}, ropa o accesorio ${c.colors.outfit}.`
+    : `Género: ${c.gender === "male" ? "hombre" : "mujer"}. Colores: piel ${c.colors.skin}, pelo ${c.colors.hair}, ropa ${c.colors.outfit}.`
+}${c.shirtText ? `\nLleva una camiseta lisa de color ${c.colors.outfit}: el programa escribirá «${c.shirtText}» en el pecho, así que deja esa zona despejada.` : ""}
 
 Tiene que distinguirse de un vistazo de los demás personajes:
 ${otros.map((o) => `- ${o}`).join("\n")}`,
@@ -161,12 +173,14 @@ ${otros.map((o) => `- ${o}`).join("\n")}`,
       return revisar({
         png,
         etiqueta: `revisión ${c.id}`,
-        contexto: `Ilustración de ${c.name} para una telenovela animada. Descripción: ${c.description}\nLos ojos, cejas, nariz y boca los dibuja el programa encima de la cara (aquí con expresión neutra).`,
+        contexto: `Ilustración de ${c.name} para una serie animada. Descripción: ${c.description}\nLos ojos, cejas, nariz y boca${c.kind === "animal" ? " (y el hocico)" : ""} los dibuja el programa encima de la cara (aquí con expresión neutra)${c.shirtText ? `, y también el texto «${c.shirtText}» del pecho` : ""}.`,
         criterios: [
-          "Se ve bien: un personaje de cintura para arriba sin formas rotas, piezas flotando o partes cortadas raras.",
-          "La cara está en su sitio y los rasgos quedan bien colocados; el pelo no tapa ojos, cejas ni boca.",
-          "Encaja con la descripción (pelo, ropa, colores y edad aproximada).",
-          "Estilo de ilustración plana, limpio y apto para todos los públicos, sin texto.",
+          `Se ve bien: ${c.kind === "animal" ? "un animal antropomórfico" : "un personaje"} de cintura para arriba sin formas rotas, piezas flotando o partes cortadas raras.`,
+          `La cara está en su sitio y los rasgos quedan bien colocados; ${c.kind === "animal" ? "las orejas y el pelaje" : "el pelo"} no tapan ojos, cejas ni boca.`,
+          `Encaja con la descripción (${c.kind === "animal" ? "especie reconocible, pelaje" : "pelo"}, ropa, colores y edad aproximada).`,
+          c.shirtText
+            ? `Estilo de ilustración plana, limpio y apto para todos los públicos. El único texto es «${c.shirtText}» en el pecho, y se lee bien.`
+            : "Estilo de ilustración plana, limpio y apto para todos los públicos, sin texto.",
         ],
       });
     },
@@ -179,7 +193,7 @@ ${otros.map((o) => `- ${o}`).join("\n")}`,
 export const generarFondo = async ({ f, historia, serveUrl, ej }) =>
   dibujar({
     system: sistemaFondo(ej),
-    pedido: `Dibuja este escenario para la telenovela «${historia.title}» (${historia.setting}):\n\n${f.description}`,
+    pedido: `Dibuja este escenario para la historia «${historia.title}» (${historia.setting}):\n\n${f.description}`,
     validarContrato: validarSvgFondo,
     etiqueta: `fondo ${f.id}`,
     probar: async (svg, intento) => {
@@ -193,7 +207,7 @@ export const generarFondo = async ({ f, historia, serveUrl, ej }) =>
       return revisar({
         png,
         etiqueta: `revisión fondo ${f.id}`,
-        contexto: `Fondo de escena para una telenovela animada vertical. Descripción: ${f.description}\nEl vídeo enseña la franja central y los personajes taparán la mitad de abajo.`,
+        contexto: `Fondo de escena para una serie animada vertical. Descripción: ${f.description}\nEl vídeo enseña la franja central y los personajes taparán la mitad de abajo.`,
         criterios: [
           "Se ve bien y se entiende qué lugar es, sin formas rotas ni zonas vacías raras.",
           "Encaja con la descripción.",

@@ -92,6 +92,8 @@ export const construirProps = async ({ historia, numeroParte, tiempos, dir }) =>
       color: COLORES_NOMBRE[i % COLORES_NOMBRE.length],
       colores: { ...COLORES_POR_DEFECTO, ...(c.colors ?? {}) },
       genero: c.gender === "male" ? "male" : "female",
+      animal: c.kind === "animal",
+      camiseta: c.shirtText ?? null,
       svg: await fs.readFile(rutaPersonaje(dir, c.id), "utf8"),
     };
   }

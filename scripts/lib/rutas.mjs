@@ -43,3 +43,6 @@ export const ENTRADA_REMOTION = path.join(RAIZ, "src", "index.ts");
 /** true si el módulo se está ejecutando directamente con `node <fichero>`. */
 export const esPrincipal = (meta) =>
   !!process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(meta.url);
+
+/** Temas de las historias, editables a mano (ver scripts/lib/temas.mjs). */
+export const TEMAS = path.join(RAIZ, "temas.md");

@@ -97,12 +97,13 @@ export const esquemaHistoria = (cat, ranuras) =>
   objeto({
     title: texto(),
     synopsis: texto("Sinopsis completa de la historia, con el final"),
-    tropes: lista(texto(), "Recursos clásicos que combina"),
+    tropes: lista(texto(), "Recursos del tema que combina"),
     setting: texto("País, ciudad y ambiente"),
     characters: lista(
       objeto({
         id: texto("Slug en minúsculas, sin acentos ni espacios. Ej: valeria"),
         name: texto(),
+        kind: unoDe(["human", "animal"], "human: persona; animal: animal antropomórfico"),
         description: texto("Papel en la historia y aspecto físico detallado para el ilustrador"),
         gender: unoDe(["female", "male"]),
         colors: objeto({
@@ -112,6 +113,7 @@ export const esquemaHistoria = (cat, ranuras) =>
           eyes: texto("Color hex de los ojos"),
           lips: texto("Color hex de los labios"),
         }),
+        shirtText: nulable(texto("Texto en mayúsculas que el programa escribe en el pecho de su camiseta (solo si el tema lo pide)")),
         voiceSlot: ranuras.length ? nulable(unoDe(ranuras)) : { type: "null" },
       }),
     ),

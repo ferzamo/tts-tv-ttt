@@ -15,6 +15,7 @@ import { guardarRegistro, leerRegistro } from "./lib/registro.mjs";
 import { dirHistoria, esPrincipal } from "./lib/rutas.mjs";
 import { DESCANSO_HISTORIAS, fondosRecientes, planFondos } from "./lib/rotacion.mjs";
 import { cargarVoces, elegirCandidatas, elegirNarrador } from "./lib/voces.mjs";
+import { elegirTema, idTema, leerTemas, temaDe } from "./lib/temas.mjs";
 import { PALABRAS_DURO_MAX, slug, validarHistoria, validarParte } from "./lib/validar.mjs";
 
 const REINTENTOS = 2;
@@ -47,19 +48,21 @@ export const describirDireccion = `
   - enter: entra caminando a mitad de escena por su lado. appear: aparición sorpresa: se abre una puerta de luz y aparece a contraluz, como una silueta, antes de verse (para el que llega en el peor momento, el muerto que vuelve, el invitado inesperado). Con enter o appear, el personaje está en characters de la escena (con acción de escena "idle") pero no se ve ni habla, actúa o reacciona antes de esa línea; entra una sola vez.
   Pon acción en la mayoría de las líneas en las que alguien hace algo o reacciona (el vídeo es más vivo cuanto más pasa), pero no en todas: muchas líneas tranquilas quedan mejor en null. Que encajen con el texto y con lo que pasa: no hagas actuar a un personaje que se fue o se desmayó. slap, push, faint y kneel solo en momentos fuertes, como mucho un par por parte.
 - prop de cada línea: un objeto que un personaje de la escena saca o enseña cuando empieza esa línea y que sostiene hasta el final de la escena, o null (casi siempre). Es { character, item } con item: letter (carta), document (papel oficial: prueba de ADN, testamento, contrato), photo (foto), phone (móvil con mensajes), ring (anillo de compromiso en su cajita), wine-glass (copa de vino), bouquet (ramo de flores), baby (bebé en brazos). Úsalos cuando el objeto importa en la trama (la carta escondida, el resultado de la prueba, el anillo), no de adorno.
-- reaction de cada línea: plano de reacción, el clásico de telenovela: al final de la línea la cámara corta a la cara de un personaje que escucha, que cambia a esa expresión (y la mantiene). Es { character, expression } o null. character no puede ser quien habla. Úsalo en las revelaciones, insultos, confesiones y golpes: cuando lo importante es cómo le cae a quien lo oye ("Él es tu padre" → reaction de la hija con surprised). Entre 2 y 4 por parte, no más: si se abusa pierde fuerza.`;
+- reaction de cada línea: plano de reacción, el clásico de las telenovelas: al final de la línea la cámara corta a la cara de un personaje que escucha, que cambia a esa expresión (y la mantiene). Es { character, expression } o null. character no puede ser quien habla. Úsalo en las revelaciones, insultos, confesiones y golpes: cuando lo importante es cómo le cae a quien lo oye ("Él es tu padre" → reaction de la hija con surprised). Entre 2 y 4 por parte, no más: si se abusa pierde fuerza.`;
 
-const promptSistema = ({ cat, voces, partes, narrador, plan }) => `Eres la guionista principal de una serie de telenovelas animadas para TikTok. Cada historia se publica por capítulos, varios vídeos verticales al día, con un narrador y voces para algunos personajes. Inventas la historia completa, de principio a fin, y escribes el guion de todas sus partes. Nadie va a revisar ni elegir nada: lo que escribas se produce tal cual, así que tiene que estar listo para publicar.
+export const promptSistema = ({ cat, voces, partes, narrador, plan, tema }) => `Eres la guionista principal de una serie de historias animadas para TikTok. Cada historia se publica por capítulos, varios vídeos verticales al día, con un narrador y voces para algunos personajes. Inventas la historia completa, de principio a fin, y escribes el guion de todas sus partes. Nadie va a revisar ni elegir nada: lo que escribas se produce tal cual, así que tiene que estar listo para publicar.
 
-## Tono y público
-- Telenovela latina: amores, traiciones, desengaños, celos, secretos, venganzas y giros inesperados. Drama intenso y emocional, contado con ritmo de storytime de TikTok.
-- Público: chicas jóvenes que ven TikTok durante el día. Cada vídeo tiene que engancharlas en los 2 primeros segundos y dejarlas con ganas de ver la siguiente parte.
-- Español neutro con sabor latino: nombres, lugares y expresiones latinoamericanas que se entiendan en toda Latinoamérica y España. Varía el país y el ambiente respecto a las historias anteriores (México, Colombia, Venezuela, Argentina, Perú, Chile, República Dominicana, Miami…; hacienda, gran ciudad, pueblo costero, empresa familiar, mundo de la moda…).
-- Recursos clásicos para combinar, de 2 a 4 por historia y sin repetir una combinación ya usada: la mejor amiga traidora, el novio infiel, la boda interrumpida, el hijo secreto, la gemela perdida, la herencia, la suegra villana, el amor entre clases sociales, la carta escondida, la amnesia, la venganza años después, el bebé cambiado al nacer… Puedes usar otros del género.
+## Tema de esta historia: ${tema.nombre}
+${tema.texto}
+
+## Público y lenguaje
+- Público: chicas jóvenes que ven TikTok durante el día. Cada vídeo tiene que engancharlas en los 2 primeros segundos y dejarlas con ganas de ver la siguiente parte. Ritmo de storytime de TikTok.
+- Español neutro con sabor latino, que se entienda en toda Latinoamérica y España.
+- tropes: los recursos del tema que combina la historia.
 
 ## Límites, para que TikTok no limite el alcance
-- Todos los personajes son adultos (18 años o más) y su edad aparece en la descripción.
-- Nada de sexo explícito, violencia gráfica, autolesiones ni drogas. Nada de personas, marcas o telenovelas reales.
+- Los personajes humanos son adultos (18 años o más) y su edad aparece en la descripción.
+- Nada de sexo explícito, violencia gráfica, autolesiones ni drogas. Nada de personas, marcas, series o telenovelas reales.
 - Sí caben besos, celos, bofetadas de telenovela, gritos y lágrimas.
 - Nada interactivo: ni preguntas al espectador, ni "comenta", ni "sígueme", ni opciones al final. Tú decides la historia entera.
 
@@ -77,12 +80,14 @@ const promptSistema = ({ cat, voces, partes, narrador, plan }) => `Eres la guion
 - Etiquetas de interpretación: en hook, recap y líneas puedes poner indicaciones en inglés y en minúsculas entre corchetes, que la voz interpreta sin leerlas: ${ETIQUETAS_SUGERIDAS.map((e) => `[${e}]`).join(", ")}… Van justo antes del fragmento al que afectan ("¡Eres un mentiroso! [crying] Me robaste cinco años."). Úsalas en los momentos fuertes, como mucho 2 por línea y no en todas las líneas: el narrador casi siempre sin ellas, salvo para susurrar un secreto o un remate. No cuentan como palabras y nunca van en caption. Las líneas de personaje sin etiqueta reciben una automática según su expression.`
     : ""
 }
-- caption: la descripción para publicar esa parte en TikTok: una frase intrigante, "Parte X/N" y de 3 a 5 hashtags (#telenovela #drama #storytime…). Sin preguntas al espectador.
+- caption: la descripción para publicar esa parte en TikTok: una frase intrigante, "Parte X/N" y de 3 a 5 hashtags (los que diga el tema). Sin preguntas al espectador.
 
 ## Personajes
 - Entre 2 y 5 personajes. id: slug en minúsculas sin acentos (p. ej. "valeria", "don-ernesto").
-- description: su papel y un retrato para el ilustrador, que los dibuja de cintura para arriba mirando a cámara: edad, complexión, tono de piel, peinado y color de pelo, ropa y un accesorio distintivo. Que se distingan bien entre sí de un vistazo (pelo, colores de la ropa).
-- colors: colores hex (#rrggbb) coherentes con la descripción.
+- kind: "human" para las personas y "animal" para los animales antropomórficos (de pie, de cintura para arriba, con cara expresiva), si el tema los tiene.
+- description: su papel y un retrato para el ilustrador, que los dibuja de cintura para arriba mirando a cámara: edad, complexión, tono de piel, peinado y color de pelo, ropa y un accesorio distintivo (en los animales: especie, pelaje, orejas y si llevan alguna prenda o accesorio). Que se distingan bien entre sí de un vistazo (pelo, colores de la ropa).
+- colors: colores hex (#rrggbb) coherentes con la descripción (en los animales, skin es el pelaje de la cara y hair el de las orejas y la cabeza).
+- shirtText: texto corto en mayúsculas (máximo 12 letras) que el programa escribe en el pecho de su camiseta, solo si el tema lo pide; si no, null.
 - voiceSlot: ${
   voces.length
     ? `para esta historia hay estas voces de personaje:\n${voces.map((v) => `  - ${v.slot}: ${v.perfil}`).join("\n")}\n  Asigna cada voz a como mucho un personaje de su mismo género, al que mejor encaje por edad y carácter; los personajes con más diálogo deben tener voz. Que los acentos encajen con el país de la historia: como el lugar lo eliges tú, puedes ambientarla donde mejor suenen las voces disponibles.`
@@ -92,7 +97,7 @@ const promptSistema = ({ cat, voces, partes, narrador, plan }) => `Eres la guion
 - speaker de cada línea: "narrator" o el id de un personaje con voz que esté en esa escena.
 
 ## Puesta en escena
-- Lugares: entre 3 y 5 lugares distintos en toda la historia, como en una telenovela que vuelve una y otra vez a sus decorados.
+- Lugares: entre 3 y 5 lugares distintos en toda la historia, como en una serie que vuelve una y otra vez a sus decorados.
 - background: un fondo del catálogo disponible o uno de los que crees en newBackgrounds.
 ${
   plan
@@ -121,6 +126,7 @@ ${cat.musica.map((m) => `  - ${m.id} · ${m.mood} · ${m.description}`).join("\n
 
 const resumenRegistro = (registro) =>
   registro.stories.map((s) => ({
+    theme: idTema(s),
     title: s.title,
     synopsis: s.synopsis,
     tropes: s.tropes,
@@ -155,9 +161,13 @@ export const sortearVoces = async (registro) => {
  * Pide a Claude una historia nueva, la valida y comprueba que no repite.
  * No guarda nada: devuelve el objeto listo para historia.json.
  */
-export const inventarHistoria = async ({ registro, ahora = new Date() } = {}) => {
+export const inventarHistoria = async ({ registro, ahora = new Date(), tema } = {}) => {
   registro ??= await leerRegistro();
   const cat = await cargarCatalogos();
+  const temas = await leerTemas();
+  const anterior = registro.stories.length ? idTema(registro.stories.at(-1)) : null;
+  tema ??= elegirTema(temas, anterior);
+  console.log(`  tema: ${tema.nombre}${anterior ? ` (la anterior fue ${anterior})` : ""}`);
   const { narrador, candidatas: voces } = await sortearVoces(registro);
   const plan = planFondos(cat.fondos, await fondosRecientes(registro));
   console.log(`  fondos: ${plan.disponibles.length} disponibles, ${plan.descansando.length} descansando; crear entre ${plan.min} y ${plan.max} nuevos`);
@@ -167,21 +177,24 @@ export const inventarHistoria = async ({ registro, ahora = new Date() } = {}) =>
   const { zona } = configHorario();
   const fecha = fechaLocal(ahora, zona);
 
-  const recientes = [...new Set(registro.stories.slice(-20).flatMap((s) => s.characters))];
+  const recientes = tema.opciones.nombresRepetibles
+    ? []
+    : [...new Set(registro.stories.slice(-20).flatMap((s) => s.characters))];
+  const mismoTema = registro.stories.filter((s) => idTema(s) === tema.id).length;
   const usuario = `Fecha de hoy: ${fecha}.
 
-Historias ya contadas (${registro.stories.length}), para no repetirte:
+Historias ya contadas (${registro.stories.length}, ${mismoTema} de este tema), para no repetirte:
 ${registro.stories.length ? JSON.stringify(resumenRegistro(registro), null, 1) : "(ninguna todavía)"}
 
-${recientes.length ? `Nombres que no puedes usar porque salieron en las últimas historias: ${recientes.join(", ")}.\n\n` : ""}Inventa una historia nueva, distinta de todas las anteriores: otra premisa, otra combinación de recursos, otro país o ambiente y otros nombres. Escribe el guion completo de todas sus partes.`;
+${recientes.length ? `Nombres que no puedes usar porque salieron en las últimas historias: ${recientes.join(", ")}.\n\n` : ""}Inventa una historia nueva del tema «${tema.nombre}», distinta de todas las anteriores (sobre todo de las del mismo tema): otra premisa, otra combinación de recursos, otro lugar o ambiente${tema.opciones.nombresRepetibles ? "" : " y otros nombres"}. Escribe el guion completo de todas sus partes.`;
 
-  const system = promptSistema({ cat, voces, partes, narrador, plan });
+  const system = promptSistema({ cat, voces, partes, narrador, plan, tema });
   const schema = esquemaHistoria(cat, ranuras);
   const messages = [{ role: "user", content: usuario }];
   for (let intento = 0; ; intento++) {
     const { mensaje, datos } = await pedir({ system, messages, schema, effort: "high", etiqueta: `historia ${intento + 1}` });
-    const errores = validarHistoria(datos, { cat, voces, partes, registro, plan });
-    if (!errores.length) return completarHistoria(datos, { fecha, voces, narrador });
+    const errores = validarHistoria(datos, { cat, voces, partes, registro, plan, tema });
+    if (!errores.length) return completarHistoria(datos, { fecha, voces, narrador, tema });
     console.warn(`  la historia no pasa la validación (${errores.length} problemas):\n    - ${errores.slice(0, 12).join("\n    - ")}`);
     if (intento >= REINTENTOS) throw new Error(`Claude no generó una historia válida tras ${REINTENTOS + 1} intentos`);
     messages.push(
@@ -194,12 +207,13 @@ ${recientes.length ? `Nombres que no puedes usar porque salieron en las últimas
   }
 };
 
-const completarHistoria = async (datos, { fecha, voces, narrador }) => {
+const completarHistoria = async (datos, { fecha, voces, narrador, tema }) => {
   let id = `${fecha}-${slug(datos.title)}`;
   for (let n = 2; await existe(dirHistoria(id)); n++) id = `${fecha}-${slug(datos.title)}-${n}`;
   const fondosUsados = [...new Set(datos.parts.flatMap((p) => p.scenes.map((e) => e.background)))];
   return {
     id,
+    theme: tema.id,
     title: datos.title,
     synopsis: datos.synopsis,
     tropes: datos.tropes,
@@ -224,6 +238,7 @@ export const guardarHistoria = async (historia, registro) => {
   await escribirJSON(path.join(dirHistoria(historia.id), "historia.json"), historia);
   registro.stories.push({
     id: historia.id,
+    theme: idTema(historia),
     title: historia.title,
     synopsis: historia.synopsis,
     tropes: historia.tropes,
@@ -256,7 +271,8 @@ export const alargarParte = async ({ historia, numeroParte, palabras = PALABRAS_
   // Las voces ya están repartidas: se listan solo para que el prompt sea el mismo que al crear.
   const voces = historia.characters.filter((c) => c.voiceSlot).map((c) => ({ slot: c.voiceSlot, perfil: `asignada a ${c.name}` }));
   const total = historia.parts.length;
-  const system = promptSistema({ cat, voces, partes: { min: total, max: total }, narrador: historia.narrator });
+  const tema = temaDe(await leerTemas(), idTema(historia));
+  const system = promptSistema({ cat, voces, partes: { min: total, max: total }, narrador: historia.narrator, tema });
   const usuario = `Esta es una historia ya escrita (no cambies nada que no sea la parte ${numeroParte}):
 ${JSON.stringify({ title: historia.title, synopsis: historia.synopsis, characters: historia.characters.map(({ id, name, description, voiceSlot }) => ({ id, name, description, voiceSlot })), parts: historia.parts }, null, 1)}
 

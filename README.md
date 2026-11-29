@@ -1,6 +1,6 @@
 # tts-tv-ttt
 
-Generador automático de series de vídeos animados y narrados para TikTok, al estilo telenovela.
+Generador automático de series de vídeos animados y narrados para TikTok: telenovelas, el horóscopo convertido en culebrón, animales con mala suerte… (los temas están en [`temas.md`](temas.md)).
 
 Este README es la especificación de lo que hay que construir. Si eres una IA trabajando en este repo, léelo entero antes de empezar y síguelo.
 
@@ -56,11 +56,14 @@ Los scripts leen siempre de `process.env`. En local se lanzan con `node --env-fi
 
 ## Temática y público
 
-- **Telenovela latina**: amores, traiciones, desengaños, celos, secretos, venganzas y giros inesperados. Drama intenso y emocional, contado con ritmo de *storytime* de TikTok.
+- **Temas**: cada historia nueva coge al azar uno de los temas de [`temas.md`](temas.md), sin repetir el de la historia anterior. Cada tema es un apartado `## Nombre` con texto libre para Claude (de qué van las historias, tono, personajes, lugares, recursos y hashtags) y una línea opcional `Opciones:`; se pueden añadir, cambiar o quitar a mano, y el propio archivo explica cómo. De partida hay tres:
+  - **Telenovela**: telenovela latina de amores, traiciones, secretos y venganzas.
+  - **Horóscopo**: una telenovela protagonizada por los signos del zodiaco, cada uno actuando como su signo. Cada signo lleva una camiseta con su nombre escrito en el pecho (`shirtText`, lo escribe el programa).
+  - **Animal con mala suerte**: un animal antropomórfico de especie al azar al que le pasa una desgracia tras otra, con final feliz (`kind: "animal"`: el programa le dibuja hocico y nariz de animal).
+- La historia guarda su tema en `theme` (también en el registro); las de antes de los temas son telenovelas. Al alargar una parte se usa el mismo tema.
 - **Público**: chicas jóvenes que ven TikTok durante el día. Cada vídeo tiene que engancharlas en los 2 primeros segundos y dejarlas con ganas de ver la siguiente parte.
-- **Español neutro con sabor latino**: nombres, lugares y expresiones latinoamericanas que se entiendan en toda Latinoamérica y España. Variar el país y el ambiente entre historias (México, Colombia, Venezuela, Argentina, Miami…; hacienda, ciudad, playa, empresa familiar…).
-- **Recursos clásicos** para combinar (sin repetir combinaciones, ver "Registro"): la mejor amiga traidora, el novio infiel, la boda interrumpida, el hijo secreto, la gemela perdida, la herencia, la suegra villana, el amor entre clases sociales, la carta escondida, la amnesia, la venganza años después, el bebé cambiado al nacer…
-- **Límites**, para que TikTok no limite el alcance: todos los personajes son adultos; nada de sexo explícito, violencia gráfica, autolesiones ni drogas; nada de personas, marcas o telenovelas reales. Besos, celos, bofetadas de telenovela y lágrimas sí.
+- **Español neutro con sabor latino**, que se entienda en toda Latinoamérica y España.
+- **Límites**, para que TikTok no limite el alcance: los personajes humanos son adultos; nada de sexo explícito, violencia gráfica, autolesiones ni drogas; nada de personas, marcas o telenovelas reales. Besos, celos, bofetadas de telenovela y lágrimas sí.
 
 ## Registro de historias (para no repetir)
 
@@ -71,6 +74,7 @@ Los scripts leen siempre de `process.env`. En local se lanzan con `node --env-fi
   "stories": [
     {
       "id": "2026-12-01-la-boda-de-valeria",
+      "theme": "telenovela",
       "title": "La boda de Valeria",
       "synopsis": "Valeria descubre el día de su boda que su prometido y su mejor amiga…",
       "tropes": ["mejor amiga traidora", "boda interrumpida", "hijo secreto"],
@@ -88,7 +92,7 @@ Los scripts leen siempre de `process.env`. En local se lanzan con `node --env-fi
 ```
 
 - La historia en curso es la que tiene `status: "in-progress"`. Al publicar su última parte pasa a `"finished"`. Si no hay ninguna en curso, toca crear una nueva.
-- Al crear una historia, Claude recibe el registro entero y tiene que inventar algo distinto: otra premisa, otra combinación de `tropes`, otro ambiente y nombres de protagonistas no usados en las últimas 20 historias.
+- Al crear una historia, Claude recibe el registro entero (con el tema de cada historia) y tiene que inventar algo distinto, sobre todo de las del mismo tema: otra premisa, otra combinación de `tropes`, otro ambiente y nombres de protagonistas no usados en las últimas 20 historias (salvo en los temas con la opción `nombres repetibles`, como el horóscopo).
 - El código lo comprueba después: si el título ya existe o se repiten nombres de protagonistas recientes, se le pide otra vez (máximo 2 reintentos).
 
 ## Número de partes
@@ -102,6 +106,7 @@ Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en 
 ```json
 {
   "id": "2026-12-01-la-boda-de-valeria",
+  "theme": "telenovela",
   "title": "La boda de Valeria",
   "synopsis": "…",
   "tropes": ["mejor amiga traidora", "boda interrumpida"],
@@ -112,9 +117,11 @@ Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en 
     {
       "id": "valeria",
       "name": "Valeria",
+      "kind": "human",
       "description": "Protagonista, 27 años, ingenua y apasionada. Pelo largo castaño, vestido rojo.",
       "gender": "female",
       "colors": { "skin": "#f2c4a2", "hair": "#5a3220", "outfit": "#c8102e", "eyes": "#6b3e1f", "lips": "#c2303f" },
+      "shirtText": null,
       "voiceSlot": "VOZ_1",
       "voiceId": "<se copia de la voz sorteada al crear la historia>",
       "voiceName": "Malena"
@@ -161,6 +168,7 @@ Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en 
 }
 ```
 
+- `kind` es `human` o `animal` (animal antropomórfico: el render le dibuja hocico y nariz de animal); `shirtText` es el texto que el render escribe en el pecho de su camiseta (el signo en el tema del horóscopo), o `null`. Sin estos campos (historias antiguas): persona sin texto.
 - `gender` y `colors` los usa el render para los rasgos (pestañas, color de ojos y labios, cejas) y la silueta de respaldo.
 - `recap` es la frase de resumen desde la parte 2 (`""` en la parte 1); se oye justo después del hook.
 - `newBackgrounds` recuerda qué fondos creó esta historia; si alguno no pasó la validación lleva `replacedBy` con el fondo que lo sustituye.
