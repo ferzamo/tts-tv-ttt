@@ -11,7 +11,7 @@ import { ETIQUETAS_SUGERIDAS, admiteEtiquetas } from "./lib/etiquetas.mjs";
 import { fechaLocal } from "./lib/dia.mjs";
 import { describirVoz } from "./lib/elevenlabs.mjs";
 import { PALABRAS_MAX, PALABRAS_MIN, contarPalabras } from "./lib/guion.mjs";
-import { guardarRegistro, historiasEnCurso, leerRegistro } from "./lib/registro.mjs";
+import { guardarRegistro, historiasEnCurso, historiasVigentes, leerRegistro } from "./lib/registro.mjs";
 import { dirHistoria, esPrincipal } from "./lib/rutas.mjs";
 import { DESCANSO_HISTORIAS, fondosRecientes, planFondos } from "./lib/rotacion.mjs";
 import { cargarVoces, elegirCandidatas, elegirNarrador } from "./lib/voces.mjs";
@@ -104,7 +104,7 @@ ${cat.musica.map((m) => `  - ${m.id} · ${m.mood} · ${m.description}`).join("\n
 }`;
 
 const resumenRegistro = (registro) =>
-  registro.stories.map((s) => ({
+  historiasVigentes(registro).map((s) => ({
     theme: idTema(s),
     title: s.title,
     synopsis: s.synopsis,
@@ -122,7 +122,7 @@ export const sortearVoces = async (registro) => {
   const catalogo = await cargarVoces();
   // Distinto del de la última historia y, si se puede, de los de las que siguen en curso:
   // los vídeos se intercalan y así cada historia suena distinta.
-  const n = elegirNarrador(catalogo, [registro.stories.at(-1)?.narrator, ...historiasEnCurso(registro).map((s) => s.narrator)]);
+  const n = elegirNarrador(catalogo, [historiasVigentes(registro).at(-1)?.narrator, ...historiasEnCurso(registro).map((s) => s.narrator)]);
   const candidatas = elegirCandidatas(catalogo);
   const describir = async (id) => {
     try {
@@ -146,7 +146,8 @@ export const inventarHistoria = async ({ registro, ahora = new Date(), tema } = 
   registro ??= await leerRegistro();
   const cat = await cargarCatalogos();
   const temas = await leerTemas();
-  const anterior = registro.stories.length ? idTema(registro.stories.at(-1)) : null;
+  const vigentes = historiasVigentes(registro);
+  const anterior = vigentes.length ? idTema(vigentes.at(-1)) : null;
   const enCurso = historiasEnCurso(registro).map(idTema);
   tema ??= elegirTema(temas, { anterior, enCurso });
   console.log(`  tema: ${tema.nombre}${anterior ? ` (la anterior fue ${anterior}; en curso: ${enCurso.join(", ") || "ninguna"})` : ""}`);
@@ -161,12 +162,12 @@ export const inventarHistoria = async ({ registro, ahora = new Date(), tema } = 
 
   const recientes = tema.opciones.nombresRepetibles
     ? []
-    : [...new Set(registro.stories.slice(-20).flatMap((s) => s.characters))];
-  const mismoTema = registro.stories.filter((s) => idTema(s) === tema.id).length;
+    : [...new Set(vigentes.slice(-20).flatMap((s) => s.characters))];
+  const mismoTema = vigentes.filter((s) => idTema(s) === tema.id).length;
   const usuario = `Fecha de hoy: ${fecha}.
 
-Historias ya contadas (${registro.stories.length}, ${mismoTema} de este tema), para no repetirte:
-${registro.stories.length ? JSON.stringify(resumenRegistro(registro), null, 1) : "(ninguna todavía)"}
+Historias ya contadas (${vigentes.length}, ${mismoTema} de este tema), para no repetirte:
+${vigentes.length ? JSON.stringify(resumenRegistro(registro), null, 1) : "(ninguna todavía)"}
 
 ${recientes.length ? `Nombres que no puedes usar porque salieron en las últimas historias: ${recientes.join(", ")}.\n\n` : ""}Inventa una historia nueva del tema «${tema.nombre}», distinta de todas las anteriores (sobre todo de las del mismo tema): otra premisa, otra combinación de recursos, otro lugar o ambiente${tema.opciones.nombresRepetibles ? "" : " y otros nombres"}. Escribe el guion completo de todas sus partes.`;
 

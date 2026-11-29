@@ -7,6 +7,12 @@ export const guardarRegistro = (registro) => escribirJSON(REGISTRO, registro);
 /** Como mucho, estas historias a la vez: los vídeos se van turnando entre ellas. */
 export const HISTORIAS_SIMULTANEAS = 3;
 
+/**
+ * Historias que cuentan para no repetirse: todas menos las canceladas (status "cancelled",
+ * p. ej. las de un tema que se retiró), que se olvidan para siempre.
+ */
+export const historiasVigentes = (registro) => registro.stories.filter((s) => s.status !== "cancelled");
+
 /** Historias en curso (status "in-progress"), en el orden en que se crearon. */
 export const historiasEnCurso = (registro) => registro.stories.filter((s) => s.status === "in-progress");
 

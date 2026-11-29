@@ -116,7 +116,7 @@
       ],
       "parts": 4,
       "created": "2026-11-29",
-      "status": "in-progress",
+      "status": "cancelled",
       "published": [
         {
           "part": 1,
@@ -125,7 +125,11 @@
           "at": "2026-11-29T15:24:50.916Z",
           "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46277308323"
         }
-      ]
+      ],
+      "cancelled": {
+        "date": "2026-11-29",
+        "reason": "Tema de animales retirado: no se continúa."
+      }
     }
   ]
 }

@@ -92,3 +92,19 @@ test("el narrador no repite el de la historia anterior y evita los de las que es
     assert.notEqual(elegirNarrador(voces, "n2", () => azar).voice_id, "n2");
   }
 });
+
+test("una historia cancelada no se continúa y deja su hueco", () => {
+  const registro = {
+    stories: [
+      historia("a", 4, [[1, "2026-11-29T07:05:00Z"]]),
+      historia("b", 4, [[1, "2026-11-29T11:05:00Z"]]),
+      { ...historia("animal", 4, [[1, "2026-11-29T15:05:00Z"]]), status: "cancelled" },
+    ],
+  };
+  // Con la cancelada fuera, solo hay 2 en curso: toca empezar una nueva.
+  assert.ok(planificar(registro).nueva);
+  registro.stories.push(historia("c", 4, [[1, "2026-11-29T16:05:00Z"]]));
+  assert.equal(planificar(registro).entrada.id, "a");
+  assert.equal(cerrarTerminadas(registro), false);
+  assert.equal(registro.stories[2].status, "cancelled");
+});

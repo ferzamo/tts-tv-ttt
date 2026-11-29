@@ -36,7 +36,7 @@ test("temas.md se lee por apartados, con sus opciones", () => {
 
 test("el temas.md del repo tiene los temas de partida", async () => {
   const temas = await leerTemas();
-  assert.deepEqual(temas.map((t) => t.id), ["telenovela", "horoscopo", "animal-con-mala-suerte"]);
+  assert.deepEqual(temas.map((t) => t.id), ["telenovela", "horoscopo", "paridas-random"]);
   assert.ok(temas.every((t) => t.texto.length > 200));
   assert.ok(temas.find((t) => t.id === "horoscopo").opciones.nombresRepetibles);
 });

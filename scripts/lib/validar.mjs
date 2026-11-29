@@ -264,7 +264,7 @@ export const validarHistoria = (h, ctx) => {
   });
 
   // No repetir: título ya usado o nombres de personajes de las últimas 20 historias.
-  const anteriores = ctx.registro.stories;
+  const anteriores = ctx.registro.stories.filter((s) => s.status !== "cancelled");
   if (anteriores.some((s) => normalizar(s.title) === normalizar(h.title ?? ""))) {
     err.push(`El título "${h.title}" ya se usó; inventa otro`);
   }
