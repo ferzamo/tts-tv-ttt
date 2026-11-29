@@ -1,6 +1,6 @@
 # tts-tv-ttt
 
-Generador automático de series de vídeos animados y narrados para TikTok: telenovelas, el horóscopo convertido en culebrón, animales con mala suerte… (los temas están en [`temas.md`](temas.md)).
+Generador automático de series de vídeos animados y narrados para TikTok: telenovelas, el horóscopo convertido en culebrón, paridas random… (los temas están en [`temas.md`](temas.md)).
 
 Este README es la especificación de lo que hay que construir. Si eres una IA trabajando en este repo, léelo entero antes de empezar y síguelo.
 
@@ -59,7 +59,7 @@ Los scripts leen siempre de `process.env`. En local se lanzan con `node --env-fi
 - **Temas**: cada historia nueva coge al azar uno de los temas de [`temas.md`](temas.md), sin repetir el de la historia anterior. Cada tema es un apartado `## Nombre` con texto libre para Claude (de qué van las historias, tono, personajes, lugares, recursos y hashtags) y una línea opcional `Opciones:`; se pueden añadir, cambiar o quitar a mano, y el propio archivo explica cómo. De partida hay tres:
   - **Telenovela**: telenovela latina de amores, traiciones, secretos y venganzas.
   - **Horóscopo**: una telenovela protagonizada por los signos del zodiaco, cada uno actuando como su signo. Cada signo lleva una camiseta con su nombre escrito en el pecho (`shirtText`, lo escribe el programa).
-  - **Animal con mala suerte**: un animal antropomórfico de especie al azar al que le pasa una desgracia tras otra, con final feliz (`kind: "animal"`: el programa le dibuja hocico y nariz de animal).
+  - **Paridas random**: historias absurdas y surrealistas, con giros imposibles y frases citables, para que quien hace scroll se pare en seco. Pueden salir animales antropomórficos (`kind: "animal"`: el programa les dibuja hocico y nariz de animal).
 - La historia guarda su tema en `theme` (también en el registro); las de antes de los temas son telenovelas. Al alargar una parte se usa el mismo tema.
 - **Público**: chicas jóvenes que ven TikTok durante el día. Cada vídeo tiene que engancharlas en los 2 primeros segundos y dejarlas con ganas de ver la siguiente parte.
 - **Español neutro con sabor latino**, que se entienda en toda Latinoamérica y España.
@@ -92,6 +92,7 @@ Los scripts leen siempre de `process.env`. En local se lanzan con `node --env-fi
 ```
 
 - Las historias en curso son las que tienen `status: "in-progress"` (como mucho 3, `HISTORIAS_SIMULTANEAS` en `scripts/lib/registro.mjs`). Al publicar su última parte pasan a `"finished"`.
+- Una historia se puede cancelar a mano poniendo `status: "cancelled"` (y, si se quiere, `cancelled: { date, reason }`): no se continúa, deja su hueco a una nueva y se olvida para siempre (no se le pasa a Claude para no repetir ni bloquea nombres). Sus partes ya publicadas siguen contando para las franjas. Así se canceló «La oreja caída de Lucero» al retirar el tema de animales.
 - Cada publicación guarda en `at` el instante real en que se marcó. Con eso `planificar` (en `scripts/lib/registro.mjs`) decide qué toca en cada vídeo: primero una historia creada que aún no publicó nada (si falló el render al crearla, se reintenta en vez de empezar otra); si hay menos de 3 en curso, una nueva; si no, la que lleva más tiempo sin publicar, nunca la del último vídeo.
 - Las historias que se intercalan procuran ser de temas distintos y con narradores distintos: el tema y el narrador de una historia nueva nunca repiten los de la anterior y, si se puede, tampoco los de las que siguen en curso.
 - Al crear una historia, Claude recibe el registro entero (con el tema de cada historia) y tiene que inventar algo distinto, sobre todo de las del mismo tema: otra premisa, otra combinación de `tropes`, otro ambiente y nombres de protagonistas no usados en las últimas 20 historias (salvo en los temas con la opción `nombres repetibles`, como el horóscopo).
