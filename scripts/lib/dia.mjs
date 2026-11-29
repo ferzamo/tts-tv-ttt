@@ -17,7 +17,8 @@ export const fechaLocal = (fecha, zona) => partes(fecha, zona).fecha;
 export const horaLocal = (fecha, zona) => partes(fecha, zona).hora;
 
 /** Cada franja dura la hora configurada y las 2 siguientes, para reintentar si algo falla. */
-export const VENTANA_HORAS = 2;
+/** Horas de margen tras la de cada franja: GitHub se salta muchas ejecuciones programadas. */
+export const VENTANA_HORAS = 3;
 
 /** Horas extra de la ventana de la franja `hora`: hasta VENTANA_HORAS, sin pisar la siguiente. */
 const margen = (hora, horas) => {

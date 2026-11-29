@@ -1,10 +1,11 @@
-// ¿Toca generar un vídeo ahora? Lo ejecuta cada hora el primer job del workflow,
-// con un checkout mínimo (scripts/ e historias/registro.json), sin npm ci.
+// ¿Toca generar un vídeo ahora? Lo ejecuta el primer job del workflow cada vez que GitHub
+// lo despierta (cron cada 5 minutos), con un checkout mínimo (scripts/ e historias/registro.json),
+// sin npm ci.
 //
-// Cada día hay una franja por hora de HORAS_GENERACION (en ZONA_HORARIA). Toca si ahora es
-// la hora de una franja o una de las 2 siguientes (sin pisar la próxima) y esa franja todavía
-// no tiene vídeo. Lanzado a mano, toca siempre. Escribe en $GITHUB_OUTPUT `toca` y `franja`
-// ("2026-12-01 08"), que marcar-publicada.mjs apunta en el registro.
+// Cada día hay una franja por hora de HORAS_GENERACION (en ZONA_HORARIA). Toca si ahora es la
+// hora de una franja o una de las VENTANA_HORAS siguientes (sin pisar la próxima) y esa franja
+// todavía no tiene vídeo. Lanzado a mano, toca siempre (salvo con modo "programado"). Escribe en
+// $GITHUB_OUTPUT `toca` y `franja` ("2026-12-01 08"), que marcar-publicada.mjs apunta en el registro.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,9 +24,11 @@ export const franjaHecha = (registro, franja, horas) =>
     s.published.some((p) => p.date === franja.dia && (p.hora === undefined ? horas[0] : p.hora) === franja.hora),
   );
 
-export const decidir = ({ ahora, horas, zona, registro, evento }) => {
+export const decidir = ({ ahora, horas, zona, registro, evento, modo }) => {
   const franja = franjaDe(ahora, horas, zona);
-  if (evento === "workflow_dispatch") return { toca: true, franja, motivo: "lanzado a mano" };
+  // Lanzado a mano genera siempre; con modo "programado" (un programador externo) se comporta
+  // como el cron: solo dentro de una franja que aún no tenga vídeo.
+  if (evento === "workflow_dispatch" && modo !== "programado") return { toca: true, franja, motivo: "lanzado a mano" };
   if (!franja) {
     const lista = horas.map((h) => `${h}:00`).join(", ");
     return { toca: false, franja, motivo: `fuera de las franjas (${lista} en ${zona}, con hasta ${VENTANA_HORAS} horas para reintentar)` };
@@ -45,7 +48,7 @@ if (principal) {
   } catch (e) {
     if (e.code !== "ENOENT") throw e;
   }
-  const { toca, franja, motivo } = decidir({ ahora: new Date(), horas, zona, registro, evento: process.env.EVENTO });
+  const { toca, franja, motivo } = decidir({ ahora: new Date(), horas, zona, registro, evento: process.env.EVENTO, modo: process.env.MODO });
   console.log(`${toca ? "Toca generar" : "No toca"}: ${motivo}.`);
   if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `toca=${toca}\nfranja=${franjaATexto(franja)}\n`);
 }

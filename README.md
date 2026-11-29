@@ -285,13 +285,15 @@ Los vídeos diarios **nunca** generan assets: solo usan los que ya existen. Todo
 
 El cron de GitHub no puede leer variables y va en UTC, así que:
 
-- El workflow se dispara **cada hora en el minuto 5** (cron `5 * * * *`): con `HORAS_GENERACION=8,12,16` los vídeos salen a las 8:05, 12:05 y 16:05 de España. El minuto se cambia en el workflow; las horas, en la variable.
-- Un primer job ligero (`scripts/toca-hoy.mjs`, con un checkout que solo baja `historias/registro.json`) decide si toca generar. Cada hora de `HORAS_GENERACION` es una **franja**, que dura esa hora y las 2 siguientes (menos si pisaría la siguiente franja). Toca si la hora local en `ZONA_HORARIA` cae en una franja que todavía no tiene vídeo. La franja viaja al job de render (`FRANJA`) y `marcar-publicada.mjs` la apunta en `published` (`date` y `hora`). Las partes publicadas antes de haber franjas no tienen `hora` y cuentan como la primera franja de su día. Si no toca, el workflow termina ahí.
+- El workflow se dispara **cada 5 minutos** (cron `4-59/5 * * * *`, lejos de las horas en punto). GitHub trata el cron como "si puede" y se salta muchas ejecuciones (con una por hora llegaron a pasar franjas enteras sin ninguna), así que se le da muchas oportunidades: con `HORAS_GENERACION=8,12,16` los vídeos salen en cuanto GitHub despierta el workflow a partir de las 8:00, 12:00 y 16:00 de España. Las horas se cambian en la variable.
+- Un primer job ligero (`scripts/toca-hoy.mjs`, con un checkout que solo baja `historias/registro.json`) decide si toca generar. Cada hora de `HORAS_GENERACION` es una **franja**, que dura esa hora y las 3 siguientes (menos si pisaría la siguiente franja). Toca si la hora local en `ZONA_HORARIA` cae en una franja que todavía no tiene vídeo. La franja viaja al job de render (`FRANJA`) y `marcar-publicada.mjs` la apunta en `published` (`date` y `hora`). Las partes publicadas antes de haber franjas no tienen `hora` y cuentan como la primera franja de su día. Si no toca, el workflow termina ahí.
 - Lanzado a mano (`workflow_dispatch`), genera siempre, sin mirar la hora. Si se lanza dentro de una franja, cuenta como el vídeo de esa franja; fuera de ellas, no ocupa ninguna (`hora: null`).
+- Con el input `modo: programado`, un lanzamiento manual se comporta como el cron (solo genera si toca por la hora). Sirve para lanzarlo desde un programador externo puntual (p. ej. cron-job.org llamando a la API de GitHub a las 8:05, 12:05 y 16:05) sin riesgo de duplicar vídeos.
+- Las comprobaciones programadas que no hacen nada se borran solas del historial de Actions (`scripts/limpiar-ejecuciones.mjs`): solo las del cron, de menos de 2 minutos, terminadas hace más de una hora y que no fallaron.
 
-Así las horas se cambian desde las variables de GitHub sin tocar código, el horario de verano se respeta solo, un retraso de GitHub no hace perder un vídeo y, si una ejecución falla, se reintenta sola en las 2 horas siguientes. Generar los vídeos del día por separado no gasta más: Claude solo se paga al crear una historia y ElevenLabs por carácter, se generen juntos o no.
+Así las horas se cambian desde las variables de GitHub sin tocar código, el horario de verano se respeta solo, un retraso de GitHub no hace perder un vídeo y, si una ejecución falla, se reintenta sola en las 3 horas siguientes. Generar los vídeos del día por separado no gasta más: Claude solo se paga al crear una historia y ElevenLabs por carácter, se generen juntos o no.
 
-Coste: en un repo privado GitHub cobra como mínimo 1 minuto por ejecución, así que las comprobaciones horarias gastan unos 700 de los 2.000 minutos gratis al mes. En un repo público no cuentan.
+Coste: el repo es público, así que los minutos de Actions no cuentan. Si fuera privado, GitHub cobra como mínimo 1 minuto por ejecución y las comprobaciones cada 5 minutos pasarían de los 2.000 minutos gratis al mes: habría que espaciar el cron y usar un programador externo.
 
 ### `scripts/diario.mjs`
 
@@ -306,9 +308,9 @@ Coste: en un repo privado GitHub cobra como mínimo 1 minuto por ejecución, as�
 
 ### Workflow `.github/workflows/diario.yml`
 
-- Disparadores: `schedule` cada hora y `workflow_dispatch`.
-- `concurrency` para que nunca haya dos ejecuciones a la vez. Si una comprobación horaria espera a que termine un render, al arrancar verá que esa franja ya tiene vídeo y no hará nada.
-- `permissions: contents: write`, para hacer commit del estado con el `GITHUB_TOKEN`.
+- Disparadores: `schedule` cada 5 minutos y `workflow_dispatch` (con el input `modo`).
+- `concurrency` para que nunca haya dos ejecuciones a la vez. Si una comprobación espera a que termine un render, al arrancar verá que esa franja ya tiene vídeo y no hará nada.
+- `permissions: contents: write`, para hacer commit del estado con el `GITHUB_TOKEN`, y `actions: write`, para borrar las comprobaciones vacías.
 - `timeout-minutes: 30` en el job de render.
 - Pasos: checkout → setup-node 22 con caché de npm → `npm ci` → `node scripts/diario.mjs` → `actions/upload-artifact` (vídeo y descripción, `retention-days: 90`) → `node scripts/marcar-publicada.mjs` → commit y push de `historias/` y `assets/`.
 - Si se crea una historia nueva (con sus assets) pero el render falla, se commitea igualmente (paso con `if: always()`), para no pagar otra vez a Claude en el reintento. La parte no se marca, así que se reintenta.

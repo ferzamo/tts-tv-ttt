@@ -2,21 +2,34 @@ name: Vídeo diario
 
 on:
   schedule:
-    # Cada hora en el minuto 5: con HORAS_GENERACION=8,12,16 se genera un vídeo a las 8:05,
-    # 12:05 y 16:05 (y, si alguno falla, se reintenta en las 2 horas siguientes). El cron va 
-    # en UTC y no puede leer variables: las horas de verdad las decide scripts/toca-hoy.mjs con
-    # HORAS_GENERACION y ZONA_HORARIA. GitHub puede retrasar las ejecuciones programadas unos minutos.
-    - cron: "5 * * * *"
+    # Cada 5 minutos (en los minutos 4, 9, 14…, lejos de las horas en punto, cuando GitHub va más
+    # cargado). GitHub trata el cron como "si puede" y se salta muchas ejecuciones: con una por
+    # hora pasaban franjas enteras sin ninguna. Así, aunque se salte la mayoría, alguna cae dentro
+    # de cada franja. Las horas de verdad las decide scripts/toca-hoy.mjs con HORAS_GENERACION y
+    # ZONA_HORARIA (el cron va en UTC y no puede leer variables): con 8,12,16 el vídeo sale en
+    # cuanto GitHub despierte el workflow a partir de las 8:00, 12:00 y 16:00, y si falla o no
+    # llega a despertarlo, se reintenta durante las 3 horas siguientes. Las comprobaciones que no
+    # hacen nada se borran solas del historial (scripts/limpiar-ejecuciones.mjs). En un repo
+    # público los minutos de Actions no cuestan nada.
+    - cron: "4-59/5 * * * *"
   workflow_dispatch:
+    inputs:
+      modo:
+        description: "manual: genera siempre. programado: solo si toca por la hora (para lanzarlo desde un programador externo)."
+        type: choice
+        options: [manual, programado]
+        default: manual
 
-# Nunca dos ejecuciones a la vez. Una comprobación horaria que espere a que acabe un render
-# verá al arrancar que esa franja ya tiene vídeo y no hará nada.
+# Nunca dos ejecuciones a la vez. Una comprobación que espere a que acabe un render verá al
+# arrancar que esa franja ya tiene vídeo y no hará nada.
 concurrency:
   group: video-diario
   cancel-in-progress: false
 
 permissions:
   contents: write
+  # Para borrar del historial las comprobaciones que no hicieron nada.
+  actions: write
 
 jobs:
   comprobar:
@@ -41,8 +54,15 @@ jobs:
         run: node scripts/toca-hoy.mjs
         env:
           EVENTO: ${{ github.event_name }}
+          MODO: ${{ inputs.modo }}
           HORAS_GENERACION: ${{ vars.HORAS_GENERACION }}
           ZONA_HORARIA: ${{ vars.ZONA_HORARIA }}
+      - name: Borrar comprobaciones vacías del historial
+        if: steps.toca.outputs.toca != 'true'
+        continue-on-error: true
+        run: node scripts/limpiar-ejecuciones.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
   generar:
     name: Generar el vídeo
