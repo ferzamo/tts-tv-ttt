@@ -27,10 +27,27 @@ export type PersonajeEnEscena = {
   action: string;
 };
 
+/** Lo que hace un personaje cuando empieza a sonar una línea (de cualquiera, también del narrador). */
+export type AccionLinea = {
+  character: string;
+  action: string;
+  /** A quién va dirigida (push, slap, hug, kiss, walk-to…); null: el personaje más cercano. */
+  target?: string | null;
+};
+
+/** Objeto que un personaje saca o enseña al empezar una línea; lo sostiene hasta el final de la escena. */
+export type ObjetoLinea = {
+  character: string;
+  item: string;
+};
+
 export type LineaGuion = {
   speaker: string;
   text: string;
   expression?: string | null;
+  /** Ausente en las historias de antes de las acciones por línea. */
+  action?: AccionLinea | null;
+  prop?: ObjetoLinea | null;
 };
 
 export type Escena = {

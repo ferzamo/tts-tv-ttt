@@ -30,6 +30,23 @@ const describirAcciones = `
   - hug: abraza al personaje más cercano.
   - slap: da una bofetada al personaje más cercano mientras dice su primera línea. Solo en momentos culminantes.`;
 
+/** Acciones y objetos por línea: también los usa la dirección que se añade a partes ya escritas. */
+export const describirDireccion = `
+- action de cada línea: lo que hace un personaje de la escena justo cuando empieza a sonar esa línea, para que el vídeo muestre lo que cuenta el guion. Es { character, action, target } o null. character es quien actúa (puede ser quien habla u otro de la escena, también en las líneas del narrador: "Mariana le dio la espalda" → character "mariana", action "turn-away"); target es a quién va dirigida (null para el más cercano). Acciones:
+  - nod / shake-head: asiente / niega con la cabeza.
+  - laugh: se ríe a carcajadas. sob: solloza con los hombros temblando.
+  - tremble: tiembla de rabia, miedo o impacto.
+  - lean-in: se inclina hacia target (confidencia, amenaza, seducción).
+  - step-back: retrocede, se aparta de target (miedo, rechazo, sorpresa).
+  - walk-to: camina hasta ponerse junto a target y se queda ahí.
+  - leave: se va de la escena (si la línea es suya, al acabar de decirla) y ya no vuelve en esa escena.
+  - turn-away: da la espalda (si la línea es suya, al acabar de decirla) hasta su siguiente línea.
+  - kneel: cae de rodillas o se derrumba (súplica, dolor) y se queda abajo.
+  - faint: se desmaya y cae; no vuelve a hablar en esa escena.
+  - push: empuja a target. slap: le da una bofetada a target. hug: abraza a target. kiss: besa a target.
+  Pon acción en la mayoría de las líneas en las que alguien hace algo o reacciona (el vídeo es más vivo cuanto más pasa), pero no en todas: muchas líneas tranquilas quedan mejor en null. Que encajen con el texto y con lo que pasa: no hagas actuar a un personaje que se fue o se desmayó. slap, push, faint y kneel solo en momentos fuertes, como mucho un par por parte.
+- prop de cada línea: un objeto que un personaje de la escena saca o enseña cuando empieza esa línea y que sostiene hasta el final de la escena, o null (casi siempre). Es { character, item } con item: letter (carta), document (papel oficial: prueba de ADN, testamento, contrato), photo (foto), phone (móvil con mensajes), ring (anillo de compromiso en su cajita), wine-glass (copa de vino), bouquet (ramo de flores), baby (bebé en brazos). Úsalos cuando el objeto importa en la trama (la carta escondida, el resultado de la prueba, el anillo), no de adorno.`;
+
 const promptSistema = ({ cat, voces, partes, narrador, plan }) => `Eres la guionista principal de una serie de telenovelas animadas para TikTok. Cada historia se publica por capítulos, varios vídeos verticales al día, con un narrador y voces para algunos personajes. Inventas la historia completa, de principio a fin, y escribes el guion de todas sus partes. Nadie va a revisar ni elegir nada: lo que escribas se produce tal cual, así que tiene que estar listo para publicar.
 
 ## Tono y público
@@ -85,6 +102,7 @@ ${plan.disponibles.length ? plan.disponibles.map((f) => `  - ${f.id}: ${f.descri
 ${cat.fondos.map((f) => `  - ${f.id}: ${f.description}`).join("\n")}`
 }
 - characters de cada escena: de 1 a 3 personajes, cada uno en una posición distinta (left, center, right), con su expresión y una acción:${describirAcciones}
+- La acción de escena es una sola por personaje; para lo que pasa durante la escena, usa la acción de cada línea:${describirDireccion}
 - expression: neutral, happy, sad, crying, angry, surprised, in-love o smug. En una línea, expression cambia la expresión de quien habla desde ese momento (null para no cambiarla; en las del narrador siempre null).
 - camera: static, zoom-in, zoom-out, pan-left, pan-right o dramatic-zoom (zoom rápido a la cara de cameraTarget cuando empieza a hablar, el clásico momento de telenovela: para las revelaciones, 1 o 2 veces por parte). cameraTarget es null salvo en dramatic-zoom.${
   cat.musica?.length

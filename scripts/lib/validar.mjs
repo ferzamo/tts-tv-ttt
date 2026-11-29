@@ -23,6 +23,38 @@ const revisarEtiquetas = (texto, donde) => {
   return err;
 };
 
+/** Acciones de línea que necesitan a otro personaje en la escena. */
+export const ACCIONES_CON_OBJETIVO = new Set(["walk-to", "push", "slap", "hug", "kiss"]);
+
+/** Problemas con la acción y el objeto de una línea (los dos son opcionales). */
+export const validarDireccionLinea = (l, ids, donde, cat) => {
+  const err = [];
+  const a = l.action;
+  if (a) {
+    if (!ids.includes(a.character)) err.push(`${donde}: la acción es de "${a.character}", que no está en la escena`);
+    if (cat?.lineActions && !cat.lineActions.includes(a.action)) err.push(`${donde}: la acción "${a.action}" no existe`);
+    if (a.target != null) {
+      if (a.target === a.character) err.push(`${donde}: "${a.action}" no puede ir dirigida a quien la hace`);
+      else if (!ids.includes(a.target)) err.push(`${donde}: el objetivo "${a.target}" no está en la escena`);
+    }
+    if (ACCIONES_CON_OBJETIVO.has(a.action) && ids.length < 2) err.push(`${donde}: "${a.action}" necesita otro personaje en escena`);
+  }
+  const o = l.prop;
+  if (o) {
+    if (!ids.includes(o.character)) err.push(`${donde}: el objeto lo saca "${o.character}", que no está en la escena`);
+    if (cat?.props && !cat.props.includes(o.item)) err.push(`${donde}: el objeto "${o.item}" no existe`);
+  }
+  return err;
+};
+
+/** Solo la dirección (acciones y objetos) de una parte, para la que se añade a partes ya escritas. */
+export const validarDireccion = (parte, cat) =>
+  (parte.scenes ?? []).flatMap((e, i) =>
+    (e.lines ?? []).flatMap((l, j) =>
+      validarDireccionLinea(l, e.characters.map((c) => c.id), `Escena ${i + 1}, línea ${j + 1}`, cat),
+    ),
+  );
+
 const LLAMADAS_A_INTERACTUAR = /\b(coment[ae]n?|comentarios?|s[ií]gueme|s[ií]ganme|dale like|suscr[ií]bete|link en)\b/i;
 
 export const normalizar = (s) =>
@@ -85,6 +117,7 @@ export const validarParte = (parte, ctx) => {
     if (!e.lines?.length) err.push(`${s}: no tiene líneas`);
     (e.lines ?? []).forEach((l, j) => {
       const t = `${s}, línea ${j + 1}`;
+      err.push(...validarDireccionLinea(l, ids, t, ctx.cat));
       if (!quitarEtiquetas(l.text)) err.push(`${t}: texto vacío`);
       err.push(...revisarEtiquetas(l.text, t));
       if (LLAMADAS_A_INTERACTUAR.test(l.text ?? "")) err.push(`${t}: pide interactuar al espectador; está prohibido`);

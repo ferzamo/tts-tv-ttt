@@ -11,9 +11,19 @@ import {
   estadoPersonaje,
   golpesEscena,
 } from "./animacion";
+import {
+  accionesLinea,
+  actuacionAutomatica,
+  cambiosExpresion,
+  eventosLinea,
+  expresionEn,
+  golpesLinea,
+  masCercano,
+  objetoEn,
+} from "./actuacion";
 import { Personaje } from "./Personaje";
 import { prepararFondo } from "./svg";
-import type { DatosVideo, LineaTiempo } from "./tipos";
+import type { DatosVideo } from "./tipos";
 
 export const FUNDIDO = 9;
 
@@ -34,15 +44,6 @@ const Fondo: React.FC<{ svg: string | undefined; prefijo: string; x: number }> =
   );
 };
 
-/** Expresión vigente: la de la escena, o la última que el personaje pidió en una de sus líneas. */
-const expresionEn = (base: string, id: string, lineas: LineaTiempo[], t: number) => {
-  let e = base;
-  for (const l of lineas) {
-    if (l.speaker === id && l.expression && l.start - 0.1 <= t) e = l.expression;
-  }
-  return e;
-};
-
 export const EscenaVideo: React.FC<{ datos: DatosVideo; indice: number }> = ({ datos, indice }) => {
   const frame = useCurrentFrame();
   const { tiempos } = datos;
@@ -55,10 +56,17 @@ export const EscenaVideo: React.FC<{ datos: DatosVideo; indice: number }> = ({ d
 
   const lineas = useMemo(() => tiempos.lines.filter((l) => l.scene === indice), [tiempos, indice]);
   const pos = useMemo(() => colocar(escena), [escena]);
-  const ctx = { escena, ts, te, lineas, pos };
+  const ctx = useMemo(() => {
+    const base = { escena, ts, te, lineas, pos };
+    return { ...base, eventos: eventosLinea(base) };
+  }, [escena, ts, te, lineas, pos]);
+  const cambios = useMemo(
+    () => Object.fromEntries(escena.characters.map((c) => [c.id, cambiosExpresion(ctx, c)])),
+    [escena, ctx],
+  );
 
   const cam = camara(ctx, t);
-  const golpes = golpesEscena(ctx);
+  const golpes = [...golpesEscena(ctx), ...golpesLinea(ctx)];
   const golpe = golpes.map((g) => t - g).find((k) => k >= 0 && k < 0.35);
   const sacudida = golpe !== undefined ? Math.sin(golpe * 90) * 14 * (1 - golpe / 0.35) : 0;
   const destello = golpe !== undefined ? interpolate(golpe, [0, 0.05, 0.25], [0, 0.75, 0], { extrapolateRight: "clamp" }) : 0;
@@ -70,6 +78,8 @@ export const EscenaVideo: React.FC<{ datos: DatosVideo; indice: number }> = ({ d
       const datosP = datos.personajes[c.id];
       if (!datosP) return null;
       const e = estadoPersonaje(ctx, c, t);
+      accionesLinea(ctx, c, t, e);
+      actuacionAutomatica(ctx, c, t, e, cambios[c.id]);
       const p = pos[c.id];
       const ancho = 600 * p.escala;
       const alto = 800 * p.escala;
@@ -81,6 +91,10 @@ export const EscenaVideo: React.FC<{ datos: DatosVideo; indice: number }> = ({ d
         if (otroX !== null) mirada = Math.sign(otroX - p.x);
         else if (escena.characters.length > 1) mirada = p.x < 540 ? 1 : p.x > 540 ? -1 : 0;
       }
+      if (e.mirada !== null) mirada = e.mirada;
+      const objeto = objetoEn(ctx, c.id, t);
+      const otro = masCercano(ctx, c.id);
+      const ladoObjeto = otro ? Math.sign(pos[otro].x - p.x) || 1 : p.x > 540 ? -1 : 1;
       const z = (c.position === "center" ? 0 : 1) + (e.encima ? 2 : 0);
       return {
         z,
@@ -95,20 +109,21 @@ export const EscenaVideo: React.FC<{ datos: DatosVideo; indice: number }> = ({ d
               width: ancho,
               height: alto,
               transformOrigin: "50% 100%",
-              transform: `rotate(${e.rot}deg) scale(${e.escala * e.aplastar * e.volteo}, ${e.escala})`,
+              transform: `rotate(${e.rot}deg) scale(${e.escala * e.aplastar * e.volteo}, ${e.escala * e.estirar})`,
             }}
           >
             <Personaje
               personaje={datosP}
-              expresion={expresionEn(c.expression, c.id, lineas, t)}
+              expresion={e.expresion ?? expresionEn(cambios[c.id], t)}
               habla={habla}
-              apertura={apertura(t, c.id)}
+              apertura={e.ojos ?? apertura(t, c.id)}
               mirada={mirada}
               tiempo={t}
               bofetada={e.bofetada}
               deEspaldas={e.deEspaldas}
               prefijo={`e${indice}-${c.id}`}
               ancho={ancho}
+              objeto={objeto ? { item: objeto.item, k: t - objeto.desde, lado: ladoObjeto } : null}
             />
           </div>
         ),

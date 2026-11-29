@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import { ObjetoEnMano } from "./Objetos";
 import { ExtrasExpresion, Rasgos } from "./Rasgos";
 import { partirPersonaje } from "./svg";
 import type { DatosPersonaje } from "./tipos";
@@ -16,6 +17,8 @@ export type PropsPersonaje = {
   /** Prefijo único para los ids (dos copias del mismo personaje no pueden compartirlo). */
   prefijo: string;
   ancho: number;
+  /** Objeto que sostiene: cuál, segundos desde que lo sacó y hacia qué lado lo enseña. */
+  objeto?: { item: string; k: number; lado: number } | null;
 };
 
 export const Personaje: React.FC<PropsPersonaje> = (p) => {
@@ -46,6 +49,9 @@ export const Personaje: React.FC<PropsPersonaje> = (p) => {
       )}
       <g dangerouslySetInnerHTML={{ __html: partes.peloDelante }} />
       {!p.deEspaldas && <ExtrasExpresion expresion={p.expresion} tiempo={p.tiempo} />}
+      {!p.deEspaldas && p.objeto && (
+        <ObjetoEnMano item={p.objeto.item} k={p.objeto.k} lado={p.objeto.lado} tiempo={p.tiempo} piel={colores.skin} />
+      )}
     </svg>
   );
 };

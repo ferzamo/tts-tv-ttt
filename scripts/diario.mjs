@@ -13,6 +13,7 @@ import { construirProps } from "./lib/props.mjs";
 import { guardarRegistro, historiaEnCurso, leerRegistro, siguienteParte } from "./lib/registro.mjs";
 import { DESCRIPCION, ESTADO, PROPS, VIDEO, dirHistoria, esPrincipal } from "./lib/rutas.mjs";
 import { generarAssets } from "./assets.mjs";
+import { dirigirParte } from "./direccion.mjs";
 import { alargarParte, guardarHistoria, inventarHistoria } from "./historia.mjs";
 import { renderizarVideo } from "./render.mjs";
 import { generarAudio } from "./voz.mjs";
@@ -54,6 +55,14 @@ export const diario = async () => {
   const palabras = contarPalabras(historia.parts.find((p) => p.part === numero));
   if (palabras < PALABRAS_MIN) {
     historia = await alargarParte({ historia, numeroParte: numero, motivo: "no llega al mínimo de palabras" });
+  }
+
+  // Partes escritas antes de las acciones por línea: Claude decide qué hace cada personaje.
+  // Si falla, el vídeo sale igual, solo con la acción de escena y la actuación automática.
+  try {
+    historia = await dirigirParte({ historia, numeroParte: numero });
+  } catch (e) {
+    console.warn(`  sin dirección por línea: ${e.message}`);
   }
 
   // 2. Audio, y comprobación de la duración real.

@@ -143,8 +143,14 @@ Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en 
             { "id": "camila", "position": "right", "expression": "smug", "action": "enter-right" }
           ],
           "lines": [
-            { "speaker": "narrator", "text": "El día de su boda, Valeria lo tenía todo: el vestido, la iglesia y al hombre de su vida.", "expression": null },
-            { "speaker": "valeria", "text": "¿Camila? ¿Qué haces vestida así?", "expression": "surprised" }
+            { "speaker": "narrator", "text": "El día de su boda, Valeria lo tenía todo: el vestido, la iglesia y al hombre de su vida.", "expression": null, "action": null, "prop": { "character": "valeria", "item": "bouquet" } },
+            {
+              "speaker": "valeria",
+              "text": "¿Camila? ¿Qué haces vestida así?",
+              "expression": "surprised",
+              "action": { "character": "valeria", "action": "step-back", "target": "camila" },
+              "prop": null
+            }
           ]
         }
       ]
@@ -165,7 +171,13 @@ Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en 
 - `position`: `left`, `center`, `right`.
 - `expression`: `neutral`, `happy`, `sad`, `crying`, `angry`, `surprised`, `in-love`, `smug`.
 - `action`: `idle`, `enter-left`, `enter-right`, `exit-left`, `exit-right`, `shake`, `turn-away`, `approach`, `hug`, `slap`.
+- `lines[].action`: lo que hace un personaje de la escena cuando empieza a sonar esa línea (también en las del narrador), o `null`. `{ character, action, target }`, con `action` entre `nod`, `shake-head`, `laugh`, `sob`, `tremble`, `lean-in`, `step-back`, `walk-to`, `leave`, `turn-away`, `kneel`, `faint`, `push`, `slap`, `hug`, `kiss`, y `target` el personaje al que va dirigida (`null`: el más cercano).
+- `lines[].prop`: un objeto que un personaje saca en esa línea y sostiene hasta el final de la escena, o `null`. `{ character, item }`, con `item` entre `letter`, `document`, `photo`, `phone`, `ring`, `wine-glass`, `bouquet`, `baby` (dibujados por código en `src/Objetos.tsx`).
 - `camera`: `static`, `zoom-in`, `zoom-out`, `pan-left`, `pan-right`, `dramatic-zoom` (zoom rápido a la cara de un personaje para los momentos clave; lleva `cameraTarget` con el id del personaje).
+
+Además de lo que dice el guion, los personajes actúan solos (`src/actuacion.ts`): cambian de postura según la expresión (encogidos si están tristes, echados hacia delante si están enfadados…), reaccionan cuando les cambia la expresión, gesticulan al hablar inclinándose hacia quien escucha, quien escucha asiente de vez en cuando y todos se balancean un poco en reposo.
+
+Las partes escritas antes de que existieran `action` y `prop` en las líneas pasan por `scripts/direccion.mjs` antes de generar el audio: Claude decide, sin tocar el texto, qué hace cada personaje en cada línea, y se guarda en `historia.json`. Si falla, el vídeo sale igual, solo con la actuación automática.
 
 El JSON Schema que se le pasa a Claude se genera **a partir de los catálogos que existen en el código y de las voces configuradas**, con estos valores como `enum`. Así Claude nunca puede pedir algo que el render no sepa dibujar.
 

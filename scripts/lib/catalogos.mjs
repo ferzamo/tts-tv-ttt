@@ -25,6 +25,23 @@ const objeto = (properties) => ({
 });
 const lista = (items, description) => ({ type: "array", items, ...(description ? { description } : {}) });
 
+/** Acción y objeto de una línea: lo que hace un personaje de la escena cuando empieza a sonar. */
+export const esquemaDireccion = (cat, personajes) => ({
+  action: nulable(
+    objeto({
+      character: unoDe(personajes, "Id del personaje de la escena que actúa"),
+      action: unoDe(cat.lineActions),
+      target: nulable(unoDe(personajes, "Id del personaje al que va dirigida, o null para el más cercano")),
+    }),
+  ),
+  prop: nulable(
+    objeto({
+      character: unoDe(personajes, "Id del personaje de la escena que saca o enseña el objeto"),
+      item: unoDe(cat.props),
+    }),
+  ),
+});
+
 /**
  * Schema de una parte. Si se conocen los ids (al alargar una parte ya creada),
  * los fondos, personajes y hablantes van como enum; al crear la historia aún no
@@ -58,6 +75,7 @@ export const esquemaParte = (cat, { fondos, personajes, hablantes } = {}) =>
             speaker: unoDe(hablantes, '"narrator" o el id de un personaje con voz que esté en la escena'),
             text: texto("Lo que se dice; puede llevar etiquetas de interpretación como [crying]"),
             expression: nulable(unoDe(cat.expressions, "Cambio de expresión de quien habla, o null")),
+            ...esquemaDireccion(cat, personajes),
           }),
         ),
       }),

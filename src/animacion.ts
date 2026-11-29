@@ -12,9 +12,9 @@ export const BASE_Y = 1965;
 /** Centro de la cara en el viewBox del personaje. */
 export const CARA = { x: 300, y: 260 };
 
-const sujetar = (v: number) => Math.max(0, Math.min(1, v));
-const suave = (v: number) => Easing.bezier(0.33, 0, 0.2, 1)(sujetar(v));
-const suaveIO = (v: number) => Easing.inOut(Easing.cubic)(sujetar(v));
+export const sujetar = (v: number) => Math.max(0, Math.min(1, v));
+export const suave = (v: number) => Easing.bezier(0.33, 0, 0.2, 1)(sujetar(v));
+export const suaveIO = (v: number) => Easing.inOut(Easing.cubic)(sujetar(v));
 
 export const ACCIONES = new Set(catalogos.actions);
 export const CAMARAS = new Set(catalogos.cameras);
@@ -84,6 +84,8 @@ export type EstadoPersonaje = {
   dx: number;
   dy: number;
   escala: number;
+  /** Escala vertical extra (asentir, sollozar). */
+  estirar: number;
   rot: number;
   /** -1 cuando está volteado horizontalmente. */
   volteo: number;
@@ -91,9 +93,15 @@ export type EstadoPersonaje = {
   deEspaldas: boolean;
   bofetada: number;
   encima: boolean;
+  /** Mirada forzada por una acción (negar con la cabeza); null: la decide la escena. */
+  mirada: number | null;
+  /** Apertura de ojos forzada (desmayo, beso); null: parpadeo normal. */
+  ojos: number | null;
+  /** Expresión forzada por una acción (sollozar, besar); null: la del guion. */
+  expresion: string | null;
 };
 
-type Contexto = {
+export type Contexto = {
   escena: Escena;
   ts: number;
   te: number;
@@ -136,7 +144,10 @@ export const estadoPersonaje = (ctx: Contexto, c: PersonajeEnEscena, t: number):
   const { ts, te } = ctx;
   const x = ctx.pos[c.id]?.x ?? 540;
   const lado = x < 540 ? -1 : x > 540 ? 1 : 0;
-  const e: EstadoPersonaje = { dx: 0, dy: 0, escala: 1, rot: 0, volteo: 1, aplastar: 1, deEspaldas: false, bofetada: 0, encima: false };
+  const e: EstadoPersonaje = {
+    dx: 0, dy: 0, escala: 1, estirar: 1, rot: 0, volteo: 1, aplastar: 1,
+    deEspaldas: false, bofetada: 0, encima: false, mirada: null, ojos: null, expresion: null,
+  };
 
   // Respiración en reposo.
   const fase = random(c.id) * Math.PI * 2;
