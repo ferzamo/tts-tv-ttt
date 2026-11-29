@@ -1,0 +1,1126 @@
+{
+  "id": "2026-11-29-la-oreja-caida-de-lucero",
+  "theme": "animal-con-mala-suerte",
+  "title": "La oreja caída de Lucero",
+  "synopsis": "En un olivar junto a un pueblo blanco de Cádiz vive Lucero, un burrito gris de dos años con una oreja que nunca se levanta, junto a su madre Paloma, una burra blanca. Su dueño, el abuelo Tomás, se pone enfermo y una ambulancia se lo lleva al hospital. Su sobrino aprovecha para vender a todos los animales en la feria de ganado. Un granjero compra a Paloma y se la lleva en un camión, mientras ella le promete a su hijo que lo encontrará. Nadie quiere a Lucero por su oreja caída, hasta que al anochecer un hombre lo compra por cuatro monedas para los paseos de turistas en la playa. Allí lo recibe Tizón, una cabra negra y presumida, la favorita del dueño, que se burla de su oreja, le roba las zanahorias y le dice que su madre lo vendió porque no lo quería. Durante una tormenta de verano, Lucero resbala en las rocas y se lastima una pata, y el dueño dice que un burro cojo no le sirve. Mientras tanto, el abuelo Tomás despierta en el hospital de Jerez y pregunta por sus burros. Su nieta Inés, veterinaria, le jura que los traerá de vuelta. Encuentra y recupera a Paloma, y las dos salen a buscar a Lucero. Esa noche, en la playa, Tizón le confiesa a Lucero que a él también lo abandonaron en una feria por ser negro, y que se burlaba de él para no llorar por sí mismo. Le da su vieja manta. Al amanecer, Lucero ve pasar un camión con una burra blanca y corre detrás cojeando, creyendo que es su madre. Cuando Inés y Paloma llegan a la playa, solo encuentran a Tizón. La burra del camión no era Paloma, y Lucero, sin fuerzas, se tumba en una cala bajo la lluvia. Tizón, que sabe dónde se esconde cuando está triste, guía a Inés y a Paloma bajo la tormenta. Madre e hijo se reencuentran y se abrazan cuello con cuello. Inés le cura la pata y le dice que lo reconoció precisamente por su oreja. Semanas después, el abuelo Tomás vuelve a casa y encuentra a sus burros esperándolo en el olivar. Tizón, la cabra que nadie quiso, también se queda con ellos y ahora duerme junto a Lucero, al que llama su hermano.",
+  "tropes": [
+    "El animal rechazado por ser diferente",
+    "La separación de madre e hijo",
+    "La promesa de volver a encontrarse",
+    "El abusón que esconde su propia herida",
+    "El enemigo que se convierte en hermano",
+    "La pata lastimada y la tormenta",
+    "El rescate a contrarreloj",
+    "El regreso a casa"
+  ],
+  "setting": "España, Andalucía, provincia de Cádiz, en verano: un olivar con un viejo establo junto a un pueblo blanco, la feria de ganado de la plaza del pueblo, una playa de la costa gaditana con paseos en burro para turistas y un hospital de Jerez.",
+  "created": "2026-11-29",
+  "narrator": {
+    "voiceId": "Vpv1YgvVd6CHIzOTiTt8",
+    "name": "Martin Osborne 2",
+    "gender": "male"
+  },
+  "characters": [
+    {
+      "id": "lucero",
+      "name": "Lucero",
+      "kind": "animal",
+      "description": "Protagonista. Burrito de dos años, pequeño y flaquito, de pelaje gris ceniza con el hocico blanco y grandes ojos oscuros y brillantes. Orejas largas grises con el interior rosado: la derecha bien levantada y la izquierda siempre caída hacia un lado. Lleva una bufanda roja de lana anudada al cuello. Tierno, trabajador y soñador.",
+      "gender": "male",
+      "colors": {
+        "skin": "#9a9a9e",
+        "hair": "#7d7d84",
+        "outfit": "#c8282e",
+        "eyes": "#3b2a20",
+        "lips": "#d9a0a0"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_2",
+      "voiceId": "LcMajEnHqf3tUTha5ppa",
+      "voiceName": "Mateo"
+    },
+    {
+      "id": "paloma",
+      "name": "Paloma",
+      "kind": "animal",
+      "description": "Madre de Lucero. Burra de nueve años, fuerte y elegante, de pelaje blanco crema muy limpio, crin corta blanca y orejas largas y blancas bien erguidas. Lleva un collar azul con cascabeles dorados. Dulce, protectora y valiente.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f2ede4",
+        "hair": "#e6dfd3",
+        "outfit": "#2f5fa8",
+        "eyes": "#4a3426",
+        "lips": "#e0b0a8"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_3",
+      "voiceId": "KHCvMklQZZo0O30ERnVn",
+      "voiceName": "Sara Martin"
+    },
+    {
+      "id": "tizon",
+      "name": "Tizón",
+      "kind": "animal",
+      "description": "Cabra macho de cinco años, favorita del dueño de los paseos en la playa. Pelaje negro brillante, cuernos curvados hacia atrás de color gris claro, barbita negra, orejas negras puntiagudas hacia los lados y ojos amarillos. Lleva un pañuelo amarillo mostaza atado al cuello. Presumido y burlón, pero esconde un corazón herido.",
+      "gender": "male",
+      "colors": {
+        "skin": "#2b2b2e",
+        "hair": "#1c1c1f",
+        "outfit": "#d9a521",
+        "eyes": "#e0b030",
+        "lips": "#5a4a4a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_4",
+      "voiceId": "sDuUJMeNJR828mXTRrDh",
+      "voiceName": "Hernán Cortés"
+    },
+    {
+      "id": "ines",
+      "name": "Inés Morales",
+      "kind": "human",
+      "description": "Nieta del abuelo Tomás, veterinaria de 29 años. Delgada, piel morena clara, pelo castaño oscuro recogido en una coleta alta, ojos marrones. Lleva una chaqueta vaquera azul sobre una camiseta blanca y un estetoscopio colgado al cuello. Decidida, cariñosa y cabezota.",
+      "gender": "female",
+      "colors": {
+        "skin": "#d9a77c",
+        "hair": "#3b2416",
+        "outfit": "#4a6fa5",
+        "eyes": "#5a3a22",
+        "lips": "#b5655a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_10",
+      "voiceId": "h2cd3gvcqTp3m65Dysk7",
+      "voiceName": "Carolina Ruiz"
+    }
+  ],
+  "backgrounds": [
+    "cafetal",
+    "feria-ganado",
+    "playa-atardecer",
+    "hospital"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "establo-olivar",
+      "description": "Viejo establo de piedra encalada con puerta de madera azul, rodeado de olivos retorcidos de hojas plateadas, paja dorada en el suelo, un abrevadero de piedra y al fondo las colinas suaves de Andalucía con un pueblo blanco en lo alto, bajo un cielo azul limpio.",
+      "closestExisting": "cafetal",
+      "replacedBy": "cafetal"
+    },
+    {
+      "id": "feria-ganado",
+      "description": "Feria de ganado en la plaza de un pueblo blanco andaluz: vallas de madera, balas de paja, un camión de ganado aparcado, banderines de colores colgados entre casas encaladas con macetas de geranios y un campanario al fondo, a media tarde con luz dorada.",
+      "closestExisting": "calle-lluvia"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "Cuatro monedas",
+      "hook": "Nadie quería al burrito de la oreja caída.",
+      "recap": "",
+      "caption": "Lo separaron de su madre y nadie lo quiso por su oreja. Parte 1/4 #animales #historiasdeanimales #storytime #finalfeliz #burrito",
+      "music": "isolation-waltz",
+      "scenes": [
+        {
+          "background": "cafetal",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle",
+              "depth": "normal"
+            },
+            {
+              "id": "lucero",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En un olivar de Cádiz vivía Lucero, un burrito gris con una oreja caída.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "lucero",
+              "text": "¡Mamá, mira! Hoy casi se me sube la oreja.",
+              "expression": "happy",
+              "action": {
+                "character": "lucero",
+                "action": "laugh",
+                "target": "paloma"
+              },
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "paloma",
+              "text": "[tenderly] Torcida y todo, es la oreja más bonita.",
+              "expression": "in-love",
+              "action": {
+                "character": "paloma",
+                "action": "lean-in",
+                "target": "lucero"
+              },
+              "prop": null,
+              "reaction": null
+            }
+          ],
+          "transition": "fade"
+        },
+        {
+          "background": "cafetal",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle",
+              "depth": "normal"
+            },
+            {
+              "id": "lucero",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero una mañana, una ambulancia se llevó al abuelo Tomás, su dueño.",
+              "expression": null,
+              "action": {
+                "character": "paloma",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "lucero",
+              "text": "¿Cuándo vuelve el abuelo, mamá?",
+              "expression": "sad",
+              "action": {
+                "character": "lucero",
+                "action": "walk-to",
+                "target": "paloma"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "sad"
+              }
+            }
+          ],
+          "transition": "fade"
+        },
+        {
+          "background": "cafetal",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "surprised",
+              "action": "shake",
+              "depth": "normal"
+            },
+            {
+              "id": "lucero",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Su sobrino llegó con dos cuerdas y una sola idea: venderlo todo.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "paloma",
+              "text": "[nervous] Lucero, pase lo que pase, no te sueltes de mí.",
+              "expression": "sad",
+              "action": {
+                "character": "paloma",
+                "action": "lean-in",
+                "target": "lucero"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lucero",
+                "expression": "surprised"
+              }
+            }
+          ],
+          "transition": "cut"
+        },
+        {
+          "background": "feria-ganado",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle",
+              "depth": "normal"
+            },
+            {
+              "id": "lucero",
+              "position": "right",
+              "expression": "surprised",
+              "action": "shake",
+              "depth": "front"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la feria de ganado, un granjero eligió a Paloma enseguida.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "lucero",
+              "text": "¡No! ¡A mi mamá no!",
+              "expression": "crying",
+              "action": {
+                "character": "lucero",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "crying"
+              }
+            }
+          ],
+          "transition": "swipe"
+        },
+        {
+          "background": "feria-ganado",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "paloma",
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "center",
+              "expression": "crying",
+              "action": "exit-right",
+              "depth": "normal"
+            },
+            {
+              "id": "lucero",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "paloma",
+              "text": "[crying] ¡Lucero! ¡Te voy a encontrar, te lo prometo!",
+              "expression": "crying",
+              "action": {
+                "character": "paloma",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "lucero",
+              "text": "[sobbing] ¡Mamá! ¡No me dejes aquí!",
+              "expression": "crying",
+              "action": {
+                "character": "lucero",
+                "action": "kneel",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "El camión se perdió entre los olivos.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
+            }
+          ],
+          "transition": "cut"
+        },
+        {
+          "background": "feria-ganado",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucero",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Los demás compradores pasaron frente a Lucero... y se rieron de su oreja.",
+              "expression": null,
+              "action": {
+                "character": "lucero",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "lucero",
+              "text": "[sad] Puedo trabajar mucho... aunque tenga la oreja así.",
+              "expression": "sad",
+              "action": null,
+              "prop": null,
+              "reaction": null
+            }
+          ],
+          "transition": "fade"
+        },
+        {
+          "background": "feria-ganado",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "tizon",
+          "characters": [
+            {
+              "id": "lucero",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle",
+              "depth": "normal"
+            },
+            {
+              "id": "tizon",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al anochecer, un hombre lo compró por cuatro monedas. En su remolque esperaba una cabra negra.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "tizon",
+              "text": "[mischievously] ¿Este es el nuevo? Pobrecito... no sabe lo que le espera.",
+              "expression": "smug",
+              "action": {
+                "character": "tizon",
+                "action": "laugh",
+                "target": "lucero"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lucero",
+                "expression": "surprised"
+              }
+            }
+          ],
+          "transition": "black"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "La pata herida",
+      "hook": "Su primer día en la playa, le robaron hasta la comida.",
+      "recap": "Lucero, un burrito de oreja caída, perdió a su madre en una feria y lo vendieron barato.",
+      "caption": "La cabra Tizón le hizo la vida imposible... y lo peor llegó con la tormenta. Parte 2/4 #animales #historiasdeanimales #storytime #finalfeliz #burrito",
+      "music": "the-drama",
+      "scenes": [
+        {
+          "background": "playa-atardecer",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucero",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "tizon",
+              "position": "center",
+              "expression": "smug",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La cabra negra se llamaba Tizón, la favorita del dueño.",
+              "expression": null
+            },
+            {
+              "speaker": "tizon",
+              "text": "Aquí mando yo, orejita. Las zanahorias son mías.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucero",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "tizon",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y se las comió todas, delante de él, sin dejarle ni una.",
+              "expression": null
+            },
+            {
+              "speaker": "lucero",
+              "text": "[sad] Solo quería una... llevo dos días sin comer.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucero",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Desde el amanecer, Lucero cargaba niños arriba y abajo por la arena ardiente.",
+              "expression": null
+            },
+            {
+              "speaker": "lucero",
+              "text": "Mamá decía que si trabajo bien, alguien me querrá.",
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "tizon",
+          "characters": [
+            {
+              "id": "lucero",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "tizon",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "tizon",
+              "text": "¿Quererte a ti? A tu madre la vendieron porque no te quería.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "lucero",
+              "text": "[crying] ¡Eso es mentira! ¡Mi mamá me prometió buscarme!",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucero",
+              "position": "center",
+              "expression": "crying",
+              "action": "turn-away"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Lucero le habló a la luna, como en el olivar.",
+              "expression": null
+            },
+            {
+              "speaker": "lucero",
+              "text": "[whispers] Mamá... si me escuchas, sigo aquí. No me olvides.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "lucero",
+          "characters": [
+            {
+              "id": "lucero",
+              "position": "center",
+              "expression": "crying",
+              "action": "shake"
+            },
+            {
+              "id": "tizon",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al día siguiente estalló una tormenta. Lucero corrió por las rocas mojadas... y resbaló.",
+              "expression": null
+            },
+            {
+              "speaker": "lucero",
+              "text": "[crying] ¡Ay! ¡Mi pata! ¡No puedo apoyarla!",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucero",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "tizon",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El dueño lo miró de lejos y sentenció:",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Un burro cojo no me sirve para nada.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "La manta de Tizón",
+      "hook": "En un hospital de Jerez, alguien preguntaba por Lucero.",
+      "recap": "Separado de su madre y humillado por la cabra Tizón, Lucero se lastimó una pata en la playa.",
+      "caption": "Alguien por fin lo buscaba... pero llegó demasiado tarde. Parte 3/4 #animales #historiasdeanimales #storytime #finalfeliz #burrito",
+      "music": "driving-concern",
+      "scenes": [
+        {
+          "background": "hospital",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "ines",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El abuelo Tomás despertó preguntando por sus burros. Su nieta Inés le contó la verdad.",
+              "expression": null
+            },
+            {
+              "speaker": "ines",
+              "text": "[sad] Abuelo, no llores. Te juro que los traigo de vuelta.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "feria-ganado",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "ines",
+              "position": "left",
+              "expression": "neutral",
+              "action": "enter-left"
+            },
+            {
+              "id": "paloma",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Inés, veterinaria, recorrió los pueblos hasta encontrar a Paloma y recuperarla.",
+              "expression": null
+            },
+            {
+              "speaker": "paloma",
+              "text": "[desperate] ¡Mi hijo! ¿Alguien ha visto a mi Lucero?",
+              "expression": "crying"
+            },
+            {
+              "speaker": "ines",
+              "text": "Lo encontraremos juntas, Paloma. Te lo prometo.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucero",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Lucero temblaba solo, con la pata hinchada.",
+              "expression": null
+            },
+            {
+              "speaker": "lucero",
+              "text": "[crying] Ya nadie me va a querer nunca...",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucero",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "tizon",
+              "position": "right",
+              "expression": "sad",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces Tizón se acercó y le echó encima su vieja manta.",
+              "expression": null
+            },
+            {
+              "speaker": "tizon",
+              "text": "[sighs] A mí también me dejaron en una feria. Por ser negro.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "lucero",
+              "text": "¿Por eso te burlabas de mí?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "tizon",
+              "text": "[sad] Era más fácil reírme de ti... que llorar por mí.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucero",
+              "position": "center",
+              "expression": "surprised",
+              "action": "exit-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al amanecer, Lucero vio pasar un camión con una burra blanca. Cojeando, corrió detrás.",
+              "expression": null
+            },
+            {
+              "speaker": "lucero",
+              "text": "[desperate] ¡Mamá! ¡Mamá, espérame!",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "tizon",
+          "characters": [
+            {
+              "id": "ines",
+              "position": "left",
+              "expression": "surprised",
+              "action": "enter-left"
+            },
+            {
+              "id": "tizon",
+              "position": "center",
+              "expression": "crying",
+              "action": "shake"
+            },
+            {
+              "id": "paloma",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa tarde llegaron Inés y Paloma. Solo encontraron a Tizón.",
+              "expression": null
+            },
+            {
+              "speaker": "tizon",
+              "text": "[desperate] ¡Se fue detrás de un camión! ¡Y viene una tormenta!",
+              "expression": "crying"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "El camino largo a casa",
+      "hook": "Lucero corría tras un camión... sin saber que su madre venía detrás.",
+      "recap": "Inés y Paloma buscaban a Lucero, pero él había huido cojeando tras el camión equivocado.",
+      "caption": "Tras tanta mala suerte, por fin llegó el abrazo que esperaba. Parte 4/4 #animales #historiasdeanimales #storytime #finalfeliz #burrito",
+      "music": "emotional-blockbuster-2",
+      "scenes": [
+        {
+          "background": "playa-atardecer",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucero",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero la burra blanca no era Paloma.",
+              "expression": null
+            },
+            {
+              "speaker": "lucero",
+              "text": "[sobbing] No era ella... otra vez no era ella.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Sin fuerzas, se tumbó en una cala bajo la lluvia.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "ines",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "tizon",
+              "position": "center",
+              "expression": "angry",
+              "action": "exit-right"
+            },
+            {
+              "id": "paloma",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "tizon",
+              "text": "¡Sé dónde se esconde cuando está triste! ¡Yo las llevo!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Tizón corrió delante de todos bajo la tormenta.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "paloma",
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "crying",
+              "action": "approach"
+            },
+            {
+              "id": "lucero",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "paloma",
+              "text": "[crying] ¡Lucero! ¡Hijo mío!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "lucero",
+              "text": "[gasps] ¿Mamá? ¿Eres tú de verdad?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "crying",
+              "action": "hug"
+            },
+            {
+              "id": "lucero",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Se abrazaron bajo la lluvia, cuello con cuello, como cuando él era pequeño.",
+              "expression": null
+            },
+            {
+              "speaker": "paloma",
+              "text": "Te lo prometí, mi vida. Nunca dejé de buscarte.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "ines",
+              "position": "left",
+              "expression": "happy",
+              "action": "approach"
+            },
+            {
+              "id": "lucero",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lucero",
+              "text": "[nervous] ¿Y me querrán con esta oreja caída?",
+              "expression": "sad"
+            },
+            {
+              "speaker": "ines",
+              "text": "[tenderly] Por esa oreja te reconocí, valiente.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "cafetal",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "lucero",
+              "position": "center",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Semanas después, con la pata curada, Lucero recibió en el olivar al abuelo Tomás.",
+              "expression": null
+            },
+            {
+              "speaker": "lucero",
+              "text": "[excited] ¡Abuelo! ¡Hoy casi se me sube la oreja!",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "cafetal",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "tizon",
+              "position": "left",
+              "expression": "happy",
+              "action": "hug"
+            },
+            {
+              "id": "lucero",
+              "position": "center",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "ines",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Tizón, la cabra que nadie quiso, también se quedó.",
+              "expression": null
+            },
+            {
+              "speaker": "tizon",
+              "text": "[laughs] Con la oreja caída y todo, es mi hermano.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Porque a veces, la mala suerte solo es el camino largo hacia casa.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

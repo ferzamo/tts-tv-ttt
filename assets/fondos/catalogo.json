@@ -53,5 +53,10 @@
     "id": "azotea-fiesta",
     "description": "Azotea de un edificio de noche decorada para una fiesta de cumpleaños: guirnaldas de bombillas cálidas, globos dorados y naranjas, mesa con un pastel de varios pisos, plantas en macetas, barandilla de metal y al fondo los rascacielos iluminados de una gran ciudad.",
     "story": "2026-11-29-el-anillo-de-escorpio"
+  },
+  {
+    "id": "feria-ganado",
+    "description": "Feria de ganado en la plaza de un pueblo blanco andaluz: vallas de madera, balas de paja, un camión de ganado aparcado, banderines de colores colgados entre casas encaladas con macetas de geranios y un campanario al fondo, a media tarde con luz dorada.",
+    "story": "2026-11-29-la-oreja-caida-de-lucero"
   }
 ]
