@@ -28,10 +28,17 @@ export const barajar = (lista, azar = Math.random) => {
 };
 
 /** Narrador al azar, distinto del de la historia anterior si hay más de uno. */
-export const elegirNarrador = (voces, anterior, azar = Math.random) => {
-  const posibles = voces.narrators.filter((n) => n.voice_id !== anterior);
-  const lista = posibles.length ? posibles : voces.narrators;
-  return lista[Math.floor(azar() * lista.length)];
+/**
+ * Narrador al azar. `evitar`: un id o una lista; el primero es el de la historia anterior, que
+ * nunca se repite si hay otro; los demás (los de las historias en curso) se evitan si se puede.
+ */
+export const elegirNarrador = (voces, evitar, azar = Math.random) => {
+  const lista = [evitar].flat().filter(Boolean);
+  const [anterior] = [evitar].flat();
+  const sinNinguno = voces.narrators.filter((n) => !lista.includes(n.voice_id));
+  const sinAnterior = voces.narrators.filter((n) => n.voice_id !== anterior);
+  const posibles = sinNinguno.length ? sinNinguno : sinAnterior.length ? sinAnterior : voces.narrators;
+  return posibles[Math.floor(azar() * posibles.length)];
 };
 
 /**

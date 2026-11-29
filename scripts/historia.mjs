@@ -11,7 +11,7 @@ import { ETIQUETAS_SUGERIDAS, admiteEtiquetas } from "./lib/etiquetas.mjs";
 import { fechaLocal } from "./lib/dia.mjs";
 import { describirVoz } from "./lib/elevenlabs.mjs";
 import { PALABRAS_MAX, PALABRAS_MIN, contarPalabras } from "./lib/guion.mjs";
-import { guardarRegistro, leerRegistro } from "./lib/registro.mjs";
+import { guardarRegistro, historiasEnCurso, leerRegistro } from "./lib/registro.mjs";
 import { dirHistoria, esPrincipal } from "./lib/rutas.mjs";
 import { DESCANSO_HISTORIAS, fondosRecientes, planFondos } from "./lib/rotacion.mjs";
 import { cargarVoces, elegirCandidatas, elegirNarrador } from "./lib/voces.mjs";
@@ -141,7 +141,9 @@ const resumenRegistro = (registro) =>
  */
 export const sortearVoces = async (registro) => {
   const catalogo = await cargarVoces();
-  const n = elegirNarrador(catalogo, registro.stories.at(-1)?.narrator ?? null);
+  // Distinto del de la última historia y, si se puede, de los de las que siguen en curso:
+  // los vídeos se intercalan y así cada historia suena distinta.
+  const n = elegirNarrador(catalogo, [registro.stories.at(-1)?.narrator, ...historiasEnCurso(registro).map((s) => s.narrator)]);
   const candidatas = elegirCandidatas(catalogo);
   const describir = async (id) => {
     try {
@@ -166,8 +168,9 @@ export const inventarHistoria = async ({ registro, ahora = new Date(), tema } = 
   const cat = await cargarCatalogos();
   const temas = await leerTemas();
   const anterior = registro.stories.length ? idTema(registro.stories.at(-1)) : null;
-  tema ??= elegirTema(temas, anterior);
-  console.log(`  tema: ${tema.nombre}${anterior ? ` (la anterior fue ${anterior})` : ""}`);
+  const enCurso = historiasEnCurso(registro).map(idTema);
+  tema ??= elegirTema(temas, { anterior, enCurso });
+  console.log(`  tema: ${tema.nombre}${anterior ? ` (la anterior fue ${anterior}; en curso: ${enCurso.join(", ") || "ninguna"})` : ""}`);
   const { narrador, candidatas: voces } = await sortearVoces(registro);
   const plan = planFondos(cat.fondos, await fondosRecientes(registro));
   console.log(`  fondos: ${plan.disponibles.length} disponibles, ${plan.descansando.length} descansando; crear entre ${plan.min} y ${plan.max} nuevos`);

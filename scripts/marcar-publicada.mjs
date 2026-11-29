@@ -24,6 +24,8 @@ if (entrada.published.some((p) => p.part === estado.parte)) {
     part: estado.parte,
     date: franja?.dia ?? fechaLocal(ahora, zona),
     hora: franja?.hora ?? null,
+    // Instante real: ordena las publicaciones para turnar las historias (registro.mjs, planificar).
+    at: ahora.toISOString(),
     run: GITHUB_RUN_ID ? `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}` : null,
   });
   entrada.published.sort((a, b) => a.part - b.part);
@@ -31,6 +33,6 @@ if (entrada.published.some((p) => p.part === estado.parte)) {
   await guardarRegistro(registro);
   console.log(
     `Publicada la parte ${estado.parte} de ${entrada.parts} de «${entrada.title}»` +
-      (entrada.status === "finished" ? ". Historia terminada: el próximo vídeo empieza otra." : "."),
+      (entrada.status === "finished" ? ". Historia terminada: deja sitio para empezar otra." : "."),
   );
 }

@@ -1,6 +1,7 @@
 // Temas de las historias (temas.md, en la raíz): cada apartado `## Nombre` es un tema, con una
 // línea opcional `Opciones: …` y texto libre que se le pasa a Claude al inventar la historia.
-// Cada historia nueva coge uno al azar, distinto del de la historia anterior.
+// Cada historia nueva coge uno al azar, distinto del de la historia anterior (y, si se puede, de
+// los de las historias que siguen en curso).
 import fs from "node:fs/promises";
 import { TEMAS } from "./rutas.mjs";
 import { slug } from "./validar.mjs";
@@ -52,9 +53,15 @@ export const leerTemas = async (ruta = TEMAS) => {
 /** Tema de una historia ya guardada (o de una entrada del registro); las antiguas son telenovelas. */
 export const idTema = (historia) => historia?.theme ?? TEMA_POR_DEFECTO;
 
-/** Elige un tema al azar distinto del de la historia anterior (si hay más de uno). */
-export const elegirTema = (temas, anterior, azar = Math.random) => {
-  const candidatos = temas.length > 1 ? temas.filter((t) => t.id !== anterior) : temas;
+/**
+ * Elige un tema al azar: nunca el de la última historia creada (si hay más de uno) y, si se
+ * puede, tampoco uno de las historias que siguen en curso, para que las que se intercalan
+ * sean de temas distintos.
+ */
+export const elegirTema = (temas, { anterior = null, enCurso = [] } = {}, azar = Math.random) => {
+  const distintos = temas.filter((t) => t.id !== anterior && !enCurso.includes(t.id));
+  const noAnterior = temas.filter((t) => t.id !== anterior);
+  const candidatos = distintos.length ? distintos : noAnterior.length ? noAnterior : temas;
   return candidatos[Math.floor(azar() * candidatos.length) % candidatos.length];
 };
 

@@ -10,7 +10,14 @@ import { escribirJSON, leerJSON } from "./lib/archivos.mjs";
 import { dolares, gasto } from "./lib/claude.mjs";
 import { DURACION_MINIMA, PALABRAS_MIN, PALABRAS_POR_SEGUNDO, contarPalabras } from "./lib/guion.mjs";
 import { construirProps } from "./lib/props.mjs";
-import { guardarRegistro, historiaEnCurso, leerRegistro, siguienteParte } from "./lib/registro.mjs";
+import {
+  cerrarTerminadas,
+  guardarRegistro,
+  historiasEnCurso,
+  leerRegistro,
+  planificar,
+  siguienteParte,
+} from "./lib/registro.mjs";
 import { DESCRIPCION, ESTADO, PROPS, VIDEO, dirHistoria, esPrincipal } from "./lib/rutas.mjs";
 import { generarAssets } from "./assets.mjs";
 import { dirigirParte } from "./direccion.mjs";
@@ -22,19 +29,23 @@ const INTENTOS_ALARGAR = 2;
 
 const leerHistoria = (id) => leerJSON(path.join(dirHistoria(id), "historia.json"));
 
-/** Busca la historia en curso; si no hay, inventa una nueva con todos sus assets. */
+/**
+ * La historia del vídeo de hoy: los vídeos se turnan entre las historias en curso (como mucho
+ * HISTORIAS_SIMULTANEAS a la vez, ver planificar). Si toca empezar otra, Claude la inventa
+ * con todos sus assets.
+ */
 const historiaDeHoy = async () => {
   const registro = await leerRegistro();
-  let entrada = historiaEnCurso(registro);
-  // Una historia "en curso" sin partes pendientes se da por terminada.
-  if (entrada && !siguienteParte(entrada)) {
-    entrada.status = "finished";
-    await guardarRegistro(registro);
-    entrada = null;
+  if (cerrarTerminadas(registro)) await guardarRegistro(registro);
+  const plan = planificar(registro);
+  const enCurso = historiasEnCurso(registro);
+  console.log(`Historias en curso: ${enCurso.length ? enCurso.map((s) => `«${s.title}»`).join(", ") : "ninguna"}.`);
+  if (plan.entrada) {
+    console.log(`Toca «${plan.entrada.title}» (${plan.motivo}).`);
+    return leerHistoria(plan.entrada.id);
   }
-  if (entrada) return leerHistoria(entrada.id);
 
-  console.log("No hay ninguna historia en curso: Claude inventa una nueva.");
+  console.log(`Claude inventa una historia nueva (${plan.motivo}).`);
   let historia = await inventarHistoria({ registro });
   console.log(`  «${historia.title}» (${historia.parts.length} partes, ${historia.setting})`);
   historia = await generarAssets(historia);

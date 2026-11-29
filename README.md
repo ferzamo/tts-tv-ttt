@@ -6,16 +6,16 @@ Este README es la especificación de lo que hay que construir. Si eres una IA tr
 
 ## Objetivo
 
-Varias veces al día (por defecto a las 8:00, 12:00 y 16:00 de España) y sin ningún ordenador encendido, GitHub Actions produce **un vídeo vertical de al menos 1 minuto** que es la siguiente parte de una historia por capítulos:
+Varias veces al día (por defecto a las 8:00, 12:00 y 16:00 de España) y sin ningún ordenador encendido, GitHub Actions produce **un vídeo vertical de al menos 1 minuto** que es la siguiente parte de una historia por capítulos. Hay **hasta 3 historias en curso a la vez** y los vídeos se van turnando entre ellas: dos vídeos seguidos nunca son de la misma historia.
 
-1. Si no hay ninguna historia a medias, Claude **inventa una nueva por su cuenta**: tema, personajes y trama completa, repartida en **entre 2 y 6 partes**. Antes consulta el registro de historias ya contadas para no repetirse. En ese momento se crean también todos los assets (personajes y fondos) que la historia necesita.
-2. Se coge la siguiente parte pendiente de la historia en curso.
+1. Si hay menos de 3 historias en curso, Claude **inventa una nueva por su cuenta**: tema, personajes y trama completa, repartida en **entre 2 y 6 partes**. Antes consulta el registro de historias ya contadas para no repetirse. En ese momento se crean también todos los assets (personajes y fondos) que la historia necesita.
+2. Si no, se coge la siguiente parte pendiente de la historia en curso que lleva más tiempo sin publicar (sin repetir la del último vídeo).
 3. ElevenLabs genera el audio: el narrador y, si hay voces configuradas, una voz distinta para cada personaje.
 4. Remotion renderiza el vídeo usando solo código y SVG, con el audio encima y subtítulos sincronizados.
 5. El vídeo se sube como artefacto de la ejecución, en la pestaña **Actions** del repo, para descargarlo y subirlo a TikTok a mano.
 6. La parte se marca como publicada y el estado se guarda con un commit.
 
-Cuando una historia termina, el siguiente vídeo empieza otra. Nadie tiene que elegir temas ni escribir nada: todo es automático.
+Con 3 vídeos al día y 3 historias en curso, cada historia saca una parte al día. Cuando una termina, deja su hueco y el siguiente vídeo empieza otra. Nadie tiene que elegir temas ni escribir nada: todo es automático.
 
 ### Fuera de alcance (no hacer)
 
@@ -84,14 +84,16 @@ Los scripts leen siempre de `process.env`. En local se lanzan con `node --env-fi
       "created": "2026-12-01",
       "status": "in-progress",
       "published": [
-        { "part": 1, "date": "2026-12-01", "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/..." }
+        { "part": 1, "date": "2026-12-01", "hora": 8, "at": "2026-12-01T07:21:40.512Z", "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/..." }
       ]
     }
   ]
 }
 ```
 
-- La historia en curso es la que tiene `status: "in-progress"`. Al publicar su última parte pasa a `"finished"`. Si no hay ninguna en curso, toca crear una nueva.
+- Las historias en curso son las que tienen `status: "in-progress"` (como mucho 3, `HISTORIAS_SIMULTANEAS` en `scripts/lib/registro.mjs`). Al publicar su última parte pasan a `"finished"`.
+- Cada publicación guarda en `at` el instante real en que se marcó. Con eso `planificar` (en `scripts/lib/registro.mjs`) decide qué toca en cada vídeo: primero una historia creada que aún no publicó nada (si falló el render al crearla, se reintenta en vez de empezar otra); si hay menos de 3 en curso, una nueva; si no, la que lleva más tiempo sin publicar, nunca la del último vídeo.
+- Las historias que se intercalan procuran ser de temas distintos y con narradores distintos: el tema y el narrador de una historia nueva nunca repiten los de la anterior y, si se puede, tampoco los de las que siguen en curso.
 - Al crear una historia, Claude recibe el registro entero (con el tema de cada historia) y tiene que inventar algo distinto, sobre todo de las del mismo tema: otra premisa, otra combinación de `tropes`, otro ambiente y nombres de protagonistas no usados en las últimas 20 historias (salvo en los temas con la opción `nombres repetibles`, como el horóscopo).
 - El código lo comprueba después: si el título ya existe o se repiten nombres de protagonistas recientes, se le pide otra vez (máximo 2 reintentos).
 
@@ -293,7 +295,7 @@ Coste: en un repo privado GitHub cobra como mínimo 1 minuto por ejecución, as�
 
 ### `scripts/diario.mjs`
 
-1. Busca la historia en curso en el registro. Si no hay, crea una: llama a Claude, valida el JSON, comprueba que no repite (ver "Registro"), genera y valida los assets que falten, y lo guarda todo en `historias/<id>/` con su entrada en `registro.json`.
+1. Decide de qué historia es el vídeo (ver "Registro"): sigue una de las que están en curso o, si hay menos de 3, crea una: llama a Claude, valida el JSON, comprueba que no repite (ver "Registro"), genera y valida los assets que falten, y lo guarda todo en `historias/<id>/` con su entrada en `registro.json`.
 2. Elige la siguiente parte pendiente.
 3. Genera el audio y los tiempos, comprobando la duración mínima.
 4. Renderiza `salida/video.mp4`.
@@ -372,7 +374,7 @@ salida/                 audio, tiempos, vídeo y revisiones de cada ejecución (
 ```bash
 npm ci
 npm test                                          # pruebas rápidas, sin gastar nada
-npm run studio                                    # previsualiza el último audio generado (o la historia en curso, sin audio)
+npm run studio                                    # previsualiza el último audio generado (o la historia a la que le toca, sin audio)
 npm run render                                    # renderiza lo que se ve en Studio (salida/props.json)
 npm run diario                                    # un día completo en local (no avanza la historia; gasta ElevenLabs)
 npm run github:sync                               # sube el .env a GitHub (requiere gh)

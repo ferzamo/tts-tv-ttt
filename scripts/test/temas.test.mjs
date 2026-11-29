@@ -41,15 +41,19 @@ test("el temas.md del repo tiene los temas de partida", async () => {
   assert.ok(temas.find((t) => t.id === "horoscopo").opciones.nombresRepetibles);
 });
 
-test("el tema se elige al azar sin repetir el de la historia anterior", () => {
+test("el tema se elige al azar sin repetir el de la historia anterior ni, si se puede, los que están en curso", () => {
   const temas = parsearTemas("## A\na\n## B\nb\n## C\nc");
   for (const azar of [0, 0.34, 0.5, 0.67, 0.999]) {
-    assert.notEqual(elegirTema(temas, "b", () => azar).id, "b");
+    assert.notEqual(elegirTema(temas, { anterior: "b" }, () => azar).id, "b");
+    // B fue la última y A sigue en curso: solo queda C.
+    assert.equal(elegirTema(temas, { anterior: "b", enCurso: ["a", "b"] }, () => azar).id, "c");
+    // Si todas están en curso, al menos no repite la última.
+    assert.notEqual(elegirTema(temas, { anterior: "b", enCurso: ["a", "b", "c"] }, () => azar).id, "b");
   }
-  const vistos = new Set([0, 0.5, 0.99].map((x) => elegirTema(temas, "a", () => x).id));
+  const vistos = new Set([0, 0.5, 0.99].map((x) => elegirTema(temas, { anterior: "a" }, () => x).id));
   assert.deepEqual([...vistos].sort(), ["b", "c"]);
   // Con un solo tema, se repite.
-  assert.equal(elegirTema(parsearTemas("## A\na"), "a", () => 0.5).id, "a");
+  assert.equal(elegirTema(parsearTemas("## A\na"), { anterior: "a", enCurso: ["a"] }, () => 0.5).id, "a");
   // Las historias de antes de los temas eran telenovelas; un tema borrado cae en el primero.
   assert.equal(idTema({}), TEMA_POR_DEFECTO);
   assert.equal(temaDe(temas, "borrado").id, "a");

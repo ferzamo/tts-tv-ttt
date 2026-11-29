@@ -4,12 +4,63 @@ import { REGISTRO } from "./rutas.mjs";
 export const leerRegistro = () => leerJSON(REGISTRO, { stories: [] });
 export const guardarRegistro = (registro) => escribirJSON(REGISTRO, registro);
 
-/** La historia en curso es la que tiene status "in-progress". */
-export const historiaEnCurso = (registro) => registro.stories.find((s) => s.status === "in-progress") ?? null;
+/** Como mucho, estas historias a la vez: los vídeos se van turnando entre ellas. */
+export const HISTORIAS_SIMULTANEAS = 3;
+
+/** Historias en curso (status "in-progress"), en el orden en que se crearon. */
+export const historiasEnCurso = (registro) => registro.stories.filter((s) => s.status === "in-progress");
 
 /** Primera parte que aún no se ha publicado. */
 export const siguienteParte = (entrada) => {
   const hechas = new Set(entrada.published.map((p) => p.part));
   for (let n = 1; n <= entrada.parts; n++) if (!hechas.has(n)) return n;
   return null;
+};
+
+/**
+ * Instante (ms) de una publicación, para ordenarlas: `at` si lo tiene; si no (publicaciones
+ * antiguas), el día y la hora de su franja.
+ */
+export const momentoPublicacion = (p) =>
+  p.at ? Date.parse(p.at) : Date.parse(`${p.date}T00:00:00Z`) + (p.hora ?? 0) * 3600_000;
+
+/** Cuándo se publicó por última vez una parte de la historia (-Infinity si nunca). */
+export const ultimaPublicacion = (entrada) => Math.max(-Infinity, ...entrada.published.map(momentoPublicacion));
+
+/** La historia del último vídeo publicado, de entre todas. */
+export const ultimaPublicada = (registro) => {
+  let res = null;
+  for (const s of registro.stories) if (s.published.length && (!res || ultimaPublicacion(s) > ultimaPublicacion(res))) res = s;
+  return res;
+};
+
+/**
+ * Qué toca en el próximo vídeo. Los vídeos se turnan entre las historias en curso (como mucho
+ * `max` a la vez) y dos seguidos nunca son de la misma historia:
+ *   1. una historia creada que aún no ha publicado nada (p. ej. falló el render): se reintenta;
+ *   2. si hay menos de `max` en curso, se empieza una nueva;
+ *   3. si no, la que lleva más tiempo sin publicar, sin repetir la del último vídeo.
+ * Devuelve { entrada } para seguir una historia o { nueva: true } para empezar otra.
+ */
+export const planificar = (registro, max = HISTORIAS_SIMULTANEAS) => {
+  const activas = historiasEnCurso(registro).filter((s) => siguienteParte(s));
+  const sinEmpezar = activas.find((s) => !s.published.length);
+  if (sinEmpezar) return { entrada: sinEmpezar, motivo: "creada y aún sin publicar" };
+  if (activas.length < max) return { nueva: true, motivo: `${activas.length} de ${max} historias en curso` };
+  const ultima = ultimaPublicada(registro)?.id;
+  const candidatas = activas.filter((s) => s.id !== ultima);
+  const lista = (candidatas.length ? candidatas : activas).sort((a, b) => ultimaPublicacion(a) - ultimaPublicacion(b));
+  return { entrada: lista[0], motivo: "le toca el turno" };
+};
+
+/** Marca como terminadas las historias en curso a las que no les quedan partes. Devuelve si cambió algo. */
+export const cerrarTerminadas = (registro) => {
+  let cambio = false;
+  for (const s of historiasEnCurso(registro)) {
+    if (!siguienteParte(s)) {
+      s.status = "finished";
+      cambio = true;
+    }
+  }
+  return cambio;
 };

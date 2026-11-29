@@ -5,7 +5,7 @@
 import path from "node:path";
 import { escribirJSON, existe, leerJSON } from "./lib/archivos.mjs";
 import { construirProps } from "./lib/props.mjs";
-import { historiaEnCurso, leerRegistro, siguienteParte } from "./lib/registro.mjs";
+import { historiasEnCurso, leerRegistro, planificar, siguienteParte } from "./lib/registro.mjs";
 import { PROPS, RAIZ, TIEMPOS, ULTIMO, dirHistoria } from "./lib/rutas.mjs";
 import { tiemposSimulados } from "./lib/tiempos.mjs";
 
@@ -17,7 +17,9 @@ if (ultimo && (await existe(path.join(RAIZ, ultimo.dir, "historia.json")))) {
   datos = await construirProps({ historia, numeroParte: ultimo.parte, tiempos: await leerJSON(TIEMPOS), dir });
   console.log(`Studio: «${historia.title}», parte ${ultimo.parte}, con el último audio generado.`);
 } else {
-  const entrada = historiaEnCurso(await leerRegistro());
+  // La que toca en el próximo vídeo; si tocara empezar una nueva, la primera en curso.
+  const registro = await leerRegistro();
+  const entrada = planificar(registro).entrada ?? historiasEnCurso(registro).find((s) => siguienteParte(s)) ?? null;
   if (entrada) {
     const dir = dirHistoria(entrada.id);
     const historia = await leerJSON(path.join(dir, "historia.json"));
