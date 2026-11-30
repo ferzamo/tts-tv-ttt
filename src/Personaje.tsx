@@ -50,10 +50,14 @@ const luminancia = (hex: string) => {
   return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
 };
 
-/** Texto en el pecho de la camiseta (p. ej. el signo), en el color que mejor contrasta con ella. */
-const TextoCamiseta: React.FC<{ texto: string; fondo: string }> = ({ texto, fondo }) => {
+/**
+ * Texto en el pecho de la camiseta (p. ej. el signo), en el color que mejor contrasta con ella.
+ * Con brazos aparte, las mangas tapan los lados del pecho: el texto cabe en unos 220 px (x 190-410).
+ */
+const TextoCamiseta: React.FC<{ texto: string; fondo: string; conBrazos: boolean }> = ({ texto, fondo, conBrazos }) => {
   const claro = luminancia(fondo) < 0.6;
-  const tam = Math.min(54, 250 / (texto.length * 0.72));
+  const n = texto.length;
+  const tam = conBrazos ? Math.min(54, (220 - 2 * n) / (0.74 * n)) : Math.min(54, 250 / (n * 0.72));
   return (
     <text
       x={300}
@@ -97,7 +101,13 @@ export const Personaje: React.FC<PropsPersonaje> = (p) => {
     >
       {/* De espaldas: la espalda (el cuerpo sin los detalles de delante) y, encima, el pelo de detrás. */}
       <g dangerouslySetInnerHTML={{ __html: partes.defs + (espalda ? espalda.cuerpo : partes.peloDetras + partes.cuerpo) }} />
-      {p.personaje.camiseta && !p.deEspaldas && <TextoCamiseta texto={p.personaje.camiseta} fondo={colores.outfit} />}
+      {p.personaje.camiseta && !p.deEspaldas && (
+        <TextoCamiseta
+          texto={p.personaje.camiseta}
+          fondo={colores.outfit}
+          conBrazos={Boolean(partes.brazos.izq || partes.brazos.der)}
+        />
+      )}
       {!p.deEspaldas && (
         <Rasgos
           colores={colores}
