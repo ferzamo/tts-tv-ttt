@@ -123,5 +123,10 @@
     "id": "camerino-novia",
     "description": "Camerino de novia de día: un tocador blanco con un espejo grande rodeado de bombillas, un vestido de novia colgado de un burro, ramos de flores blancas y rosas, cajas de zapatos apiladas, cortinas de gasa en una ventana luminosa y un sillón de terciopelo rosa.",
     "story": "2026-11-30-pagina-cuarenta-y-ocho"
+  },
+  {
+    "id": "cocina-restaurante",
+    "description": "Cocina profesional de un restaurante en plena noche de servicio: encimeras de acero inoxidable, fogones con llamas y ollas enormes humeando, cucharones y sartenes colgados de una barra, pared de azulejos blancos, una ventanilla de pase con comandas de papel colgadas y lámparas industriales de luz cálida.",
+    "story": "2026-11-30-bigote-de-escoba"
   }
 ]

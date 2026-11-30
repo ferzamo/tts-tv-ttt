@@ -1,0 +1,826 @@
+{
+  "id": "2026-11-30-bigote-de-escoba",
+  "theme": "paridas-random",
+  "title": "Bigote de escoba",
+  "synopsis": "Leopoldo es el mejor chef de la ciudad, pero solo cocina bien cuando está furioso. Don Anacleto, el dueño del restaurante, contrata a Begoña, una camarera descarada, con un único trabajo: hacerlo enfadar cada noche. Ella es buenísima: le dice que su bigote parece una escoba y los platos salen gloriosos. Pero una noche, en mitad de una pelea, se quedan sin insultos y se besan. Al día siguiente Leopoldo cocina feliz por primera vez en diez años y todo sabe a calcetín. Don Anacleto, que espera la visita de doña Clotilde, la crítica más temida, le cuenta a Leopoldo que Begoña cobraba veinte euros por insulto. Leopoldo, con el corazón roto, la echa, y Anacleto la despide. Ahora Leopoldo cocina triste, y su sopa hace llorar a todo el restaurante, crítica incluida, que da un ultimátum: mañana vuelve, y si no sonríe, el restaurante se cierra. Nadie la ha visto sonreír en treinta años. Begoña vuelve a la cocina con una escoba y le grita el peor insulto de su vida y la mejor declaración a la vez: te quiero, cabeza de champiñón. Furioso y enamorado al mismo tiempo, Leopoldo cocina el mejor plato de su vida. Doña Clotilde sonríe por primera vez en treinta años: sabe a pelearse con alguien que te quiere. Anacleto intenta llevarse el mérito, pero Leopoldo cuenta lo que hizo y la crítica se lo da todo a la pareja. Un mes después abren su propio restaurante, Bigote de Escoba, donde se pelean un poco y se besan mucho, y don Anacleto friega los platos.",
+  "tropes": [
+    "El chef que solo cocina bien cuando está furioso",
+    "La empleada pagada para hacer enfadar al jefe",
+    "El villano que rompe a la pareja contando la verdad",
+    "La crítica temida que no sonríe desde hace treinta años"
+  ],
+  "setting": "Un restaurante de moda: el comedor, su cocina en plena noche de servicio y una parada de autobús.",
+  "created": "2026-11-30",
+  "narrator": {
+    "voiceId": "cIBxLwfshLYhRB9lCXEg",
+    "name": "Carolina",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "begona",
+      "name": "Begoña Lozano",
+      "description": "Protagonista. Camarera de 27 años, lista, descarada y con la lengua más afilada de la ciudad. Delgada, piel clara con pecas. Pelo pelirrojo rizado recogido en una coleta alta con un lápiz clavado. Camisa blanca, chaleco burdeos de camarera y pajarita negra.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f3cdb0",
+        "hair": "#b8452a",
+        "outfit": "#7e1f2f",
+        "eyes": "#3d6a4a",
+        "lips": "#c0525a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "J4vZAFDEcpenkMp3f3R9",
+      "voiceName": "Valentina",
+      "arms": true
+    },
+    {
+      "id": "leopoldo",
+      "name": "Leopoldo Garrido",
+      "description": "El chef, de 38 años, gruñón, intenso y genial. Corpulento, piel morena. Pelo negro corto y un bigote negro enorme y frondoso con las puntas hacia arriba. Chaqueta de chef blanca de doble botonadura, gorro de chef blanco altísimo y un pañuelo rojo al cuello.",
+      "gender": "male",
+      "colors": {
+        "skin": "#a87250",
+        "hair": "#17120f",
+        "outfit": "#f2f0ea",
+        "eyes": "#3a2618",
+        "lips": "#9c5a4c"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_5",
+      "kind": "human",
+      "voiceId": "NWqMOQLlMBaUbjKYdhbW",
+      "voiceName": "Alejandro",
+      "arms": true
+    },
+    {
+      "id": "anacleto",
+      "name": "Don Anacleto Pizarro",
+      "description": "Villano. Dueño del restaurante, de 60 años, avaro y retorcido. Bajito y barrigudo, piel clara y sonrosada. Calvo, con cuatro pelos grises peinados de lado sobre la calva. Traje de rayas verde botella con chaleco, corbata dorada y un clavel rojo en la solapa.",
+      "gender": "male",
+      "colors": {
+        "skin": "#f0c0a0",
+        "hair": "#9a9690",
+        "outfit": "#234a33",
+        "eyes": "#4a3a2a",
+        "lips": "#b0665e"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_3",
+      "kind": "human",
+      "voiceId": "sDuUJMeNJR828mXTRrDh",
+      "voiceName": "Hernán Cortés",
+      "arms": true
+    },
+    {
+      "id": "clotilde",
+      "name": "Doña Clotilde Ruano",
+      "description": "La crítica gastronómica más temida, de 62 años, que no sonríe desde hace treinta años. Alta y delgadísima, piel clara. Pelo blanco recogido en un moño altísimo. Gafas de pasta negras enormes, vestido morado de cuello alto y un collar de perlas.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f1d3bd",
+        "hair": "#ecebe6",
+        "outfit": "#5a2a6e",
+        "eyes": "#2e3a4a",
+        "lips": "#8e3c58"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_10",
+      "kind": "human",
+      "voiceId": "z1ngDYs2H24Xsd8ts3az",
+      "voiceName": "Adri",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "restaurante",
+    "cocina-restaurante",
+    "parada-autobus"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "cocina-restaurante",
+      "description": "Cocina profesional de un restaurante en plena noche de servicio: encimeras de acero inoxidable, fogones con llamas y ollas enormes humeando, cucharones y sartenes colgados de una barra, pared de azulejos blancos, una ventanilla de pase con comandas de papel colgadas y lámparas industriales de luz cálida.",
+      "closestExisting": "cocina"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "Contratada para enfadarlo",
+      "hook": "El mejor chef de la ciudad solo cocinaba bien… cuando estaba furioso.",
+      "recap": "",
+      "caption": "Le pagaban por hacer enfadar al chef. Parte 1/3 #humor #random #storytime #absurdo #chef",
+      "music": "beginning-of-conflict",
+      "scenes": [
+        {
+          "background": "restaurante",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leopoldo",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Había tres horas de cola para probar sus macarrones.",
+              "expression": null
+            },
+            {
+              "speaker": "leopoldo",
+              "text": "[shouts] ¡¿Quién ha tocado mi cucharón?!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "anacleto",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "begona",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Don Anacleto, el dueño, contrató a Begoña para un solo trabajo.",
+              "expression": null
+            },
+            {
+              "speaker": "anacleto",
+              "text": "[whispers] Tú no sirves mesas. Tú lo haces enfadar. Cada noche.",
+              "expression": null
+            },
+            {
+              "speaker": "begona",
+              "text": "[excited] Señor, llevo toda la vida preparándome para esto.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "cocina-restaurante",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "begona",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "leopoldo",
+              "position": "right",
+              "expression": "angry",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "begona",
+              "text": "Chef, su bigote parece una escoba que ha visto cosas.",
+              "expression": null
+            },
+            {
+              "speaker": "leopoldo",
+              "text": "[shouts] ¡Te odio! ¡Te odio con todo mi sofrito!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, su lasaña hizo llorar a tres clientes.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cocina-restaurante",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "begona",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "leopoldo",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Cada noche, un insulto nuevo. Hasta que una noche… se quedaron sin insultos.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Leopoldo la besó. Con harina en el bigote.",
+              "expression": null
+            },
+            {
+              "speaker": "begona",
+              "text": "[tenderly] Chef… no se enfade, pero creo que me gusta.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leopoldo",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al día siguiente, Leopoldo cocinó feliz por primera vez.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "La sopa sabía a calcetín. Los macarrones, a pegamento.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "anacleto",
+          "characters": [
+            {
+              "id": "anacleto",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "anacleto",
+              "text": "[shouts] ¡¿Feliz?! ¡¿Quién ha dejado feliz a mi chef?!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "anacleto",
+              "text": "Y mañana viene doña Clotilde, la crítica más temida.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "anacleto",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Don Anacleto miró a Begoña… y sonrió.",
+              "expression": null
+            },
+            {
+              "speaker": "anacleto",
+              "text": "[whispers] Si el amor le quita el sabor… habrá que quitarle el amor.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Veinte euros por insulto",
+      "hook": "Él la amaba. Ella cobraba por insultarlo.",
+      "recap": "Begoña cobraba por enfadar al chef, pero se besaron… y ahora cocina fatal.",
+      "caption": "Cada insulto tenía un precio. Parte 2/3 #humor #random #storytime #absurdo #chef",
+      "music": "final-step",
+      "scenes": [
+        {
+          "background": "cocina-restaurante",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "leopoldo",
+          "characters": [
+            {
+              "id": "leopoldo",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "anacleto",
+              "position": "left",
+              "expression": "smug",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Leopoldo cortaba cebollas cantando boleros.",
+              "expression": null
+            },
+            {
+              "speaker": "anacleto",
+              "text": "Lástima que ella cobre veinte euros por insulto.",
+              "expression": null
+            },
+            {
+              "speaker": "anacleto",
+              "text": "[mischievously] Lo de la escoba fue de los caros.",
+              "expression": null
+            },
+            {
+              "speaker": "leopoldo",
+              "text": "[gasps] ¿Me insultaba… por dinero?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "cocina-restaurante",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leopoldo",
+              "position": "left",
+              "expression": "crying",
+              "action": "turn-away"
+            },
+            {
+              "id": "begona",
+              "position": "right",
+              "expression": "sad",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "begona",
+              "text": "[nervous] Chef, puedo explicarlo. Al principio era por dinero…",
+              "expression": null
+            },
+            {
+              "speaker": "leopoldo",
+              "text": "[crying] ¿Y lo del bigote? ¿También era mentira?",
+              "expression": null
+            },
+            {
+              "speaker": "begona",
+              "text": "No. El bigote es horrible. [tenderly] Pero te quiero.",
+              "expression": null
+            },
+            {
+              "speaker": "leopoldo",
+              "text": "[sobbing] ¡Fuera de mi cocina!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "parada-autobus",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "begona",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Don Anacleto la despidió con veinte euros de finiquito.",
+              "expression": null
+            },
+            {
+              "speaker": "begona",
+              "text": "[crying] Veinte euros… lo que costaba un insulto.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clotilde",
+              "position": "left",
+              "expression": "neutral",
+              "action": "enter-left"
+            },
+            {
+              "id": "anacleto",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y ahora Leopoldo cocinaba triste.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Entonces llegó doña Clotilde, la crítica que nunca sonreía.",
+              "expression": null
+            },
+            {
+              "speaker": "clotilde",
+              "text": "Tráigame lo mejor de la casa. Y no me hable.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clotilde",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Probó la sopa triste… y se echó a llorar.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Lloraron los camareros. Un cliente llamó a su exnovia.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "clotilde",
+          "characters": [
+            {
+              "id": "clotilde",
+              "position": "center",
+              "expression": "crying",
+              "action": "shake"
+            },
+            {
+              "id": "anacleto",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "clotilde",
+              "text": "[angry] Mañana vuelvo. Si no sonrío, este restaurante se cierra.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "anacleto",
+              "text": "[nervous] Señora… ¿y si sonríe un poquito hoy?",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cocina-restaurante",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leopoldo",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "begona",
+              "position": "right",
+              "expression": "angry",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, la puerta se abrió. Era Begoña. Con una escoba.",
+              "expression": null
+            },
+            {
+              "speaker": "begona",
+              "text": "[shouts] Chef, ¡hoy le voy a decir el peor insulto de su vida!",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Furioso y enamorado",
+      "hook": "El peor insulto de su vida… y la mejor declaración de amor.",
+      "recap": "Leopoldo echó a Begoña y, si la crítica no sonríe, el restaurante cierra.",
+      "caption": "Furioso y enamorado a la vez. Parte 3/3 #humor #random #storytime #absurdo #chef",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "cocina-restaurante",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leopoldo",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "begona",
+              "position": "right",
+              "expression": "angry",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leopoldo",
+              "text": "[sad] Vete, Begoña. Ya ni enfadarme puedo.",
+              "expression": null
+            },
+            {
+              "speaker": "begona",
+              "text": "Ya no me paga nadie, chef. Este insulto es gratis.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cocina-restaurante",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "begona",
+          "characters": [
+            {
+              "id": "begona",
+              "position": "center",
+              "expression": "angry",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "begona",
+              "text": "[shouts] ¡Te quiero, cabeza de champiñón!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "A Leopoldo le tembló el bigote.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cocina-restaurante",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leopoldo",
+              "position": "left",
+              "expression": "angry",
+              "action": "shake"
+            },
+            {
+              "id": "begona",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leopoldo",
+              "text": "[shouts] ¡¿Champiñón?! ¡¿Y me lo dices así, con amor?!",
+              "expression": null
+            },
+            {
+              "speaker": "begona",
+              "text": "Con todo mi amor y toda mi rabia. Ahora, cocina.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Leopoldo cocinó furioso y enamorado a la vez.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clotilde",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Doña Clotilde probó un macarrón. Nadie respiraba.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y entonces… por primera vez en treinta años… sonrió.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "clotilde",
+          "characters": [
+            {
+              "id": "clotilde",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "anacleto",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "clotilde",
+              "text": "[laughs] Esto sabe a pelearse con alguien que te quiere.",
+              "expression": null
+            },
+            {
+              "speaker": "anacleto",
+              "text": "Es mi restaurante, señora. El mérito es mío.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leopoldo",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "clotilde",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "anacleto",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leopoldo",
+              "text": "Usted pagaba por insultarme… y luego me rompió el corazón.",
+              "expression": null
+            },
+            {
+              "speaker": "clotilde",
+              "text": "[sarcastic] Pues cinco estrellas para ellos. Y para usted, ninguna.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "begona",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "leopoldo",
+              "position": "right",
+              "expression": "in-love",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Un mes después abrieron su propio restaurante: Bigote de Escoba.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Cada noche se pelean un poco y se besan mucho.",
+              "expression": null
+            },
+            {
+              "speaker": "leopoldo",
+              "text": "[tenderly] Te odio con todo mi sofrito.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cocina-restaurante",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "anacleto",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Don Anacleto acabó fregando sus platos.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Y Begoña le paga con insultos.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-11-30T16:55:32.669Z"
+}
