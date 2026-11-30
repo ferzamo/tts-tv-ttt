@@ -1,0 +1,828 @@
+{
+  "id": "2026-11-30-el-hombre-de-los-girasoles",
+  "theme": "telenovela",
+  "title": "El hombre de los girasoles",
+  "synopsis": "Lucía despierta en un hospital sin memoria y Gonzalo, un hombre encantador con un ramo de rosas, le dice que es su marido. Pero cada mañana aparece un girasol en su mesilla y Rosario, la enfermera, le cuenta que lo trae un hombre de madrugada. Lucía se hace la dormida y lo ve: es Daniel, que le pide que vuelva a él, hasta que Gonzalo lo echa con los guardias diciendo que es un acosador. A Daniel se le cae su anillo de boda, grabado con «Lucía y Daniel». Gonzalo le pide a Lucía que firme unos papeles para llevar él la joyería de su familia. Con ayuda de Rosario, Lucía se ve con Daniel bajo la lluvia: él es su marido de verdad, Gonzalo es su exnovio, y le regala un girasol cada sábado desde hace cinco años. Al volver, Lucía oye a Gonzalo decir por teléfono que en cuanto firme la joyería será suya. En la joyería, a punto de firmar, ve en una vitrina un anillo con forma de girasol y lo recuerda todo: Daniel le pidió matrimonio allí mismo. Rompe los papeles, le da una bofetada a Gonzalo, que huye, y besa a Daniel. Un mes después renuevan sus votos en un campo de girasoles.",
+  "tropes": [
+    "La amnesia",
+    "El falso marido"
+  ],
+  "setting": "Un hospital, una calle bajo la lluvia, la joyería de la familia de Lucía y un campo de girasoles.",
+  "created": "2026-11-30",
+  "narrator": {
+    "voiceId": "g10k86KeEUyBqW9lcKYg",
+    "name": "Lizy",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "lucia",
+      "name": "Lucía Ferrer",
+      "description": "Protagonista. Mujer de 32 años, heredera de la joyería de su familia, dulce pero con carácter, que ha perdido la memoria. Delgada, piel clara. Pelo negro, largo y liso, que cae por detrás de los hombros, con raya al lado. Blusa de seda rosa palo y un colgante pequeño con forma de girasol dorado.",
+      "gender": "female",
+      "colors": {
+        "skin": "#efc8ab",
+        "hair": "#17120f",
+        "outfit": "#e3a39c",
+        "eyes": "#5a3a22",
+        "lips": "#c0566a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_7",
+      "kind": "human",
+      "voiceId": "p7AwDmKvTdoHTBuueGvP",
+      "voiceName": "Malena",
+      "arms": true
+    },
+    {
+      "id": "daniel",
+      "name": "Daniel Soto",
+      "description": "El marido de verdad de Lucía, de 34 años, florista, tierno y leal. Complexión atlética, piel morena. Pelo castaño, corto y rizado. Camisa vaquera azul con las mangas remangadas y un delantal verde oliva de florista con un bolsillo delante.",
+      "gender": "male",
+      "colors": {
+        "skin": "#b47a52",
+        "hair": "#4a2e1c",
+        "outfit": "#5b84b1",
+        "eyes": "#3e2a1a",
+        "lips": "#8f5446"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_10",
+      "kind": "human",
+      "voiceId": "NWqMOQLlMBaUbjKYdhbW",
+      "voiceName": "Alejandro",
+      "arms": true
+    },
+    {
+      "id": "gonzalo",
+      "name": "Gonzalo Ibarra",
+      "description": "Villano. Exnovio de Lucía, de 36 años, encantador, mentiroso y ambicioso, que finge ser su marido para quedarse con la joyería. Alto, piel clara. Pelo negro engominado hacia atrás. Traje gris marengo, camisa negra sin corbata con el cuello abierto y un reloj dorado.",
+      "gender": "male",
+      "colors": {
+        "skin": "#ecc3a0",
+        "hair": "#121212",
+        "outfit": "#3d4452",
+        "eyes": "#2f3a2a",
+        "lips": "#a8665a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_9",
+      "kind": "human",
+      "voiceId": "dlGxemPxFMTY7iXagmOj",
+      "voiceName": "Fernando Martínez",
+      "arms": true
+    },
+    {
+      "id": "rosario",
+      "name": "Rosario Gil",
+      "description": "Enfermera del hospital, de 55 años, cariñosa, cotilla y valiente. Rellenita, piel morena clara. Pelo canoso, corto y rizado. Uniforme sanitario de color turquesa con cuello de pico y unas gafas colgadas del cuello con un cordón rojo.",
+      "gender": "female",
+      "colors": {
+        "skin": "#d19c74",
+        "hair": "#cfcac3",
+        "outfit": "#3fa7b5",
+        "eyes": "#4a3020",
+        "lips": "#b0605a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_2",
+      "kind": "human",
+      "voiceId": "GszuzIPs4fVZTjP0EXrv",
+      "voiceName": "María",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "hospital",
+    "calle-lluvia",
+    "joyeria",
+    "campo-girasoles"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "campo-girasoles",
+      "description": "Campo de girasoles al atardecer: miles de girasoles altos en hileras hasta el horizonte, un camino de tierra por el medio, colinas suaves al fondo, un arco de madera adornado con flores blancas y cintas para una ceremonia, y un cielo naranja y rosado con el sol bajo.",
+      "closestExisting": "cafetal"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "Soy tu marido",
+      "hook": "Despertó sin memoria... y un hombre guapísimo le dijo: soy tu marido.",
+      "recap": "",
+      "caption": "Despertó sin recordar nada y él dijo ser su marido. Parte 1/3 #telenovela #drama #storytime #amnesia",
+      "music": "hidden-truth",
+      "scenes": [
+        {
+          "background": "hospital",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucia",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Lucía despertó en un hospital sin recordar nada. Ni siquiera su nombre.",
+              "expression": null
+            },
+            {
+              "speaker": "lucia",
+              "text": "[nervous] ¿Dónde estoy? ¿Quién soy?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "hospital",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucia",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "gonzalo",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces entró un hombre con un ramo de rosas rojas.",
+              "expression": null
+            },
+            {
+              "speaker": "gonzalo",
+              "text": "[tenderly] Mi amor, soy Gonzalo. Tu marido. Tuviste un accidente.",
+              "expression": null
+            },
+            {
+              "speaker": "lucia",
+              "text": "Lo siento... No te recuerdo.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "gonzalo",
+              "text": "No importa. Yo me acuerdo por los dos.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "hospital",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rosario",
+              "position": "left",
+              "expression": "neutral",
+              "action": "enter-left"
+            },
+            {
+              "id": "lucia",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero cada mañana aparecía un girasol en su mesilla. Y nadie sabía quién lo dejaba.",
+              "expression": null
+            },
+            {
+              "speaker": "rosario",
+              "text": "[whispers] Lo trae un hombre, de madrugada. Y llora mirándote dormir.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "hospital",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucia",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Lucía se hizo la dormida.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] A las tres, la puerta se abrió despacio.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "hospital",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucia",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "daniel",
+              "position": "right",
+              "expression": "sad",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "daniel",
+              "text": "[whispers] Vuelve a mí, Lucía. Por favor.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "lucia",
+              "text": "[gasps] ¿Quién eres tú?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "hospital",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "gonzalo",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "lucia",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "daniel",
+              "position": "right",
+              "expression": "crying",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero antes de que él contestara, entró Gonzalo.",
+              "expression": null
+            },
+            {
+              "speaker": "gonzalo",
+              "text": "[shouts] ¡Seguridad! ¡Otra vez este loco!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Dos guardias se llevaron al desconocido a rastras.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "hospital",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "gonzalo",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "lucia",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "gonzalo",
+              "text": "Es un acosador, amor. No te acerques a él.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Pero al irse, al desconocido se le había caído algo al suelo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "hospital",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "lucia",
+          "characters": [
+            {
+              "id": "lucia",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Un anillo de boda. Por dentro tenía grabado: Lucía y Daniel.",
+              "expression": null
+            },
+            {
+              "speaker": "lucia",
+              "text": "[gasps] Si mi marido es Gonzalo... ¿quién es Daniel?",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Bajo la lluvia",
+      "hook": "Uno quería su firma. El otro, que lo recordara.",
+      "recap": "Lucía perdió la memoria. Gonzalo dice ser su marido... pero un anillo dice Lucía y Daniel.",
+      "caption": "Uno quería su firma y el otro solo quería que lo recordara. Parte 2/3 #telenovela #drama #storytime #amnesia",
+      "music": "desert-fox-underscore",
+      "scenes": [
+        {
+          "background": "hospital",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucia",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "gonzalo",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "A la mañana siguiente, Gonzalo llegó con unos papeles.",
+              "expression": null
+            },
+            {
+              "speaker": "gonzalo",
+              "text": "Firma aquí, amor. Así llevo yo tu joyería mientras te recuperas.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "lucia",
+              "text": "[nervous] Mañana... Hoy me duele la cabeza.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "hospital",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucia",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "rosario",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lucia",
+              "text": "Rosario, necesito encontrar al hombre de los girasoles.",
+              "expression": null
+            },
+            {
+              "speaker": "rosario",
+              "text": "[mischievously] Esta noche, en la puerta de atrás. Yo vigilo.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "calle-lluvia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucia",
+              "position": "left",
+              "expression": "neutral",
+              "action": "enter-left"
+            },
+            {
+              "id": "daniel",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche llovía. Daniel la esperaba con un girasol empapado.",
+              "expression": null
+            },
+            {
+              "speaker": "lucia",
+              "text": "Dime la verdad. ¿Quién eres?",
+              "expression": null
+            },
+            {
+              "speaker": "daniel",
+              "text": "[crying] Tu marido. Gonzalo es tu exnovio. Nunca soportó perderte.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "calle-lluvia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucia",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "daniel",
+              "position": "right",
+              "expression": "sad",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lucia",
+              "text": "¿Y por qué tendría que creerte?",
+              "expression": null
+            },
+            {
+              "speaker": "daniel",
+              "text": "[tenderly] Porque cada sábado te regalo un girasol. Desde hace cinco años.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Lucía no lo recordaba. Pero el corazón se le aceleró.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "hospital",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "gonzalo",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al volver, oyó a Gonzalo hablando por teléfono en el pasillo.",
+              "expression": null
+            },
+            {
+              "speaker": "gonzalo",
+              "text": "[mischievously] Mañana firma y la joyería es mía. Y a Daniel, que ni se acerque.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "hospital",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "lucia",
+          "characters": [
+            {
+              "id": "lucia",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Lucía no recordaba su pasado. Pero acababa de descubrir su presente.",
+              "expression": null
+            },
+            {
+              "speaker": "lucia",
+              "text": "[whispers] Mañana firmo, Gonzalo. Pero no lo que tú crees.",
+              "expression": "smug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "La firma",
+      "hook": "Fue a firmar la joyería a nombre de su falso marido... y recordó todo.",
+      "recap": "Gonzalo finge ser el marido de Lucía para quedarse su joyería. Hoy firma.",
+      "caption": "Un anillo en una vitrina se lo devolvió todo. Parte 3/3 #telenovela #drama #storytime #amnesia",
+      "music": "emotional-blockbuster-2",
+      "scenes": [
+        {
+          "background": "joyeria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "gonzalo",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "lucia",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Gonzalo la llevó a la joyería a firmar.",
+              "expression": null
+            },
+            {
+              "speaker": "gonzalo",
+              "text": "Una firma, amor, y te olvidas de preocupaciones.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "joyeria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucia",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero Lucía se quedó mirando una vitrina. Un anillo con forma de girasol.",
+              "expression": null
+            },
+            {
+              "speaker": "lucia",
+              "text": "[curious] Yo... ya he visto este anillo.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "joyeria",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "lucia",
+          "characters": [
+            {
+              "id": "lucia",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y de golpe lo recordó todo: Daniel, de rodillas, allí mismo.",
+              "expression": null
+            },
+            {
+              "speaker": "lucia",
+              "text": "[crying] Me pidió matrimonio aquí... con un girasol en la mano.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "joyeria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "gonzalo",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "lucia",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "gonzalo",
+              "text": "[nervous] Firma ya, Lucía.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Lucía cogió el bolígrafo... y rompió los papeles.",
+              "expression": null
+            },
+            {
+              "speaker": "lucia",
+              "text": "[angry] Ya me acuerdo de todo. Y tú no eres mi marido.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "joyeria",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "gonzalo",
+          "characters": [
+            {
+              "id": "gonzalo",
+              "position": "left",
+              "expression": "angry",
+              "action": "shake"
+            },
+            {
+              "id": "lucia",
+              "position": "right",
+              "expression": "angry",
+              "action": "slap"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "gonzalo",
+              "text": "[shouts] ¡Sin mí no eres nadie!",
+              "expression": null
+            },
+            {
+              "speaker": "lucia",
+              "text": "Sin ti soy Lucía. Y con eso me sobra.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "joyeria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "gonzalo",
+              "position": "left",
+              "expression": "angry",
+              "action": "exit-left"
+            },
+            {
+              "id": "lucia",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "daniel",
+              "position": "right",
+              "expression": "sad",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la puerta apareció Daniel. Gonzalo huyó sin mirar atrás.",
+              "expression": null
+            },
+            {
+              "speaker": "daniel",
+              "text": "[nervous] Rosario me llamó... ¿Te acuerdas de mí?",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "joyeria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucia",
+              "position": "left",
+              "expression": "crying",
+              "action": "hug"
+            },
+            {
+              "id": "daniel",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lucia",
+              "text": "[crying] De cada sábado. De cada girasol.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y lo besó delante de la vitrina.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "campo-girasoles",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lucia",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "daniel",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Un mes después, renovaron sus votos en un campo de girasoles.",
+              "expression": null
+            },
+            {
+              "speaker": "daniel",
+              "text": "[tenderly] Prometo recordarte por los dos, si algún día lo olvidas.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-11-30T16:12:31.725Z"
+}

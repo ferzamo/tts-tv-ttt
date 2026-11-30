@@ -103,5 +103,10 @@
     "id": "chiringuito",
     "description": "Chiringuito de playa por la tarde: barra de madera con techo de paja, taburetes altos, una pizarra en blanco, una guirnalda de bombillas, sombrillas de rayas de colores clavadas en la arena y, detrás, el mar azul con olas suaves y el cielo despejado con alguna nube.",
     "story": "2026-11-30-el-hombre-del-fondo"
+  },
+  {
+    "id": "campo-girasoles",
+    "description": "Campo de girasoles al atardecer: miles de girasoles altos en hileras hasta el horizonte, un camino de tierra por el medio, colinas suaves al fondo, un arco de madera adornado con flores blancas y cintas para una ceremonia, y un cielo naranja y rosado con el sol bajo.",
+    "story": "2026-11-30-el-hombre-de-los-girasoles"
   }
 ]

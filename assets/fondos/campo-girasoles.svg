@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1920">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7b5aa6"/>
+      <stop offset="0.5" stop-color="#ef8a7a"/>
+      <stop offset="1" stop-color="#ffc56b"/>
+    </linearGradient>
+    <g id="girasol">
+      <g fill="#f5b800">
+        <ellipse cx="0" cy="-30" rx="11" ry="20"/><ellipse cx="0" cy="30" rx="11" ry="20"/><ellipse cx="-30" cy="0" rx="20" ry="11"/><ellipse cx="30" cy="0" rx="20" ry="11"/>
+        <ellipse cx="-21" cy="-21" rx="11" ry="20" transform="rotate(-45 -21 -21)"/><ellipse cx="21" cy="21" rx="11" ry="20" transform="rotate(-45 21 21)"/>
+        <ellipse cx="21" cy="-21" rx="11" ry="20" transform="rotate(45 21 -21)"/><ellipse cx="-21" cy="21" rx="11" ry="20" transform="rotate(45 -21 21)"/>
+      </g>
+      <circle r="18" fill="#6b3f1a"/>
+      <circle r="10" fill="#8a5528"/>
+    </g>
+  </defs>
+  <rect width="1440" height="1920" fill="#4f7d2e"/>
+  <rect x="0" y="0" width="1440" height="760" fill="url(#cielo)"/>
+  <circle cx="720" cy="700" r="130" fill="#ffd98a"/>
+  <circle cx="720" cy="700" r="200" fill="#ffe3a3" opacity="0.3"/>
+  <g fill="#ffffff" opacity="0.5">
+    <ellipse cx="300" cy="260" rx="130" ry="26"/><ellipse cx="1140" cy="200" rx="150" ry="28"/><ellipse cx="900" cy="360" rx="90" ry="18"/>
+  </g>
+  <path fill="#8a6aa0" d="M0 700 C200 620 380 640 560 690 C740 640 900 610 1100 660 C1260 630 1360 640 1440 670 L1440 780 L0 780 Z"/>
+  <path fill="#6f8f3a" d="M0 760 C240 720 480 740 720 770 C960 740 1200 720 1440 750 L1440 860 L0 860 Z"/>
+  <g fill="#f2b300">
+    <circle cx="40" cy="820" r="12"/><circle cx="100" cy="812" r="12"/><circle cx="160" cy="822" r="12"/><circle cx="220" cy="814" r="12"/><circle cx="280" cy="824" r="12"/>
+    <circle cx="340" cy="816" r="12"/><circle cx="400" cy="826" r="12"/><circle cx="460" cy="818" r="12"/><circle cx="520" cy="828" r="12"/>
+    <circle cx="920" cy="828" r="12"/><circle cx="980" cy="818" r="12"/><circle cx="1040" cy="826" r="12"/><circle cx="1100" cy="814" r="12"/><circle cx="1160" cy="824" r="12"/>
+    <circle cx="1220" cy="812" r="12"/><circle cx="1280" cy="822" r="12"/><circle cx="1340" cy="814" r="12"/><circle cx="1400" cy="822" r="12"/>
+  </g>
+  <path fill="#c99a5a" d="M660 860 L780 860 L1100 1920 L340 1920 Z"/>
+  <path fill="#b5854a" d="M690 860 L750 860 L860 1920 L580 1920 Z" opacity="0.4"/>
+  <g stroke="#3f6a22" stroke-width="8">
+    <path d="M60 1100 L60 900 M170 1100 L170 890 M280 1100 L280 905 M390 1100 L390 895 M500 1100 L500 910 M600 1100 L600 900"/>
+    <path d="M840 1100 L840 900 M950 1100 L950 910 M1060 1100 L1060 895 M1170 1100 L1170 905 M1280 1100 L1280 890 M1390 1100 L1390 900"/>
+  </g>
+  <g fill="#4f8a2e">
+    <ellipse cx="44" cy="990" rx="22" ry="10" transform="rotate(-30 44 990)"/><ellipse cx="186" cy="980" rx="22" ry="10" transform="rotate(30 186 980)"/>
+    <ellipse cx="264" cy="1000" rx="22" ry="10" transform="rotate(-30 264 1000)"/><ellipse cx="406" cy="985" rx="22" ry="10" transform="rotate(30 406 985)"/>
+    <ellipse cx="484" cy="1000" rx="22" ry="10" transform="rotate(-30 484 1000)"/><ellipse cx="616" cy="990" rx="22" ry="10" transform="rotate(30 616 990)"/>
+    <ellipse cx="824" cy="990" rx="22" ry="10" transform="rotate(-30 824 990)"/><ellipse cx="966" cy="1000" rx="22" ry="10" transform="rotate(30 966 1000)"/>
+    <ellipse cx="1044" cy="985" rx="22" ry="10" transform="rotate(-30 1044 985)"/><ellipse cx="1186" cy="1000" rx="22" ry="10" transform="rotate(30 1186 1000)"/>
+    <ellipse cx="1264" cy="980" rx="22" ry="10" transform="rotate(-30 1264 980)"/><ellipse cx="1406" cy="990" rx="22" ry="10" transform="rotate(30 1406 990)"/>
+  </g>
+  <use href="#girasol" x="60" y="900"/><use href="#girasol" x="170" y="890"/><use href="#girasol" x="280" y="905"/>
+  <use href="#girasol" x="390" y="895"/><use href="#girasol" x="500" y="910"/><use href="#girasol" x="600" y="900"/>
+  <use href="#girasol" x="840" y="900"/><use href="#girasol" x="950" y="910"/><use href="#girasol" x="1060" y="895"/>
+  <use href="#girasol" x="1170" y="905"/><use href="#girasol" x="1280" y="890"/><use href="#girasol" x="1390" y="900"/>
+  <g>
+    <rect x="560" y="520" width="26" height="560" fill="#8a5e36"/>
+    <rect x="854" y="520" width="26" height="560" fill="#8a5e36"/>
+    <path fill="none" stroke="#8a5e36" stroke-width="26" d="M573 540 C600 420 840 420 867 540"/>
+    <g fill="#ffffff">
+      <circle cx="580" cy="520" r="20"/><circle cx="600" cy="480" r="18"/><circle cx="630" cy="452" r="20"/><circle cx="668" cy="434" r="18"/><circle cx="710" cy="426" r="20"/>
+      <circle cx="752" cy="430" r="18"/><circle cx="792" cy="442" r="20"/><circle cx="826" cy="466" r="18"/><circle cx="850" cy="500" r="20"/><circle cx="862" cy="540" r="18"/>
+      <circle cx="574" cy="580" r="16"/><circle cx="866" cy="590" r="16"/>
+    </g>
+    <g fill="#f2b300"><circle cx="616" cy="466" r="7"/><circle cx="690" cy="430" r="7"/><circle cx="772" cy="436" r="7"/><circle cx="840" cy="482" r="7"/></g>
+    <path fill="#f6d7e0" d="M586 600 C600 680 590 760 600 840 L586 840 Z"/>
+    <path fill="#f6d7e0" d="M854 600 C840 680 850 760 840 840 L854 840 Z"/>
+  </g>
+  <rect x="0" y="1100" width="1440" height="820" fill="#5a8a30"/>
+  <path fill="#c99a5a" d="M520 1100 L920 1100 L1100 1920 L340 1920 Z"/>
+  <g stroke="#3f6a22" stroke-width="12">
+    <path d="M90 1500 L90 1160 M260 1500 L260 1140 M420 1500 L420 1170 M1020 1500 L1020 1170 M1180 1500 L1180 1140 M1350 1500 L1350 1160"/>
+  </g>
+  <use href="#girasol" x="90" y="1160" transform="translate(-45 -580) scale(1.5)"/>
+  <use href="#girasol" x="260" y="1140" transform="translate(-130 -570) scale(1.5)"/>
+  <use href="#girasol" x="420" y="1170" transform="translate(-210 -585) scale(1.5)"/>
+  <use href="#girasol" x="1020" y="1170" transform="translate(-510 -585) scale(1.5)"/>
+  <use href="#girasol" x="1180" y="1140" transform="translate(-590 -570) scale(1.5)"/>
+  <use href="#girasol" x="1350" y="1160" transform="translate(-675 -580) scale(1.5)"/>
+</svg>
