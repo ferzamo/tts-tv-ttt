@@ -8,6 +8,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { escribirJSON, leerJSON } from "./lib/archivos.mjs";
 import { dolares, gasto } from "./lib/claude.mjs";
+import { historiasEnCola } from "./lib/cola.mjs";
 import { DURACION_MINIMA, PALABRAS_MIN, PALABRAS_POR_SEGUNDO, contarPalabras } from "./lib/guion.mjs";
 import { construirProps } from "./lib/props.mjs";
 import {
@@ -31,8 +32,8 @@ const leerHistoria = (id) => leerJSON(path.join(dirHistoria(id), "historia.json"
 
 /**
  * La historia del vídeo de hoy: los vídeos se turnan entre las historias en curso (como mucho
- * HISTORIAS_SIMULTANEAS a la vez, ver planificar). Si toca empezar otra, Claude la inventa
- * con todos sus assets.
+ * HISTORIAS_SIMULTANEAS a la vez, ver planificar). Si toca empezar otra, la primera de la cola
+ * (hecha en local, con sus assets) o, si no hay, una que Claude inventa con todos sus assets.
  */
 const historiaDeHoy = async () => {
   const registro = await leerRegistro();
@@ -45,7 +46,16 @@ const historiaDeHoy = async () => {
     return leerHistoria(plan.entrada.id);
   }
 
-  console.log(`Claude inventa una historia nueva (${plan.motivo}).`);
+  // Primero las hechas en local, que ya están pagadas (scripts/cola.mjs); la API solo si no queda ninguna.
+  const cola = await historiasEnCola(registro);
+  if (cola.length) {
+    const [historia] = cola;
+    console.log(`Empieza «${historia.title}», de la cola (${plan.motivo}; quedan ${cola.length - 1} en la cola).`);
+    await guardarHistoria(historia, registro);
+    return historia;
+  }
+
+  console.log(`La cola está vacía: Claude inventa una historia nueva (${plan.motivo}).`);
   let historia = await inventarHistoria({ registro });
   console.log(`  «${historia.title}» (${historia.parts.length} partes, ${historia.setting})`);
   historia = await generarAssets(historia);

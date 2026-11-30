@@ -8,7 +8,7 @@ Este README es la especificación de lo que hay que construir. Si eres una IA tr
 
 Varias veces al día (por defecto a las 8:00, 12:00 y 16:00 de España) y sin ningún ordenador encendido, GitHub Actions produce **un vídeo vertical de al menos 1 minuto** que es la siguiente parte de una historia por capítulos. Hay **hasta 3 historias en curso a la vez** y los vídeos se van turnando entre ellas: dos vídeos seguidos nunca son de la misma historia.
 
-1. Si hay menos de 3 historias en curso, Claude **inventa una nueva por su cuenta**: tema, personajes y trama completa, repartida en **entre 2 y 6 partes**. Antes consulta el registro de historias ya contadas para no repetirse. En ese momento se crean también todos los assets (personajes y fondos) que la historia necesita.
+1. Si hay menos de 3 historias en curso, empieza una nueva: la primera de la **cola de historias hechas en local** (ver "Cola de historias hechas en local") o, si la cola está vacía, una que Claude **inventa por su cuenta** con la API: tema, personajes y trama completa, repartida en **entre 2 y 6 partes**. Antes consulta el registro de historias ya contadas para no repetirse. En ese momento se crean también todos los assets (personajes y fondos) que la historia necesita.
 2. Si no, se coge la siguiente parte pendiente de la historia en curso que lleva más tiempo sin publicar (sin repetir la del último vídeo).
 3. ElevenLabs genera el audio: el narrador y, si hay voces configuradas, una voz distinta para cada personaje.
 4. Remotion renderiza el vídeo usando solo código y SVG, con el audio encima y subtítulos sincronizados.
@@ -94,10 +94,30 @@ Los scripts leen siempre de `process.env`. En local se lanzan con `node --env-fi
 
 - Las historias en curso son las que tienen `status: "in-progress"` (como mucho 3, `HISTORIAS_SIMULTANEAS` en `scripts/lib/registro.mjs`). Al publicar su última parte pasan a `"finished"`.
 - Una historia se puede cancelar a mano poniendo `status: "cancelled"` (y, si se quiere, `cancelled: { date, reason }`): no se continúa, deja su hueco a una nueva y se olvida para siempre (no se le pasa a Claude para no repetir ni bloquea nombres). Sus partes ya publicadas siguen contando para las franjas. Así se canceló «La oreja caída de Lucero» al retirar el tema de animales.
+- Las historias de la cola (ver abajo) no están en el registro hasta que empiezan: entonces se añaden como cualquier historia nueva, con `status: "in-progress"`.
 - Cada publicación guarda en `at` el instante real en que se marcó. Con eso `planificar` (en `scripts/lib/registro.mjs`) decide qué toca en cada vídeo: primero una historia creada que aún no publicó nada (si falló el render al crearla, se reintenta en vez de empezar otra); si hay menos de 3 en curso, una nueva; si no, la que lleva más tiempo sin publicar, nunca la del último vídeo.
 - Las historias que se intercalan procuran ser de temas distintos y con narradores distintos: el tema y el narrador de una historia nueva nunca repiten los de la anterior y, si se puede, tampoco los de las que siguen en curso.
 - Al crear una historia, Claude recibe el registro entero (con el tema de cada historia) y tiene que inventar algo distinto, sobre todo de las del mismo tema: otra premisa, otra combinación de `tropes`, otro ambiente y nombres de protagonistas no usados en las últimas 20 historias (salvo en los temas con la opción `nombres repetibles`, como el horóscopo).
 - El código lo comprueba después: si el título ya existe o se repiten nombres de protagonistas recientes, se le pide otra vez (máximo 2 reintentos).
+
+## Cola de historias hechas en local
+
+Inventar una historia con la API (guion y dibujos) cuesta unos 2,2-2,7 $; continuarla, céntimos. Para no pagarlo, las historias se pueden hacer en local con Claude Code, con el mismo prompt, el mismo schema y las mismas validaciones que la API, y dejarlas en una **cola**:
+
+- Una historia en la cola vive en `historias/<id>/` (con su `historia.json` y sus personajes; los fondos nuevos ya en la biblioteca) con `queued` (el instante en que se encoló) y **sin entrada en `registro.json`**. Así, encolar en local nunca toca el registro que commitea el workflow y no hay conflictos al hacer push.
+- Cuando el vídeo diario tiene que empezar una historia nueva, coge la de la cola con el `queued` más antiguo y la añade al registro (`scripts/lib/cola.mjs`). Solo si la cola está vacía la inventa Claude con la API.
+- Al preparar otra historia para la cola, las que ya esperan turno cuentan como las más recientes del registro (`conCola`): no se repiten títulos ni nombres, el tema y el narrador no repiten los de la última encolada y sus fondos descansan.
+- La dirección de escena (y alargar una parte que se quede corta) la sigue haciendo la API en cada vídeo: son céntimos.
+
+Pasos (`scripts/cola.mjs`, no llama a la API de Claude):
+
+1. `node --env-file=.env scripts/cola.mjs encargo [--tema <id>]`: sortea el tema (o usa el pedido), el narrador, las voces candidatas y el plan de fondos, y deja en `salida/encargo/` el prompt (`prompt.md`), el schema y el contexto.
+2. Escribir la respuesta en `salida/encargo/historia.json` y validarla con `node --env-file=.env scripts/cola.mjs historia`, que enseña las palabras de cada parte y deja en `dibujos.md` el contrato, el pedido y la lista de revisión de cada SVG.
+3. Dibujar los SVG en `salida/encargo/personajes/` y `salida/encargo/fondos/`; `node --env-file=.env scripts/cola.mjs revisar [id…]` comprueba el contrato y renderiza los fotogramas de revisión en `salida/encargo/revision/`, que se miran con la misma lista que la revisión con visión de la API.
+4. `node --env-file=.env scripts/cola.mjs guardar [--sin-gestos id,id]`: vuelve a validar, guarda la historia en la cola y los fondos en la biblioteca. `--sin-gestos` marca los personajes cuyos brazos no se mueven bien (salen con los brazos quietos). Un fondo nuevo sin dibujo se sustituye por el más parecido del catálogo.
+5. Commit y push de `historias/` y `assets/` (con `git pull --rebase` antes).
+
+`node --env-file=.env scripts/cola.mjs` sin más enseña las historias en curso y la cola.
 
 ## Número de partes
 
@@ -317,7 +337,7 @@ Coste: el repo es público, así que los minutos de Actions no cuentan. Si fuera
 
 ### `scripts/diario.mjs`
 
-1. Decide de qué historia es el vídeo (ver "Registro"): sigue una de las que están en curso o, si hay menos de 3, crea una: llama a Claude, valida el JSON, comprueba que no repite (ver "Registro"), genera y valida los assets que falten, y lo guarda todo en `historias/<id>/` con su entrada en `registro.json`.
+1. Decide de qué historia es el vídeo (ver "Registro"): sigue una de las que están en curso o, si hay menos de 3, empieza la primera de la cola (ver "Cola de historias hechas en local") o, si está vacía, crea una: llama a Claude, valida el JSON, comprueba que no repite (ver "Registro"), genera y valida los assets que falten, y lo guarda todo en `historias/<id>/` con su entrada en `registro.json`.
 2. Elige la siguiente parte pendiente.
 3. Genera el audio y los tiempos, comprobando la duración mínima.
 4. Renderiza `salida/video.mp4`.
@@ -345,7 +365,7 @@ Coste: el repo es público, así que los minutos de Actions no cuentan. Si fuera
 
 - Antes de escribir el código, consultar la documentación actual de la API de Claude (o el skill `claude-api` de Claude Code). La API cambia y lo que recuerdes puede estar desfasado.
 - SDK oficial `@anthropic-ai/sdk`, modelo `claude-opus-5-5`.
-- Solo se llama a Claude al crear una historia: una llamada para la historia, una por cada SVG que haya que dibujar y las revisiones con visión. Los días que solo continúan una historia no llaman a Claude, salvo para alargar una parte corta.
+- Se llama a Claude al crear una historia (solo si la cola está vacía): una llamada para la historia, una por cada SVG que haya que dibujar y las revisiones con visión. En cada vídeo, una llamada para la dirección de escena y, si una parte se queda corta, otra para alargarla.
 - Salida estructurada (`output_config.format` con el JSON Schema generado desde los catálogos), para que el JSON siempre sea válido.
 - Son respuestas largas: usar streaming y `finalMessage()`.
 - Comprobar `stop_reason` (`refusal`, `max_tokens`) antes de usar la respuesta. Activar el fallback del servidor para rechazos (ver documentación).
@@ -368,6 +388,7 @@ scripts/
   toca-hoy.mjs          decide si toca generar (hora y si ya hay vídeo hoy)
   diario.mjs            orquesta un día completo
   historia.mjs          Claude → historias/<id>/historia.json (+ no repetir, + alargar partes)
+  cola.mjs              historias hechas en local para la cola, sin la API (encargo, historia, revisar, guardar)
   assets.mjs            Claude → SVG nuevos, con validación y respaldo
   voz.mjs               ElevenLabs → salida/audio/*.mp3 + salida/tiempos.json
   render.mjs            Remotion → salida/video.mp4 (y fotogramas de revisión)
@@ -390,6 +411,7 @@ historias/
   <id>/historia.json
   <id>/personajes/*.svg
 salida/                 audio, tiempos, vídeo y revisiones de cada ejecución (en .gitignore)
+salida/encargo/         la historia que se está preparando en local para la cola
 .cache/elevenlabs/      audios ya generados, para no pagarlos dos veces al probar en local (en .gitignore)
 ```
 
@@ -403,6 +425,7 @@ npm run render                                    # renderiza lo que se ve en St
 npm run diario                                    # un día completo en local (no avanza la historia; gasta ElevenLabs)
 npm run github:sync                               # sube el .env a GitHub (requiere gh)
 npm run telegram:configurar                       # guarda el chat de Telegram al que llegan los vídeos
+node --env-file=.env scripts/cola.mjs             # historias en curso y en la cola (ver "Cola de historias hechas en local")
 ```
 
 En la composición `Galeria` de Studio se ven las 8 expresiones de un personaje. Remotion es gratis para personas y empresas pequeñas (hasta 3 empleados); a partir de ahí necesita licencia de empresa.

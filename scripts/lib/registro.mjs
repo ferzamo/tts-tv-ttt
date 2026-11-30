@@ -1,8 +1,37 @@
 import { escribirJSON, leerJSON } from "./archivos.mjs";
 import { REGISTRO } from "./rutas.mjs";
+import { idTema } from "./temas.mjs";
 
 export const leerRegistro = () => leerJSON(REGISTRO, { stories: [] });
 export const guardarRegistro = (registro) => escribirJSON(REGISTRO, registro);
+
+/** La entrada del registro de una historia (historia.json), con el estado que se le dé. */
+export const entradaRegistro = (historia, status = "in-progress") => ({
+  id: historia.id,
+  theme: idTema(historia),
+  title: historia.title,
+  synopsis: historia.synopsis,
+  tropes: historia.tropes,
+  characters: historia.characters.map((c) => c.name),
+  setting: historia.setting,
+  narrator: historia.narrator?.voiceId ?? null,
+  // Para la rotación: estos fondos descansan durante las próximas historias.
+  backgrounds: historia.backgrounds,
+  parts: historia.parts.length,
+  created: historia.created,
+  status,
+  published: [],
+});
+
+/**
+ * El registro con las historias de la cola (scripts/lib/cola.mjs) detrás, con status "queued",
+ * en el orden en que se publicarán. Es lo que hay que mirar al preparar otra historia para no
+ * repetir títulos, nombres, temas, narradores ni fondos de las que ya esperan su turno.
+ */
+export const conCola = (registro, cola) => ({
+  ...registro,
+  stories: [...registro.stories, ...cola.map((h) => entradaRegistro(h, "queued"))],
+});
 
 /** Como mucho, estas historias a la vez: los vídeos se van turnando entre ellas. */
 export const HISTORIAS_SIMULTANEAS = 3;

@@ -40,6 +40,8 @@ export const ESTADO = path.join(DIR_SALIDA, "estado.json");
 export const VIDEO = path.join(DIR_SALIDA, "video.mp4");
 export const DESCRIPCION = path.join(DIR_SALIDA, "descripcion.txt");
 export const DIR_REVISION = path.join(DIR_SALIDA, "revision");
+/** Historia que se está preparando en local para la cola (scripts/cola.mjs). */
+export const DIR_ENCARGO = path.join(DIR_SALIDA, "encargo");
 
 /** Caché local de audios de ElevenLabs para no pagar dos veces la misma línea al probar. */
 export const DIR_CACHE_AUDIO = path.join(RAIZ, ".cache", "elevenlabs");

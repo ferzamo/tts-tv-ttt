@@ -11,7 +11,7 @@ import { ETIQUETAS_SUGERIDAS, admiteEtiquetas } from "./lib/etiquetas.mjs";
 import { fechaLocal } from "./lib/dia.mjs";
 import { describirVoz } from "./lib/elevenlabs.mjs";
 import { PALABRAS_MAX, PALABRAS_MIN, contarPalabras } from "./lib/guion.mjs";
-import { guardarRegistro, historiasEnCurso, historiasVigentes, leerRegistro } from "./lib/registro.mjs";
+import { entradaRegistro, guardarRegistro, historiasEnCurso, historiasVigentes, leerRegistro } from "./lib/registro.mjs";
 import { dirHistoria, esPrincipal } from "./lib/rutas.mjs";
 import { DESCANSO_HISTORIAS, fondosRecientes, planFondos } from "./lib/rotacion.mjs";
 import { cargarVoces, elegirCandidatas, elegirNarrador } from "./lib/voces.mjs";
@@ -139,11 +139,13 @@ export const sortearVoces = async (registro) => {
 };
 
 /**
- * Pide a Claude una historia nueva, la valida y comprueba que no repite.
- * No guarda nada: devuelve el objeto listo para historia.json.
+ * Prepara el encargo de una historia nueva: sortea el tema, las voces y los fondos, y escribe el
+ * prompt. Devuelve el prompt (system, usuario, schema) y el encargo, el contexto con el que se
+ * valida la respuesta (comprobarHistoria). Lo usan la API (inventarHistoria) y la cola en local
+ * (scripts/cola.mjs), así las dos escriben con las mismas reglas.
+ * `registro` tiene que llevar también la cola (conCola) para no repetir lo que ya espera turno.
  */
-export const inventarHistoria = async ({ registro, ahora = new Date(), tema } = {}) => {
-  registro ??= await leerRegistro();
+export const prepararEncargo = async ({ registro, ahora = new Date(), tema } = {}) => {
   const cat = await cargarCatalogos();
   const temas = await leerTemas();
   const vigentes = historiasVigentes(registro);
@@ -171,13 +173,39 @@ ${vigentes.length ? JSON.stringify(resumenRegistro(registro), null, 1) : "(ningu
 
 ${recientes.length ? `Nombres que no puedes usar porque salieron en las últimas historias: ${recientes.join(", ")}.\n\n` : ""}Inventa una historia nueva del tema «${tema.nombre}», distinta de todas las anteriores (sobre todo de las del mismo tema): otra premisa, otra combinación de recursos, otro lugar o ambiente${tema.opciones.nombresRepetibles ? "" : " y otros nombres"}. Escribe el guion completo de todas sus partes.`;
 
-  const system = promptSistema({ cat, voces, partes, narrador, plan, tema });
-  const schema = esquemaHistoria(cat, ranuras);
+  return {
+    system: promptSistema({ cat, voces, partes, narrador, plan, tema }),
+    usuario,
+    schema: esquemaHistoria(cat, ranuras),
+    encargo: { fecha, tema: tema.id, narrador, voces, partes, plan },
+  };
+};
+
+/**
+ * Valida la respuesta a un encargo y comprueba que no repite. Devuelve { historia } (lista para
+ * historia.json, sin guardar) o { errores }.
+ */
+export const comprobarHistoria = async (datos, encargo, registro) => {
+  const cat = await cargarCatalogos();
+  const tema = temaDe(await leerTemas(), encargo.tema);
+  const { voces, partes, plan } = encargo;
+  const errores = validarHistoria(datos, { cat, voces, partes, registro, plan, tema });
+  if (errores.length) return { errores };
+  return { historia: await completarHistoria(datos, { ...encargo, tema }) };
+};
+
+/**
+ * Pide a Claude una historia nueva, la valida y comprueba que no repite.
+ * No guarda nada: devuelve el objeto listo para historia.json.
+ */
+export const inventarHistoria = async ({ registro, ahora = new Date(), tema } = {}) => {
+  registro ??= await leerRegistro();
+  const { system, usuario, schema, encargo } = await prepararEncargo({ registro, ahora, tema });
   const messages = [{ role: "user", content: usuario }];
   for (let intento = 0; ; intento++) {
     const { mensaje, datos } = await pedir({ system, messages, schema, effort: "high", etiqueta: `historia ${intento + 1}` });
-    const errores = validarHistoria(datos, { cat, voces, partes, registro, plan, tema });
-    if (!errores.length) return completarHistoria(datos, { fecha, voces, narrador, tema });
+    const { historia, errores } = await comprobarHistoria(datos, encargo, registro);
+    if (historia) return historia;
     console.warn(`  la historia no pasa la validación (${errores.length} problemas):\n    - ${errores.slice(0, 12).join("\n    - ")}`);
     if (intento >= REINTENTOS) throw new Error(`Claude no generó una historia válida tras ${REINTENTOS + 1} intentos`);
     messages.push(
@@ -220,22 +248,7 @@ const completarHistoria = async (datos, { fecha, voces, narrador, tema }) => {
 export const guardarHistoria = async (historia, registro) => {
   registro ??= await leerRegistro();
   await escribirJSON(path.join(dirHistoria(historia.id), "historia.json"), historia);
-  registro.stories.push({
-    id: historia.id,
-    theme: idTema(historia),
-    title: historia.title,
-    synopsis: historia.synopsis,
-    tropes: historia.tropes,
-    characters: historia.characters.map((c) => c.name),
-    setting: historia.setting,
-    narrator: historia.narrator?.voiceId ?? null,
-    // Para la rotación: estos fondos descansan durante las próximas historias.
-    backgrounds: historia.backgrounds,
-    parts: historia.parts.length,
-    created: historia.created,
-    status: "in-progress",
-    published: [],
-  });
+  registro.stories.push(entradaRegistro(historia));
   await guardarRegistro(registro);
 };
 
