@@ -3,7 +3,7 @@ import { ARTICULACIONES, REPOSO, transformarTramo, type Lado, type Pose, type Po
 import { MONTSERRAT } from "./fuentes";
 import { ObjetoEnMano } from "./Objetos";
 import { ExtrasExpresion, Rasgos } from "./Rasgos";
-import { partirPersonaje, type BrazoSvg } from "./svg";
+import { colorDeEspalda, deEspaldas, partirPersonaje, type BrazoSvg } from "./svg";
 import type { DatosPersonaje } from "./tipos";
 
 export type PropsPersonaje = {
@@ -77,6 +77,17 @@ const TextoCamiseta: React.FC<{ texto: string; fondo: string }> = ({ texto, fond
 export const Personaje: React.FC<PropsPersonaje> = (p) => {
   const partes = useMemo(() => partirPersonaje(p.personaje.svg, p.prefijo), [p.personaje.svg, p.prefijo]);
   const { colores, genero } = p.personaje;
+  // De espaldas: el cuerpo y los brazos sin los detalles de delante, con la ropa de un color.
+  const espalda = useMemo(() => {
+    if (!p.deEspaldas) return null;
+    const ropa = colorDeEspalda(partes.cuerpo, colores.skin, colores.outfit);
+    const brazo = (b?: BrazoSvg) =>
+      b && { brazo: deEspaldas(b.brazo, colores.skin, ropa), antebrazo: deEspaldas(b.antebrazo, colores.skin, ropa) };
+    return {
+      cuerpo: deEspaldas(partes.cuerpo, colores.skin, ropa),
+      brazos: { izq: brazo(partes.brazos.izq), der: brazo(partes.brazos.der) },
+    };
+  }, [p.deEspaldas, partes, colores.skin, colores.outfit]);
   return (
     <svg
       viewBox="0 0 600 800"
@@ -84,11 +95,10 @@ export const Personaje: React.FC<PropsPersonaje> = (p) => {
       height={(p.ancho * 800) / 600}
       style={{ overflow: "visible", display: "block" }}
     >
-      <g dangerouslySetInnerHTML={{ __html: partes.defs + partes.peloDetras + partes.cuerpo }} />
+      {/* De espaldas: la espalda (el cuerpo sin los detalles de delante) y, encima, el pelo de detrás. */}
+      <g dangerouslySetInnerHTML={{ __html: partes.defs + (espalda ? espalda.cuerpo : partes.peloDetras + partes.cuerpo) }} />
       {p.personaje.camiseta && !p.deEspaldas && <TextoCamiseta texto={p.personaje.camiseta} fondo={colores.outfit} />}
-      {p.deEspaldas ? (
-        <ellipse cx={300} cy={258} rx={96} ry={116} fill={colores.hair} />
-      ) : (
+      {!p.deEspaldas && (
         <Rasgos
           colores={colores}
           genero={genero}
@@ -108,12 +118,20 @@ export const Personaje: React.FC<PropsPersonaje> = (p) => {
       )}
       {/* Los brazos van sobre la cara (para taparla) y bajo el pelo de delante. De espaldas, en reposo. */}
       {(["izq", "der"] as const).map((lado) => {
-        const svg = partes.brazos[lado];
+        const svg = (espalda ? espalda.brazos : partes.brazos)[lado];
         if (!svg) return null;
         const pose = (p.personaje.brazos && !p.deEspaldas && p.pose) || REPOSO;
         return <Brazo key={lado} svg={svg} lado={lado} pose={pose[lado]} />;
       })}
-      <g dangerouslySetInnerHTML={{ __html: partes.peloDelante }} />
+      {p.deEspaldas ? (
+        <>
+          <g dangerouslySetInnerHTML={{ __html: partes.peloDetras }} />
+          {/* La nuca: la cabeza cubierta de pelo (el flequillo y los mechones de delante no se ven). */}
+          <ellipse cx={300} cy={258} rx={96} ry={116} fill={colores.hair} />
+        </>
+      ) : (
+        <g dangerouslySetInnerHTML={{ __html: partes.peloDelante }} />
+      )}
       {!p.deEspaldas && !p.caraTapada && <ExtrasExpresion expresion={p.expresion} tiempo={p.tiempo} />}
       {!p.deEspaldas && p.objeto && (
         <ObjetoEnMano

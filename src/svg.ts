@@ -1,4 +1,5 @@
 // Utilidades para incrustar los SVG generados dentro de la plantilla.
+import { colorSvg, distanciaColor, luminosidad, oscurecer } from "./color";
 //
 // Varios SVG conviven en el mismo documento (dos personajes, dos fondos durante un
 // fundido), así que cada `id` se prefija para que un `url(#cielo)` de un fondo no
@@ -111,4 +112,116 @@ export const prepararFondo = (svg: string, prefijo: string): string => {
   const html = serializar([raiz]);
   cacheFondos.set(clave, html);
   return html;
+};
+
+const cacheEspaldas = new Map<string, string>();
+
+/** ¿Es un tono de la piel (más claro u oscuro, como sus sombras)? Mismo color, otra luz. */
+const esTonoDePiel = (color: string, piel: string) => {
+  const crom = (c: string) => {
+    const n = parseInt(c.slice(1), 16);
+    const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    const t = r + g + b || 1;
+    return { r: r / t, g: g / t, l: t };
+  };
+  const a = crom(color);
+  const b = crom(piel);
+  const luz = a.l / b.l;
+  return Math.abs(a.r - b.r) < 0.035 && Math.abs(a.g - b.g) < 0.035 && luz > 0.55 && luz < 1.3;
+};
+
+/** El relleno que se ve de una forma (el suyo o el que hereda); por defecto, negro. */
+const rellenoDe = (el: Element, raiz: Element): string => {
+  for (let e: Element | null = el; e && e !== raiz; e = e.parentElement) {
+    const estilo = e.getAttribute("style")?.match(/(?:^|;)\s*fill\s*:\s*([^;]+)/)?.[1];
+    const f = estilo ?? e.getAttribute("fill");
+    if (f) return f.trim();
+  }
+  return "#000000";
+};
+
+const FORMAS = "path, rect, circle, ellipse, polygon, polyline, line";
+
+/**
+ * Tamaño aproximado de una forma (el de su caja). Infinity si no se puede saber (trazados con
+ * coordenadas relativas): mejor tratarla como grande.
+ */
+const tamano = (el: Element) => {
+  const n = (k: string) => Number(el.getAttribute(k)) || 0;
+  if (el.tagName === "rect") return n("width") * n("height");
+  if (el.tagName === "circle") return 4 * n("r") * n("r");
+  if (el.tagName === "ellipse") return 4 * n("rx") * n("ry");
+  const d = el.getAttribute("d") ?? el.getAttribute("points") ?? "";
+  if (/[a-z]/.test(d.replace(/e-?\d/g, ""))) return Infinity;
+  const num = d.match(/-?\d*\.?\d+/g)?.map(Number) ?? [];
+  const xs = num.filter((_, i) => i % 2 === 0);
+  const ys = num.filter((_, i) => i % 2 === 1);
+  return xs.length && ys.length ? (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)) : 0;
+};
+
+/**
+ * Color de la ropa vista de espaldas: el del vestuario de la historia si el dibujo lo usa; si no
+ * (el dibujo no cuadra con los colores de la historia), el color que más ocupa en la ropa.
+ */
+export const colorDeEspalda = (cuerpo: string, piel: string, ropa: string): string => {
+  const pielHex = colorSvg(piel) ?? "#e0ac85";
+  const ropaHex = colorSvg(ropa) ?? "#7a1f3d";
+  const raiz = parsear(`<svg xmlns="http://www.w3.org/2000/svg">${cuerpo}</svg>`);
+  const pesos = new Map<string, number>();
+  for (const el of Array.from(raiz.querySelectorAll(FORMAS))) {
+    const c = colorSvg(rellenoDe(el, raiz));
+    if (!c || esTonoDePiel(c, pielHex)) continue;
+    if (distanciaColor(c, ropaHex) < 30) return ropaHex;
+    const t = tamano(el);
+    pesos.set(c, (pesos.get(c) ?? 0) + (Number.isFinite(t) ? t : 0));
+  }
+  return [...pesos.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? ropaHex;
+};
+
+/** Por debajo de este tamaño (caja de unos 40×40), una pieza que no es piel es un detalle de delante. */
+const DETALLE = 1600;
+
+/**
+ * Una parte del dibujo (el cuerpo o un brazo, ya partidos con partirPersonaje) vista de espaldas:
+ * se queda la silueta. Lo que es de color piel (nuca, hombros, orejas, brazos al aire) se mantiene;
+ * la ropa pasa al color de la espalda (las sombras, un poco más oscuras, para que tenga volumen),
+ * y desaparecen los detalles de delante: piezas pequeñas (botones, colgantes), motivos repetidos
+ * (estampados), collares y líneas. Las piezas grandes de delante (corbata, solapas, camisa) se
+ * funden con la ropa al tomar su color.
+ */
+export const deEspaldas = (marcado: string, piel: string, ropa: string): string => {
+  const clave = `${piel}\u0000${ropa}\u0000${marcado}`;
+  const guardado = cacheEspaldas.get(clave);
+  if (guardado !== undefined) return guardado;
+  const raiz = parsear(`<svg xmlns="http://www.w3.org/2000/svg">${marcado}</svg>`);
+  const pielHex = colorSvg(piel) ?? "#e0ac85";
+  const ropaHex = colorSvg(ropa) ?? "#7a1f3d";
+  const sombra = oscurecer(ropaHex, 0.2);
+  // Los motivos repetidos (<use>: flores, botones, lentejuelas) son estampados de delante.
+  for (const el of Array.from(raiz.querySelectorAll("use"))) el.remove();
+  for (const el of Array.from(raiz.querySelectorAll(FORMAS))) {
+    const f = rellenoDe(el, raiz);
+    // Las líneas sin relleno (collares, costuras, clavículas) son de la parte de delante.
+    if (f === "none" || f === "transparent" || el.tagName === "line" || el.tagName === "polyline") {
+      el.remove();
+      continue;
+    }
+    el.removeAttribute("stroke");
+    const estilo = el.getAttribute("style");
+    if (estilo) el.setAttribute("style", estilo.replace(/(?:^|;)\s*(fill|stroke)\s*:[^;]+/g, ""));
+    const color = colorSvg(f);
+    if (color && esTonoDePiel(color, pielHex)) {
+      el.setAttribute("fill", color);
+      continue;
+    }
+    // Las piezas pequeñas que no son piel (colgantes, botones, broches, pañuelos) son de delante.
+    if (tamano(el) < DETALLE) {
+      el.remove();
+      continue;
+    }
+    el.setAttribute("fill", color !== null && luminosidad(color) < luminosidad(ropaHex) - 0.08 ? sombra : ropaHex);
+  }
+  const res = Array.from(raiz.childNodes).map((n) => new XMLSerializer().serializeToString(n)).join("");
+  cacheEspaldas.set(clave, res);
+  return res;
 };

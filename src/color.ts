@@ -1,4 +1,4 @@
-const aRgb = (hex: string): [number, number, number] => {
+export const aRgb = (hex: string): [number, number, number] => {
   let h = hex.replace("#", "").trim();
   if (h.length === 3) h = h.split("").map((c) => c + c).join("");
   const n = parseInt(h.slice(0, 6), 16);
@@ -23,4 +23,23 @@ export const aclarar = (c: string, t: number) => mezclar(c, "#ffffff", t);
 export const luminosidad = (c: string) => {
   const [r, g, b] = aRgb(c);
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+};
+
+/** Distancia entre dos colores #rrggbb (0-441). */
+export const distanciaColor = (a: string, b: string) => {
+  const x = aRgb(a);
+  const y = aRgb(b);
+  return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
+};
+
+/** Un color de SVG (#rgb, #rrggbb, rgb(), white, black) en #rrggbb; null si es none, un degradado u otro. */
+export const colorSvg = (valor: string | null | undefined): string | null => {
+  const v = (valor ?? "").trim().toLowerCase();
+  if (/^#[0-9a-f]{3}$/.test(v)) return `#${v[1]}${v[1]}${v[2]}${v[2]}${v[3]}${v[3]}`;
+  if (/^#[0-9a-f]{6}$/.test(v)) return v;
+  const rgb = v.match(/^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/);
+  if (rgb) return aHex([Number(rgb[1]), Number(rgb[2]), Number(rgb[3])]);
+  if (v === "white") return "#ffffff";
+  if (v === "black") return "#000000";
+  return null;
 };
