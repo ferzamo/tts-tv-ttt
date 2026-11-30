@@ -1,0 +1,776 @@
+{
+  "id": "2026-11-30-cafe-solo-para-capricornio",
+  "theme": "horoscopo",
+  "title": "Café solo para Capricornio",
+  "synopsis": "Cada mañana a las ocho, Capricornio entra en la cafetería de Tauro y pide un café solo, sin azúcar y sin sonreír. Piscis, la barista, le dibuja un corazón en la espuma y él le recuerda que la espuma cuesta cincuenta céntimos más; ella, como buena Piscis, se enamora todavía más. Tauro lleva quince años en esa esquina y no piensa moverse. Un día Capricornio le ofrece trescientos mil euros por el local y Tauro jura que antes se encadena a la cafetera. Géminis, la camarera que no sabe guardar un secreto, busca al cliente en internet: es el empresario que compra cafeterías para convertirlas en oficinas. Piscis lo espera bajo la lluvia y él confiesa que el primer día vino por el local, pero los demás por la espuma y por ella, y la besa. A la mañana siguiente Géminis ya lo ha contado a todos, Tauro llama traidora a Piscis, y Géminis suelta otro secreto: Capricornio ya ha comprado el edificio entero. Llega la carta: el lunes tienen que irse, firmado por Capricornio. El lunes, Tauro se encadena de verdad a la cafetera y Géminis lo emite en directo. El vídeo se hace viral y se forma una cola de trescientas personas. Capricornio llega, cuenta que compró el edificio antes de conocer a Piscis, hace cuentas y decide que cerrar sería el peor negocio de su vida: se hace socio. Tauro acepta con una condición, que los croissants siguen siendo suyos. Capricornio besa a Piscis en directo y, desde entonces, paga la espuma.",
+  "tropes": [
+    "Piscis se enamora de quien no debe",
+    "Tauro no suelta lo que es suyo",
+    "Capricornio solo piensa en el dinero",
+    "Géminis no sabe guardar un secreto"
+  ],
+  "setting": "Una cafetería de barrio, una calle bajo la lluvia y el salón del piso de Piscis.",
+  "created": "2026-11-30",
+  "narrator": {
+    "voiceId": "cIBxLwfshLYhRB9lCXEg",
+    "name": "Carolina",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "piscis",
+      "name": "Piscis",
+      "description": "Protagonista. Piscis, de 26 años, barista de la cafetería: soñadora, romántica y enamoradiza. Menuda, piel clara. Pelo castaño claro y ondulado con mechas azul turquesa, recogido en un moño despeinado en lo alto de la cabeza; el pelo no cae por delante del pecho. Camiseta lisa color aguamarina, sin dibujos, y un delantal corto marrón atado a la cintura.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f0cdb2",
+        "hair": "#a77b56",
+        "outfit": "#5ec4c0",
+        "eyes": "#4a7a9a",
+        "lips": "#d0607a"
+      },
+      "shirtText": "PISCIS",
+      "voiceSlot": "VOZ_5",
+      "kind": "human",
+      "voiceId": "kjHz50TasdqbpbfK4uaN",
+      "voiceName": "Melissa",
+      "arms": true
+    },
+    {
+      "id": "tauro",
+      "name": "Tauro",
+      "description": "Tauro, de 38 años, dueño de la cafetería desde hace quince años: tranquilo, glotón, cabezota y muy apegado a sus cosas. Corpulento, piel morena. Pelo negro, corto y rizado. Camiseta lisa verde oliva, sin dibujos, y una gorra plana marrón.",
+      "gender": "male",
+      "colors": {
+        "skin": "#b07a52",
+        "hair": "#1a1410",
+        "outfit": "#6f7d2c",
+        "eyes": "#3a2616",
+        "lips": "#9a5a48"
+      },
+      "shirtText": "TAURO",
+      "voiceSlot": "VOZ_9",
+      "kind": "human",
+      "voiceId": "LcMajEnHqf3tUTha5ppa",
+      "voiceName": "Mateo",
+      "arms": true
+    },
+    {
+      "id": "capricornio",
+      "name": "Capricornio",
+      "description": "Capricornio, de 34 años, empresario que compra locales para convertirlos en oficinas: serio, ambicioso y obsesionado con el dinero. Alto y delgado, piel clara. Pelo negro peinado hacia atrás con gomina, impecable. Camiseta lisa gris marengo, sin dibujos, y un reloj dorado de lujo en la muñeca.",
+      "gender": "male",
+      "colors": {
+        "skin": "#ecc4a6",
+        "hair": "#141216",
+        "outfit": "#44474f",
+        "eyes": "#3a4a5a",
+        "lips": "#b07066"
+      },
+      "shirtText": "CAPRICORNIO",
+      "voiceSlot": "VOZ_2",
+      "kind": "human",
+      "voiceId": "dlGxemPxFMTY7iXagmOj",
+      "voiceName": "Fernando Martínez",
+      "arms": true
+    },
+    {
+      "id": "geminis",
+      "name": "Géminis",
+      "description": "Géminis, de 24 años, camarera de la cafetería: habladora, curiosa e incapaz de guardar un secreto; lo graba todo con el móvil. Delgada, piel morena clara. Pelo recogido en dos moños altos, uno rubio y otro rosa; el pelo no cae por delante del pecho. Camiseta lisa amarilla, sin dibujos, y unas gafas de sol con forma de corazón sobre la cabeza.",
+      "gender": "female",
+      "colors": {
+        "skin": "#d8a47c",
+        "hair": "#f2d36a",
+        "outfit": "#f2c230",
+        "eyes": "#5a3a22",
+        "lips": "#d0506a"
+      },
+      "shirtText": "GÉMINIS",
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "5vkxOzoz40FrElmLP4P7",
+      "voiceName": "Gaby",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "cafeteria",
+    "calle-lluvia",
+    "salon-piso"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "cafeteria",
+      "description": "Cafetería de barrio acogedora por la mañana: barra de madera con una gran cafetera de acero brillante, vitrina de cristal con croissants y tartas, una pizarra en blanco en la pared, estantes con tazas de colores y sacos de café, lámparas colgantes de luz cálida, mesitas redondas con sillas de madera y un gran escaparate a la calle con plantas.",
+      "closestExisting": "cocina"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "El cliente de las ocho",
+      "hook": "Piscis llevaba un mes enamorada de un cliente… sin saber quién era.",
+      "recap": "",
+      "caption": "Típico de Piscis: enamorarse de quien no debe. Parte 1/3 #horoscopo #signos #zodiaco #storytime #piscis #capricornio #tauro",
+      "music": "slice-of-life",
+      "scenes": [
+        {
+          "background": "cafeteria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "piscis",
+              "position": "center",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Cada mañana, a las ocho en punto, entraba el mismo cliente.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Café solo, sin azúcar y sin una sonrisa. Era Capricornio.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "piscis",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "capricornio",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "piscis",
+              "text": "[tenderly] Le he dibujado un corazón en la espuma.",
+              "expression": null
+            },
+            {
+              "speaker": "capricornio",
+              "text": "Pedí café solo. La espuma cuesta cincuenta céntimos más.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Piscis, como buena Piscis, se enamoró todavía más.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "tauro",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La cafetería era de Tauro: quince años en la misma esquina, en la misma silla.",
+              "expression": null
+            },
+            {
+              "speaker": "tauro",
+              "text": "De aquí no me mueve nadie. Ni a mí ni a mis croissants.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "capricornio",
+              "position": "left",
+              "expression": "smug",
+              "action": "enter-left"
+            },
+            {
+              "id": "tauro",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero un día, Capricornio no pidió café. Pidió hablar con Tauro.",
+              "expression": null
+            },
+            {
+              "speaker": "capricornio",
+              "text": "Le ofrezco trescientos mil euros por este local. Firme hoy.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "tauro",
+          "characters": [
+            {
+              "id": "tauro",
+              "position": "center",
+              "expression": "angry",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "tauro",
+              "text": "[angry] ¿Vender mi cafetería? Antes me encadeno a la cafetera.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Tauro, como buen Tauro, no lo decía en broma.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "piscis",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "geminis",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Géminis, la camarera, lo sabía todo de todos. Y lo contaba todo.",
+              "expression": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "[excited] ¡Piscis! He buscado a tu cliente en internet. ¡Mira esto!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "piscis",
+          "characters": [
+            {
+              "id": "piscis",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "geminis",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "geminis",
+              "text": "Compra cafeterías… y las convierte en oficinas. Quiere cerrar la nuestra.",
+              "expression": null
+            },
+            {
+              "speaker": "piscis",
+              "text": "[gasps] Me he enamorado del enemigo.",
+              "expression": "crying"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "El beso bajo la lluvia",
+      "hook": "Capricornio lo tenía todo calculado… menos a Piscis.",
+      "recap": "Piscis se enamoró de Capricornio, el empresario que quiere comprar la cafetería de Tauro.",
+      "caption": "Capricornio lo calculó todo menos el amor. Parte 2/3 #horoscopo #signos #zodiaco #storytime #piscis #capricornio #tauro",
+      "music": "the-drama",
+      "scenes": [
+        {
+          "background": "calle-lluvia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "piscis",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "capricornio",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Piscis lo esperó a la salida, bajo la lluvia.",
+              "expression": null
+            },
+            {
+              "speaker": "piscis",
+              "text": "[sad] ¿Venías por el café… o por el local?",
+              "expression": null
+            },
+            {
+              "speaker": "capricornio",
+              "text": "Por el local. El primer día.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "calle-lluvia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "piscis",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "capricornio",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "piscis",
+              "text": "¿Y los otros treinta días?",
+              "expression": null
+            },
+            {
+              "speaker": "capricornio",
+              "text": "[sighs] Venía por la espuma. Y por el corazón que me dibujabas.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Capricornio, que nunca hacía nada gratis, la besó.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "A la mañana siguiente, Géminis ya lo había contado. A todo el mundo.",
+              "expression": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "[excited] ¡Se besaron bajo la lluvia! ¡Como en las películas!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "tauro",
+          "characters": [
+            {
+              "id": "piscis",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "tauro",
+              "position": "right",
+              "expression": "angry",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "tauro",
+              "text": "[angry] ¿Con el que quiere quitarme la cafetería? ¡Traidora!",
+              "expression": null
+            },
+            {
+              "speaker": "piscis",
+              "text": "[crying] ¡Tauro, ha cambiado! ¡Ya no quiere cerrarla!",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "piscis",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "tauro",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero Géminis tenía otro secreto. Y, claro, tampoco pudo guardarlo.",
+              "expression": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "[nervous] Oí a su secretaria. Capricornio ya ha comprado el edificio entero.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "tauro",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa tarde llegó una carta: el lunes tenían que irse.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y la firma era de Capricornio.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-piso",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "piscis",
+          "characters": [
+            {
+              "id": "piscis",
+              "position": "center",
+              "expression": "crying",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "piscis",
+              "text": "[sobbing] Me besó el viernes… y nos echa el lunes.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Piscis, como buena Piscis, lloró toda la noche abrazada a una taza.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Socio de la espuma",
+      "hook": "Tauro se encadenó a la cafetera. Y Géminis lo emitió en directo.",
+      "recap": "Piscis besó a Capricornio, pero él compró el edificio y la cafetería cierra el lunes.",
+      "caption": "Tauro no suelta lo que es suyo. Parte 3/3 #horoscopo #signos #zodiaco #storytime #piscis #capricornio #tauro",
+      "music": "inspiration",
+      "scenes": [
+        {
+          "background": "cafeteria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "tauro",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El lunes, Tauro se encadenó a la cafetera. De verdad.",
+              "expression": null
+            },
+            {
+              "speaker": "tauro",
+              "text": "[shouts] ¡Quince años aquí! ¡De esta silla no me levanta nadie!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "tauro",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "geminis",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y Géminis, que no sabe callarse nada, lo emitió en directo.",
+              "expression": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "[excited] ¡Ya nos ven cincuenta mil personas! ¡Saluda, Tauro!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "capricornio",
+              "position": "left",
+              "expression": "neutral",
+              "action": "enter-left"
+            },
+            {
+              "id": "piscis",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "piscis",
+              "text": "[angry] ¿Vienes a echarnos tú mismo?",
+              "expression": null
+            },
+            {
+              "speaker": "capricornio",
+              "text": "Compré el edificio hace dos meses. Antes de conocerte.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "capricornio",
+          "characters": [
+            {
+              "id": "capricornio",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El directo se había hecho viral. Trescientas personas querían un café.",
+              "expression": null
+            },
+            {
+              "speaker": "capricornio",
+              "text": "Cerrar este sitio sería el peor negocio de mi vida. Me hago socio.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "tauro",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "capricornio",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "tauro",
+              "text": "¿Socio? [sighs] Vale. Pero los croissants son míos.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Tauro, como buen Tauro, no soltó ni uno.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "piscis",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "capricornio",
+              "position": "right",
+              "expression": "in-love",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "piscis",
+              "text": "Entonces… ¿ya no vienes por el local?",
+              "expression": null
+            },
+            {
+              "speaker": "capricornio",
+              "text": "[tenderly] Vengo por ti. Y la espuma, desde hoy, la pago.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y se besaron en directo, delante de cincuenta mil personas.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "tauro",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "geminis",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Desde entonces hay cola todas las mañanas.",
+              "expression": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "[mischievously] Tengo otro secreto buenísimo… y esta vez no lo cuento.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Lo contó a los cinco minutos.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-11-30T17:09:19.245Z"
+}
