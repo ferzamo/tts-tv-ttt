@@ -1,0 +1,796 @@
+{
+  "id": "2026-11-30-pagina-cuarenta-y-ocho",
+  "theme": "horoscopo",
+  "title": "Página cuarenta y ocho",
+  "synopsis": "Virgo lleva un año organizando la boda de su hermana Cáncer con Sagitario: un plan de cuarenta y siete páginas con cada minuto controlado. En la cena de la víspera, Cáncer llora de felicidad y Sagitario se agobia con el «para siempre»; en el jardín, su mejor amigo Acuario le dice que es libre. Al día siguiente, Cáncer espera en el altar y Sagitario no llega: le manda un mensaje diciendo que se va a dar la vuelta al mundo. Acuario, que ha venido a la boda en patines, sabía que su barco sale del puerto a las ocho y no lo había dicho porque no era asunto suyo. Cáncer corre al puerto con Virgo y Acuario y encuentra a Sagitario con una mochila enorme: no huía de ella, sino del plan de Virgo, y le pide que se vaya con él, sin plan. Cáncer, que nunca ha salido de su barrio, duda, pero Acuario la anima y ella entiende que su casa no es un lugar, sino él. Le dice que sí. Virgo, sin boda que organizar, abre su carpeta: en la página cuarenta y ocho tenía un plan B, una boda en un barco. Se casan en la cubierta al atardecer y el barco zarpa sin horario.",
+  "tropes": [
+    "Sagitario huye del compromiso",
+    "Virgo lo planea todo",
+    "Cáncer llora y perdona",
+    "Acuario va a su aire",
+    "El novio que no llega al altar"
+  ],
+  "setting": "El camerino de la novia, el jardín de la cena de la víspera, la iglesia y el muelle de un puerto.",
+  "created": "2026-11-30",
+  "narrator": {
+    "voiceId": "g10k86KeEUyBqW9lcKYg",
+    "name": "Lizy",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "cancer",
+      "name": "Cáncer",
+      "description": "Protagonista. Cáncer, de 28 años, la novia: dulce, sensible, hogareña y muy llorona. Complexión menuda, piel clara. Pelo castaño claro y rizado, recogido en un moño bajo con algunos rizos sueltos junto a las orejas; el pelo no cae por delante del pecho. Camiseta lisa azul cielo, sin dibujos, y pendientes de perla.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f2cdb2",
+        "hair": "#a87a4e",
+        "outfit": "#9cc9e8",
+        "eyes": "#4a6a8a",
+        "lips": "#c86a72"
+      },
+      "shirtText": "CÁNCER",
+      "voiceSlot": "VOZ_3",
+      "kind": "human",
+      "voiceId": "p7AwDmKvTdoHTBuueGvP",
+      "voiceName": "Malena",
+      "arms": true
+    },
+    {
+      "id": "virgo",
+      "name": "Virgo",
+      "description": "Virgo, de 31 años, hermana mayor de Cáncer y organizadora de la boda: perfeccionista, controladora y criticona. Delgada y erguida, piel morena clara. Pelo negro liso, recogido en una coleta alta perfecta, sin un pelo fuera de sitio. Camiseta lisa verde salvia, sin dibujos, y un reloj de pulsera enorme y plateado.",
+      "gender": "female",
+      "colors": {
+        "skin": "#d3a07a",
+        "hair": "#141012",
+        "outfit": "#8fae7c",
+        "eyes": "#3a2a1e",
+        "lips": "#a8504e"
+      },
+      "shirtText": "VIRGO",
+      "voiceSlot": "VOZ_4",
+      "kind": "human",
+      "voiceId": "z1ngDYs2H24Xsd8ts3az",
+      "voiceName": "Adri",
+      "arms": true
+    },
+    {
+      "id": "sagitario",
+      "name": "Sagitario",
+      "description": "Sagitario, de 30 años, el novio: aventurero, divertido y alérgico a los horarios. Atlético, piel morena. Pelo castaño, ondulado y despeinado, largo hasta la barbilla, con una bandana azul atada en la cabeza. Camiseta lisa naranja, sin dibujos.",
+      "gender": "male",
+      "colors": {
+        "skin": "#b57a50",
+        "hair": "#5a3a22",
+        "outfit": "#e8742a",
+        "eyes": "#3e2a1a",
+        "lips": "#8f5446"
+      },
+      "shirtText": "SAGITARIO",
+      "voiceSlot": "VOZ_6",
+      "kind": "human",
+      "voiceId": "NWqMOQLlMBaUbjKYdhbW",
+      "voiceName": "Alejandro",
+      "arms": true
+    },
+    {
+      "id": "acuario",
+      "name": "Acuario",
+      "description": "Acuario, de 29 años, el mejor amigo de Sagitario: original, tranquilo y siempre a su aire. Delgado, piel clara. Pelo azul eléctrico, corto y rizado. Camiseta lisa morada, sin dibujos, y unos auriculares grandes colgados del cuello.",
+      "gender": "male",
+      "colors": {
+        "skin": "#efc6a6",
+        "hair": "#2f7fe0",
+        "outfit": "#7a4fc0",
+        "eyes": "#4a4a6a",
+        "lips": "#b0706a"
+      },
+      "shirtText": "ACUARIO",
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "LcMajEnHqf3tUTha5ppa",
+      "voiceName": "Mateo",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "camerino-novia",
+    "jardin-noche",
+    "iglesia",
+    "muelle-yates"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "camerino-novia",
+      "description": "Camerino de novia de día: un tocador blanco con un espejo grande rodeado de bombillas, un vestido de novia colgado de un burro, ramos de flores blancas y rosas, cajas de zapatos apiladas, cortinas de gasa en una ventana luminosa y un sillón de terciopelo rosa.",
+      "closestExisting": "taller-costura"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "El plan de Virgo",
+      "hook": "El día de su boda, Cáncer esperó en el altar... y Sagitario nunca llegó.",
+      "recap": "",
+      "caption": "Cuarenta y siete páginas de plan y el novio no apareció. Parte 1/3 #horoscopo #signos #zodiaco #storytime #cancer #sagitario #virgo",
+      "music": "slice-of-life",
+      "scenes": [
+        {
+          "background": "camerino-novia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "virgo",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Virgo llevaba un año organizando la boda de su hermana Cáncer.",
+              "expression": null
+            },
+            {
+              "speaker": "virgo",
+              "text": "Cuarenta y siete páginas. Cada minuto, cada flor, cada lágrima. Todo controlado.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "sagitario",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la cena de la víspera, Cáncer lloraba de felicidad. Como buena Cáncer.",
+              "expression": null
+            },
+            {
+              "speaker": "cancer",
+              "text": "[crying] Mañana seremos una familia. Para siempre.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "sagitario",
+              "text": "[nervous] ¿Para siempre? ¿Siempre... siempre?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "sagitario",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "acuario",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Sagitario se escapó al jardín. Allí estaba Acuario, su mejor amigo, a su aire.",
+              "expression": null
+            },
+            {
+              "speaker": "sagitario",
+              "text": "Acuario, me ahogo. Virgo ha planeado hasta cuándo puedo estornudar.",
+              "expression": null
+            },
+            {
+              "speaker": "acuario",
+              "text": "[laughs] Pues estornuda cuando quieras, hermano. Eres libre.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al día siguiente, la iglesia estaba llena. Cáncer, radiante, esperaba en el altar.",
+              "expression": null
+            },
+            {
+              "speaker": "cancer",
+              "text": "[excited] Hoy es el día más feliz de mi vida.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "virgo",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "cancer",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "virgo",
+              "text": "[angry] Son las cinco y cuatro. El novio llega cuatro minutos tarde.",
+              "expression": null
+            },
+            {
+              "speaker": "cancer",
+              "text": "[nervous] Vendrá. Seguro que hay tráfico.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Pasaron diez minutos. Veinte. Una hora.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "cancer",
+          "characters": [
+            {
+              "id": "virgo",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "cancer",
+              "position": "right",
+              "expression": "sad",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces a Cáncer le llegó un mensaje al móvil.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Lo siento. Me voy a dar la vuelta al mundo.",
+              "expression": null
+            },
+            {
+              "speaker": "cancer",
+              "text": "[sobbing] ¡Sagitario!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "virgo",
+              "text": "Lo sabía. Página doce: riesgo de fuga del novio, alto.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "En el muelle",
+      "hook": "El novio huyó de la boda. Pero no huía de la novia.",
+      "recap": "Sagitario dejó a Cáncer plantada en el altar para dar la vuelta al mundo.",
+      "caption": "No huía de la novia. Huía de otra cosa. Parte 2/3 #horoscopo #signos #zodiaco #storytime #cancer #sagitario #acuario",
+      "music": "driving-concern",
+      "scenes": [
+        {
+          "background": "camerino-novia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "virgo",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "cancer",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "cancer",
+              "text": "[sobbing] Lo sabía. Nadie se queda conmigo.",
+              "expression": null
+            },
+            {
+              "speaker": "virgo",
+              "text": "Ha escrito el mensaje sin punto final. Estaba nervioso.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "camerino-novia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "virgo",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "cancer",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "acuario",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces Acuario, que había venido en patines, levantó la mano.",
+              "expression": null
+            },
+            {
+              "speaker": "acuario",
+              "text": "Sé dónde está. Su barco sale del puerto a las ocho.",
+              "expression": null
+            },
+            {
+              "speaker": "virgo",
+              "text": "[angry] ¿Y no lo has dicho antes?",
+              "expression": null
+            },
+            {
+              "speaker": "acuario",
+              "text": "[laughs] No era asunto mío.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "sad",
+              "action": "enter-left"
+            },
+            {
+              "id": "sagitario",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Cáncer corrió al puerto con el ramo en la mano, y Virgo y Acuario detrás.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Allí estaba Sagitario, con una mochila enorme, junto al barco.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "sagitario",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "cancer",
+              "text": "[crying] ¿Por qué me haces esto? ¿Ya no me quieres?",
+              "expression": null
+            },
+            {
+              "speaker": "sagitario",
+              "text": "[sad] Te quiero más que a nada. Por eso me iba.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "sagitario",
+              "position": "right",
+              "expression": "sad",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sagitario",
+              "text": "Cuarenta y siete páginas, Cáncer. Hasta nuestra luna de miel tenía horario.",
+              "expression": null
+            },
+            {
+              "speaker": "sagitario",
+              "text": "Yo no huía de ti. Huía del plan de Virgo.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "virgo",
+          "characters": [
+            {
+              "id": "virgo",
+              "position": "center",
+              "expression": "surprised",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Todos miraron a Virgo. Virgo miró su carpeta.",
+              "expression": null
+            },
+            {
+              "speaker": "virgo",
+              "text": "[gasps] Eso... no estaba en el plan.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "sagitario",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sagitario",
+              "text": "[tenderly] Cáncer... vente conmigo. Ahora. Sin plan.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Cáncer, que no había salido nunca de su barrio, se quedó sin palabras.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Sin plan",
+      "hook": "Cáncer nunca había salido de su barrio... y el barco zarpaba en cinco minutos.",
+      "recap": "Sagitario no huía de Cáncer, sino del plan de Virgo. Y le pidió que se fuera con él.",
+      "caption": "Su casa no era un lugar. Parte 3/3 #horoscopo #signos #zodiaco #storytime #cancer #sagitario #virgo",
+      "music": "landras-dream",
+      "scenes": [
+        {
+          "background": "muelle-yates",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "virgo",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "cancer",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "virgo",
+              "text": "Cáncer, no puedes irte. ¡No tienes ni maleta!",
+              "expression": null
+            },
+            {
+              "speaker": "cancer",
+              "text": "[nervous] Y mi casa... mis plantas... mi abuela...",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Cáncer, como buena Cáncer, no sabía vivir lejos de su caparazón.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "acuario",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "acuario",
+              "text": "Cáncer, haz lo que te dé la gana. Por una vez.",
+              "expression": null
+            },
+            {
+              "speaker": "cancer",
+              "text": "[sobbing] ¿Y si me equivoco?",
+              "expression": "crying"
+            },
+            {
+              "speaker": "acuario",
+              "text": "Entonces te equivocas en un barco. Mucho mejor.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "cancer",
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "sagitario",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Cáncer miró a Sagitario. Y entendió algo.",
+              "expression": null
+            },
+            {
+              "speaker": "cancer",
+              "text": "[tenderly] Mi casa no es un lugar. Mi casa eres tú.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "in-love",
+              "action": "hug"
+            },
+            {
+              "id": "sagitario",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sagitario",
+              "text": "[crying] ¿Eso es un sí?",
+              "expression": "happy"
+            },
+            {
+              "speaker": "cancer",
+              "text": "[laughs] Es un sí. Pero el anillo me lo pones ahora.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "virgo",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Virgo, sin boda que organizar, abrió su carpeta por última vez.",
+              "expression": null
+            },
+            {
+              "speaker": "virgo",
+              "text": "[sighs] Página cuarenta y ocho. Plan B: boda en un barco.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Lo tenía preparado desde el principio. Porque Virgo siempre tiene un plan B.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "virgo",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "acuario",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "acuario",
+              "text": "[laughs] ¿Ves? Hasta tú sabes improvisar.",
+              "expression": null
+            },
+            {
+              "speaker": "virgo",
+              "text": "Improvisar no. Prever.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "sagitario",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Se casaron en la cubierta al atardecer, con Acuario casándolos y Virgo llorando.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y el barco zarpó. Sin horario.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-11-30T16:22:57.563Z"
+}

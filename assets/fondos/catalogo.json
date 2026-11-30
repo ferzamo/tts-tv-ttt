@@ -118,5 +118,10 @@
     "id": "despacho-alcaldia",
     "description": "Despacho del alcalde de un pueblo: escritorio de madera antiguo con un sillón de cuero rojo enorme, un gran armario de madera de dos puertas, estanterías con carpetas, un perchero, cortinas granates y una ventana a la plaza del pueblo con casas blancas y un campanario.",
     "story": "2026-11-30-la-alcaldesa-lola"
+  },
+  {
+    "id": "camerino-novia",
+    "description": "Camerino de novia de día: un tocador blanco con un espejo grande rodeado de bombillas, un vestido de novia colgado de un burro, ramos de flores blancas y rosas, cajas de zapatos apiladas, cortinas de gasa en una ventana luminosa y un sillón de terciopelo rosa.",
+    "story": "2026-11-30-pagina-cuarenta-y-ocho"
   }
 ]
