@@ -128,5 +128,15 @@
     "id": "cocina-restaurante",
     "description": "Cocina profesional de un restaurante en plena noche de servicio: encimeras de acero inoxidable, fogones con llamas y ollas enormes humeando, cucharones y sartenes colgados de una barra, pared de azulejos blancos, una ventanilla de pase con comandas de papel colgadas y lámparas industriales de luz cálida.",
     "story": "2026-11-30-bigote-de-escoba"
+  },
+  {
+    "id": "recepcion-hotel",
+    "description": "Recepción de un hotel de lujo junto al mar, de día: mostrador de mármol blanco con una campanilla dorada, detrás un panel de madera con casilleros y llaves antiguas colgadas, una gran lámpara de araña, columnas blancas, palmeras en macetas doradas, suelo de mármol brillante y un ventanal enorme con vistas al mar azul.",
+    "story": "2026-11-30-la-camarera-que-volvio"
+  },
+  {
+    "id": "pasillo-hotel",
+    "description": "Pasillo largo de un hotel de lujo que se aleja hacia el fondo: alfombra granate con dibujos dorados, puertas de madera oscura a los dos lados con placas doradas lisas, apliques de luz cálida en las paredes color crema, un carrito de limpieza con toallas blancas dobladas y sábanas, y al final del pasillo una ventana con el mar.",
+    "story": "2026-11-30-la-camarera-que-volvio"
   }
 ]

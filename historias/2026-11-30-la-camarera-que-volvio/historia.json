@@ -1,0 +1,800 @@
+{
+  "id": "2026-11-30-la-camarera-que-volvio",
+  "theme": "telenovela",
+  "title": "La camarera que volvió",
+  "synopsis": "Hace diez años, Natalia era camarera de pisos en el hotel más lujoso de la costa y estaba enamorada en secreto de Adrián, el hijo del dueño. Mientras él estaba de viaje, desapareció el collar de diamantes de la difunta esposa de don Fausto, y Bárbara, la recepcionista, juró haber visto a Natalia salir de la suite. Don Fausto la echó por ladrona delante de todos y Adrián nunca la llamó. Diez años después, Natalia vuelve rica y elegante para comprar el hotel, que está en la ruina. Adrián la reconoce, pero ya está comprometido con Bárbara, la misma recepcionista que la acusó. Don Fausto, humillado, le vende el hotel. En el pasillo donde se despidieron, Adrián le cuenta que su padre le dijo que ella había huido con el collar: les mintieron a los dos, y él se comprometió con Bárbara creyendo que Natalia lo odiaba. Esa noche, en la fiesta de compromiso, Bárbara aparece con un collar de diamantes al cuello: el collar robado. Natalia le pregunta de dónde lo ha sacado, Bárbara se contradice y don Fausto lee el grabado: «Para Amelia, siempre». Bárbara confiesa que lo robó porque Adrián solo miraba a la camarera. Natalia le da la bofetada que llevaba diez años guardando, don Fausto le pide perdón y seguridad saca a Bárbara del hotel. Al atardecer, en la playa, Natalia le recuerda a Adrián que le prometió esperarlo toda la vida, y se besan frente al hotel que ahora es suyo.",
+  "tropes": [
+    "La venganza años después",
+    "La falsa acusación de robo"
+  ],
+  "setting": "Un hotel de lujo junto al mar: la recepción, el pasillo de las suites, el despacho del dueño, la azotea de la fiesta y la playa.",
+  "created": "2026-11-30",
+  "narrator": {
+    "voiceId": "g10k86KeEUyBqW9lcKYg",
+    "name": "Lizy",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "natalia",
+      "name": "Natalia Cruz",
+      "description": "Protagonista, de 32 años. Hace diez años fue camarera de pisos del hotel; hoy vuelve rica, elegante y segura de sí misma. Delgada, piel morena clara. Melena negra, larga y lisa, con raya al lado. Vestido rojo de cuello en pico y unos pendientes largos de oro.",
+      "gender": "female",
+      "colors": {
+        "skin": "#d9a27a",
+        "hair": "#141018",
+        "outfit": "#c8202e",
+        "eyes": "#5a3620",
+        "lips": "#b0303a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "p7AwDmKvTdoHTBuueGvP",
+      "voiceName": "Malena",
+      "arms": true
+    },
+    {
+      "id": "adrian",
+      "name": "Adrián Salvatierra",
+      "description": "Hijo del dueño y director del hotel, de 35 años, noble pero sin valor para enfrentarse a su padre. Alto, piel clara. Pelo castaño ondulado peinado hacia un lado. Traje azul marino, camisa blanca sin corbata y una insignia dorada en la solapa.",
+      "gender": "male",
+      "colors": {
+        "skin": "#eec1a0",
+        "hair": "#6b4528",
+        "outfit": "#1f2f55",
+        "eyes": "#4a6a8a",
+        "lips": "#b87068"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_2",
+      "kind": "human",
+      "voiceId": "NWqMOQLlMBaUbjKYdhbW",
+      "voiceName": "Alejandro",
+      "arms": true
+    },
+    {
+      "id": "barbara",
+      "name": "Bárbara Linares",
+      "description": "Villana. Prometida de Adrián, de 33 años, antigua recepcionista del hotel, envidiosa y falsa. Delgada, piel clara. Pelo rubio platino recogido en una coleta alta y tirante. Vestido verde esmeralda de tirantes y unos aros dorados enormes.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f2d0b8",
+        "hair": "#efe0a8",
+        "outfit": "#0f7a52",
+        "eyes": "#3f7a5a",
+        "lips": "#d0405a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_7",
+      "kind": "human",
+      "voiceId": "5vkxOzoz40FrElmLP4P7",
+      "voiceName": "Gaby",
+      "arms": true
+    },
+    {
+      "id": "fausto",
+      "name": "Don Fausto Salvatierra",
+      "description": "Dueño del hotel y padre de Adrián, de 66 años, viudo, orgulloso y duro. Corpulento, piel clara algo bronceada. Pelo blanco y abundante peinado hacia atrás. Traje gris marengo de tres piezas, corbata granate y un pañuelo granate en el bolsillo del pecho.",
+      "gender": "male",
+      "colors": {
+        "skin": "#e3b08c",
+        "hair": "#f0eeea",
+        "outfit": "#4a4d55",
+        "eyes": "#3a3a3a",
+        "lips": "#a8665e"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_9",
+      "kind": "human",
+      "voiceId": "LnGOA2SxH2fX1e1iNzEp",
+      "voiceName": "Carlos Corella",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "pasillo-hotel",
+    "recepcion-hotel",
+    "oficina",
+    "azotea-fiesta",
+    "playa-atardecer"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "recepcion-hotel",
+      "description": "Recepción de un hotel de lujo junto al mar, de día: mostrador de mármol blanco con una campanilla dorada, detrás un panel de madera con casilleros y llaves antiguas colgadas, una gran lámpara de araña, columnas blancas, palmeras en macetas doradas, suelo de mármol brillante y un ventanal enorme con vistas al mar azul.",
+      "closestExisting": "salon-mansion"
+    },
+    {
+      "id": "pasillo-hotel",
+      "description": "Pasillo largo de un hotel de lujo que se aleja hacia el fondo: alfombra granate con dibujos dorados, puertas de madera oscura a los dos lados con placas doradas lisas, apliques de luz cálida en las paredes color crema, un carrito de limpieza con toallas blancas dobladas y sábanas, y al final del pasillo una ventana con el mar.",
+      "closestExisting": "salon-mansion"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "La camarera acusada",
+      "hook": "Hace diez años la echaron de este hotel por ladrona. Hoy volvió… para comprarlo.",
+      "recap": "",
+      "caption": "La echaron por ladrona. Diez años después volvió. Parte 1/3 #telenovela #drama #storytime #venganza",
+      "music": "the-drama",
+      "scenes": [
+        {
+          "background": "pasillo-hotel",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "natalia",
+              "position": "center",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Hace diez años, Natalia limpiaba las suites del hotel más lujoso de la costa.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y estaba enamorada en secreto de Adrián, el hijo del dueño.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "pasillo-hotel",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "natalia",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "adrian",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "adrian",
+              "text": "[whispers] Cuando vuelva de mi viaje, se lo cuento a mi padre. Lo nuestro.",
+              "expression": null
+            },
+            {
+              "speaker": "natalia",
+              "text": "[tenderly] Te espero. Aunque sea toda la vida.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "recepcion-hotel",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "fausto",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "barbara",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa semana desapareció el collar de diamantes de la difunta esposa de don Fausto.",
+              "expression": null
+            },
+            {
+              "speaker": "barbara",
+              "text": "Yo la vi salir de la suite, don Fausto. Fue la camarera.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "recepcion-hotel",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "fausto",
+          "characters": [
+            {
+              "id": "natalia",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "fausto",
+              "position": "right",
+              "expression": "angry",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "fausto",
+              "text": "[shouts] ¡Ladrona! ¡Fuera de mi hotel y no vuelvas nunca!",
+              "expression": null
+            },
+            {
+              "speaker": "natalia",
+              "text": "[crying] ¡Yo no he robado nada! ¡Se lo juro!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Nadie la creyó. Y Adrián, que estaba de viaje, nunca la llamó.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "recepcion-hotel",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "natalia",
+              "position": "center",
+              "expression": "smug",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Diez años después, una mujer vestida de rojo entró en ese mismo hotel.",
+              "expression": null
+            },
+            {
+              "speaker": "natalia",
+              "text": "Buenas tardes. Vengo a comprar este hotel.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "recepcion-hotel",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "natalia",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "adrian",
+              "position": "right",
+              "expression": "surprised",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "adrian",
+              "text": "[gasps] ¿Natalia? Te busqué durante años…",
+              "expression": null
+            },
+            {
+              "speaker": "natalia",
+              "text": "Señora Cruz, para usted. Y no me buscó tanto.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "recepcion-hotel",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "barbara",
+          "characters": [
+            {
+              "id": "natalia",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "adrian",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "barbara",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "barbara",
+              "text": "Amor, ¿no me presentas? Soy Bárbara, su prometida.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Natalia la reconoció al instante. Era la recepcionista que la acusó.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Les mintieron a los dos",
+      "hook": "Don Fausto tuvo que venderle su hotel… a la camarera que echó.",
+      "recap": "Echaron a Natalia por robar un collar. Diez años después, compra el hotel.",
+      "caption": "Le mintieron a los dos durante diez años. Parte 2/3 #telenovela #drama #storytime #venganza",
+      "music": "hidden-truth",
+      "scenes": [
+        {
+          "background": "oficina",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "fausto",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "natalia",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El hotel estaba en la ruina, y Natalia era la única compradora.",
+              "expression": null
+            },
+            {
+              "speaker": "fausto",
+              "text": "[angry] Jamás le venderé mi hotel a una ladrona.",
+              "expression": null
+            },
+            {
+              "speaker": "natalia",
+              "text": "Entonces el banco se lo quitará el lunes.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "fausto",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "natalia",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Don Fausto firmó. Le temblaba la mano.",
+              "expression": null
+            },
+            {
+              "speaker": "natalia",
+              "text": "Hace diez años me echó sin escucharme. Hoy le toca a usted.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "pasillo-hotel",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "adrian",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "natalia",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "adrian",
+              "text": "Volví del viaje y ya no estabas.",
+              "expression": null
+            },
+            {
+              "speaker": "natalia",
+              "text": "[angry] ¡Me echaron por ladrona y tú nunca me llamaste!",
+              "expression": null
+            },
+            {
+              "speaker": "adrian",
+              "text": "[sad] Mi padre me dijo que te habías ido con el collar.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "pasillo-hotel",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "adrian",
+          "characters": [
+            {
+              "id": "adrian",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "natalia",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Natalia se quedó helada. Les habían mentido a los dos.",
+              "expression": null
+            },
+            {
+              "speaker": "adrian",
+              "text": "[crying] Me comprometí con Bárbara porque creí que me odiabas.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "barbara",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Bárbara celebró su compromiso en la azotea del hotel.",
+              "expression": null
+            },
+            {
+              "speaker": "barbara",
+              "text": "[laughs] Que todo el mundo me mire. Esta noche brillo yo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "natalia",
+              "position": "left",
+              "expression": "neutral",
+              "action": "enter-left"
+            },
+            {
+              "id": "barbara",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Natalia llegó a la fiesta… y se quedó sin aire.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "En el cuello de Bárbara brillaba un collar de diamantes.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "natalia",
+          "characters": [
+            {
+              "id": "natalia",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "natalia",
+              "text": "[gasps] Ese collar… es el que me acusaron de robar.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Para Amelia, siempre",
+      "hook": "Diez años buscando al ladrón… y lo llevaba puesto la novia.",
+      "recap": "Natalia compró el hotel donde la acusaron de robar, y la prometida de Adrián lleva el collar.",
+      "caption": "El collar robado volvió a aparecer. Parte 3/3 #telenovela #drama #storytime #venganza",
+      "music": "emotional-blockbuster-2",
+      "scenes": [
+        {
+          "background": "azotea-fiesta",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "natalia",
+              "position": "left",
+              "expression": "angry",
+              "action": "approach"
+            },
+            {
+              "id": "barbara",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "natalia",
+              "text": "Qué collar tan bonito, Bárbara. ¿Dónde lo compraste?",
+              "expression": null
+            },
+            {
+              "speaker": "barbara",
+              "text": "[nervous] Fue… un regalo. De Adrián.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "natalia",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "barbara",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "adrian",
+              "position": "right",
+              "expression": "angry",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "adrian",
+              "text": "[angry] Yo nunca te he regalado ese collar.",
+              "expression": null
+            },
+            {
+              "speaker": "barbara",
+              "text": "[nervous] Lo… lo compré en una subasta.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "barbara",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "fausto",
+              "position": "right",
+              "expression": "surprised",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Don Fausto se acercó y le dio la vuelta al collar.",
+              "expression": null
+            },
+            {
+              "speaker": "fausto",
+              "text": "[gasps] «Para Amelia, siempre». [crying] Es el collar de mi esposa.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "barbara",
+          "characters": [
+            {
+              "id": "barbara",
+              "position": "center",
+              "expression": "angry",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "barbara",
+              "text": "[shouts] ¡Sí, lo robé yo! ¡Adrián solo miraba a la camarera!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "La azotea entera se quedó en silencio.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "natalia",
+              "position": "left",
+              "expression": "angry",
+              "action": "slap"
+            },
+            {
+              "id": "barbara",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "natalia",
+              "text": "Diez años me llamaron ladrona. [angry] Hoy te lo devuelvo.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y le dio la bofetada que llevaba diez años guardando.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "fausto",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "natalia",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Seguridad sacó a Bárbara del hotel. Esta vez, la que se iba era ella.",
+              "expression": null
+            },
+            {
+              "speaker": "fausto",
+              "text": "[crying] Te eché sin escucharte. Perdóname, hija.",
+              "expression": null
+            },
+            {
+              "speaker": "natalia",
+              "text": "Lo perdono, don Fausto. Pero el hotel sigue siendo mío.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "adrian",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "natalia",
+              "position": "right",
+              "expression": "in-love",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "adrian",
+              "text": "[tenderly] Diez años tarde… ¿todavía me esperas?",
+              "expression": null
+            },
+            {
+              "speaker": "natalia",
+              "text": "Te lo prometí. [tenderly] Aunque fuera toda la vida.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y se besaron frente al mar, delante del hotel que ahora era suyo.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-11-30T17:02:45.081Z"
+}
