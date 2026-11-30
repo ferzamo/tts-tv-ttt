@@ -1,0 +1,778 @@
+{
+  "id": "2026-11-30-el-hombre-del-fondo",
+  "theme": "paridas-random",
+  "title": "El hombre del fondo",
+  "synopsis": "Maripaz, ordenando veinte años de fotos de vacaciones, descubre que el mismo desconocido sale al fondo de todas: camisa hawaiana roja, sombrero de paja y un helado de fresa. Su hermana Chelo, que hacía todas las fotos, se pone nerviosa. Maripaz sube las fotos a internet y el desconocido, Anselmo, le responde con una foto suya de hace veinte años en la que ella sale al fondo. Quedan en el chiringuito de siempre: Anselmo confiesa que hace veinte años la vio comerse un helado y, como no se atrevió a hablarle, volvió cada verano por si acaso. Pero las vacaciones las elegía Chelo, que aparece con su cámara y revela la verdad: lleva veinte años enamorada de Anselmo, persiguiéndolo de vacaciones, y las fotos nunca fueron de Maripaz, sino de él. Anselmo le dice a Chelo que él solo miraba a su hermana, y Chelo huye llorando a la orilla porque nadie la ha mirado nunca. Maripaz revisa la cámara de Chelo y descubre que al fondo de todas sus fotos sale un socorrista con un tupé enorme: Rogelio, que lleva veinte años mirándola a ella. Chelo suelta la cámara y abraza a Rogelio, y Maripaz y Anselmo se hacen su primera foto juntos, por fin delante y no al fondo. Al fondo, claro, salen Chelo y Rogelio besándose.",
+  "tropes": [
+    "El desconocido que sale al fondo de todas las fotos",
+    "La hermana que esconde un secreto",
+    "La cadena de amores no correspondidos"
+  ],
+  "setting": "El dormitorio de Maripaz, una playa al atardecer y el chiringuito de siempre.",
+  "created": "2026-11-30",
+  "narrator": {
+    "voiceId": "cIBxLwfshLYhRB9lCXEg",
+    "name": "Carolina",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "maripaz",
+      "name": "Maripaz Quintero",
+      "description": "Protagonista. Mujer de 44 años, dulce, curiosa y algo despistada. Complexión media, piel clara y rosada. Pelo castaño claro en media melena ondulada, recogido con un pañuelo turquesa atado como diadema. Blusa de tirantes turquesa con flores blancas y un collar de conchas blancas.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f2c4a4",
+        "hair": "#a5703f",
+        "outfit": "#2bb3b1",
+        "eyes": "#5a7a3a",
+        "lips": "#c8616a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_8",
+      "kind": "human",
+      "voiceId": "x6LHvMgpXmty838MUqHh",
+      "voiceName": "Pilar Durán",
+      "arms": true
+    },
+    {
+      "id": "chelo",
+      "name": "Chelo Quintero",
+      "description": "Hermana mayor de Maripaz, de 47 años, intensa, mandona y obsesionada en secreto con Anselmo. Delgada, piel clara. Pelo negro corto y muy rizado, con una visera roja. Chaleco de fotógrafa color beige lleno de bolsillos sobre una camiseta negra, y una cámara de fotos antigua colgada del cuello que no se quita nunca.",
+      "gender": "female",
+      "colors": {
+        "skin": "#e9bf9f",
+        "hair": "#1c1716",
+        "outfit": "#cdb78e",
+        "eyes": "#3b2a1e",
+        "lips": "#a8454e"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_7",
+      "kind": "human",
+      "voiceId": "z1ngDYs2H24Xsd8ts3az",
+      "voiceName": "Adri",
+      "arms": true
+    },
+    {
+      "id": "anselmo",
+      "name": "Anselmo Bravo",
+      "description": "El desconocido del fondo de las fotos, de 48 años, tímido, tierno y romántico. Gordito y bonachón, piel morena. Pelo castaño oscuro corto con las sienes canosas, siempre con un sombrero de paja de ala corta con una cinta roja. Camisa hawaiana roja con flores amarillas, abierta en el cuello.",
+      "gender": "male",
+      "colors": {
+        "skin": "#b98059",
+        "hair": "#3a281c",
+        "outfit": "#d63a35",
+        "eyes": "#4a3020",
+        "lips": "#8f5446"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_2",
+      "kind": "human",
+      "voiceId": "5egO01tkUjEzu7xSSE8M",
+      "voiceName": "Carmelo",
+      "arms": true
+    },
+    {
+      "id": "rogelio",
+      "name": "Rogelio Salinas",
+      "description": "Socorrista de la playa, de 50 años, solemne, dramático y enamorado en secreto de Chelo. Fuerte y bronceado. Pelo canoso, peinado en un tupé altísimo y perfecto. Camiseta amarilla de socorrista con el cuello y las mangas rojas, y un silbato naranja colgado del cuello con un cordón rojo.",
+      "gender": "male",
+      "colors": {
+        "skin": "#c98a5e",
+        "hair": "#d9d6d0",
+        "outfit": "#f2c230",
+        "eyes": "#3a2a1e",
+        "lips": "#97584a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_6",
+      "kind": "human",
+      "voiceId": "k8cFOyAg7B9qwBlDDNTC",
+      "voiceName": "Miguel",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "dormitorio",
+    "playa-atardecer",
+    "chiringuito"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "chiringuito",
+      "description": "Chiringuito de playa por la tarde: barra de madera con techo de paja, taburetes altos, una pizarra en blanco, una guirnalda de bombillas, sombrillas de rayas de colores clavadas en la arena y, detrás, el mar azul con olas suaves y el cielo despejado con alguna nube.",
+      "closestExisting": "playa-atardecer"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "Al fondo de todas",
+      "hook": "El mismo desconocido salía en todas las fotos de vacaciones de Maripaz. Veinte años.",
+      "recap": "",
+      "caption": "Veinte años de vacaciones y el mismo señor al fondo de todas las fotos. Parte 1/3 #humor #random #storytime #absurdo #vacaciones",
+      "music": "asking-questions",
+      "scenes": [
+        {
+          "background": "dormitorio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "maripaz",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Maripaz ordenaba veinte años de fotos de vacaciones cuando lo vio.",
+              "expression": null
+            },
+            {
+              "speaker": "maripaz",
+              "text": "[curious] ¿Y este señor quién es?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Camisa hawaiana roja, sombrero de paja y helado de fresa. Al fondo. En todas.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "maripaz",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "chelo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Llamó a su hermana Chelo, la que hacía todas las fotos.",
+              "expression": null
+            },
+            {
+              "speaker": "maripaz",
+              "text": "Sale en la playa, en la nieve... ¡y en la boda de la prima!",
+              "expression": null
+            },
+            {
+              "speaker": "chelo",
+              "text": "[nervous] Será un fantasma. O un turista muy pesado.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "maripaz",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "chelo",
+              "position": "right",
+              "expression": "surprised",
+              "action": "turn-away"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Chelo no la miró a los ojos. Y Chelo siempre miraba a los ojos.",
+              "expression": null
+            },
+            {
+              "speaker": "maripaz",
+              "text": "Pues lo voy a encontrar.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "maripaz",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche subió todas las fotos a internet. Por la mañana, tres millones de visitas.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y un mensaje. De él. Se llamaba Anselmo.",
+              "expression": null
+            },
+            {
+              "speaker": "maripaz",
+              "text": "[nervous] ¿Y qué me dice?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "anselmo",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Solo le mandaba una foto: él en la playa, hace veinte años.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Sonriendo a la cámara, con su sombrero de paja.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "maripaz",
+          "characters": [
+            {
+              "id": "maripaz",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y al fondo, comiéndose un helado de fresa...",
+              "expression": null
+            },
+            {
+              "speaker": "maripaz",
+              "text": "[gasps] ¡Esa soy yo!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Él salía en todas sus fotos. Y ella, en todas las de él.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "La que hacía las fotos",
+      "hook": "Veinte años saliendo al fondo de las fotos del otro... y hoy se conocían.",
+      "recap": "Maripaz descubrió que Anselmo sale al fondo de todas sus fotos de vacaciones... y ella en las de él.",
+      "caption": "Las fotos nunca fueron suyas. Parte 2/3 #humor #random #storytime #absurdo #vacaciones",
+      "music": "satin-danger",
+      "scenes": [
+        {
+          "background": "chiringuito",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "maripaz",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "anselmo",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Quedaron en el chiringuito de siempre. Él llegó con la camisa hawaiana. Claro.",
+              "expression": null
+            },
+            {
+              "speaker": "anselmo",
+              "text": "[nervous] Hola... Soy el del fondo.",
+              "expression": null
+            },
+            {
+              "speaker": "maripaz",
+              "text": "[laughs] Y yo, la del helado.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "chiringuito",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "maripaz",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "anselmo",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "maripaz",
+              "text": "¿Me estabas siguiendo?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "anselmo",
+              "text": "[tenderly] Hace veinte años te vi comerte un helado... y no me atreví a hablarte.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "chiringuito",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "maripaz",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "anselmo",
+              "position": "right",
+              "expression": "in-love",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Así que cada verano volvía a la misma playa. Por si acaso.",
+              "expression": null
+            },
+            {
+              "speaker": "maripaz",
+              "text": "[crying] Es lo más bonito que me han dicho nunca.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "chiringuito",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "maripaz",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "anselmo",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "maripaz",
+              "text": "Pero yo no elegía las vacaciones. Las elegía mi hermana.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "anselmo",
+              "text": "¿Tu hermana? ¿La de la cámara?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Maripaz se quedó callada. Las fotos no las hacía ella. Las hacía Chelo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "chiringuito",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "chelo",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "maripaz",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "anselmo",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y en ese momento apareció Chelo. Con la cámara, claro.",
+              "expression": null
+            },
+            {
+              "speaker": "chelo",
+              "text": "[angry] ¡Aléjate de él, Maripaz! ¡Anselmo es mío!",
+              "expression": null
+            },
+            {
+              "speaker": "maripaz",
+              "text": "¿Tuyo? ¡Si no lo conoces!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "chiringuito",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "chelo",
+          "characters": [
+            {
+              "id": "chelo",
+              "position": "left",
+              "expression": "angry",
+              "action": "shake"
+            },
+            {
+              "id": "maripaz",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "anselmo",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "chelo",
+              "text": "[shouts] ¡Llevo veinte años siguiéndolo de vacaciones!",
+              "expression": null
+            },
+            {
+              "speaker": "anselmo",
+              "text": "[gasps] ¿A mí? ¡Yo creía que era casualidad!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Las fotos nunca fueron de Maripaz.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Chelo llevaba veinte años fotografiándolo a él.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Por fin delante",
+      "hook": "Chelo seguía a Anselmo. Anselmo seguía a Maripaz. Y Maripaz solo iba de vacaciones.",
+      "recap": "Anselmo quiere a Maripaz desde hace veinte años... y Chelo lleva veinte persiguiéndolo a él.",
+      "caption": "Al fondo de las fotos siempre hay alguien mirando. Parte 3/3 #humor #random #storytime #absurdo #vacaciones",
+      "music": "landras-dream",
+      "scenes": [
+        {
+          "background": "chiringuito",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "maripaz",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "chelo",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "anselmo",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "chelo",
+              "text": "Yo elegía los hoteles. Yo hacía las fotos. ¡Me lo merezco!",
+              "expression": null
+            },
+            {
+              "speaker": "anselmo",
+              "text": "[sad] Perdona, Chelo... pero yo solo miraba a tu hermana.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y él nunca la había visto.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "chelo",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Chelo corrió hasta la orilla, con la cámara en la mano.",
+              "expression": null
+            },
+            {
+              "speaker": "chelo",
+              "text": "[sobbing] ¡A mí no me ha mirado nunca nadie!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "maripaz",
+              "position": "left",
+              "expression": "sad",
+              "action": "enter-left"
+            },
+            {
+              "id": "chelo",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "maripaz",
+              "text": "[tenderly] Chelo... ¿Tú has mirado alguna vez tus propias fotos?",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Le quitó la cámara y fue pasando las fotos.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "maripaz",
+          "characters": [
+            {
+              "id": "maripaz",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "chelo",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al fondo de todas salía un socorrista con un tupé enorme.",
+              "expression": null
+            },
+            {
+              "speaker": "maripaz",
+              "text": "[gasps] ¡Chelo! ¡Este sale en todas!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "chelo",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "rogelio",
+              "position": "right",
+              "expression": "in-love",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces sonó un silbato.",
+              "expression": null
+            },
+            {
+              "speaker": "rogelio",
+              "text": "Soy Rogelio. Llevo veinte años en esta playa... mirándote a ti.",
+              "expression": null
+            },
+            {
+              "speaker": "chelo",
+              "text": "[gasps] ¿A mí?",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "chelo",
+              "position": "left",
+              "expression": "in-love",
+              "action": "hug"
+            },
+            {
+              "id": "rogelio",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Por primera vez en veinte años, Chelo soltó la cámara.",
+              "expression": null
+            },
+            {
+              "speaker": "chelo",
+              "text": "[crying] Nadie me había esperado nunca en una playa.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "chiringuito",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "maripaz",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "anselmo",
+              "position": "right",
+              "expression": "in-love",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa tarde, Maripaz y Anselmo se hicieron su primera foto juntos.",
+              "expression": null
+            },
+            {
+              "speaker": "anselmo",
+              "text": "[laughs] Por fin delante, y no al fondo.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y al fondo, claro, salían Chelo y Rogelio. Besándose.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-11-30T15:52:14.201Z"
+}

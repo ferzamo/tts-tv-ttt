@@ -98,5 +98,10 @@
     "id": "salon-piso",
     "description": "Salón pequeño y acogedor de un piso compartido de gente joven, de tarde: sofá de color mostaza con cojines de colores, una lámpara de pie, plantas en macetas, estantería de madera con libros y figuritas, guirnalda de lucecitas en la pared, una ventana grande con los edificios de la ciudad al atardecer y una alfombra de colores en el suelo de madera.",
     "story": "2026-11-30-libra-no-sabe-elegir"
+  },
+  {
+    "id": "chiringuito",
+    "description": "Chiringuito de playa por la tarde: barra de madera con techo de paja, taburetes altos, una pizarra en blanco, una guirnalda de bombillas, sombrillas de rayas de colores clavadas en la arena y, detrás, el mar azul con olas suaves y el cielo despejado con alguna nube.",
+    "story": "2026-11-30-el-hombre-del-fondo"
   }
 ]
