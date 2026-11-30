@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, interpolate, random, useCurrentFrame } from "remotion";
 import {
   ALTO,
   CAMARA_LENTA,
@@ -37,7 +37,8 @@ import {
   reacciones,
 } from "./actuacion";
 import { LineasImpacto, Puerta, TRANSICION, transicionDe } from "./Efectos";
-import { ObjetoDetalle } from "./Objetos";
+import { ObjetoDetalle, posicionObjeto } from "./Objetos";
+import { poseBrazos } from "./brazos";
 import { Personaje } from "./Personaje";
 import { acercamientoLento, planoEn, planosEscena, type EstadoEn } from "./planos";
 import { contextoEscena } from "./contexto";
@@ -272,9 +273,22 @@ export const EscenaVideo: React.FC<{ datos: DatosVideo; indice: number }> = ({ d
         else if (escena.characters.length > 1) mirada = p.x < 540 ? 1 : p.x > 540 ? -1 : 0;
       }
       if (e.mirada !== null) mirada = e.mirada;
-      const objeto = objetoEn(ctx, c.id, t);
+      // Con los brazos ocupados en un gesto, el objeto no se ve (la dirección lo evita).
+      const objeto = e.gesto && e.gesto.p > 0.5 && datosP.brazos ? null : objetoEn(ctx, c.id, t);
       const otro = masCercano(ctx, c.id);
       const ladoObjeto = otro ? Math.sign(pos[otro].x - p.x) || 1 : p.x > 540 ? -1 : 1;
+      // Brazos articulados: el gesto de la línea, la mano al hablar (hacia quien escucha) y el
+      // objeto que sostiene.
+      const pose = datosP.brazos
+        ? poseBrazos({
+            gesto: e.gesto,
+            manos: e.manos,
+            dir: ladoObjeto,
+            tiempo: t,
+            fase: random(c.id) * Math.PI * 2,
+            objeto: objeto ? posicionObjeto(t - objeto.desde, ladoObjeto) : null,
+          })
+        : null;
       const delante = p.depth === "front";
       const filtros: string[] = [];
       // Desenfocados: los que no son el foco de un primer plano, y los de atrás y delante.
@@ -326,6 +340,8 @@ export const EscenaVideo: React.FC<{ datos: DatosVideo; indice: number }> = ({ d
               prefijo={`e${indice}-${c.id}`}
               ancho={ancho}
               objeto={objeto ? { item: objeto.item, k: t - objeto.desde, lado: ladoObjeto } : null}
+              pose={pose}
+              caraTapada={e.gesto?.tipo === "cover-face" && e.gesto.p > 0.5}
             />
           </div>
         ),

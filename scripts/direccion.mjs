@@ -11,7 +11,7 @@ import { escribirJSON } from "./lib/archivos.mjs";
 import { cargarCatalogos } from "./lib/catalogos.mjs";
 import { pedir } from "./lib/claude.mjs";
 import { dirHistoria } from "./lib/rutas.mjs";
-import { validarDireccion } from "./lib/validar.mjs";
+import { GESTOS, validarDireccion } from "./lib/validar.mjs";
 
 const CAMPOS_LINEA = ["action", "prop", "reaction", "shot"];
 const NADA = "none";
@@ -33,6 +33,7 @@ Lo que pasa justo cuando empieza a sonar esa línea, para que el vídeo muestre 
   - kneel: cae de rodillas o se derrumba (súplica, dolor) y se queda abajo.
   - faint: se desmaya y cae; no vuelve a hablar en esa escena.
   - push: empuja a target. slap: le da una bofetada a target. hug: abraza a target. kiss: besa a target.
+  - point / cover-face / hand-on-heart / hand-to-mouth / hands-on-hips: gestos con los brazos, SOLO para los personajes con brazos articulados (lo dice la lista de personajes): señalar a target (acusar, «¡tú!»), taparse la cara con las manos (vergüenza, llanto, horror), la mano al corazón (amor, dolor, juramento), la mano a la boca (sorpresa, «no puede ser»), las manos en la cintura (desafío, chulería). Se mantienen mientras dura la línea. Dan mucha vida: úsalos en varias líneas de cada parte. Quien ya tiene un objeto en la mano no gesticula. Taparse la cara y la mano a la boca se ven bien en close-up; los demás, mejor en master.
   - enter: entra caminando a mitad de escena. appear: aparición sorpresa: se abre una puerta de luz y aparece a contraluz (el que llega en el peor momento, el que todos daban por muerto). Con enter o appear el personaje no se ve, ni habla, ni actúa, ni reacciona antes de esa línea, y su acción de escena tiene que ser "idle".
   Pon acción en la mayoría de las líneas en las que alguien hace algo o reacciona (el vídeo es más vivo cuanto más pasa), pero no en todas: muchas líneas tranquilas quedan mejor sin nada. Que encajen con el texto y con lo que pasa: nadie actúa después de irse o desmayarse. slap, push, faint y kneel solo en momentos fuertes, como mucho un par por parte.
 - prop / propCharacter: un objeto que ese personaje saca o enseña cuando empieza la línea y sostiene hasta el final de la escena ("none" y "" casi siempre): letter (carta), document (papel oficial: prueba de ADN, testamento, contrato), photo (foto), phone (móvil con mensajes), ring (anillo de compromiso en su cajita), wine-glass (copa de vino), bouquet (ramo de flores), baby (bebé en brazos). Solo cuando el objeto importa en la trama.
@@ -52,9 +53,13 @@ Usa front y back en una o dos escenas por parte, para variar los planos.`;
 const enumero = (valores, description) => ({ type: "string", enum: valores, ...(description ? { description } : {}) });
 const objeto = (properties) => ({ type: "object", additionalProperties: false, required: Object.keys(properties), properties });
 
-/** Schema plano de la dirección de una parte: ids y valores como enum, "" o "none" para nada. */
-export const esquemaDireccion = (cat, personajes) => {
+/**
+ * Schema plano de la dirección de una parte: ids y valores como enum, "" o "none" para nada.
+ * Sin `gestos` (ningún personaje con brazos articulados) no se ofrecen los gestos con los brazos.
+ */
+export const esquemaDireccion = (cat, personajes, { gestos = true } = {}) => {
   const id = enumero(["", ...personajes]);
+  const acciones = gestos ? cat.lineActions : cat.lineActions.filter((a) => !GESTOS.has(a));
   return objeto({
     scenes: {
       type: "array",
@@ -65,7 +70,7 @@ export const esquemaDireccion = (cat, personajes) => {
         lines: {
           type: "array",
           items: objeto({
-            action: enumero([NADA, ...cat.lineActions]),
+            action: enumero([NADA, ...acciones]),
             actor: id,
             target: id,
             prop: enumero([NADA, ...cat.props]),
@@ -135,6 +140,8 @@ export const dirigirParte = async ({ historia, numeroParte }) => {
   if (!parte || !faltaDireccion(parte)) return historia;
   const cat = await cargarCatalogos();
   const personajes = historia.characters.map((c) => c.id);
+  // Solo los personajes con brazos articulados (dibujados con el contrato de brazos) hacen gestos.
+  const conBrazos = historia.characters.filter((c) => c.arms === true).map((c) => c.id);
   const system = `Eres la directora de escena de una serie de historias animadas para TikTok. El guion ya está escrito y grabado: no cambias ni una palabra. Tu trabajo es decidir qué hacen los personajes en cada línea, qué objetos sacan, a quién se ve reaccionar, en qué plano se ve cada línea y cómo se pasa de una escena a otra, para que el vídeo muestre lo que cuenta el guion.
 ${describirDireccion}`;
   const escenas = parte.scenes.map((e, i) => ({
@@ -148,8 +155,8 @@ ${describirDireccion}`;
     }),
   }));
   const usuario = `Personajes de la historia «${historia.title}»:
-${historia.characters.map((c) => `- ${c.id}: ${c.name}. ${c.description}`).join("\n")}
-
+${historia.characters.map((c) => `- ${c.id}: ${c.name}. ${c.description}${c.arms === true ? " (brazos articulados: puede hacer gestos)" : ""}`).join("\n")}
+${conBrazos.length ? "" : "\nNingún personaje de esta historia tiene brazos articulados: no hay gestos con los brazos.\n"}
 Parte ${numeroParte}, escena a escena:
 ${JSON.stringify(escenas, null, 1)}
 
@@ -160,22 +167,23 @@ Devuelve, para cada una de las ${parte.scenes.length} escenas en el mismo orden,
     const { mensaje, datos } = await pedir({
       system,
       messages,
-      schema: esquemaDireccion(cat, personajes),
+      schema: esquemaDireccion(cat, personajes, { gestos: conBrazos.length > 0 }),
       effort: "medium",
       maxTokens: 16000,
       etiqueta: `dirección parte ${numeroParte}`,
     });
     const dirigida = aplicarDireccion(parte, datos);
-    const errores = dirigida ? validarDireccion(dirigida, cat) : ["No tiene las mismas escenas y líneas que la parte"];
+    const errores = dirigida ? validarDireccion(dirigida, cat, { conBrazos }) : ["No tiene las mismas escenas y líneas que la parte"];
     if (!errores.length) {
       historia.parts = historia.parts.map((p) => (p.part === numeroParte ? dirigida : p));
       await escribirJSON(path.join(dirHistoria(historia.id), "historia.json"), historia);
       const lineas = dirigida.scenes.flatMap((e) => e.lines);
       const n = (k) => lineas.filter((l) => l[k]).length;
       const planos = (tipo) => lineas.filter((l) => l.shot?.type === tipo).length;
+      const gestos = lineas.filter((l) => GESTOS.has(l.action?.action)).length;
       console.log(
         `  parte ${numeroParte} dirigida: ${n("action")} acciones, ${n("prop")} objetos, ${n("reaction")} reacciones, ` +
-          `${planos("close-up")} primeros planos, ${planos("detail")} planos detalle`,
+          `${planos("close-up")} primeros planos, ${planos("detail")} planos detalle, ${gestos} gestos`,
       );
       return historia;
     }

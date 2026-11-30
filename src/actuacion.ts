@@ -309,6 +309,20 @@ export const accionesLinea = (ctx: ContextoActuacion, c: PersonajeEnEscena, t: n
           e.encima = true;
           break;
         }
+        case "point":
+        case "cover-face":
+        case "hand-on-heart":
+        case "hand-to-mouth":
+        case "hands-on-hips": {
+          // Gestos con los brazos (solo se ven en los personajes con brazos articulados): el
+          // brazo sube, se queda mientras dura la línea (al menos 1,4 s) y baja.
+          const L = Math.min(Math.max(1.4, dur + 0.3), 4);
+          const p = sujetar(k / 0.35) * (1 - sujetar((k - L) / 0.45));
+          if (p > 0) e.gesto = { tipo: ev.accion, p, dir };
+          // Al señalar se echa hacia quien acusa.
+          if (ev.accion === "point") e.rot += dir * 2.5 * p;
+          break;
+        }
         case "hug":
         case "kiss": {
           if (!ev.objetivo) break;
@@ -511,6 +525,13 @@ export const actuacionAutomatica = (
     e.escala *= 1 + 0.012 * env;
     const kk = t - propia.start;
     if (kk < 0.5) e.dx += dir * 12 * energia * Math.sin((kk / 0.5) * Math.PI);
+    // Con brazos articulados, en algunas frases la mano acompaña lo que dice: sube al empezar
+    // y se mueve con el ritmo de la frase.
+    if (random(`${id}-gesticula-${propia.start}`) < 0.6) {
+      const mano = sujetar((t - propia.start) / 0.45) * sujetar((propia.end + 0.2 - t) / 0.45);
+      const ritmo = 0.5 + 0.5 * Math.sin(kk * 2.4 + random(`${id}-ritmo-${propia.start}`) * 6);
+      e.manos = Math.max(e.manos, mano * Math.min(1, (0.5 + 0.3 * ritmo) * energia));
+    }
   }
 
   // Al escuchar: se gira un poco hacia quien habla y a veces asiente.

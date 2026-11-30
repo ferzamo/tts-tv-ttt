@@ -45,12 +45,17 @@ const serializar = (nodos: Node[]) => {
   return nodos.map((n) => s.serializeToString(n)).join("");
 };
 
+/** Un brazo articulado: el brazo hasta el codo y, aparte, el antebrazo con la mano. */
+export type BrazoSvg = { brazo: string; antebrazo: string };
+
 export type PartesPersonaje = {
-  /** Todo lo que no es uno de los tres grupos (defs, degradados…). */
+  /** Todo lo que no es uno de los grupos (defs, degradados…). */
   defs: string;
   peloDetras: string;
   cuerpo: string;
   peloDelante: string;
+  /** Brazos en grupos propios (personajes con brazos articulados); ausentes en los demás. */
+  brazos: { izq?: BrazoSvg; der?: BrazoSvg };
 };
 
 const cache = new Map<string, PartesPersonaje>();
@@ -67,15 +72,25 @@ export const partirPersonaje = (svg: string, prefijo: string): PartesPersonaje =
   const peloDetras = grupo("pelo-detras");
   const cuerpo = grupo("cuerpo");
   const peloDelante = grupo("pelo-delante");
-  const grupos = new Set([peloDetras, cuerpo, peloDelante]);
+  const brazoIzq = grupo("brazo-izq");
+  const brazoDer = grupo("brazo-der");
+  const grupos = new Set([peloDetras, cuerpo, peloDelante, brazoIzq, brazoDer]);
   const resto = Array.from(raiz.childNodes).filter(
     (n) => n.nodeType === 1 && !grupos.has(n as Element),
   );
+  /** El antebrazo se saca de su brazo para poder girarlo aparte, por el codo. */
+  const partirBrazo = (g: Element | null, lado: string): BrazoSvg | undefined => {
+    if (!g) return undefined;
+    const antebrazo = g.querySelector(`[id="${prefijo}-antebrazo-${lado}"]`);
+    antebrazo?.remove();
+    return { brazo: serializar([g]), antebrazo: antebrazo ? serializar([antebrazo]) : "" };
+  };
   const partes: PartesPersonaje = {
     defs: serializar(resto),
     peloDetras: peloDetras ? serializar([peloDetras]) : "",
     cuerpo: cuerpo ? serializar([cuerpo]) : "",
     peloDelante: peloDelante ? serializar([peloDelante]) : "",
+    brazos: { izq: partirBrazo(brazoIzq, "izq"), der: partirBrazo(brazoDer, "der") },
   };
   cache.set(clave, partes);
   return partes;

@@ -160,24 +160,29 @@ export type PropsObjeto = {
   piel: string;
   /** Hacia qué lado lo enseña (-1 izquierda, 1 derecha). */
   lado: number;
+  /** Sin las manos dibujadas por código (lo sujetan los brazos articulados del personaje). */
+  sinManos?: boolean;
+};
+
+/** Dónde queda el objeto en el dibujo del personaje y cuánto ha entrado (para llevarle las manos). */
+export const posicionObjeto = (k: number, lado: number) => {
+  const entrada = Easing.out(Easing.back(1.6))(Math.max(0, Math.min(1, k / 0.45)));
+  return { x: 300 + lado * 70, y: 600 + (1 - entrada) * 200, escala: 0.6 + 0.4 * entrada, entrada };
 };
 
 /** El objeto en las manos, en coordenadas del personaje (viewBox 600×800). Entra desde abajo con un brillo. */
-export const ObjetoEnMano: React.FC<PropsObjeto> = ({ item, k, tiempo, piel, lado }) => {
+export const ObjetoEnMano: React.FC<PropsObjeto> = ({ item, k, tiempo, piel, lado, sinManos }) => {
   const Dibujo = DIBUJOS[item];
   if (!Dibujo) return null;
-  const entrada = Easing.out(Easing.back(1.6))(Math.max(0, Math.min(1, k / 0.45)));
-  const x = 300 + lado * 70;
-  const y = 600 + (1 - entrada) * 200;
-  const escala = 0.6 + 0.4 * entrada;
+  const { x, y, escala } = posicionObjeto(k, lado);
   const balanceo = Math.sin(tiempo * 1.7) * 2.5 + lado * 4;
   const brillo = k < 1 ? Math.max(0, Math.sin((k / 1) * Math.PI)) : 0;
   return (
     <g transform={`translate(${x} ${y}) rotate(${balanceo}) scale(${escala})`}>
       {brillo > 0 && <circle cx={0} cy={0} r={110} fill="#fff8d6" opacity={brillo * 0.45} />}
       <Dibujo tiempo={tiempo} piel={piel} />
-      <Mano x={-48} y={50} piel={piel} lado={-1} />
-      <Mano x={48} y={50} piel={piel} lado={1} />
+      {!sinManos && <Mano x={-48} y={50} piel={piel} lado={-1} />}
+      {!sinManos && <Mano x={48} y={50} piel={piel} lado={1} />}
     </g>
   );
 };

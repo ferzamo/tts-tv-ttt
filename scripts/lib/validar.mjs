@@ -30,13 +30,22 @@ export const ACCIONES_CON_OBJETIVO = new Set(["walk-to", "push", "slap", "hug", 
 /** Acciones de línea con las que un personaje entra a mitad de escena. */
 export const ACCIONES_ENTRADA = new Set(["enter", "appear"]);
 
-/** Problemas con la acción, el objeto y la reacción de una línea (los tres son opcionales). */
-export const validarDireccionLinea = (l, ids, donde, cat) => {
+/** Gestos con los brazos (src/brazos.ts): solo los hacen los personajes con brazos articulados. */
+export const GESTOS = new Set(["point", "cover-face", "hand-on-heart", "hand-to-mouth", "hands-on-hips"]);
+
+/**
+ * Problemas con la acción, el objeto y la reacción de una línea (los tres son opcionales).
+ * `conBrazos`: ids de los personajes que pueden hacer gestos (sin él, no se comprueba).
+ */
+export const validarDireccionLinea = (l, ids, donde, cat, conBrazos) => {
   const err = [];
   const a = l.action;
   if (a) {
     if (!ids.includes(a.character)) err.push(`${donde}: la acción es de "${a.character}", que no está en la escena`);
     if (cat?.lineActions && !cat.lineActions.includes(a.action)) err.push(`${donde}: la acción "${a.action}" no existe`);
+    if (conBrazos && GESTOS.has(a.action) && !conBrazos.includes(a.character)) {
+      err.push(`${donde}: ${a.character} no tiene brazos articulados: no puede hacer el gesto "${a.action}"`);
+    }
     if (a.target != null) {
       if (a.target === a.character) err.push(`${donde}: "${a.action}" no puede ir dirigida a quien la hace`);
       else if (!ids.includes(a.target)) err.push(`${donde}: el objetivo "${a.target}" no está en la escena`);
@@ -78,7 +87,7 @@ export const validarPlano = (e, j, donde, cat) => {
 };
 
 /** Profundidad, transición, entradas a mitad de escena, la dirección y el plano de cada línea. */
-export const validarDireccionEscena = (e, donde, cat) => {
+export const validarDireccionEscena = (e, donde, cat, conBrazos) => {
   const err = [];
   const ids = e.characters.map((c) => c.id);
   if (e.transition != null && cat?.transitions && !cat.transitions.includes(e.transition)) {
@@ -115,9 +124,15 @@ export const validarDireccionEscena = (e, donde, cat) => {
       if (c && c.action !== "idle") err.push(`${donde}: ${a.character} entra con "${a.action}" en una línea; su acción de escena tiene que ser "idle"`);
     }
   });
+  /** Quién tiene ya un objeto en la mano (lo sostiene hasta el final de la escena). */
+  const conObjeto = new Set();
   (e.lines ?? []).forEach((l, j) => {
     const t = `${donde}, línea ${j + 1}`;
-    err.push(...validarDireccionLinea(l, ids, t, cat));
+    if (l.prop) conObjeto.add(l.prop.character);
+    if (l.action && GESTOS.has(l.action.action) && conObjeto.has(l.action.character)) {
+      err.push(`${t}: ${l.action.character} tiene un objeto en la mano: no puede hacer el gesto "${l.action.action}"`);
+    }
+    err.push(...validarDireccionLinea(l, ids, t, cat, conBrazos));
     err.push(...validarPlano(e, j, t, cat));
     const antes = (id) => entra.has(id) && j < entra.get(id);
     if (antes(l.speaker)) err.push(`${t}: ${l.speaker} habla antes de entrar en la escena`);
@@ -133,8 +148,8 @@ export const validarDireccionEscena = (e, donde, cat) => {
 };
 
 /** Solo la dirección de una parte, para la que se añade a partes ya escritas. */
-export const validarDireccion = (parte, cat) =>
-  (parte.scenes ?? []).flatMap((e, i) => validarDireccionEscena(e, `Escena ${i + 1}`, cat));
+export const validarDireccion = (parte, cat, { conBrazos } = {}) =>
+  (parte.scenes ?? []).flatMap((e, i) => validarDireccionEscena(e, `Escena ${i + 1}`, cat, conBrazos));
 
 const LLAMADAS_A_INTERACTUAR = /\b(coment[ae]n?|comentarios?|s[ií]gueme|s[ií]ganme|dale like|suscr[ií]bete|link en)\b/i;
 

@@ -1,8 +1,9 @@
 import React, { useMemo } from "react";
+import { ARTICULACIONES, REPOSO, transformarTramo, type Lado, type Pose, type PoseBrazo } from "./brazos";
 import { MONTSERRAT } from "./fuentes";
 import { ObjetoEnMano } from "./Objetos";
 import { ExtrasExpresion, Rasgos } from "./Rasgos";
-import { partirPersonaje } from "./svg";
+import { partirPersonaje, type BrazoSvg } from "./svg";
 import type { DatosPersonaje } from "./tipos";
 
 export type PropsPersonaje = {
@@ -25,6 +26,21 @@ export type PropsPersonaje = {
   ojo?: number;
   /** Objeto que sostiene: cuál, segundos desde que lo sacó y hacia qué lado lo enseña. */
   objeto?: { item: string; k: number; lado: number } | null;
+  /** Pose de los brazos articulados (src/brazos.ts); sin ella, o si no los tiene, en reposo. */
+  pose?: Pose | null;
+  /** Se tapa la cara con las manos: no se dibujan lágrimas ni símbolos encima. */
+  caraTapada?: boolean;
+};
+
+/** Un brazo: el tramo hombro→codo y el codo→muñeca (con la mano) van cada uno a su sitio de la pose. */
+const Brazo: React.FC<{ svg: BrazoSvg; lado: Lado; pose: PoseBrazo }> = ({ svg, lado, pose }) => {
+  const j = ARTICULACIONES[lado];
+  return (
+    <g>
+      <g transform={transformarTramo(j.hombro, j.codo, j.hombro, pose.codo)} dangerouslySetInnerHTML={{ __html: svg.brazo }} />
+      <g transform={transformarTramo(j.codo, j.muneca, pose.codo, pose.muneca)} dangerouslySetInnerHTML={{ __html: svg.antebrazo }} />
+    </g>
+  );
 };
 
 /** Luminancia aproximada (0-1) de un color #rrggbb. */
@@ -90,10 +106,25 @@ export const Personaje: React.FC<PropsPersonaje> = (p) => {
           prefijo={p.prefijo}
         />
       )}
+      {/* Los brazos van sobre la cara (para taparla) y bajo el pelo de delante. De espaldas, en reposo. */}
+      {(["izq", "der"] as const).map((lado) => {
+        const svg = partes.brazos[lado];
+        if (!svg) return null;
+        const pose = (p.personaje.brazos && !p.deEspaldas && p.pose) || REPOSO;
+        return <Brazo key={lado} svg={svg} lado={lado} pose={pose[lado]} />;
+      })}
       <g dangerouslySetInnerHTML={{ __html: partes.peloDelante }} />
-      {!p.deEspaldas && <ExtrasExpresion expresion={p.expresion} tiempo={p.tiempo} />}
+      {!p.deEspaldas && !p.caraTapada && <ExtrasExpresion expresion={p.expresion} tiempo={p.tiempo} />}
       {!p.deEspaldas && p.objeto && (
-        <ObjetoEnMano item={p.objeto.item} k={p.objeto.k} lado={p.objeto.lado} tiempo={p.tiempo} piel={colores.skin} />
+        <ObjetoEnMano
+          item={p.objeto.item}
+          k={p.objeto.k}
+          lado={p.objeto.lado}
+          tiempo={p.tiempo}
+          piel={colores.skin}
+          // Con brazos articulados lo sujetan sus propias manos.
+          sinManos={!!p.personaje.brazos}
+        />
       )}
     </svg>
   );

@@ -3,7 +3,7 @@
   "depths": ["normal", "front", "back"],
   "expressions": ["neutral", "happy", "sad", "crying", "angry", "surprised", "in-love", "smug"],
   "actions": ["idle", "enter-left", "enter-right", "exit-left", "exit-right", "shake", "turn-away", "approach", "hug", "slap"],
-  "lineActions": ["nod", "shake-head", "laugh", "sob", "tremble", "lean-in", "step-back", "walk-to", "leave", "turn-away", "kneel", "faint", "push", "slap", "hug", "kiss", "enter", "appear"],
+  "lineActions": ["nod", "shake-head", "laugh", "sob", "tremble", "lean-in", "step-back", "walk-to", "leave", "turn-away", "kneel", "faint", "push", "slap", "hug", "kiss", "enter", "appear", "point", "cover-face", "hand-on-heart", "hand-to-mouth", "hands-on-hips"],
   "props": ["letter", "document", "photo", "phone", "ring", "wine-glass", "bouquet", "baby"],
   "cameras": ["static", "zoom-in", "zoom-out", "pan-left", "pan-right", "dramatic-zoom"],
   "transitions": ["fade", "cut", "black", "flash", "swipe"],

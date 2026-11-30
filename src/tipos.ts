@@ -20,8 +20,10 @@ export type DatosPersonaje = {
   animal?: boolean;
   /** Texto en el pecho de su camiseta (p. ej. el signo del zodiaco), o null. */
   camiseta?: string | null;
-  /** SVG completo que cumple el contrato (viewBox 0 0 600 800, 3 grupos). */
+  /** SVG completo que cumple el contrato (viewBox 0 0 600 800, 3 grupos o 5 con los brazos). */
   svg: string;
+  /** Brazos articulados que se pueden mover (gestos); si no, los brazos (si los tiene) quedan quietos. */
+  brazos?: boolean;
 };
 
 export type PersonajeEnEscena = {

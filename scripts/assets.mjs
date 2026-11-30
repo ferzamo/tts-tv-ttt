@@ -6,13 +6,17 @@
 //   3. revisión con visión: Claude mira el fotograma y confirma que se ve bien.
 // Tras 2 intentos fallidos: un fondo usa el más parecido del catálogo; un personaje,
 // una silueta genérica dibujada por código con sus colores.
+//
+// Los personajes llevan los brazos aparte, articulados (src/brazos.ts), y la revisión mira
+// también una imagen con varias poses. Si el personaje está bien pero los brazos no se mueven
+// bien (o no los dibujó aparte), vale igual con los brazos quietos: mejor que la silueta.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { enParalelo, escribirJSON, leerJSON } from "./lib/archivos.mjs";
 import { pedir } from "./lib/claude.mjs";
 import { COLORES_NOMBRE } from "./lib/props.mjs";
 import { CATALOGO_FONDOS, DIR_FONDOS, DIR_REFERENCIA, DIR_REVISION, dirHistoria, esPrincipal } from "./lib/rutas.mjs";
-import { siluetaGenerica, validarSvgFondo, validarSvgPersonaje } from "./lib/svg.mjs";
+import { siluetaGenerica, tieneBrazos, validarSvgFondo, validarSvgPersonaje } from "./lib/svg.mjs";
 import { empaquetar, renderizarFotograma } from "./render.mjs";
 
 const INTENTOS = 2;
@@ -32,16 +36,19 @@ const sistemaPersonaje = (ej) => `Eres ilustradora de una serie de historias ani
 
 ## Contrato (el programa depende de él)
 - <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">: el personaje de cintura para arriba, de frente, centrado, con los hombros entre x≈100 y x≈500 y el cuerpo llegando al borde inferior (y=800).
-- Exactamente tres grupos hijos directos de <svg>, en este orden (antes solo puede haber un <defs>):
+- Exactamente cinco grupos hijos directos de <svg>, en este orden (antes solo puede haber un <defs>):
   1. <g id="pelo-detras">: el pelo que queda detrás de la cabeza y los hombros.
-  2. <g id="cuerpo">: cuello, ropa, brazos, accesorios y, al final, la cabeza: un óvalo de piel SIN RASGOS exactamente <ellipse cx="300" cy="260" rx="90" ry="110" fill="(color de piel)"/>. Puede llevar orejas (detrás del óvalo) y alguna sombra suave sobre el cuello o la mandíbula.
-  3. <g id="pelo-delante">: flequillo, mechones y peinado que van por delante de la cara.
+  2. <g id="cuerpo">: cuello, torso con su ropa, accesorios y, al final, la cabeza: un óvalo de piel SIN RASGOS exactamente <ellipse cx="300" cy="260" rx="90" ry="110" fill="(color de piel)"/>. Puede llevar orejas (detrás del óvalo) y alguna sombra suave sobre el cuello o la mandíbula. Sin brazos: el torso entero, también los costados que tapan los brazos (cuando el programa levante un brazo, se verá lo que hay debajo).
+  3. <g id="brazo-izq">: el brazo de la izquierda del dibujo, colgando relajado junto al cuerpo, del hombro al codo. El programa lo gira por el hombro, en (160, 490), y por el codo, en (140, 650): empieza con un círculo de radio ~34 centrado en el hombro y acaba redondeado en el codo. Dentro, como último hijo, <g id="antebrazo-izq">: un círculo de radio ~31 centrado en el codo (140, 650), el antebrazo hasta la muñeca (138, 790) y la mano abierta colgando por debajo, con los dedos hacia abajo (aunque pase de y=800).
+  4. <g id="brazo-der">: igual, simétrico: hombro (440, 490), codo (460, 650), muñeca (462, 790), con <g id="antebrazo-der"> dentro.
+  5. <g id="pelo-delante">: flequillo, mechones y peinado que van por delante de la cara.
+- Brazos: manga del color de la ropa con su sombra (o piel, si va sin mangas), puño si lo lleva y mano del color de la piel. Unos 65 de ancho en el hombro y 48 en la muñeca, bien centrados en la línea hombro-codo-muñeca, sin nada del brazo fuera de esos grupos. Siempre colgando: nada de brazos cruzados, manos en la cintura o en los bolsillos (los gestos los hace el programa).
 - La cara no lleva ojos, cejas, nariz, boca, pestañas, maquillaje ni colorete: los dibuja el programa entre "cuerpo" y "pelo-delante" y los anima.
 - El pelo de delante NO puede entrar en la zona de los rasgos: el rectángulo x 222-378, y 196-372. El flequillo acaba por encima de y=196 en esa franja y los mechones laterales quedan fuera de x 222-378.
 - ${PROHIBIDO}
 
 ## Camiseta con texto
-Si se pide, el personaje lleva una camiseta lisa en la que el programa escribe un texto en el pecho: deja la zona del pecho (x 180-420, y 540-650) de un solo color, sin estampados, collares largos, pelo ni brazos por delante.
+Si se pide, el personaje lleva una camiseta lisa en la que el programa escribe un texto en el pecho: deja la zona del pecho (x 180-420, y 540-650) de un solo color, sin estampados, collares largos ni pelo por delante.
 
 ## ${ESTILO}
 
@@ -78,9 +85,25 @@ const ESQUEMA_REVISION = {
   },
 };
 
-/** Claude mira el fotograma de prueba y dice si se puede publicar. */
-const revisar = async ({ png, contexto, criterios, etiqueta }) => {
-  const imagen = (await fs.readFile(png)).toString("base64");
+/** Con la imagen de los brazos en movimiento, un veredicto aparte para ellos. */
+const ESQUEMA_REVISION_BRAZOS = {
+  ...ESQUEMA_REVISION,
+  required: [...ESQUEMA_REVISION.required, "brazosOk", "problemasBrazos"],
+  properties: {
+    ...ESQUEMA_REVISION.properties,
+    brazosOk: { type: "boolean", description: "Si los brazos se ven bien en las cuatro poses de la segunda imagen" },
+    problemasBrazos: { type: "string", description: "Qué falla en los brazos, o \"\" si están bien" },
+  },
+};
+
+const imagen = async (png) => ({ type: "image", source: { type: "base64", media_type: "image/png", data: (await fs.readFile(png)).toString("base64") } });
+
+/**
+ * Claude mira el fotograma de prueba y dice si se puede publicar. Con `pngBrazos` (el personaje en
+ * varias poses) juzga también los brazos articulados, aparte.
+ */
+const revisar = async ({ png, pngBrazos, contexto, criterios, criteriosBrazos = [], etiqueta }) => {
+  const imagenes = [await imagen(png), ...(pngBrazos ? [await imagen(pngBrazos)] : [])];
   const { datos } = await pedir({
     system:
       "Revisas ilustraciones para una serie animada de TikTok antes de publicarlas. Apruebas lo que se ve bien aunque no sea perfecto; rechazas solo por problemas claros y visibles. Sé concreto al describir qué corregir.",
@@ -88,12 +111,17 @@ const revisar = async ({ png, contexto, criterios, etiqueta }) => {
       {
         role: "user",
         content: [
-          { type: "image", source: { type: "base64", media_type: "image/png", data: imagen } },
-          { type: "text", text: `${contexto}\n\nComprueba:\n${criterios.map((c, i) => `${i + 1}. ${c}`).join("\n")}` },
+          ...imagenes,
+          {
+            type: "text",
+            text:
+              `${contexto}\n\nComprueba:\n${criterios.map((c, i) => `${i + 1}. ${c}`).join("\n")}` +
+              (pngBrazos ? `\n\nEn la segunda imagen (brazosOk), comprueba:\n${criteriosBrazos.map((c, i) => `${i + 1}. ${c}`).join("\n")}` : ""),
+          },
         ],
       },
     ],
-    schema: ESQUEMA_REVISION,
+    schema: pngBrazos ? ESQUEMA_REVISION_BRAZOS : ESQUEMA_REVISION,
     effort: "medium",
     maxTokens: 16000,
     etiqueta,
@@ -110,11 +138,17 @@ const datosPersonaje = (c, svg, i = 0) => ({
   animal: c.kind === "animal",
   camiseta: c.shirtText ?? null,
   svg,
+  brazos: tieneBrazos(svg),
 });
 
-/** Dibuja un SVG con Claude, con hasta INTENTOS pasando por las tres validaciones. */
+/**
+ * Dibuja un SVG con Claude, con hasta INTENTOS pasando por las tres validaciones. `probar` puede
+ * decir que, aunque no está del todo bien, vale como plan B: si ningún intento sale bien, se usa
+ * el último plan B. Devuelve { svg, planB } o null.
+ */
 const dibujar = async ({ system, pedido, validarContrato, probar, etiqueta }) => {
   const messages = [{ role: "user", content: pedido }];
+  let planB = null;
   for (let intento = 1; intento <= INTENTOS; intento++) {
     let respuesta;
     try {
@@ -129,23 +163,24 @@ const dibujar = async ({ system, pedido, validarContrato, probar, etiqueta }) =>
       try {
         const r = await probar(svg, intento);
         if (!r.ok) problemas = [r.problemas || "La revisión visual no lo aprueba"];
+        if (!r.ok && r.planB) planB = svg;
       } catch (e) {
         problemas = [`No se pudo renderizar: ${e.message.split("\n")[0]}`];
       }
     }
-    if (!problemas.length) return svg;
+    if (!problemas.length) return { svg, planB: false };
     console.warn(`  ${etiqueta} (intento ${intento}) no vale:\n    - ${problemas.join("\n    - ")}`);
     messages.push(
       { role: "assistant", content: respuesta.mensaje.content },
       { role: "user", content: `Hay que corregirlo:\n- ${problemas.join("\n- ")}\n\nDevuelve el SVG completo corregido.` },
     );
   }
-  return null;
+  return planB ? { svg: planB, planB: true } : null;
 };
 
 export const generarPersonaje = async ({ c, indice, historia, serveUrl, ej }) => {
   const otros = historia.characters.filter((o) => o.id !== c.id).map((o) => `${o.name}: ${o.description}`);
-  const svg = await dibujar({
+  const dibujo = await dibujar({
     system: sistemaPersonaje(ej),
     pedido: `Dibuja a ${c.name} para la historia «${historia.title}» (${historia.setting}).
 
@@ -158,14 +193,26 @@ ${otros.map((o) => `- ${o}`).join("\n")}`,
     validarContrato: validarSvgPersonaje,
     etiqueta: `personaje ${c.id}`,
     probar: async (svg, intento) => {
+      const inputProps = { personaje: datosPersonaje(c, svg, indice) };
       const png = await renderizarFotograma({
         serveUrl,
         id: "RevisionPersonaje",
-        inputProps: { personaje: datosPersonaje(c, svg, indice) },
+        inputProps,
         salida: path.join(DIR_REVISION, `${historia.id}-${c.id}-${intento}.png`),
       });
-      return revisar({
+      const conBrazos = tieneBrazos(svg);
+      const pngBrazos = conBrazos
+        ? await renderizarFotograma({
+            serveUrl,
+            id: "RevisionBrazos",
+            inputProps,
+            escala: 0.5,
+            salida: path.join(DIR_REVISION, `${historia.id}-${c.id}-${intento}-brazos.png`),
+          })
+        : null;
+      const r = await revisar({
         png,
+        pngBrazos,
         etiqueta: `revisión ${c.id}`,
         contexto: `Ilustración de ${c.name} para una serie animada. Descripción: ${c.description}\nLos ojos, cejas, nariz y boca los dibuja el programa encima de la cara (aquí con expresión neutra)${c.shirtText ? `, y también el texto «${c.shirtText}» del pecho` : ""}.`,
         criterios: [
@@ -176,16 +223,31 @@ ${otros.map((o) => `- ${o}`).join("\n")}`,
             ? `Estilo de ilustración plana, limpio y apto para todos los públicos. El único texto es «${c.shirtText}» en el pecho, y se lee bien.`
             : "Estilo de ilustración plana, limpio y apto para todos los públicos, sin texto.",
         ],
+        criteriosBrazos: [
+          "Es el mismo personaje moviendo los brazos: tapándose la cara, con la mano en la boca, señalando a la derecha y con las manos en la cintura.",
+          "En todas las poses los brazos siguen unidos al hombro y al codo, sin huecos, codos rotos ni piezas sueltas, y al final de cada brazo hay una mano.",
+          "Donde el brazo se ha levantado, el costado del cuerpo se ve entero (sin un hueco ni una manga pintada en el torso).",
+        ],
       });
+      if (!r.ok) return r;
+      // El personaje está bien: si los brazos no se mueven bien o no los dibujó aparte, vale como
+      // plan B (con los brazos quietos), pero antes se pide que los corrija.
+      if (!conBrazos) return { ok: false, planB: true, problemas: "Faltan los brazos en sus grupos brazo-izq y brazo-der (con antebrazo-izq y antebrazo-der dentro), colgando con las articulaciones del contrato." };
+      if (!r.brazosOk) return { ok: false, planB: true, problemas: `Los brazos no se ven bien al moverse: ${r.problemasBrazos || "revisa las articulaciones"}` };
+      return r;
     },
   });
-  if (svg) return { svg, respaldo: false };
+  if (dibujo) {
+    const brazos = !dibujo.planB && tieneBrazos(dibujo.svg);
+    if (dibujo.planB) console.warn(`  ${c.name}: vale el dibujo, pero sin gestos (brazos quietos)`);
+    return { svg: dibujo.svg, respaldo: false, brazos };
+  }
   console.warn(`  ${c.name}: se usa la silueta genérica`);
-  return { svg: siluetaGenerica(c), respaldo: true };
+  return { svg: siluetaGenerica(c), respaldo: true, brazos: true };
 };
 
 export const generarFondo = async ({ f, historia, serveUrl, ej }) =>
-  dibujar({
+  (await dibujar({
     system: sistemaFondo(ej),
     pedido: `Dibuja este escenario para la historia «${historia.title}» (${historia.setting}):\n\n${f.description}`,
     validarContrato: validarSvgFondo,
@@ -210,7 +272,7 @@ export const generarFondo = async ({ f, historia, serveUrl, ej }) =>
         ],
       });
     },
-  });
+  }))?.svg ?? null;
 
 /**
  * Crea todo lo que necesita una historia nueva: un SVG por personaje (en
@@ -228,6 +290,8 @@ export const generarAssets = async (historia) => {
     ...historia.characters.map((c, indice) => async () => {
       const r = await generarPersonaje({ c, indice, historia, serveUrl, ej });
       await fs.writeFile(path.join(dir, `${c.id}.svg`), r.svg);
+      // Solo los que tienen brazos articulados que se mueven bien pueden hacer gestos.
+      c.arms = r.brazos;
       return { tipo: "personaje", id: c.id, respaldo: r.respaldo };
     }),
     ...historia.newBackgrounds.map((f) => async () => {

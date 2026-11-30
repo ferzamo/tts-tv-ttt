@@ -150,6 +150,10 @@ export type EstadoPersonaje = {
   silueta: number;
   /** Puerta de luz detrás (0-1). */
   puerta: number;
+  /** Gesto con los brazos (acción de línea): cuál, cuánto (0-1) y hacia dónde queda a quien va dirigido. */
+  gesto: { tipo: string; p: number; dir: number } | null;
+  /** Gesto con la mano al hablar (0-1). */
+  manos: number;
 };
 
 export type Contexto = {
@@ -198,7 +202,7 @@ export const estadoPersonaje = (ctx: Contexto, c: PersonajeEnEscena, t: number):
   const e: EstadoPersonaje = {
     dx: 0, dy: 0, escala: 1, estirar: 1, rot: 0, volteo: 1, aplastar: 1,
     deEspaldas: false, bofetada: 0, encima: false, mirada: null, ojos: null, expresion: null,
-    miradaY: null, cejas: 0, parpado: 0, ojo: 1, visible: 1, silueta: 0, puerta: 0,
+    miradaY: null, cejas: 0, parpado: 0, ojo: 1, visible: 1, silueta: 0, puerta: 0, gesto: null, manos: 0,
   };
 
   // Respiración en reposo.

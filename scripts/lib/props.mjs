@@ -114,6 +114,8 @@ export const construirProps = async ({ historia, numeroParte, tiempos, dir }) =>
       animal: c.kind === "animal",
       camiseta: c.shirtText ?? null,
       svg: await fs.readFile(rutaPersonaje(dir, c.id), "utf8"),
+      // Brazos articulados que se mueven bien (los de antes, o los que no pasaron la revisión, quietos).
+      brazos: c.arms === true,
     };
   }
 

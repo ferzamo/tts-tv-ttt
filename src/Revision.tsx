@@ -4,6 +4,7 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import catalogos from "./catalogos.json";
+import { poseBrazos } from "./brazos";
 import { MONTSERRAT } from "./fuentes";
 import { Personaje } from "./Personaje";
 import { prepararFondo } from "./svg";
@@ -71,6 +72,43 @@ export const Galeria: React.FC<PropsRevisionPersonaje> = ({ personaje }) => {
           <div style={{ position: "absolute", bottom: 10, width: "100%", textAlign: "center", fontFamily: MONTSERRAT, fontWeight: 800, fontSize: 40, color: "#fff", WebkitTextStroke: "8px #000", paintOrder: "stroke fill" }}>
             {e}
           </div>
+        </div>
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+/** Poses de la revisión de los brazos articulados. */
+export const POSES_REVISION = [
+  { tipo: "cover-face", expresion: "crying" },
+  { tipo: "hand-to-mouth", expresion: "surprised" },
+  { tipo: "point", expresion: "angry" },
+  { tipo: "hands-on-hips", expresion: "smug" },
+];
+
+/** El personaje con los brazos en varias poses, para comprobar que siguen unidos al moverse. */
+export const RevisionBrazos: React.FC<PropsRevisionPersonaje> = ({ personaje }) => {
+  if (!personaje) return <Vacio texto="Sin personaje" />;
+  return (
+    <AbsoluteFill style={{ background: "linear-gradient(#d9cfc7, #a99b91)", flexDirection: "row" }}>
+      {POSES_REVISION.map(({ tipo, expresion }) => (
+        // Más ancho y alto que el dibujo: al señalar, el brazo sale por la derecha, y en otras poses
+        // las manos pasan de y=800.
+        <div key={tipo} style={{ width: 760, height: 900, position: "relative", overflow: "hidden" }}>
+          <Personaje
+            personaje={{ ...personaje, brazos: true }}
+            expresion={expresion}
+            habla={0}
+            apertura={1}
+            mirada={tipo === "point" ? 1 : 0}
+            tiempo={0}
+            bofetada={0}
+            deEspaldas={false}
+            prefijo={`brazos-${tipo}`}
+            ancho={600}
+            pose={poseBrazos({ gesto: { tipo, p: 1, dir: 1 }, tiempo: 0 })}
+            caraTapada={tipo === "cover-face"}
+          />
         </div>
       ))}
     </AbsoluteFill>
