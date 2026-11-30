@@ -78,7 +78,6 @@ export const esquemaHistoria = (cat, ranuras) =>
       objeto({
         id: texto("Slug en minúsculas, sin acentos ni espacios. Ej: valeria"),
         name: texto(),
-        kind: unoDe(["human", "animal"], "human: persona; animal: animal antropomórfico"),
         description: texto("Papel en la historia y aspecto físico detallado para el ilustrador"),
         gender: unoDe(["female", "male"]),
         colors: objeto({

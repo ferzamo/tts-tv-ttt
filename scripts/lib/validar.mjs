@@ -213,6 +213,7 @@ export const validarHistoria = (h, ctx) => {
     if (!SLUG.test(c.id) || c.id === "narrator") err.push(`Id de personaje no válido: "${c.id}" (minúsculas sin acentos)`);
     if (personajes.has(c.id)) err.push(`Id de personaje repetido: ${c.id}`);
     personajes.set(c.id, c);
+    if (c.kind && c.kind !== "human") err.push(`${c.name}: todos los personajes tienen que ser personas (nada de animales)`);
     if (c.shirtText && !TEXTO_CAMISETA.test(c.shirtText)) {
       err.push(`${c.name}: shirtText "${c.shirtText}" tiene que ser una palabra corta en mayúsculas (máximo 12 letras)`);
     }

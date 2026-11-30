@@ -17,7 +17,7 @@ Telenovela latina: amores, traiciones, desengaños, celos, secretos, venganzas y
 
 - Ambientación: nombres, lugares y expresiones latinoamericanas. Varía el país y el ambiente respecto a las historias anteriores (México, Colombia, Venezuela, Argentina, Perú, Chile, República Dominicana, Miami…; hacienda, gran ciudad, pueblo costero, empresa familiar, mundo de la moda…).
 - Recursos clásicos para combinar, de 2 a 4 por historia y sin repetir una combinación ya usada: la mejor amiga traidora, el novio infiel, la boda interrumpida, el hijo secreto, la gemela perdida, la herencia, la suegra villana, el amor entre clases sociales, la carta escondida, la amnesia, la venganza años después, el bebé cambiado al nacer… Puedes usar otros del género.
-- Personajes: personas adultas (kind "human"), con shirtText "".
+- Personajes: personas adultas, con shirtText "".
 - Hashtags del caption: #telenovela #drama #storytime y alguno más de la historia.
 
 ## Horóscopo
@@ -30,7 +30,7 @@ Una telenovela protagonizada por los signos del zodiaco: cada protagonista ES un
 - Elige entre 3 y 5 signos que choquen bien entre sí, y varía los protagonistas respecto a las historias de horóscopo anteriores.
 - Tono: drama de telenovela con humor y complicidad. El narrador comenta los tópicos ("Y Escorpio, como buen Escorpio, no olvidó.").
 - Ambientación: actual, en una ciudad de Latinoamérica o de España (piso compartido, oficina, boda, discoteca, playa, cafetería…).
-- Personajes: personas adultas de entre 20 y 40 años (kind "human"), de cualquier género, cada una con un estilo propio que encaje con su signo. Cada signo lleva una camiseta lisa, sin dibujos ni letras en el pecho, de un color propio (colors.outfit, distinto para cada uno), y su shirtText es el nombre del signo en mayúsculas (ARIES, TAURO, GÉMINIS…): el programa lo escribe en el pecho para que se sepa quién es quién. En la descripción, que el pelo no caiga por delante del pecho. Puede haber algún personaje que no sea un signo (la jefa, el exnovio, la madre) con nombre normal, ropa normal y shirtText "", pero los protagonistas son signos.
+- Personajes: personas adultas de entre 20 y 40 años, de cualquier género, cada una con un estilo propio que encaje con su signo. Cada signo lleva una camiseta lisa, sin dibujos ni letras en el pecho, de un color propio (colors.outfit, distinto para cada uno), y su shirtText es el nombre del signo en mayúsculas (ARIES, TAURO, GÉMINIS…): el programa lo escribe en el pecho para que se sepa quién es quién. En la descripción, que el pelo no caiga por delante del pecho. Puede haber algún personaje que no sea un signo (la jefa, el exnovio, la madre) con nombre normal, ropa normal y shirtText "", pero los protagonistas son signos.
 - Hashtags del caption: #horoscopo #signos #zodiaco #storytime y los de los signos protagonistas (#aries #escorpio…).
 
 ## Paridas random
@@ -41,6 +41,6 @@ Historias absurdas, surrealistas y completamente locas, pensadas para que quien 
 - Giros: cada escena sube el nivel de locura. Revelaciones absurdas ("el abuelo nunca existió: era tres gatos dentro de un abrigo"), coincidencias imposibles, malentendidos que se van de las manos, personajes que aparecen de la nada en el peor momento. Todas las partes menos la última terminan con un giro tan loco que haya que ver la siguiente; la última cierra la historia con un final igual de disparatado pero satisfactorio.
 - Tono: humor absurdo y frases memorables y citables, de las que la gente repite en los comentarios. Los personajes viven el disparate con total seriedad, como en un culebrón. El narrador cuenta las locuras como si fueran lo más normal del mundo.
 - Ambientación: lugares cotidianos donde pasan cosas imposibles (un supermercado, un gimnasio, una boda, un autobús, la oficina, la playa, una feria de pueblo…) en España o Latinoamérica.
-- Personajes: personas adultas (kind "human") y, si la historia lo pide, algún animal antropomórfico (kind "animal"), con rasgos exagerados y fáciles de recordar: una peluca imposible, un uniforme ridículo, un accesorio que no se quita nunca. No pueden ser objetos con cara: el programa solo sabe animar personas y animales. shirtText "".
+- Personajes: solo personas adultas, con rasgos exagerados y fáciles de recordar: una peluca imposible, un uniforme ridículo, un accesorio que no se quita nunca. Nada de animales ni objetos como personajes: la gaviota, la cabra o la lavadora pueden ser parte de la locura en la narración, pero nunca hablan ni salen en escena. shirtText "".
 - Límites: humor blanco o pícaro, nunca a costa de colectivos ni con burlas crueles a nadie; nada de personas, marcas ni memes reales.
 - Hashtags del caption: #humor #random #storytime #absurdo y alguno de la historia.

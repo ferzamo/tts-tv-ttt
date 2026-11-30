@@ -65,9 +65,9 @@ ${tema.texto}
 
 ## Personajes
 - Entre 2 y 5 personajes. id: slug en minúsculas sin acentos (p. ej. "valeria", "don-ernesto").
-- kind: "human" para las personas y "animal" para los animales antropomórficos (de pie, de cintura para arriba, con cara expresiva), si el tema los tiene.
-- description: su papel y un retrato para el ilustrador, que los dibuja de cintura para arriba mirando a cámara: edad, complexión, tono de piel, peinado y color de pelo, ropa y un accesorio distintivo (en los animales: especie, pelaje, orejas y si llevan alguna prenda o accesorio). Que se distingan bien entre sí de un vistazo (pelo, colores de la ropa).
-- colors: colores hex (#rrggbb) coherentes con la descripción (en los animales, skin es el pelaje de la cara y hair el de las orejas y la cabeza).
+- Todos los personajes son personas. Nada de animales (ni mascotas que hablen, ni animales antropomórficos), objetos con cara ni criaturas como personajes, diga lo que diga el tema: un animal o un objeto puede aparecer en la narración ("una gaviota le robó el bocadillo"), pero nunca está en characters, en escena ni hablando.
+- description: su papel y un retrato para el ilustrador, que los dibuja de cintura para arriba mirando a cámara: edad, complexión, tono de piel, peinado y color de pelo, ropa y un accesorio distintivo. Que se distingan bien entre sí de un vistazo (pelo, colores de la ropa).
+- colors: colores hex (#rrggbb) coherentes con la descripción.
 - shirtText: texto corto en mayúsculas (máximo 12 letras) que el programa escribe en el pecho de su camiseta, solo si el tema lo pide; si no, "".
 - voiceSlot: ${
   voces.length
@@ -207,7 +207,8 @@ const completarHistoria = async (datos, { fecha, voces, narrador, tema }) => {
     narrator: narrador,
     characters: datos.characters.map((c) => {
       const v = c.voiceSlot ? voces.find((x) => x.slot === c.voiceSlot) : null;
-      return { ...c, shirtText: c.shirtText?.trim() || null, voiceId: v?.id ?? null, voiceName: v?.nombre ?? null };
+      // Las historias nuevas solo tienen personas (kind "animal" queda para las antiguas).
+      return { ...c, kind: "human", shirtText: c.shirtText?.trim() || null, voiceId: v?.id ?? null, voiceName: v?.nombre ?? null };
     }),
     backgrounds: fondosUsados,
     newBackgrounds: datos.newBackgrounds,

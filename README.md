@@ -59,7 +59,8 @@ Los scripts leen siempre de `process.env`. En local se lanzan con `node --env-fi
 - **Temas**: cada historia nueva coge al azar uno de los temas de [`temas.md`](temas.md), sin repetir el de la historia anterior. Cada tema es un apartado `## Nombre` con texto libre para Claude (de qué van las historias, tono, personajes, lugares, recursos y hashtags) y una línea opcional `Opciones:`; se pueden añadir, cambiar o quitar a mano, y el propio archivo explica cómo. De partida hay tres:
   - **Telenovela**: telenovela latina de amores, traiciones, secretos y venganzas.
   - **Horóscopo**: una telenovela protagonizada por los signos del zodiaco, cada uno actuando como su signo. Cada signo lleva una camiseta con su nombre escrito en el pecho (`shirtText`, lo escribe el programa).
-  - **Paridas random**: historias absurdas y surrealistas, con giros imposibles y frases citables, para que quien hace scroll se pare en seco. Pueden salir animales antropomórficos (`kind: "animal"`: el programa les dibuja hocico y nariz de animal).
+  - **Paridas random**: historias absurdas y surrealistas, con giros imposibles y frases citables, para que quien hace scroll se pare en seco.
+- **Los personajes son siempre personas**, sea cual sea el tema: nada de animales, objetos con cara ni criaturas (pueden aparecer en la narración, pero no en escena ni hablando). El schema de la historia no ofrece otra cosa, la validación rechaza cualquier personaje que no sea `kind: "human"` y la revisión de cada dibujo comprueba que sea una persona.
 - La historia guarda su tema en `theme` (también en el registro); las de antes de los temas son telenovelas. Al alargar una parte se usa el mismo tema.
 - **Público**: chicas jóvenes que ven TikTok durante el día. Cada vídeo tiene que engancharlas en los 2 primeros segundos y dejarlas con ganas de ver la siguiente parte.
 - **Español neutro con sabor latino**, que se entienda en toda Latinoamérica y España.
@@ -171,7 +172,7 @@ Cada historia vive en `historias/<id>/historia.json`, junto a sus personajes en 
 }
 ```
 
-- `kind` es `human` o `animal` (animal antropomórfico: el render le dibuja hocico y nariz de animal); `shirtText` es el texto que el render escribe en el pecho de su camiseta (el signo en el tema del horóscopo), o `null`. Sin estos campos (historias antiguas): persona sin texto.
+- `kind` es siempre `human` en las historias nuevas. `animal` solo existe en historias antiguas (p. ej. la gaviota de «La lavadora número siete»), que siguen su curso con sus personajes: el render les dibuja hocico y nariz de animal; `shirtText` es el texto que el render escribe en el pecho de su camiseta (el signo en el tema del horóscopo), o `null`. Sin estos campos (historias antiguas): persona sin texto.
 - `gender` y `colors` los usa el render para los rasgos (pestañas, color de ojos y labios, cejas) y la silueta de respaldo.
 - `recap` es la frase de resumen desde la parte 2 (`""` en la parte 1); se oye justo después del hook.
 - `newBackgrounds` recuerda qué fondos creó esta historia; si alguno no pasó la validación lleva `replacedBy` con el fondo que lo sustituye.

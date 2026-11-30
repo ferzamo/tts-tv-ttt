@@ -83,3 +83,31 @@ test("los nombres solo se pueden repetir en los temas que lo permiten, y shirtTe
   const horoscopo = validarHistoria(h, ctx({ opciones: { nombresRepetibles: true } })).join("\n");
   assert.doesNotMatch(horoscopo, /ya salieron/);
 });
+
+test("las historias nuevas solo tienen personas: ni el schema ofrece animales ni la validación los deja pasar", async () => {
+  const { esquemaHistoria } = await import("../lib/catalogos.mjs");
+  const cat = await cargarCatalogos();
+  const personaje = esquemaHistoria(cat, []).properties.characters.items;
+  assert.ok(!("kind" in personaje.properties));
+  const temas = await leerTemas();
+  assert.doesNotMatch(temas.map((t) => t.texto).join("\n"), /kind "animal"|animal antropom/);
+  const h = {
+    title: "Otra",
+    characters: [
+      { id: "ana", name: "Ana", gender: "female", colors: {}, voiceSlot: null, shirtText: "" },
+      { id: "gaviota", name: "Gaviota", kind: "animal", gender: "female", colors: {}, voiceSlot: null, shirtText: "" },
+    ],
+    newBackgrounds: [],
+    parts: [],
+  };
+  const err = validarHistoria(h, {
+    cat,
+    voces: [],
+    partes: { min: 0, max: 5 },
+    registro: { stories: [] },
+    plan: { disponibles: [], descansando: [], min: 0, max: 0 },
+    tema: { opciones: {} },
+  }).join("\n");
+  assert.match(err, /Gaviota: todos los personajes tienen que ser personas/);
+  assert.doesNotMatch(err, /Ana: todos los personajes/);
+});

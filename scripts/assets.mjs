@@ -40,9 +40,6 @@ const sistemaPersonaje = (ej) => `Eres ilustradora de una serie de historias ani
 - El pelo de delante NO puede entrar en la zona de los rasgos: el rectángulo x 222-378, y 196-372. El flequillo acaba por encima de y=196 en esa franja y los mechones laterales quedan fuera de x 222-378.
 - ${PROHIBIDO}
 
-## Animales
-Si el personaje es un animal, es un animal antropomórfico como de película de animación, con el mismo contrato: de pie, de cintura para arriba, con hombros, brazos y, si la descripción lo dice, alguna prenda o accesorio. El óvalo de la cabeza es su cara, del color de su pelaje (el que se da como piel): sin hocico, nariz, ojos ni boca, porque el programa dibuja encima un hocico claro, la nariz, los ojos y la boca. Las orejas, cuernos o crestas van en "pelo-detras" (detrás de la cabeza) o en "pelo-delante" si asoman por delante, pero siempre fuera del rectángulo de los rasgos. Puede llevar mechones o un tupé de pelaje como si fuera pelo, y manchas de pelaje en el cuerpo.
-
 ## Camiseta con texto
 Si se pide, el personaje lleva una camiseta lisa en la que el programa escribe un texto en el pecho: deja la zona del pecho (x 180-420, y 540-650) de un solo color, sin estampados, collares largos, pelo ni brazos por delante.
 
@@ -153,11 +150,8 @@ export const generarPersonaje = async ({ c, indice, historia, serveUrl, ej }) =>
     pedido: `Dibuja a ${c.name} para la historia «${historia.title}» (${historia.setting}).
 
 ${c.description}
-${
-  c.kind === "animal"
-    ? `Es un animal antropomórfico (${c.gender === "male" ? "macho" : "hembra"}). Colores: pelaje de la cara ${c.colors.skin}, orejas y pelo de la cabeza ${c.colors.hair}, ropa o accesorio ${c.colors.outfit}.`
-    : `Género: ${c.gender === "male" ? "hombre" : "mujer"}. Colores: piel ${c.colors.skin}, pelo ${c.colors.hair}, ropa ${c.colors.outfit}.`
-}${c.shirtText ? `\nLleva una camiseta lisa de color ${c.colors.outfit}: el programa escribirá «${c.shirtText}» en el pecho, así que deja esa zona despejada.` : ""}
+Género: ${c.gender === "male" ? "hombre" : "mujer"}. Colores: piel ${c.colors.skin}, pelo ${c.colors.hair}, ropa ${c.colors.outfit}.
+Es una persona: aunque la descripción mencione algún animal, dibuja siempre a una persona.${c.shirtText ? `\nLleva una camiseta lisa de color ${c.colors.outfit}: el programa escribirá «${c.shirtText}» en el pecho, así que deja esa zona despejada.` : ""}
 
 Tiene que distinguirse de un vistazo de los demás personajes:
 ${otros.map((o) => `- ${o}`).join("\n")}`,
@@ -173,11 +167,11 @@ ${otros.map((o) => `- ${o}`).join("\n")}`,
       return revisar({
         png,
         etiqueta: `revisión ${c.id}`,
-        contexto: `Ilustración de ${c.name} para una serie animada. Descripción: ${c.description}\nLos ojos, cejas, nariz y boca${c.kind === "animal" ? " (y el hocico)" : ""} los dibuja el programa encima de la cara (aquí con expresión neutra)${c.shirtText ? `, y también el texto «${c.shirtText}» del pecho` : ""}.`,
+        contexto: `Ilustración de ${c.name} para una serie animada. Descripción: ${c.description}\nLos ojos, cejas, nariz y boca los dibuja el programa encima de la cara (aquí con expresión neutra)${c.shirtText ? `, y también el texto «${c.shirtText}» del pecho` : ""}.`,
         criterios: [
-          `Se ve bien: ${c.kind === "animal" ? "un animal antropomórfico" : "un personaje"} de cintura para arriba sin formas rotas, piezas flotando o partes cortadas raras.`,
-          `La cara está en su sitio y los rasgos quedan bien colocados; ${c.kind === "animal" ? "las orejas y el pelaje" : "el pelo"} no tapan ojos, cejas ni boca.`,
-          `Encaja con la descripción (${c.kind === "animal" ? "especie reconocible, pelaje" : "pelo"}, ropa, colores y edad aproximada).`,
+          "Es una persona (no un animal, una criatura ni un objeto con cara) de cintura para arriba, sin formas rotas, piezas flotando o partes cortadas raras.",
+          "La cara está en su sitio y los rasgos quedan bien colocados; el pelo no tapa ojos, cejas ni boca.",
+          "Encaja con la descripción (pelo, ropa, colores y edad aproximada).",
           c.shirtText
             ? `Estilo de ilustración plana, limpio y apto para todos los públicos. El único texto es «${c.shirtText}» en el pecho, y se lee bien.`
             : "Estilo de ilustración plana, limpio y apto para todos los públicos, sin texto.",
