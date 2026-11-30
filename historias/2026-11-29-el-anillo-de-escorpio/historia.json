@@ -494,32 +494,67 @@
               "id": "geminis",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "escorpio",
               "text": "Se lo di de rodillas. En un parque. Solos ella y yo.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Leo, como buena Leo, dijo que no. Sin público no había propuesta.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "escorpio",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "geminis",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "escorpio"
+              }
             },
             {
               "speaker": "geminis",
               "text": "¿Y nunca te devolvió el anillo?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "geminis",
+                "action": "lean-in",
+                "target": "escorpio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "calle-lluvia",
@@ -530,27 +565,51 @@
               "id": "geminis",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "escorpio",
               "text": "Nunca. Tiene grabado por dentro: Para siempre, E.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "escorpio",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "geminis",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "escorpio"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Escorpio, como buen Escorpio, no había olvidado ni un solo día.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "calle-lluvia",
@@ -561,27 +620,51 @@
               "id": "geminis",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "right",
               "expression": "smug",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "geminis",
               "text": "[nervous] Ay, no... ¿qué vas a hacer?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "geminis",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             },
             {
               "speaker": "escorpio",
               "text": "Primero, hablar con ese joyero.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "geminis",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "joyeria",
@@ -592,32 +675,63 @@
               "id": "escorpio",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "capricornio",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "A la mañana siguiente, Escorpio entró en la joyería de Capricornio.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "capricornio",
               "text": "Buenos días. ¿Busca algo para regalar?",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "capricornio"
+              }
             },
             {
               "speaker": "escorpio",
               "text": "Busco el anillo que vas a usar el sábado.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "escorpio",
+                "action": "lean-in",
+                "target": "capricornio"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "capricornio",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "escorpio"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "joyeria",
@@ -628,32 +742,63 @@
               "id": "escorpio",
               "position": "left",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "front"
             },
             {
               "id": "capricornio",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Capricornio no se inmutó.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "capricornio",
               "text": "Ese anillo no está a la venta. Ni por el triple.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "capricornio",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "capricornio"
+              }
             },
             {
               "speaker": "escorpio",
               "text": "¿Sabes siquiera de dónde salió?",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "capricornio",
+                "expression": "neutral"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "joyeria",
@@ -664,32 +809,76 @@
               "id": "escorpio",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "capricornio",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "capricornio",
               "text": "Claro que lo sé. Me lo vendió Leo... hace tres años.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "capricornio",
+                "action": "nod",
+                "target": null
+              },
+              "prop": {
+                "character": "capricornio",
+                "item": "ring"
+              },
+              "reaction": {
+                "character": "escorpio",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "detail",
+                "character": "capricornio"
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Así se conocieron. Ella vendía el anillo de su ex... y salió con una cita.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "capricornio",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "escorpio",
               "text": "[angry] Entonces el sábado... yo también tendré una sorpresa.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "escorpio",
+                "action": "lean-in",
+                "target": "capricornio"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "capricornio",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "escorpio"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
