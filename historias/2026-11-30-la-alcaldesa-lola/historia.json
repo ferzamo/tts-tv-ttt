@@ -1,0 +1,776 @@
+{
+  "id": "2026-11-30-la-alcaldesa-lola",
+  "theme": "paridas-random",
+  "title": "La alcaldesa Lola",
+  "synopsis": "Don Fulgencio lleva treinta años de alcalde de un pueblo sin arreglar nunca el camino lleno de baches. Rocío, la granjera, harta, presenta a las elecciones a su vaca Lola, que gana con ochocientos doce votos contra tres: hasta Tomás, el hijo del alcalde, votó a la vaca. A la mañana siguiente la alcaldesa desaparece del establo. La única pista es la huella de un zapato de charol, y Tomás, que está enamorado de Rocío, le cuenta que su padre llegó a casa oliendo a vaca. En el ayuntamiento, don Fulgencio ha vuelto a sentarse en el sillón del alcalde y lo niega todo, hasta que del armario del despacho sale un mugido. Dentro está Lola, con una corbata, comiéndose el presupuesto. Don Fulgencio confiesa que se la llevó para esconderla, pero que pasaron la noche hablando y que en treinta años nadie lo había escuchado así. Rocío propone que Lola siga de alcaldesa y que don Fulgencio sea su traductor oficial. El pueblo lo celebra en la feria, Tomás y Rocío acaban juntos y el camino, por fin, no tiene baches.",
+  "tropes": [
+    "La vaca que gana las elecciones",
+    "El villano que secuestra a la alcaldesa",
+    "El hijo del villano enamorado de la protagonista"
+  ],
+  "setting": "Un pueblo: la plaza en día de feria, el mercado, un establo y el despacho del alcalde.",
+  "created": "2026-11-30",
+  "narrator": {
+    "voiceId": "cIBxLwfshLYhRB9lCXEg",
+    "name": "Carolina",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "rocio",
+      "name": "Rocío Pardo",
+      "description": "Protagonista. Granjera de 28 años, lista, peleona y con mucho arte. Complexión fuerte, piel morena. Pelo negro recogido en dos trenzas gruesas que caen por delante de los hombros. Camisa de cuadros roja con las mangas remangadas debajo de un peto vaquero azul, y un pañuelo amarillo atado al cuello.",
+      "gender": "female",
+      "colors": {
+        "skin": "#b8805a",
+        "hair": "#1a1412",
+        "outfit": "#3f6fa8",
+        "eyes": "#4a2e1c",
+        "lips": "#b04f52"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "GszuzIPs4fVZTjP0EXrv",
+      "voiceName": "María",
+      "arms": true
+    },
+    {
+      "id": "fulgencio",
+      "name": "Don Fulgencio Morcillo",
+      "description": "Villano. Exalcalde del pueblo, de 65 años, orgulloso, mandón y cabezota. Corpulento y barrigudo, piel clara y sonrosada. Calvo por arriba, con pelo canoso abundante a los lados. Traje negro con chaleco, camisa blanca, una banda de alcalde azul celeste cruzada sobre el pecho y una medalla dorada enorme colgada del cuello.",
+      "gender": "male",
+      "colors": {
+        "skin": "#f0c2a2",
+        "hair": "#d6d2cc",
+        "outfit": "#22232a",
+        "eyes": "#3a4a5a",
+        "lips": "#b06a62"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_6",
+      "kind": "human",
+      "voiceId": "LnGOA2SxH2fX1e1iNzEp",
+      "voiceName": "Carlos Corella",
+      "arms": true
+    },
+    {
+      "id": "tomas",
+      "name": "Tomás Morcillo",
+      "description": "Hijo de don Fulgencio, de 30 años, tímido, buenazo y enamorado de Rocío desde hace años. Delgado, piel clara. Pelo castaño claro, ondulado y algo despeinado, sin tapar la frente. Jersey de punto color mostaza con el cuello de una camisa blanca asomando.",
+      "gender": "male",
+      "colors": {
+        "skin": "#f0c8a8",
+        "hair": "#8a6236",
+        "outfit": "#c9a227",
+        "eyes": "#4a6a3a",
+        "lips": "#b0706a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_8",
+      "kind": "human",
+      "voiceId": "Nh2zY9kknu6z4pZy6FhD",
+      "voiceName": "David Martin. 1",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "feria-ganado",
+    "mercado",
+    "establo",
+    "despacho-alcaldia"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "establo",
+      "description": "Establo de una granja por la mañana: paredes y vigas de madera, balas de paja apiladas, un pesebre de madera con heno, un cubo de metal, herraduras y una horca colgadas de la pared, y una puerta grande de dos hojas abierta a un campo verde con sol.",
+      "closestExisting": "feria-ganado"
+    },
+    {
+      "id": "despacho-alcaldia",
+      "description": "Despacho del alcalde de un pueblo: escritorio de madera antiguo con un sillón de cuero rojo enorme, un gran armario de madera de dos puertas, estanterías con carpetas, un perchero, cortinas granates y una ventana a la plaza del pueblo con casas blancas y un campanario.",
+      "closestExisting": "oficina"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "Las elecciones",
+      "hook": "Don Fulgencio llevaba treinta años de alcalde... y perdió las elecciones contra una vaca.",
+      "recap": "",
+      "caption": "Treinta años de alcalde y perdió contra una vaca. Parte 1/3 #humor #random #storytime #absurdo #pueblo",
+      "music": "beginning-of-conflict",
+      "scenes": [
+        {
+          "background": "feria-ganado",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "fulgencio",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En el pueblo nadie se presentaba nunca contra don Fulgencio.",
+              "expression": null
+            },
+            {
+              "speaker": "fulgencio",
+              "text": "Treinta años arreglando este pueblo. Bueno... prometiendo arreglarlo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "feria-ganado",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rocio",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "fulgencio",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "rocio",
+              "text": "[angry] ¡Treinta años con el camino lleno de baches! ¡Hasta mi vaca lo haría mejor!",
+              "expression": null
+            },
+            {
+              "speaker": "fulgencio",
+              "text": "[laughs] Pues que se presente tu vaca.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Rocío, la granjera, la presentó.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "mercado",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rocio",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La candidata se llamaba Lola. Pesaba seiscientos kilos y no prometía nada.",
+              "expression": null
+            },
+            {
+              "speaker": "rocio",
+              "text": "[excited] Lola no miente, no roba y no da discursos. ¡Todos con Lola!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "feria-ganado",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "fulgencio",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La noche de las elecciones, contaron los votos.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Lola, ochocientos doce votos. Don Fulgencio... tres.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "feria-ganado",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "fulgencio",
+          "characters": [
+            {
+              "id": "fulgencio",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "fulgencio",
+              "text": "[shouts] ¿Tres? ¡Pero si en mi casa somos cuatro!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "feria-ganado",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "fulgencio",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "tomas",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El cuarto voto era de su hijo, Tomás.",
+              "expression": null
+            },
+            {
+              "speaker": "tomas",
+              "text": "[nervous] Papá... yo voté a la vaca. Tiene mejores ideas.",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "fulgencio",
+              "text": "[angry] ¡Traidor! ¡Una vaca no va a gobernar mi pueblo!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "establo",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rocio",
+              "position": "center",
+              "expression": "happy",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "A la mañana siguiente, Rocío fue al establo a peinar a la alcaldesa para su primer día.",
+              "expression": null
+            },
+            {
+              "speaker": "rocio",
+              "text": "[excited] Buenos días, señora alcaldesa...",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "establo",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "rocio",
+          "characters": [
+            {
+              "id": "rocio",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero el establo estaba vacío.",
+              "expression": null
+            },
+            {
+              "speaker": "rocio",
+              "text": "[gasps] ¡Lola! ¡Han secuestrado a la alcaldesa!",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "El zapato de charol",
+      "hook": "La alcaldesa del pueblo había desaparecido. Y solo había un sospechoso.",
+      "recap": "Una vaca, Lola, le ganó las elecciones a don Fulgencio... y al día siguiente desapareció.",
+      "caption": "Desapareció la alcaldesa y el exalcalde olía a vaca. Parte 2/3 #humor #random #storytime #absurdo #pueblo",
+      "music": "patron-saint-of-heists",
+      "scenes": [
+        {
+          "background": "establo",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rocio",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En el establo solo había una pista: la huella de un zapato de charol.",
+              "expression": null
+            },
+            {
+              "speaker": "rocio",
+              "text": "[angry] En este pueblo, solo hay un hombre con zapatos de charol.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "establo",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rocio",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "tomas",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En ese momento llegó Tomás, el hijo de don Fulgencio, sin aliento.",
+              "expression": null
+            },
+            {
+              "speaker": "tomas",
+              "text": "Rocío... mi padre llegó anoche a casa oliendo a vaca.",
+              "expression": null
+            },
+            {
+              "speaker": "rocio",
+              "text": "¿Y por qué me ayudas?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "tomas",
+              "text": "[nervous] Porque me gustas desde hace años.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "despacho-alcaldia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "fulgencio",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "tomas",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Fueron al ayuntamiento. Don Fulgencio estaba otra vez sentado en el sillón del alcalde.",
+              "expression": null
+            },
+            {
+              "speaker": "fulgencio",
+              "text": "Como la alcaldesa no aparece, vuelvo a mandar yo. Es la ley.",
+              "expression": null
+            },
+            {
+              "speaker": "tomas",
+              "text": "[sighs] Papá, ¿en serio?",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "despacho-alcaldia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rocio",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "fulgencio",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "tomas",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "rocio",
+              "text": "[angry] ¿Dónde está Lola?",
+              "expression": null
+            },
+            {
+              "speaker": "fulgencio",
+              "text": "[sarcastic] Ni idea. Las vacas vienen y van. Como los votos.",
+              "expression": null
+            },
+            {
+              "speaker": "tomas",
+              "text": "Papá, tus zapatos tienen paja.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "despacho-alcaldia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "fulgencio",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Don Fulgencio escondió los pies debajo de la mesa.",
+              "expression": null
+            },
+            {
+              "speaker": "fulgencio",
+              "text": "[nervous] Es paja... decorativa.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "despacho-alcaldia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "fulgencio",
+          "characters": [
+            {
+              "id": "rocio",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "fulgencio",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y entonces, desde el armario del despacho, se oyó algo.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Un mugido.",
+              "expression": null
+            },
+            {
+              "speaker": "fulgencio",
+              "text": "[nervous] Ha sido mi estómago.",
+              "expression": null
+            },
+            {
+              "speaker": "rocio",
+              "text": "[sarcastic] ¿Desde cuándo tu estómago muge?",
+              "expression": "smug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "El armario",
+      "hook": "Abrieron el armario del alcalde... y dentro estaba la alcaldesa. Con corbata.",
+      "recap": "Lola, la vaca alcaldesa, desapareció... y un mugido salió del armario de don Fulgencio.",
+      "caption": "La alcaldesa estaba en el armario. Con corbata. Parte 3/3 #humor #random #storytime #absurdo #pueblo",
+      "music": "cumbish",
+      "scenes": [
+        {
+          "background": "despacho-alcaldia",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rocio",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "fulgencio",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "tomas",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Rocío abrió el armario de golpe.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Allí estaba Lola, con una corbata de don Fulgencio, comiéndose el presupuesto.",
+              "expression": null
+            },
+            {
+              "speaker": "rocio",
+              "text": "[shouts] ¡Lo sabía!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "despacho-alcaldia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "tomas",
+          "characters": [
+            {
+              "id": "fulgencio",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "tomas",
+              "position": "right",
+              "expression": "angry",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "tomas",
+              "text": "[angry] Papá, ¿cómo has podido? ¡Es una alcaldesa electa!",
+              "expression": null
+            },
+            {
+              "speaker": "fulgencio",
+              "text": "[sad] No la secuestré... Bueno, un poco.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "despacho-alcaldia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "fulgencio",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "fulgencio",
+              "text": "[crying] Me la llevé para esconderla. Pero pasamos la noche hablando.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "fulgencio",
+              "text": "Le conté mis penas... y no me interrumpió ni una vez.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "despacho-alcaldia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rocio",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "fulgencio",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "fulgencio",
+              "text": "[sobbing] En treinta años, nadie me había escuchado así.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Rocío miró a Lola. Lola miró a don Fulgencio. Y le dio un lametón.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "despacho-alcaldia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rocio",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "fulgencio",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "rocio",
+              "text": "[excited] Tengo una idea. Lola sigue de alcaldesa... y usted será su traductor oficial.",
+              "expression": null
+            },
+            {
+              "speaker": "fulgencio",
+              "text": "¿Yo? ¿Traductor de una vaca?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "feria-ganado",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rocio",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "tomas",
+              "position": "right",
+              "expression": "in-love",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa tarde, todo el pueblo aplaudió a su alcaldesa.",
+              "expression": null
+            },
+            {
+              "speaker": "tomas",
+              "text": "[tenderly] Rocío, ¿y si nos presentamos juntos la próxima vez?",
+              "expression": null
+            },
+            {
+              "speaker": "rocio",
+              "text": "[laughs] Imposible. Lola no pierde ni una.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "feria-ganado",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "fulgencio",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Desde entonces, el camino no tiene baches. Y don Fulgencio traduce los discursos de Lola.",
+              "expression": null
+            },
+            {
+              "speaker": "fulgencio",
+              "text": "[excited] La alcaldesa dice: ¡muuu! O sea, fiesta para todos.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-11-30T16:17:37.416Z"
+}

@@ -108,5 +108,15 @@
     "id": "campo-girasoles",
     "description": "Campo de girasoles al atardecer: miles de girasoles altos en hileras hasta el horizonte, un camino de tierra por el medio, colinas suaves al fondo, un arco de madera adornado con flores blancas y cintas para una ceremonia, y un cielo naranja y rosado con el sol bajo.",
     "story": "2026-11-30-el-hombre-de-los-girasoles"
+  },
+  {
+    "id": "establo",
+    "description": "Establo de una granja por la mañana: paredes y vigas de madera, balas de paja apiladas, un pesebre de madera con heno, un cubo de metal, herraduras y una horca colgadas de la pared, y una puerta grande de dos hojas abierta a un campo verde con sol.",
+    "story": "2026-11-30-la-alcaldesa-lola"
+  },
+  {
+    "id": "despacho-alcaldia",
+    "description": "Despacho del alcalde de un pueblo: escritorio de madera antiguo con un sillón de cuero rojo enorme, un gran armario de madera de dos puertas, estanterías con carpetas, un perchero, cortinas granates y una ventana a la plaza del pueblo con casas blancas y un campanario.",
+    "story": "2026-11-30-la-alcaldesa-lola"
   }
 ]
