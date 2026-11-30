@@ -93,5 +93,10 @@
     "id": "parada-autobus",
     "description": "Parada de autobús en una calle tranquila de noche: marquesina de cristal con techo metálico y un banco de madera, una farola que da luz amarilla, una papelera, el bordillo de la acera y la carretera vacía. Al fondo, casas bajas con alguna ventana encendida y un cielo azul oscuro con luna.",
     "story": "2026-11-30-el-hipo-del-millonario"
+  },
+  {
+    "id": "salon-piso",
+    "description": "Salón pequeño y acogedor de un piso compartido de gente joven, de tarde: sofá de color mostaza con cojines de colores, una lámpara de pie, plantas en macetas, estantería de madera con libros y figuritas, guirnalda de lucecitas en la pared, una ventana grande con los edificios de la ciudad al atardecer y una alfombra de colores en el suelo de madera.",
+    "story": "2026-11-30-libra-no-sabe-elegir"
   }
 ]
