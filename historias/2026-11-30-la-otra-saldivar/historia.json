@@ -1,0 +1,1089 @@
+{
+  "id": "2026-11-30-la-otra-saldivar",
+  "theme": "telenovela",
+  "title": "La otra Saldívar",
+  "synopsis": "En Miami, Camila Ríos, una costurera colombiana de veintisiete años, cose vestidos de novia en un tallercito de Little Havana. Un día, Julián Ortega, abogado de la familia Saldívar, le anuncia que aparece en el testamento de don Rafael Saldívar, el dueño de Casa Saldívar, la marca de novias más famosa de la ciudad. En la lectura, Camila descubre que es la gemela de Isabela, la heredera: a su padre lo obligaron a entregarla al nacer, y le deja la mitad de todo. Isabela la desprecia, y el testamento pone una condición: la empresa será de la hermana que gane el desfile de primavera. Esa noche, Renata Vidal, mejor amiga de Isabela y directora creativa, revela a solas que quiere quedarse con Casa Saldívar. Renata se gana la confianza de Camila fingiendo ayudarla, mientras le promete a Isabela espiar a la costurera. En el muelle, Julián anima a Camila, que dibuja el vestido mariposa inspirado en su madre; casi se besan, pero él confiesa que está comprometido con Isabela. Al día siguiente desaparece el cuaderno de bocetos y Camila ve el vestido mariposa en la presentación de Isabela. Le da una bofetada delante de todos, pero Isabela jura que Renata le dio esos bocetos diciendo que eran suyos. En el muelle, Julián le cree y la besa; Isabela los ve, y él le recuerda que su compromiso era un trato de su padre. Julián descubre que Renata lleva años vendiendo los diseños de la empresa a la competencia, y la víspera del desfile Camila encuentra todos sus vestidos hechos pedazos. A medianoche, Isabela llega al taller con sus costureras y las gemelas cosen juntas toda la noche. En el desfile, Renata se presenta para ocupar la presidencia, pero salen las gemelas con dos vestidos mariposa idénticos, Julián proyecta los correos de Renata y seguridad se la lleva. Isabela reconoce que su padre quería la empresa para las dos, Camila y Julián se besan sin esconderse y, desde entonces, cada vestido de Casa Saldívar lleva dos nombres bordados.",
+  "tropes": [
+    "La gemela perdida",
+    "La herencia con condición",
+    "La mejor amiga traidora",
+    "El prometido de mi hermana"
+  ],
+  "setting": "Estados Unidos, Miami, en la actualidad: un tallercito de costura en Little Havana, las oficinas de Casa Saldívar en una torre de Brickell, una marina con yates iluminados en la bahía de Biscayne y la pasarela del gran desfile de primavera.",
+  "created": "2026-11-30",
+  "narrator": {
+    "voiceId": "g10k86KeEUyBqW9lcKYg",
+    "name": "Lizy",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "camila",
+      "name": "Camila Ríos",
+      "description": "Protagonista. Costurera colombiana de 27 años que vive en Miami, dulce y luchadora. Gemela de Isabela: la misma cara y el mismo tono de piel morena clara. Complexión delgada. Pelo castaño oscuro, rizado y largo, recogido en una coleta baja con dos mechones rizados a los lados de la cara, sin flequillo. Blusa de trabajo color mostaza con las mangas remangadas hasta el codo y una cinta métrica amarilla colgada al cuello. Pendientes pequeños de aro plateado.",
+      "gender": "female",
+      "colors": {
+        "skin": "#c98d62",
+        "hair": "#2e1b12",
+        "outfit": "#e0a526",
+        "eyes": "#5a3a22",
+        "lips": "#b5524f"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_6",
+      "kind": "human",
+      "voiceId": "J4vZAFDEcpenkMp3f3R9",
+      "voiceName": "Valentina",
+      "arms": true
+    },
+    {
+      "id": "isabela",
+      "name": "Isabela Saldívar",
+      "description": "Heredera de Casa Saldívar, de 27 años, orgullosa y competitiva pero con buen fondo. Gemela de Camila: la misma cara y el mismo tono de piel morena clara. Complexión delgada. Pelo liso color miel, en una melena corta por encima de los hombros peinada hacia atrás, sin flequillo. Vestido elegante verde esmeralda sin mangas y de escote recto, collar fino de oro y pendientes de perla.",
+      "gender": "female",
+      "colors": {
+        "skin": "#c98d62",
+        "hair": "#c8934e",
+        "outfit": "#1f7a5a",
+        "eyes": "#5a3a22",
+        "lips": "#c0566a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_8",
+      "kind": "human",
+      "voiceId": "5vkxOzoz40FrElmLP4P7",
+      "voiceName": "Gaby",
+      "arms": true
+    },
+    {
+      "id": "renata",
+      "name": "Renata Vidal",
+      "description": "Villana. Mejor amiga de Isabela y directora creativa de Casa Saldívar, de 38 años, sofisticada y calculadora. Alta y estilizada, piel clara. Pelo negro liso recogido en un moño alto y tirante. Traje de chaqueta color vino con hombreras marcadas sobre una blusa negra, labios rojo intenso y grandes aros dorados.",
+      "gender": "female",
+      "colors": {
+        "skin": "#e8bf9c",
+        "hair": "#151313",
+        "outfit": "#7a1f3d",
+        "eyes": "#4f6b3a",
+        "lips": "#a3132f"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_2",
+      "kind": "human",
+      "voiceId": "9oPKasc15pfAbMr7N6Gs",
+      "voiceName": "Valeria",
+      "arms": true
+    },
+    {
+      "id": "julian",
+      "name": "Julián Ortega",
+      "description": "Abogado de la familia Saldívar, de 31 años, prometido de Isabela por un acuerdo con su padre; noble y valiente. Complexión atlética, piel morena. Pelo negro corto, con los lados rapados y un tupé arriba. Traje azul marino, camisa celeste, corbata gris y un reloj plateado.",
+      "gender": "male",
+      "colors": {
+        "skin": "#a86e48",
+        "hair": "#1a120d",
+        "outfit": "#1f3556",
+        "eyes": "#3b2516",
+        "lips": "#9c5a4c"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_10",
+      "kind": "human",
+      "voiceId": "9F4C8ztpNUmXkdDDbz3J",
+      "voiceName": "Dan",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "taller-costura",
+    "oficina",
+    "muelle-yates",
+    "pasarela"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "taller-costura",
+      "description": "Pequeño taller de costura de barrio en Little Havana, Miami: mesa de trabajo de madera con una máquina de coser antigua, dos maniquíes con vestidos de novia a medio hacer, estanterías con rollos de tela de colores y carretes de hilo, una lámpara colgante de luz cálida y una ventana con persiana por la que entra el sol de la tarde. Paredes verde agua algo desconchadas y suelo de baldosas.",
+      "closestExisting": "tintoreria"
+    },
+    {
+      "id": "muelle-yates",
+      "description": "Muelle de madera de una marina de Miami de noche: yates blancos amarrados con lucecitas encendidas, el agua oscura de la bahía con reflejos de colores, farolas a lo largo del muelle y, al fondo, el perfil de los rascacielos iluminados bajo un cielo azul noche con algunas estrellas.",
+      "closestExisting": "playa-atardecer"
+    },
+    {
+      "id": "pasarela",
+      "description": "Pasarela de un gran desfile de moda: una pasarela blanca y brillante que avanza hacia el espectador, un gran panel de fondo con un marco de luces y cortinas de terciopelo granate, focos de colores en lo alto y, a los lados, filas de sillas doradas vacías. Ambiente de espectáculo, con destellos de luz.",
+      "closestExisting": "azotea-fiesta"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "El testamento",
+      "hook": "Camila heredó una fortuna de un desconocido... y una hermana con su cara.",
+      "recap": "",
+      "caption": "Heredó una fortuna... y una gemela que la odia. Parte 1/4 #telenovela #drama #storytime #gemelas",
+      "music": "hidden-truth",
+      "scenes": [
+        {
+          "background": "taller-costura",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En un tallercito de Miami, Camila cosía vestidos de novia que jamás podría pagarse.",
+              "expression": null
+            },
+            {
+              "speaker": "camila",
+              "text": "[sighs] Otro vestido de millonaria, y yo sin para la renta.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "taller-costura",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "julian",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "julian",
+              "text": "¿Camila Ríos? Soy el abogado de Rafael Saldívar. Usted está en su testamento.",
+              "expression": null
+            },
+            {
+              "speaker": "camila",
+              "text": "[nervous] ¿Saldívar? ¿El de los vestidos? Yo ni lo conocía.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "isabela",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "renata",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la torre de Casa Saldívar esperaba la heredera, Isabela, con su amiga Renata.",
+              "expression": null
+            },
+            {
+              "speaker": "isabela",
+              "text": "¿Una costurera en el testamento de mi papá? Qué ridículo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "isabela",
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "neutral",
+              "action": "enter-left"
+            },
+            {
+              "id": "isabela",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "julian",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces entró Camila, e Isabela se quedó helada.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Tenían la misma cara.",
+              "expression": null
+            },
+            {
+              "speaker": "isabela",
+              "text": "[gasps] ¿Quién eres tú?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "isabela",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "julian",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "julian",
+              "text": "Don Rafael escribió: a mi hija Camila, que me obligaron a entregar al nacer...",
+              "expression": null
+            },
+            {
+              "speaker": "julian",
+              "text": "...le dejo la mitad de todo.",
+              "expression": null
+            },
+            {
+              "speaker": "isabela",
+              "text": "[shouts] ¡Mentira! ¡Mi papá no tenía otra hija!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "camila",
+              "text": "[crying] Y yo no sabía que tenía papá.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "isabela",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "julian",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "camila",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "julian",
+              "text": "Con una condición: la empresa será de quien gane el desfile de primavera.",
+              "expression": null
+            },
+            {
+              "speaker": "isabela",
+              "text": "[sarcastic] Disfruta tu mes de Saldívar, hermanita.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "renata",
+          "characters": [
+            {
+              "id": "renata",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, a solas, Renata hizo una llamada.",
+              "expression": null
+            },
+            {
+              "speaker": "renata",
+              "text": "[whispers] Que se destrocen las gemelas. Al final, Casa Saldívar será mía.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "El vestido mariposa",
+      "hook": "Su gemela quería verla fracasar... pero la traición venía de otro lado.",
+      "recap": "Camila es gemela de la heredera Isabela. Quien gane el desfile se queda la empresa.",
+      "caption": "Le robaron el vestido de su vida en sus narices. Parte 2/4 #telenovela #drama #storytime #gemelas",
+      "music": "patron-saint-of-heists",
+      "scenes": [
+        {
+          "background": "taller-costura",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Camila tenía un mes, una máquina vieja y ningún boceto.",
+              "expression": null
+            },
+            {
+              "speaker": "camila",
+              "text": "[sad] ¿Cómo le gano a Casa Saldívar con retazos?",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "taller-costura",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "renata",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa tarde apareció Renata, la mejor amiga de Isabela.",
+              "expression": null
+            },
+            {
+              "speaker": "renata",
+              "text": "Tu hermana es una víbora. Déjame ayudarte, yo conozco la empresa.",
+              "expression": null
+            },
+            {
+              "speaker": "camila",
+              "text": "[tenderly] Eres la única de esa torre que me trata bien.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "isabela",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "renata",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "renata",
+              "text": "[mischievously] Amiga, la costurera confía en mí. Sabremos todo lo que diseña.",
+              "expression": null
+            },
+            {
+              "speaker": "isabela",
+              "text": "Perfecto. Esa colección no puede ver la luz.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "julian",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Por las noches, Julián la llevaba al muelle a despejarse.",
+              "expression": null
+            },
+            {
+              "speaker": "camila",
+              "text": "Mi mamá decía que un vestido tiene que volar.",
+              "expression": null
+            },
+            {
+              "speaker": "julian",
+              "text": "Entonces dibuja uno que vuele.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "julian",
+              "position": "right",
+              "expression": "in-love",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche nació el vestido mariposa... y casi se besan.",
+              "expression": null
+            },
+            {
+              "speaker": "julian",
+              "text": "[nervous] No puedo... Estoy comprometido con Isabela.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "camila",
+              "text": "[gasps] ¿Con mi hermana?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "taller-costura",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al día siguiente, su cuaderno de bocetos ya no estaba.",
+              "expression": null
+            },
+            {
+              "speaker": "camila",
+              "text": "[desperate] ¡No! ¡El vestido mariposa estaba aquí!",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "camila",
+          "characters": [
+            {
+              "id": "isabela",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "camila",
+              "position": "right",
+              "expression": "angry",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Corrió a la torre. Isabela presentaba a la prensa... el vestido mariposa.",
+              "expression": null
+            },
+            {
+              "speaker": "camila",
+              "text": "[angry] ¡Ese vestido es mío!",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "La bofetada",
+      "hook": "Le dio una bofetada a su gemela delante de la prensa... y se equivocó.",
+      "recap": "Alguien robó el vestido de Camila y su gemela Isabela lo presentó como suyo.",
+      "caption": "La traición tenía nombre y apellido. Parte 3/4 #telenovela #drama #storytime #gemelas",
+      "music": "the-drama",
+      "scenes": [
+        {
+          "background": "oficina",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "angry",
+              "action": "slap"
+            },
+            {
+              "id": "isabela",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "camila",
+              "text": "[shouts] ¡Ladrona! ¡Ese vestido era de mi madre!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "La bofetada resonó en la torre.",
+              "expression": null
+            },
+            {
+              "speaker": "isabela",
+              "text": "[crying] ¡Yo no robé nada! Renata me trajo esos bocetos.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "isabela",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "isabela",
+              "text": "Me juró que eran suyos.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "camila",
+              "text": "[gasps] Renata... la que me pidió confianza.",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Por primera vez, las gemelas se miraron sin odio.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "julian",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En el muelle, Camila se lo contó a Julián.",
+              "expression": null
+            },
+            {
+              "speaker": "camila",
+              "text": "Fue Renata. Pero nadie le cree a una costurera.",
+              "expression": null
+            },
+            {
+              "speaker": "julian",
+              "text": "Yo sí te creo. Y ya no puedo fingir más.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "julian",
+              "position": "right",
+              "expression": "in-love",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y la besó bajo las luces de los yates.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Sin saber que Isabela lo veía todo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "muelle-yates",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "isabela",
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "isabela",
+              "position": "center",
+              "expression": "crying",
+              "action": "enter-left"
+            },
+            {
+              "id": "julian",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "isabela",
+              "text": "[sobbing] ¿Con mi prometido? ¿También querías eso?",
+              "expression": null
+            },
+            {
+              "speaker": "julian",
+              "text": "Lo nuestro era un trato de tu papá. Nunca me quisiste.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "isabela",
+              "text": "[angry] ¡Pero era mío!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julian",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Julián revisó las cuentas de Renata.",
+              "expression": null
+            },
+            {
+              "speaker": "julian",
+              "text": "[gasps] Lleva años vendiendo los diseños de la empresa a la competencia.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "taller-costura",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "camila",
+          "characters": [
+            {
+              "id": "camila",
+              "position": "center",
+              "expression": "neutral",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y la víspera del desfile, Camila abrió su taller...",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Todos sus vestidos estaban hechos pedazos.",
+              "expression": null
+            },
+            {
+              "speaker": "camila",
+              "text": "[crying] No... Mañana es el desfile.",
+              "expression": "crying"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Dos nombres bordados",
+      "hook": "Faltaban doce horas para el desfile y su colección estaba hecha pedazos.",
+      "recap": "Renata robó los diseños de Camila, la enfrentó a su gemela y destrozó sus vestidos.",
+      "caption": "Dos gemelas, un vestido y una traidora desenmascarada. Parte 4/4 #telenovela #drama #storytime #gemelas",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "taller-costura",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "isabela",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "A medianoche, Isabela tocó la puerta del taller con tres costureras.",
+              "expression": null
+            },
+            {
+              "speaker": "isabela",
+              "text": "Somos gemelas. Esta vez cosemos juntas.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "camila",
+              "text": "[sad] ¿Y lo de Julián?",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "taller-costura",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "isabela",
+              "position": "right",
+              "expression": "happy",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "isabela",
+              "text": "Julián nunca fue mío. Pero la empresa sí es nuestra.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Cosieron toda la noche, como si se conocieran de siempre.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "pasarela",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "renata",
+              "position": "center",
+              "expression": "smug",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En el desfile, Renata salió a la pasarela.",
+              "expression": null
+            },
+            {
+              "speaker": "renata",
+              "text": "Las herederas no vinieron. Casa Saldívar necesita una nueva presidenta.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "pasarela",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "renata",
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "happy",
+              "action": "enter-left"
+            },
+            {
+              "id": "renata",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "isabela",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces salieron las gemelas, con dos vestidos mariposa idénticos.",
+              "expression": null
+            },
+            {
+              "speaker": "renata",
+              "text": "[gasps] ¡No! ¡Ustedes tenían que estar peleadas!",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "pasarela",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julian",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "renata",
+              "position": "center",
+              "expression": "surprised",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la pantalla aparecieron los correos de Renata vendiendo diseños.",
+              "expression": null
+            },
+            {
+              "speaker": "julian",
+              "text": "Se acabó, Renata. Llevas años robando a los Saldívar.",
+              "expression": null
+            },
+            {
+              "speaker": "renata",
+              "text": "[shouts] ¡Es un montaje! ¡Esa empresa era mía!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Seguridad la sacó entre los flashes.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "pasarela",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "isabela",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "isabela",
+              "text": "[tenderly] Papá quería la empresa para las dos. Tenía razón.",
+              "expression": null
+            },
+            {
+              "speaker": "camila",
+              "text": "Y cada vestido lo firmamos juntas, hermana.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "pasarela",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "camila",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "julian",
+              "position": "right",
+              "expression": "in-love",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Julián besó a Camila sin tener que esconderse.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y desde entonces, cada vestido Saldívar lleva dos nombres bordados.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-11-30T12:42:21.406Z"
+}

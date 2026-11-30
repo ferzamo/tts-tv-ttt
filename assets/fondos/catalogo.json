@@ -73,5 +73,20 @@
     "id": "mercado",
     "description": "Mercado de abastos andaluz por la mañana: puesto de pescado con hielo picado lleno de boquerones y gambas, cajas de madera apiladas, balanza antigua, azulejos blancos y azules, arcos de hierro verde en el techo y luz de mañana entrando por las claraboyas.",
     "story": "2026-11-30-la-lavadora-numero-siete"
+  },
+  {
+    "id": "taller-costura",
+    "description": "Pequeño taller de costura de barrio en Little Havana, Miami: mesa de trabajo de madera con una máquina de coser antigua, dos maniquíes con vestidos de novia a medio hacer, estanterías con rollos de tela de colores y carretes de hilo, una lámpara colgante de luz cálida y una ventana con persiana por la que entra el sol de la tarde. Paredes verde agua algo desconchadas y suelo de baldosas.",
+    "story": "2026-11-30-la-otra-saldivar"
+  },
+  {
+    "id": "muelle-yates",
+    "description": "Muelle de madera de una marina de Miami de noche: yates blancos amarrados con lucecitas encendidas, el agua oscura de la bahía con reflejos de colores, farolas a lo largo del muelle y, al fondo, el perfil de los rascacielos iluminados bajo un cielo azul noche con algunas estrellas.",
+    "story": "2026-11-30-la-otra-saldivar"
+  },
+  {
+    "id": "pasarela",
+    "description": "Pasarela de un gran desfile de moda: una pasarela blanca y brillante que avanza hacia el espectador, un gran panel de fondo con un marco de luces y cortinas de terciopelo granate, focos de colores en lo alto y, a los lados, filas de sillas doradas vacías. Ambiente de espectáculo, con destellos de luz.",
+    "story": "2026-11-30-la-otra-saldivar"
   }
 ]
