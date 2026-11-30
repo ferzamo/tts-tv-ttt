@@ -1,6 +1,6 @@
 import React from "react";
 import { CalculateMetadataFunction, Composition, Still, staticFile } from "remotion";
-import { Galeria, RevisionBrazos, RevisionFondo, RevisionPersonaje, type PropsRevisionFondo, type PropsRevisionPersonaje } from "./Revision";
+import { ANCHO_REVISION_BRAZOS, Galeria, RevisionBrazos, RevisionFondo, RevisionPersonaje, type PropsRevisionFondo, type PropsRevisionPersonaje } from "./Revision";
 import { Telenovela, type PropsTelenovela } from "./Telenovela";
 import type { DatosVideo } from "./tipos";
 
@@ -73,7 +73,7 @@ export const Root: React.FC = () => (
     <Still
       id="RevisionBrazos"
       component={RevisionBrazos}
-      width={3040}
+      width={ANCHO_REVISION_BRAZOS}
       height={900}
       defaultProps={{ personaje: null } as PropsRevisionPersonaje}
       calculateMetadata={metadatosPersonaje}

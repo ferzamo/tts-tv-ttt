@@ -224,7 +224,7 @@ ${otros.map((o) => `- ${o}`).join("\n")}`,
             : "Estilo de ilustración plana, limpio y apto para todos los públicos, sin texto.",
         ],
         criteriosBrazos: [
-          "Es el mismo personaje moviendo los brazos: tapándose la cara, con la mano en la boca, señalando a la derecha y con las manos en la cintura.",
+          "Es el mismo personaje moviendo los brazos: tapándose la cara, con la mano en la boca, señalando a la derecha con el brazo estirado y la mano abierta (no hace falta el índice) y con las manos en la cintura.",
           "En todas las poses los brazos siguen unidos al hombro y al codo, sin huecos, codos rotos ni piezas sueltas, y al final de cada brazo hay una mano.",
           "Donde el brazo se ha levantado, el costado del cuerpo se ve entero (sin un hueco ni una manga pintada en el torso).",
         ],

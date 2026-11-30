@@ -78,23 +78,25 @@ export const Galeria: React.FC<PropsRevisionPersonaje> = ({ personaje }) => {
   );
 };
 
-/** Poses de la revisión de los brazos articulados. */
+/**
+ * Poses de la revisión de los brazos articulados. Cada recuadro es más alto que el dibujo (las
+ * manos pasan de y=800) y el de señalar, más ancho: el brazo estirado sale por la derecha.
+ */
 export const POSES_REVISION = [
-  { tipo: "cover-face", expresion: "crying" },
-  { tipo: "hand-to-mouth", expresion: "surprised" },
-  { tipo: "point", expresion: "angry" },
-  { tipo: "hands-on-hips", expresion: "smug" },
+  { tipo: "cover-face", expresion: "crying", ancho: 640 },
+  { tipo: "hand-to-mouth", expresion: "surprised", ancho: 640 },
+  { tipo: "point", expresion: "angry", ancho: 900 },
+  { tipo: "hands-on-hips", expresion: "smug", ancho: 640 },
 ];
+export const ANCHO_REVISION_BRAZOS = POSES_REVISION.reduce((n, p) => n + p.ancho, 0);
 
 /** El personaje con los brazos en varias poses, para comprobar que siguen unidos al moverse. */
 export const RevisionBrazos: React.FC<PropsRevisionPersonaje> = ({ personaje }) => {
   if (!personaje) return <Vacio texto="Sin personaje" />;
   return (
     <AbsoluteFill style={{ background: "linear-gradient(#d9cfc7, #a99b91)", flexDirection: "row" }}>
-      {POSES_REVISION.map(({ tipo, expresion }) => (
-        // Más ancho y alto que el dibujo: al señalar, el brazo sale por la derecha, y en otras poses
-        // las manos pasan de y=800.
-        <div key={tipo} style={{ width: 760, height: 900, position: "relative", overflow: "hidden" }}>
+      {POSES_REVISION.map(({ tipo, expresion, ancho }) => (
+        <div key={tipo} style={{ width: ancho, height: 900, position: "relative", overflow: "hidden" }}>
           <Personaje
             personaje={{ ...personaje, brazos: true }}
             expresion={expresion}
