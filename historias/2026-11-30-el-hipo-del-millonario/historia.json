@@ -1,0 +1,893 @@
+{
+  "id": "2026-11-30-el-hipo-del-millonario",
+  "theme": "paridas-random",
+  "title": "El hipo del millonario",
+  "synopsis": "Bruno Valdemar, un millonario tímido, lleva diez años con hipo y promete casarse con quien se lo quite. Priscila, una influencer de remedios caseros, lo intenta todo para quedarse con su fortuna, sin éxito. En la cocina, Toñi, la cocinera de la mansión, que lleva diez años oyendo ese hipo, se da cuenta de que siempre tiene el mismo ritmo: es código morse, y dice su nombre. Bruno confiesa que nunca se atrevió a hablarle. Priscila lo oye todo, despide a Toñi en nombre de Bruno y le dice a él que la cocinera se ha ido para siempre. El susto le quita el hipo a Bruno, Priscila se lleva el mérito y la boda se fija para el día siguiente. Toñi se entera en la parada del autobús y corre a la iglesia con su olla de sopa. Cuando el cura pregunta si alguien se opone, Bruno la ve y el hipo vuelve: Toñi, Toñi, Toñi. Priscila intenta asustarlo, pero ese hipo es de amor y no se va con sustos. Bruno le pide matrimonio a Toñi, ella lo cura con un beso y Priscila se va de la iglesia con hipo, un hipo que en morse solo dice: dinero.",
+  "tropes": [
+    "El hipo que es un mensaje en código morse",
+    "La villana interesada que se lleva el mérito",
+    "La boda interrumpida"
+  ],
+  "setting": "La mansión de un millonario, su cocina, una parada de autobús y la iglesia de la boda.",
+  "created": "2026-11-30",
+  "narrator": {
+    "voiceId": "cIBxLwfshLYhRB9lCXEg",
+    "name": "Carolina",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "toni",
+      "name": "Toñi Rebollo",
+      "description": "Protagonista. Cocinera de la mansión, de 31 años, alegre, lista y valiente. Complexión redondita, piel morena clara. Pelo rojo cobrizo, muy rizado y voluminoso, recogido en un moño alto enorme, con dos rizos a los lados de la frente, sin tapar la cara. Bata de cocina verde menta con botones blancos y un pañuelo rojo de lunares blancos atado al cuello. Pendientes de aro dorados.",
+      "gender": "female",
+      "colors": {
+        "skin": "#d29a6c",
+        "hair": "#b5441f",
+        "outfit": "#7fcfb0",
+        "eyes": "#5a3a22",
+        "lips": "#c45a52"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_7",
+      "kind": "human",
+      "voiceId": "yiWEefwu5z3DQCM79clN",
+      "voiceName": "Laura López",
+      "arms": true
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno Valdemar",
+      "description": "Millonario de 38 años, bueno y tímido, con hipo desde hace diez años. Delgado y alto, piel clara con las mejillas sonrosadas. Pelo rubio pajizo, corto y repeinado hacia un lado con raya perfecta. Batín de seda azul cobalto con solapas doradas sobre una camisa blanca y una pajarita enorme amarilla de lunares negros.",
+      "gender": "male",
+      "colors": {
+        "skin": "#f0c9a8",
+        "hair": "#d9b45a",
+        "outfit": "#2c4fa3",
+        "eyes": "#3d6a8a",
+        "lips": "#b86f66"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_10",
+      "kind": "human",
+      "voiceId": "NWqMOQLlMBaUbjKYdhbW",
+      "voiceName": "Alejandro",
+      "arms": true
+    },
+    {
+      "id": "priscila",
+      "name": "Priscila Montiel",
+      "description": "Villana. Influencer de remedios caseros de 35 años, interesada y teatral, que quiere casarse con Bruno por su dinero. Alta y estilizada, piel bronceada. Peluca rosa chicle altísima y cardada, como un algodón de azúcar, con unas gafas de sol con forma de corazón sujetas arriba de la peluca. Vestido de lentejuelas dorado de tirantes, uñas larguísimas y un collar de perlas gordas.",
+      "gender": "female",
+      "colors": {
+        "skin": "#d9a079",
+        "hair": "#ff8fc8",
+        "outfit": "#d4a017",
+        "eyes": "#3b2a1e",
+        "lips": "#d6246e"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "5vkxOzoz40FrElmLP4P7",
+      "voiceName": "Gaby",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "salon-mansion",
+    "cocina",
+    "parada-autobus",
+    "iglesia"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "parada-autobus",
+      "description": "Parada de autobús en una calle tranquila de noche: marquesina de cristal con techo metálico y un banco de madera, una farola que da luz amarilla, una papelera, el bordillo de la acera y la carretera vacía. Al fondo, casas bajas con alguna ventana encendida y un cielo azul oscuro con luna.",
+      "closestExisting": "calle-lluvia"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "Diez años de hipo",
+      "hook": "Un millonario con diez años de hipo prometió casarse con quien se lo quitara.",
+      "recap": "",
+      "caption": "Su hipo escondía un mensaje que nadie esperaba. Parte 1/3 #humor #random #storytime #absurdo #hipo",
+      "music": "hidden-truth",
+      "scenes": [
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "bruno",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Bruno Valdemar tenía una mansión, tres yates y diez años de hipo.",
+              "expression": null
+            },
+            {
+              "speaker": "bruno",
+              "text": "[desperate] Quien me quite este hipo... ¡hip!... se casa conmigo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "bruno",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "priscila",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al día siguiente llegó Priscila, influencer de remedios caseros.",
+              "expression": null
+            },
+            {
+              "speaker": "priscila",
+              "text": "Yo curo el hipo, el desamor y las patas de gallo.",
+              "expression": null
+            },
+            {
+              "speaker": "priscila",
+              "text": "Bebe agua boca abajo mientras te leo tu cuenta bancaria.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "priscila",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "bruno",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Bruno bebió boca abajo cuarenta minutos.",
+              "expression": null
+            },
+            {
+              "speaker": "bruno",
+              "text": "Ya no siento los pies... ¡hip!",
+              "expression": null
+            },
+            {
+              "speaker": "priscila",
+              "text": "[angry] ¡Pues tu hipo tiene muy mala educación!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "cocina",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "toni",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Toñi, la cocinera, llevaba diez años oyendo ese hipo.",
+              "expression": null
+            },
+            {
+              "speaker": "toni",
+              "text": "Hip, hip hip, hip... Siempre el mismo ritmo.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Su abuelo, marinero, le enseñó código morse.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cocina",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "toni",
+          "characters": [
+            {
+              "id": "toni",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "toni",
+              "text": "[gasps] ¿Y si no es hipo? ¿Y si es morse?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Apuntó cada hipo en una servilleta.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "bruno",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "priscila",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "toni",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Toñi entró al salón con la servilleta.",
+              "expression": null
+            },
+            {
+              "speaker": "priscila",
+              "text": "[sarcastic] Mira, la de las croquetas. ¿Vienes a curarlo con caldo?",
+              "expression": null
+            },
+            {
+              "speaker": "toni",
+              "text": "No vengo a curarlo. Vengo a leerlo.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "bruno",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "toni",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "bruno",
+              "text": "¿Y qué dice mi hipo?",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Toñi leyó la servilleta... y se puso pálida.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "toni",
+          "characters": [
+            {
+              "id": "bruno",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "toni",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "toni",
+              "text": "[whispers] Dice... Toñi. Lleva diez años diciendo mi nombre.",
+              "expression": null
+            },
+            {
+              "speaker": "bruno",
+              "text": "[nervous] ¡Hip!",
+              "expression": "in-love"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "El susto",
+      "hook": "Su hipo decía el nombre de la cocinera... y Priscila lo oyó todo.",
+      "recap": "El hipo de Bruno es morse y dice el nombre de Toñi, la cocinera.",
+      "caption": "Le quitó el hipo con el peor susto de su vida. Parte 2/3 #humor #random #storytime #absurdo #hipo",
+      "music": "evil-incoming",
+      "scenes": [
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "bruno",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "toni",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "bruno",
+              "text": "[nervous] Toñi, yo... ¡hip!... nunca me atreví a hablarte.",
+              "expression": null
+            },
+            {
+              "speaker": "toni",
+              "text": "Diez años y solo me has dicho buenos días... y hip.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Bruno se puso rojo como un tomate.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "priscila",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Detrás de la cortina, Priscila lo oyó todo.",
+              "expression": null
+            },
+            {
+              "speaker": "priscila",
+              "text": "[mischievously] Si esa cocinera desaparece... adiós hipo y adiós competencia.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "cocina",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "toni",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "priscila",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "priscila",
+              "text": "Recoge tus cucharas. Bruno dice que estás despedida.",
+              "expression": null
+            },
+            {
+              "speaker": "toni",
+              "text": "[crying] ¿Despedida? ¡Pero si su hipo dice que me quiere!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "priscila",
+              "text": "[sarcastic] El hipo no firma nóminas, querida.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "parada-autobus",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "toni",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Toñi se fue con una maleta y una olla.",
+              "expression": null
+            },
+            {
+              "speaker": "toni",
+              "text": "[sobbing] Diez años haciendo sopa... para nada.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "bruno",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "priscila",
+              "position": "right",
+              "expression": "sad",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Priscila fue a ver a Bruno, con lágrimas de cocodrilo.",
+              "expression": null
+            },
+            {
+              "speaker": "priscila",
+              "text": "[sad] Tu cocinera se ha ido. Para siempre.",
+              "expression": null
+            },
+            {
+              "speaker": "bruno",
+              "text": "¿Toñi... se ha ido?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "bruno",
+          "characters": [
+            {
+              "id": "bruno",
+              "position": "left",
+              "expression": "surprised",
+              "action": "shake"
+            },
+            {
+              "id": "priscila",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Bruno se quedó blanco. Y pasó algo increíble...",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Silencio. El susto le quitó el hipo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "bruno",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "priscila",
+              "position": "right",
+              "expression": "smug",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "priscila",
+              "text": "[excited] ¡Te lo he quitado yo! Ya sabes lo que prometiste.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "bruno",
+              "text": "[sad] Prometí casarme con quien me lo quitara.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "La boda sería mañana. Y nadie iba a avisar a Toñi.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Hip en el altar",
+      "hook": "En plena boda, el cura preguntó si alguien se oponía... y sonó un hip.",
+      "recap": "Priscila echó a Toñi y, sin hipo, Bruno tiene que casarse con ella.",
+      "caption": "Ese hipo no se iba con sustos. Parte 3/3 #humor #random #storytime #absurdo #boda",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "iglesia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "bruno",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "priscila",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La iglesia estaba llena y Priscila, radiante.",
+              "expression": null
+            },
+            {
+              "speaker": "priscila",
+              "text": "[excited] Sonríe, cariño. Nos ven cuatro millones de seguidores.",
+              "expression": null
+            },
+            {
+              "speaker": "bruno",
+              "text": "[sighs] Sin hipo... me siento vacío.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "parada-autobus",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "toni",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la parada, Toñi se enteró: Bruno se casaba hoy.",
+              "expression": null
+            },
+            {
+              "speaker": "toni",
+              "text": "[angry] ¡Pero si él no la quiere! ¡Lo dice su hipo!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Agarró la olla y echó a correr.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "bruno",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "priscila",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El cura preguntó si alguien se oponía a la boda.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Silencio total. Priscila sonrió.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "bruno",
+          "characters": [
+            {
+              "id": "toni",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "bruno",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "priscila",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces se abrió la puerta. Era Toñi, sudando, con su olla.",
+              "expression": null
+            },
+            {
+              "speaker": "bruno",
+              "text": "¡Hip! ¡Hip, hip, hip!",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "toni",
+              "position": "left",
+              "expression": "angry",
+              "action": "approach"
+            },
+            {
+              "id": "bruno",
+              "position": "center",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "priscila",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "toni",
+              "text": "¡Me opongo! Ese hipo dice Toñi, Toñi, Toñi.",
+              "expression": null
+            },
+            {
+              "speaker": "priscila",
+              "text": "[shouts] ¡Mentira! ¡Ese hipo está comprado!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "bruno",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "priscila",
+              "position": "right",
+              "expression": "angry",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "priscila",
+              "text": "[shouts] ¡Bu! ¡Buuu! ¡Que se te quite!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Pero ningún susto funcionaba. Ese hipo era de amor.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "toni",
+          "characters": [
+            {
+              "id": "toni",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "bruno",
+              "position": "center",
+              "expression": "in-love",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "bruno",
+              "text": "[tenderly] Toñi... ¡hip!... ¿te casas conmigo?",
+              "expression": null
+            },
+            {
+              "speaker": "toni",
+              "text": "[laughs] Solo si me dejas curarte con un beso.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "toni",
+              "position": "left",
+              "expression": "in-love",
+              "action": "hug"
+            },
+            {
+              "id": "bruno",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Toñi lo besó. Y el hipo de Bruno desapareció para siempre.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "priscila",
+              "position": "center",
+              "expression": "angry",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "priscila",
+              "text": "[angry] ¡Esto es un escándalo! ¡Hip!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Desde ese día, Priscila tiene hipo. Y en morse dice...",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Dinero.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-11-30T15:37:03.593Z"
+}

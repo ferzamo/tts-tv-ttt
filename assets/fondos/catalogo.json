@@ -88,5 +88,10 @@
     "id": "pasarela",
     "description": "Pasarela de un gran desfile de moda: una pasarela blanca y brillante que avanza hacia el espectador, un gran panel de fondo con un marco de luces y cortinas de terciopelo granate, focos de colores en lo alto y, a los lados, filas de sillas doradas vacías. Ambiente de espectáculo, con destellos de luz.",
     "story": "2026-11-30-la-otra-saldivar"
+  },
+  {
+    "id": "parada-autobus",
+    "description": "Parada de autobús en una calle tranquila de noche: marquesina de cristal con techo metálico y un banco de madera, una farola que da luz amarilla, una papelera, el bordillo de la acera y la carretera vacía. Al fondo, casas bajas con alguna ventana encendida y un cielo azul oscuro con luna.",
+    "story": "2026-11-30-el-hipo-del-millonario"
   }
 ]
