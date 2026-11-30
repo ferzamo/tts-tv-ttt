@@ -185,7 +185,7 @@ export const ObjetoEnMano: React.FC<PropsObjeto> = ({ item, k, tiempo, piel, lad
 /** Alto en pantalla del objeto en un plano detalle. */
 const ALTO_DETALLE = 580;
 /** Centro del objeto en un plano detalle: bajo los subtítulos y sobre los botones de TikTok. */
-const Y_DETALLE = 1225;
+const Y_DETALLE = 1250;
 
 /**
  * Plano detalle: el objeto grande en el centro de la pantalla, en las manos de quien lo sostiene

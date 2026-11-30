@@ -346,10 +346,16 @@ export const mezclarAfin = (a: Afin, b: Afin, w: number): Afin => ({
   ty: a.ty + (b.ty - a.ty) * w,
 });
 
-/** Alto en pantalla de la cara en un primer plano (sea cual sea la escala del personaje en la escena). */
-export const CARA_PRIMER_PLANO = 520;
-/** Altura en pantalla del centro de la cara en un primer plano: bajo los subtítulos y sobre los botones de TikTok. */
-export const PRIMER_PLANO_Y = 1240;
+/**
+ * Alto en pantalla de la cara en un primer plano (sea cual sea la escala del personaje en la
+ * escena) y altura de su centro: el pelo queda justo por debajo de los subtítulos (que acaban en
+ * y=935) y la barbilla por encima de la zona de botones de TikTok (y>1536).
+ */
+export const CARA_PRIMER_PLANO = 470;
+export const PRIMER_PLANO_Y = 1265;
+/** En el dramatic-zoom la cara llega a este tamaño y altura: los ojos, bajo los subtítulos. */
+export const CARA_DRAMATICA = 600;
+export const DRAMATICO_Y = 1200;
 
 /** Encuadre de primer plano: la cara (en coordenadas de la escena) en el centro, a tamaño fijo. */
 export const encuadrePrimerPlano = (cara: Punto, escala: number): Afin => {
@@ -412,8 +418,8 @@ export const camara = (ctx: Contexto, t: number): EstadoCamara => {
       const tm = primera ? primera.start - 0.15 : ts + 0.5;
       k = Easing.out(Easing.back(1.4))(sujetar((t - tm) / 0.32));
       F = { x: target!.x, y: target!.caraY };
-      destino = { x: 540, y: 1080 };
-      z = 1 + 1.35 * k;
+      destino = { x: ANCHO / 2, y: DRAMATICO_Y };
+      z = 1 + (CARA_DRAMATICA / (2 * 110 * target!.escala) - 1) * k;
       vineta = 0.65 * sujetar((t - tm) / 0.32);
       break;
     }
