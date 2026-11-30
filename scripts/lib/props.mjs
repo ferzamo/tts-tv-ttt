@@ -3,7 +3,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { cargarMusica } from "./catalogos.mjs";
 import { quitarEtiquetas } from "./etiquetas.mjs";
-import { DIR_FONDOS, DIR_MUSICA, DIR_MUSICA_SALIDA } from "./rutas.mjs";
+import { CATALOGO_EFECTOS, DIR_EFECTOS, DIR_EFECTOS_SALIDA, DIR_FONDOS, DIR_MUSICA, DIR_MUSICA_SALIDA } from "./rutas.mjs";
+import { existe, leerJSON } from "./archivos.mjs";
 
 /** Colores de la etiqueta con el nombre en los subtítulos (texto blanco encima). */
 export const COLORES_NOMBRE = ["#E0245E", "#2E86DE", "#8E44AD", "#16A085", "#D35400", "#B7950B", "#C0392B", "#2C3E50"];
@@ -65,6 +66,24 @@ const prepararMusica = async (id) => {
   await fs.mkdir(DIR_MUSICA_SALIDA, { recursive: true });
   await fs.copyFile(path.join(DIR_MUSICA, `${id}.mp3`), path.join(DIR_MUSICA_SALIDA, `${id}.mp3`));
   return `musica/${id}.mp3`;
+};
+
+/**
+ * Efectos de sonido del catálogo que tienen su mp3, copiados a salida/efectos para el render:
+ * { id: { archivo, volumen } }. Sin catálogo o sin mp3, el vídeo sale sin efectos.
+ */
+export const prepararEfectos = async () => {
+  const catalogo = await leerJSON(CATALOGO_EFECTOS, []);
+  await fs.rm(DIR_EFECTOS_SALIDA, { recursive: true, force: true });
+  const res = {};
+  for (const e of catalogo) {
+    const origen = path.join(DIR_EFECTOS, `${e.id}.mp3`);
+    if (!(await existe(origen))) continue;
+    await fs.mkdir(DIR_EFECTOS_SALIDA, { recursive: true });
+    await fs.copyFile(origen, path.join(DIR_EFECTOS_SALIDA, `${e.id}.mp3`));
+    res[e.id] = { archivo: `efectos/${e.id}.mp3`, volumen: e.volumen ?? 0.4 };
+  }
+  return res;
 };
 
 export const rutaFondo = (id) => path.join(DIR_FONDOS, `${id}.svg`);
@@ -133,5 +152,6 @@ export const construirProps = async ({ historia, numeroParte, tiempos, dir }) =>
     escenas: parte.scenes,
     tiempos,
     musica,
+    efectos: await prepararEfectos(),
   };
 };

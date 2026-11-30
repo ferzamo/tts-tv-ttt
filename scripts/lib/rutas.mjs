@@ -15,6 +15,10 @@ export const CATALOGOS = path.join(RAIZ, "src", "catalogos.json");
 export const DIR_MUSICA = path.join(RAIZ, "assets", "musica");
 export const CATALOGO_MUSICA = path.join(DIR_MUSICA, "catalogo.json");
 
+/** Efectos de sonido (generados una vez con scripts/efectos.mjs) y su catálogo. */
+export const DIR_EFECTOS = path.join(RAIZ, "assets", "efectos");
+export const CATALOGO_EFECTOS = path.join(DIR_EFECTOS, "catalogo.json");
+
 /** Personajes dibujados a mano que se le pasan a Claude como referencia de estilo. */
 export const DIR_REFERENCIA = path.join(RAIZ, "assets", "referencia");
 /** Narradores y voces de personaje entre los que se sortea en cada historia. */
@@ -24,6 +28,8 @@ export const DIR_SALIDA = path.join(RAIZ, "salida");
 export const DIR_AUDIO = path.join(DIR_SALIDA, "audio");
 /** Aquí se copia la pista de música del vídeo que se va a renderizar. */
 export const DIR_MUSICA_SALIDA = path.join(DIR_SALIDA, "musica");
+/** Aquí se copian los efectos de sonido para el render. */
+export const DIR_EFECTOS_SALIDA = path.join(DIR_SALIDA, "efectos");
 export const TIEMPOS = path.join(DIR_SALIDA, "tiempos.json");
 /** Datos completos del último vídeo preparado (los lee `npm run studio`). */
 export const PROPS = path.join(DIR_SALIDA, "props.json");

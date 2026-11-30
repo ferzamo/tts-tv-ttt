@@ -10,7 +10,6 @@ import {
   aplicarAfin,
   camara,
   centroCara,
-  colocar,
   cssAfin,
   encuadrePrimerPlano,
   estadoPersonaje,
@@ -28,7 +27,6 @@ import {
   accionesLinea,
   actuacionAutomatica,
   cambiosExpresion,
-  eventosLinea,
   expresionEn,
   golpesLinea,
   gritos,
@@ -42,6 +40,7 @@ import { LineasImpacto, Puerta, TRANSICION, transicionDe } from "./Efectos";
 import { ObjetoDetalle } from "./Objetos";
 import { Personaje } from "./Personaje";
 import { acercamientoLento, planoEn, planosEscena, type EstadoEn } from "./planos";
+import { contextoEscena } from "./contexto";
 import { prepararFondo } from "./svg";
 import type { DatosVideo } from "./tipos";
 
@@ -123,15 +122,10 @@ export const EscenaVideo: React.FC<{ datos: DatosVideo; indice: number }> = ({ d
   const escena = datos.escenas[indice];
   const tramo = tiempos.scenes[indice];
   const ts = tramo.start / fps;
-  const te = (tramo.start + tramo.frames) / fps;
   const t = ts + frame / fps;
 
-  const lineas = useMemo(() => tiempos.lines.filter((l) => l.scene === indice), [tiempos, indice]);
-  const pos = useMemo(() => colocar(escena), [escena]);
-  const ctx = useMemo(() => {
-    const base = { escena, ts, te, lineas, pos };
-    return { ...base, eventos: eventosLinea(base) };
-  }, [escena, ts, te, lineas, pos]);
+  const ctx = useMemo(() => contextoEscena(datos, indice), [datos, indice]);
+  const { lineas, pos } = ctx;
   const cambios = useMemo(
     () => Object.fromEntries(escena.characters.map((c) => [c.id, cambiosExpresion(ctx, c)])),
     [escena, ctx],

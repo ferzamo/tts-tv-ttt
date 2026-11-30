@@ -127,6 +127,8 @@ export type DatosVideo = {
   tiempos: Tiempos;
   /** Música de fondo; null (o ausente en props.json antiguos) si no hay. */
   musica?: Musica | null;
+  /** Efectos de sonido disponibles: id → mp3 dentro de salida/ y volumen (0-1). Ausente: sin efectos. */
+  efectos?: Record<string, { archivo: string; volumen: number }>;
 };
 
 export type Musica = {

@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Html5Audio, Sequence, interpolate, staticFile } from "remotion";
 import { EscenaVideo, TRANSICION } from "./Escena";
 import { Cierre, Portada } from "./Rotulos";
+import { Sonidos } from "./Sonidos";
 import { Subtitulos } from "./Subtitulos";
 import { MONTSERRAT } from "./fuentes";
 import type { DatosVideo } from "./tipos";
@@ -111,6 +112,7 @@ export const Telenovela: React.FC<PropsTelenovela> = ({ datos }) => {
         ) : null,
       )}
       <Musica datos={datos} />
+      <Sonidos datos={datos} />
       <Subtitulos datos={datos} />
       <Portada datos={datos} />
       <Cierre datos={datos} />

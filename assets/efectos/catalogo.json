@@ -1,0 +1,93 @@
+[
+  {
+    "id": "impacto",
+    "description": "Golpe de efecto corto y grave: el gancho del principio y los planos de reacción fuertes.",
+    "prompt": "Short dramatic cinematic impact hit, deep boom with a quick whoosh into it, punchy, no music, no voice",
+    "duracion": 1.2,
+    "volumen": 0.4
+  },
+  {
+    "id": "revelacion",
+    "description": "El «tan tan taaan» de telenovela para el dramatic-zoom.",
+    "prompt": "Soap opera dramatic reveal sting: three loud orchestral hits with timpani and brass, dun dun duuun, short, no voice",
+    "duracion": 2.5,
+    "volumen": 0.5
+  },
+  {
+    "id": "continuara",
+    "description": "Acorde de suspense bajo el «Continuará…».",
+    "prompt": "Telenovela cliffhanger sting: ominous dramatic orchestral chord with timpani roll and cymbal crash, long reverb tail, no voice",
+    "duracion": 3.5,
+    "volumen": 0.45
+  },
+  {
+    "id": "bofetada",
+    "description": "Bofetada seca.",
+    "prompt": "A single sharp loud slap on a cheek, crisp hand-to-face smack, close mic, dry, no voice",
+    "duracion": 0.8,
+    "volumen": 0.65
+  },
+  {
+    "id": "empujon",
+    "description": "Empujón: roce de ropa y golpe sordo.",
+    "prompt": "A person being shoved, quick cloth rustle and a dull body thud, no voice",
+    "duracion": 0.8,
+    "volumen": 0.5
+  },
+  {
+    "id": "caida",
+    "description": "Alguien que se desploma al suelo (desmayo).",
+    "prompt": "A person collapsing onto a wooden floor, soft heavy body thud, no voice",
+    "duracion": 1.0,
+    "volumen": 0.5
+  },
+  {
+    "id": "barrido",
+    "description": "Barrido de aire para las transiciones swipe.",
+    "prompt": "Fast whoosh swish transition, clean air swipe, short",
+    "duracion": 0.7,
+    "volumen": 0.35
+  },
+  {
+    "id": "destello",
+    "description": "Destello brillante para las transiciones flash.",
+    "prompt": "Bright camera flash sparkle with a short reverse cymbal swell ending in a soft hit, no voice",
+    "duracion": 1.0,
+    "volumen": 0.35
+  },
+  {
+    "id": "aparicion",
+    "description": "Puerta que se abre y un zumbido misterioso: la aparición sorpresa (appear).",
+    "prompt": "Old wooden door creaking open followed by a low mysterious dramatic swell, no voice",
+    "duracion": 2.0,
+    "volumen": 0.45
+  },
+  {
+    "id": "movil",
+    "description": "Móvil que vibra dos veces (al sacar el móvil).",
+    "prompt": "Smartphone vibrating twice on a wooden table, buzz buzz, no ringtone, no music",
+    "duracion": 1.2,
+    "volumen": 0.4
+  },
+  {
+    "id": "papel",
+    "description": "Papel que se desdobla (carta, documento, foto).",
+    "prompt": "A paper letter being unfolded, crisp paper rustle, close mic",
+    "duracion": 0.8,
+    "volumen": 0.4
+  },
+  {
+    "id": "anillo",
+    "description": "Cajita de joyería que se abre con un destello mágico.",
+    "prompt": "Small velvet jewelry box snapping open followed by a magical sparkle chime",
+    "duracion": 1.2,
+    "volumen": 0.4
+  },
+  {
+    "id": "copa",
+    "description": "Brindis: dos copas que chocan.",
+    "prompt": "Two crystal wine glasses clinking together, single clear clink",
+    "duracion": 0.8,
+    "volumen": 0.4
+  }
+]

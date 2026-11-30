@@ -269,7 +269,7 @@ Los vídeos diarios **nunca** generan assets: solo usan los que ya existen. Todo
 ## Vídeo (Remotion)
 
 - Composición vertical de 1080×1920 a 30 fps. La duración sale de `tiempos.json`.
-- Solo código y SVG (componentes React). Nada de imágenes ni vídeos externos. El único audio que no es de ElevenLabs es la música de fondo (ver "Música de fondo").
+- Solo código y SVG (componentes React). Nada de imágenes ni vídeos externos. Además de las voces suenan la música de fondo y los efectos de sonido (ver "Música de fondo" y "Efectos de sonido").
 - **Primeros 2 s**: el `hook` en letras grandes y "Parte X de N".
 - Cada escena pinta su fondo, los personajes en su posición, con su expresión y acción, y el movimiento de cámara. Fundido corto entre escenas.
 - Quien habla mueve la boca al ritmo de sus palabras y puede cambiar de expresión en su línea.
@@ -286,6 +286,13 @@ Los vídeos diarios **nunca** generan assets: solo usan los que ya existen. Todo
 - Al crear la historia, Claude elige una pista para cada parte (`music`, solo puede ser un id del catálogo) según su ambiente, sin repetir la misma en partes seguidas. Las historias de antes de la música reciben una fija por historia y parte.
 - Todas las pistas están recortadas a 110 s (con fundido de salida) e igualadas a −20 LUFS con `scripts/musica.mjs`. En el vídeo suenan a 0,2 de volumen (unos 14 dB por debajo de las voces), entran con un fundido, suben en el "Continuará…" y se apagan al final. La música suena siempre desde el primer segundo. Las 10 pistas más cortas tienen final propio (`ending` en el catálogo: el segundo en que empieza su final), que tiene que caer donde acaba la última frase para que su cola suene bajo el "Continuará…": si sobra pista se salta su principio, y si falta, a mitad de vídeo entra otra copia adelantada de la misma pista con un fundido cruzado de 3 s bajo las voces. Las demás empiezan con el vídeo y, si este dura más que la pista, se repiten.
 - Para cambiar pistas: borra el mp3 y su entrada del catálogo, o prepara una nueva con `node scripts/musica.mjs <archivo.mp3> <id>` y añádela al catálogo (el script dice su `ending` si lo tiene). Comprueba la licencia antes: tiene que permitir redistribuir el archivo, porque el repo es público (Pixabay, por ejemplo, no lo permite). `npm test` comprueba que el catálogo y los mp3 coinciden.
+
+## Efectos de sonido
+
+- Biblioteca fija en `assets/efectos/`: un mp3 por efecto y `catalogo.json` con su id, para qué es, el prompt (en inglés) con el que se generó, su duración y el `volumen` al que suena en el vídeo. Se generan una sola vez con Sound Effects de ElevenLabs (`node --env-file=.env scripts/efectos.mjs`, que crea los que falten; con ids, los vuelve a generar), sin coste por vídeo. La clave de ElevenLabs necesita el permiso `sound_generation`. Con un plan de pago de ElevenLabs los efectos se pueden usar en vídeos monetizados y estar en el repo público.
+- Al generarlos, a cada efecto se le quita el silencio del principio (para que el golpe caiga justo en su momento) y se iguala su nivel (máximo −14 dB RMS en ventanas de 50 ms, pico de −1 dBFS).
+- La plantilla (`src/Sonidos.tsx`) los coloca con los mismos cálculos que la imagen: `impacto` en el gancho y en los planos de reacción fuertes (sorpresa, enfado, llanto, tristeza), `revelacion` en el dramatic-zoom, `bofetada`, `empujon`, `caida` (desmayo), `aparicion` (appear), `barrido` y `destello` en las transiciones swipe y flash, el sonido del objeto que se saca (`movil`, `papel` para cartas, documentos y fotos, `anillo`, `copa`) y `continuara` bajo el «Continuará…». Para no saturar, dos efectos nunca suenan a menos de 0,6 s, los golpes dramáticos se dejan 3 s entre sí, el mismo objeto no suena dos veces en 6 s y, si chocan, se queda el más importante. Suelen salir unos 10 por vídeo.
+- Un efecto sin mp3 no suena; para cambiar uno, se edita su prompt y se vuelve a generar, o se ajusta su `volumen`. `npm test` comprueba el catálogo.
 
 ## Ejecución diaria
 
@@ -366,12 +373,14 @@ scripts/
   telegram.mjs          manda cada vídeo por Telegram (y `configurar`, para guardar el chat)
   preparar-studio.mjs   prepara salida/props.json para `npm run studio`
   musica.mjs            prepara una pista de música para assets/musica/ (recorte y volumen)
+  efectos.mjs           genera los efectos de sonido de assets/efectos/ con ElevenLabs
   lib/                  config, guion, línea de tiempo, catálogos y schemas, validación, SVG, Claude, ElevenLabs
   test/                 pruebas (npm test)
 src/                    proyecto Remotion: Root, Telenovela, Escena, Personaje, Rasgos, Subtitulos, Rotulos, animacion
 src/catalogos.json      posiciones, expresiones, acciones y cámaras que sabe dibujar la plantilla
 assets/fondos/          biblioteca global de fondos SVG + catalogo.json (se commitea)
 assets/musica/          música de fondo CC0 (mp3) + catalogo.json (se commitea)
+assets/efectos/         efectos de sonido (mp3) + catalogo.json (se commitea)
 assets/referencia/      2 personajes dibujados a mano: referencia de estilo para los SVG que dibuja Claude
 historias/
   registro.json         todas las historias y su progreso (se commitea)
