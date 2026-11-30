@@ -527,32 +527,66 @@
               "id": "carmela",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "severino",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Carmela cruzó la calle hasta la tintorería de Severino.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "severino",
               "text": "En cada universo hay un Severino. Voy a traerlos a todos.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "severino"
+              }
             },
             {
               "speaker": "carmela",
               "text": "¿Más Severinos? ¡Con uno sobra!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "carmela",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "severino",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "carmela"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "tintoreria",
@@ -563,32 +597,71 @@
               "id": "carmela",
               "position": "left",
               "expression": "angry",
-              "action": "exit-left"
+              "action": "exit-left",
+              "depth": "normal"
             },
             {
               "id": "severino",
               "position": "center",
               "expression": "smug",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "severino",
               "text": "Un Severino es un negocio. Mil Severinos son un imperio.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "severino",
+                "action": "lean-in",
+                "target": "carmela"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "severino",
               "text": "[laughs] Todo Cádiz se lavará en seco.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "severino",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "severino"
+              }
             },
             {
               "speaker": "carmela",
               "text": "[shouts] ¡Por encima de mi cadáver y de mis rulos!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "carmela",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "lavanderia",
@@ -599,32 +672,64 @@
               "id": "paco",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "carmela",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Paco le explicó cómo se abría el portal.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "paco",
               "text": "Programa delicado, noventa grados y un calcetín que haya perdido a su pareja.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "paco",
+                "action": "lean-in",
+                "target": "carmela"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "paco"
+              }
             },
             {
               "speaker": "carmela",
               "text": "Entonces media Andalucía tiene un portal en casa.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "paco",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "lavanderia",
@@ -635,32 +740,70 @@
               "id": "paco",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "carmela",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa tarde, doblando toallas, sus manos se rozaron.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "paco",
+                "action": "walk-to",
+                "target": "carmela"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "paco",
               "text": "En mi mundo también doblas las toallas en triángulo.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "paco"
+              }
             },
             {
               "speaker": "carmela",
               "text": "[tenderly] Nadie había entendido nunca lo del triángulo.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "carmela",
+                "action": "lean-in",
+                "target": "paco"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paco",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "carmela"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "lavanderia",
@@ -671,27 +814,51 @@
               "id": "carmela",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "fermina",
               "position": "right",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "A medianoche, la lavadora siete empezó a girar sola otra vez.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fermina",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "fermina",
               "text": "[nervous] ¡Ya vienen los Severinos!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "fermina"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "lavanderia",
@@ -702,33 +869,58 @@
               "id": "carmela",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "severino-plumas",
               "position": "center",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             },
             {
               "id": "fermina",
               "position": "right",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Salió una gaviota con bigote engominado y una percha plateada al cuello.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "fermina",
               "text": "[gasps] ¡Severino! ¡Es mi marido! ¡Desapareció hace veinte años!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "fermina",
+                "action": "walk-to",
+                "target": "severino-plumas"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },

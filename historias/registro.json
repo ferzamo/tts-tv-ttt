@@ -184,6 +184,13 @@
           "hora": null,
           "at": "2026-11-30T02:54:31.295Z",
           "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46342571735"
+        },
+        {
+          "part": 2,
+          "date": "2026-11-30",
+          "hora": 16,
+          "at": "2026-11-30T15:10:40.387Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46446205618"
         }
       ]
     }
