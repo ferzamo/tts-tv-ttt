@@ -590,32 +590,52 @@
               "id": "mariana",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "daniela",
               "position": "right",
               "expression": "angry",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pasaron las semanas, y Daniela no dejaba en paz a Mariana.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
             },
             {
               "speaker": "daniela",
               "text": "Te vi llorando en la fiesta. Aléjate de mi prometido.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "daniela",
+                "action": "lean-in",
+                "target": "mariana"
+              },
+              "prop": null,
+              "reaction": null
             },
             {
               "speaker": "mariana",
               "text": "Tranquila. Él ya es todo tuyo.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "mariana",
+                "action": "turn-away",
+                "target": "daniela"
+              },
+              "prop": null,
+              "reaction": null
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "cafetal",
@@ -626,27 +646,46 @@
               "id": "mariana",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "daniela",
               "position": "right",
               "expression": "angry",
-              "action": "slap"
+              "action": "slap",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "daniela",
               "text": "No te hagas la santa conmigo, muerta de hambre.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "mariana",
+                "expression": "angry"
+              }
             },
             {
               "speaker": "narrator",
               "text": "La bofetada sonó entre los cafetos. Del bolso de Daniela cayó un papel.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "daniela",
+                "action": "slap",
+                "target": "mariana"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "mariana",
+                "expression": "surprised"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cafetal",
@@ -657,21 +696,32 @@
               "id": "mariana",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Eran planos. Un hotel de lujo... construido justo sobre el cafetal.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "mariana",
+                "item": "document"
+              },
+              "reaction": null
             },
             {
               "speaker": "mariana",
               "text": "Van a arrancar los cafetos. Ella no lo ama... quiere la tierra.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": null,
+              "reaction": null
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "salon-mansion",
@@ -682,32 +732,55 @@
               "id": "mariana",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "front"
             },
             {
               "id": "dona-victoria",
               "position": "right",
               "expression": "neutral",
-              "action": "turn-away"
+              "action": "turn-away",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Mariana corrió a la casa grande con los planos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "mariana",
+                "item": "document"
+              },
+              "reaction": null
             },
             {
               "speaker": "mariana",
               "text": "Su nuera piensa destruir la hacienda que usted tanto protege.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "mariana",
+                "action": "walk-to",
+                "target": "dona-victoria"
+              },
+              "prop": null,
+              "reaction": null
             },
             {
               "speaker": "dona-victoria",
               "text": "Mentira. Eres capaz de todo por quedarte con mi hijo.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "dona-victoria",
+                "action": "shake-head",
+                "target": "mariana"
+              },
+              "prop": null,
+              "reaction": null
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "cocina",
@@ -718,21 +791,36 @@
               "id": "mariana",
               "position": "center",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Mariana lloraba cuando llamó la cooperativa de recolectoras que ella fundó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "mariana",
+                "action": "sob",
+                "target": null
+              },
+              "prop": {
+                "character": "mariana",
+                "item": "phone"
+              },
+              "reaction": null
             },
             {
               "speaker": "mariana",
               "text": "¿Un comprador en Europa? ¿Quiere todo nuestro café por diez años?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": null
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "cocina",
@@ -743,21 +831,33 @@
               "id": "mariana",
               "position": "center",
               "expression": "happy",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "mariana",
               "text": "Con ese contrato... podemos pagar la deuda de La Esperanza.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "mariana",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null
             },
             {
               "speaker": "narrator",
               "text": "Pero la boda era a la mañana siguiente.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "iglesia",
@@ -768,38 +868,58 @@
               "id": "mariana",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "sebastian",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "daniela",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En la iglesia, el padre preguntó si alguien se oponía.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
             },
             {
               "speaker": "daniela",
               "text": "Que nadie diga nada, amor. Ya casi eres mío.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "daniela",
+                "action": "lean-in",
+                "target": "sebastian"
+              },
+              "prop": null,
+              "reaction": null
             },
             {
               "speaker": "mariana",
               "text": "¡Yo me opongo a esta boda!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "sebastian",
+                "expression": "surprised"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         }
       ]
     },
