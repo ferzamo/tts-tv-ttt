@@ -15,7 +15,9 @@ const ctxParte = (h) => ({
   total: 1,
 });
 
-const vacia = () => ({ action: "none", actor: "", target: "", prop: "none", propCharacter: "", reaction: "none", reactor: "" });
+const vacia = () => ({
+  action: "none", actor: "", target: "", prop: "none", propCharacter: "", reaction: "none", reactor: "", shot: "master", shotCharacter: "",
+});
 
 test("la dirección (en formato plano) se completa sin tocar lo que la parte ya tenía", () => {
   const parte = nueva();
@@ -104,6 +106,7 @@ test("los schemas no crecen: la API rechaza gramáticas demasiado grandes", asyn
   assert.deepEqual(lineaD.action.enum, ["none", ...cat.lineActions]);
   assert.deepEqual(lineaD.prop.enum, ["none", ...cat.props]);
   assert.deepEqual(lineaD.actor.enum, ["", "valeria", "sebastian"]);
+  assert.deepEqual(lineaD.shot.enum, cat.shots);
   assert.equal(new Set(cat.lineActions).size, cat.lineActions.length);
 });
 
@@ -127,4 +130,62 @@ test("reacciones, profundidad y entradas a mitad de escena", () => {
   assert.doesNotMatch(err, /escena 4, línea 2/); // habla en la misma línea en la que entra: vale
   assert.match(err, /escena 6: no pueden estar todos al fondo/);
   assert.match(err, /escena 6: la transición "zoom" no existe/);
+});
+
+test("el plano de cada línea: primer plano, detalle o conjunto", () => {
+  const parte = nueva();
+  const direccion = {
+    scenes: parte.scenes.map((e) => ({ transition: "auto", front: "", back: "", lines: e.lines.map(vacia) })),
+  };
+  // Escena 4: Valeria y Sebastián discuten; plano y contraplano.
+  direccion.scenes[3].lines[0] = { ...vacia(), shot: "close-up" }; // sin personaje: el de quien habla
+  direccion.scenes[3].lines[1] = { ...vacia(), shot: "close-up", shotCharacter: "valeria" }; // ella escucha
+  // Escena 5: Valeria saca una carta y se ve en detalle.
+  direccion.scenes[4].lines[0] = { ...vacia(), prop: "letter", propCharacter: "valeria", shot: "detail", shotCharacter: "valeria" };
+  direccion.scenes[4].lines[1] = { ...vacia(), shot: "detail" }; // la misma carta, que sigue en su mano
+  const dirigida = aplicarDireccion(parte, direccion);
+  assert.deepEqual(dirigida.scenes[0].lines[0].shot, { type: "master", character: null });
+  assert.deepEqual(dirigida.scenes[3].lines[0].shot, { type: "close-up", character: "valeria" });
+  assert.deepEqual(dirigida.scenes[3].lines[1].shot, { type: "close-up", character: "valeria" });
+  assert.deepEqual(dirigida.scenes[4].lines[0].shot, { type: "detail", character: "valeria" });
+  assert.deepEqual(dirigida.scenes[4].lines[1].shot, { type: "detail", character: null });
+  assert.deepEqual(validarDireccion(dirigida, cat), []);
+
+  // Partes dirigidas antes de que existieran los planos: les falta dirección (solo se completa el plano).
+  const antigua = structuredClone(dirigida);
+  for (const e of antigua.scenes) for (const l of e.lines) delete l.shot;
+  antigua.scenes[3].lines[0].action = { character: "valeria", action: "tremble", target: null };
+  assert.ok(faltaDireccion(antigua));
+  const completada = aplicarDireccion(antigua, direccion);
+  assert.equal(completada.scenes[3].lines[0].action.action, "tremble");
+  assert.deepEqual(completada.scenes[3].lines[0].shot, { type: "close-up", character: "valeria" });
+  assert.ok(!faltaDireccion(completada));
+});
+
+test("planos que no se pueden ver", () => {
+  const h = historiaDePrueba();
+  const parte = h.parts[0];
+  // Escena 2: Valeria de espaldas en primer plano; Sebastián entra en la línea 2.
+  parte.scenes[1].characters[0].depth = "front";
+  parte.scenes[1].lines[0].shot = { type: "close-up", character: "valeria" };
+  parte.scenes[1].lines[1].action = { character: "sebastian", action: "enter", target: null };
+  parte.scenes[1].lines[0].reaction = null;
+  parte.scenes[1].lines[0].action = null;
+  // Escena 1: un detalle sin objeto, un primer plano sin personaje y un plano inventado.
+  parte.scenes[0].lines[0].shot = { type: "detail", character: null };
+  parte.scenes[0].lines[1].shot = { type: "close-up", character: null };
+  // Escena 4: primer plano de alguien que no está y un plano que no existe.
+  parte.scenes[3].lines[0].shot = { type: "close-up", character: "camila" };
+  parte.scenes[3].lines[1].shot = { type: "wide", character: null };
+  // Escena 3: primer plano de Sebastián antes de que entre.
+  parte.scenes[2].lines[1].action = { character: "sebastian", action: "appear", target: null };
+  parte.scenes[2].characters[1].action = "idle";
+  parte.scenes[2].lines[0].shot = { type: "close-up", character: "sebastian" };
+  const err = validarParte(parte, ctxParte(h)).join("\n");
+  assert.match(err, /escena 2, línea 1: close-up de valeria, que está en front/);
+  assert.match(err, /escena 1, línea 1: detail necesita un objeto/);
+  assert.match(err, /escena 1, línea 2: close-up necesita shotCharacter/);
+  assert.match(err, /escena 4, línea 1: el plano es de "camila", que no está en la escena/);
+  assert.match(err, /escena 4, línea 2: el plano "wide" no existe/);
+  assert.match(err, /escena 3, línea 1: el plano es de sebastian, que todavía no ha entrado/);
 });

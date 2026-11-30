@@ -283,6 +283,16 @@ export const estadoPersonaje = (ctx: Contexto, c: PersonajeEnEscena, t: number):
   return e;
 };
 
+/**
+ * Centro de la cara de un personaje en la escena, con su estado: el dibujo gira y se escala desde
+ * el centro de su borde de abajo, así que al inclinarse la cabeza se desplaza mucho más que el cuerpo.
+ */
+export const centroCara = (p: Colocacion, e: EstadoPersonaje): Punto => {
+  const d = (800 - CARA.y) * p.escala * e.escala * e.estirar;
+  const a = (e.rot * Math.PI) / 180;
+  return { x: p.x + e.dx + d * Math.sin(a), y: p.baseY + e.dy - d * Math.cos(a) };
+};
+
 /** Lo que dura el impacto a cámara lenta después de una bofetada. */
 export const CAMARA_LENTA = 0.45;
 
@@ -328,6 +338,45 @@ export const zoomEn = (a: Afin, z: number, P: Punto, Q: Punto = P): Afin => ({
 });
 
 export const cssAfin = (a: Afin) => `translate(${a.tx}px, ${a.ty}px) scale(${a.s})`;
+
+/** Mezcla dos encuadres (w = 0: a; w = 1: b). */
+export const mezclarAfin = (a: Afin, b: Afin, w: number): Afin => ({
+  s: a.s + (b.s - a.s) * w,
+  tx: a.tx + (b.tx - a.tx) * w,
+  ty: a.ty + (b.ty - a.ty) * w,
+});
+
+/** Alto en pantalla de la cara en un primer plano (sea cual sea la escala del personaje en la escena). */
+export const CARA_PRIMER_PLANO = 520;
+/** Altura en pantalla del centro de la cara en un primer plano: bajo los subtítulos y sobre los botones de TikTok. */
+export const PRIMER_PLANO_Y = 1240;
+
+/** Encuadre de primer plano: la cara (en coordenadas de la escena) en el centro, a tamaño fijo. */
+export const encuadrePrimerPlano = (cara: Punto, escala: number): Afin => {
+  const s = CARA_PRIMER_PLANO / (2 * 110 * escala);
+  return { s, tx: ANCHO / 2 - s * cara.x, ty: PRIMER_PLANO_Y - s * cara.y };
+};
+
+/** Cuánto acompaña el fondo los movimientos de cámara (1: igual que los personajes). */
+export const PARALAJE = 0.55;
+
+/**
+ * Encuadre del fondo a partir del de los personajes: se acerca menos que ellos (paralaje), así
+ * que en los primeros planos parece que está más lejos. Siempre cubre todo el encuadre.
+ */
+export const paralaje = (a: Afin, fondoX: number): Afin => {
+  const s = Math.max(1, 1 + PARALAJE * (a.s - 1));
+  // El punto de la escena que la cámara de los personajes pone en el centro de la pantalla.
+  const centro = { x: (ANCHO / 2 - a.tx) / a.s, y: (ALTO / 2 - a.ty) / a.s };
+  const tx = ANCHO / 2 - s * centro.x;
+  const ty = ALTO / 2 - s * centro.y;
+  const limitar = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
+  return {
+    s,
+    tx: limitar(tx, ANCHO - s * (fondoX + FONDO_ANCHO), -s * fondoX),
+    ty: limitar(ty, ALTO - s * ALTO, 0),
+  };
+};
 
 export type EstadoCamara = { afin: Afin; fondoX: number; vineta: number };
 

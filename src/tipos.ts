@@ -56,6 +56,17 @@ export type LineaGuion = {
   prop?: ObjetoLinea | null;
   /** Plano de reacción: la cámara corta a la cara de quien escucha, que cambia de expresión. */
   reaction?: ReaccionLinea | null;
+  /** Plano de la línea; ausente o null: lo elige el montaje automático (src/planos.ts). */
+  shot?: PlanoLinea | null;
+};
+
+/**
+ * master: el plano de la escena (su cámara). close-up: primer plano de `character`.
+ * detail: plano detalle del objeto que se saca en la línea (o del último que se sacó).
+ */
+export type PlanoLinea = {
+  type: string;
+  character?: string | null;
 };
 
 export type ReaccionLinea = {

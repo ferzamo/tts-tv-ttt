@@ -57,7 +57,27 @@ export const validarDireccionLinea = (l, ids, donde, cat) => {
   return err;
 };
 
-/** Profundidad, transición, entradas a mitad de escena y la dirección de cada línea. */
+/** Problemas con el plano de la línea `j` de la escena `e` (el montaje: master, close-up o detail). */
+export const validarPlano = (e, j, donde, cat) => {
+  const s = e.lines[j]?.shot;
+  if (!s) return [];
+  if (cat?.shots && !cat.shots.includes(s.type)) return [`${donde}: el plano "${s.type}" no existe`];
+  const err = [];
+  const c = s.character ? e.characters.find((x) => x.id === s.character) : null;
+  if (s.character && !c) err.push(`${donde}: el plano es de "${s.character}", que no está en la escena`);
+  if (s.type === "close-up") {
+    if (!s.character) err.push(`${donde}: close-up necesita shotCharacter (de quién es el primer plano)`);
+    else if (c && (c.depth ?? "normal") !== "normal") {
+      err.push(`${donde}: close-up de ${s.character}, que está en ${c.depth} (de espaldas o al fondo): no se le vería la cara`);
+    }
+  }
+  if (s.type === "detail" && !e.lines.slice(0, j + 1).some((l) => l.prop)) {
+    err.push(`${donde}: detail necesita un objeto (prop) en esa línea o en una anterior de la escena`);
+  }
+  return err;
+};
+
+/** Profundidad, transición, entradas a mitad de escena, la dirección y el plano de cada línea. */
 export const validarDireccionEscena = (e, donde, cat) => {
   const err = [];
   const ids = e.characters.map((c) => c.id);
@@ -98,6 +118,7 @@ export const validarDireccionEscena = (e, donde, cat) => {
   (e.lines ?? []).forEach((l, j) => {
     const t = `${donde}, línea ${j + 1}`;
     err.push(...validarDireccionLinea(l, ids, t, cat));
+    err.push(...validarPlano(e, j, t, cat));
     const antes = (id) => entra.has(id) && j < entra.get(id);
     if (antes(l.speaker)) err.push(`${t}: ${l.speaker} habla antes de entrar en la escena`);
     if (l.action && antes(l.action.character)) err.push(`${t}: ${l.action.character} actúa antes de entrar en la escena`);
@@ -106,6 +127,7 @@ export const validarDireccionEscena = (e, donde, cat) => {
     }
     if (l.prop && antes(l.prop.character)) err.push(`${t}: ${l.prop.character} saca un objeto antes de entrar en la escena`);
     if (l.reaction && antes(l.reaction.character)) err.push(`${t}: ${l.reaction.character} reacciona antes de entrar en la escena`);
+    if (l.shot?.character && antes(l.shot.character)) err.push(`${t}: el plano es de ${l.shot.character}, que todavía no ha entrado en la escena`);
   });
   return err;
 };

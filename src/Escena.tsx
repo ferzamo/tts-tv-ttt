@@ -4,14 +4,19 @@ import {
   ALTO,
   CAMARA_LENTA,
   FONDO_ANCHO,
+  PRIMER_PLANO_Y,
   aperturaHabla,
   apertura,
   aplicarAfin,
   camara,
+  centroCara,
   colocar,
   cssAfin,
+  encuadrePrimerPlano,
   estadoPersonaje,
   golpesEscena,
+  mezclarAfin,
+  paralaje,
   sujetar,
   suave,
   suaveIO,
@@ -34,7 +39,9 @@ import {
   reacciones,
 } from "./actuacion";
 import { LineasImpacto, Puerta, TRANSICION, transicionDe } from "./Efectos";
+import { ObjetoDetalle } from "./Objetos";
 import { Personaje } from "./Personaje";
+import { acercamientoLento, planoEn, planosEscena, type EstadoEn } from "./planos";
 import { prepararFondo } from "./svg";
 import type { DatosVideo } from "./tipos";
 
@@ -56,9 +63,6 @@ const Fondo: React.FC<{ svg: string | undefined; prefijo: string; x: number }> =
     />
   );
 };
-
-/** Altura en pantalla de la cara en un plano de reacción. */
-const REACCION_Y = 1240;
 
 const LIMITAR = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const BARRIDO = 11;
@@ -132,8 +136,30 @@ export const EscenaVideo: React.FC<{ datos: DatosVideo; indice: number }> = ({ d
     () => Object.fromEntries(escena.characters.map((c) => [c.id, cambiosExpresion(ctx, c)])),
     [escena, ctx],
   );
-  const listaReacciones = useMemo(() => reacciones(ctx), [ctx]);
   const golpes = useMemo(() => [...golpesEscena(ctx), ...golpesLinea(ctx)], [ctx]);
+  /** Estado de un personaje en cualquier instante (todo es función del tiempo). */
+  const estadoEn = useMemo<EstadoEn>(
+    () => (id, tt) => {
+      const c = escena.characters.find((x) => x.id === id);
+      if (!c || !datos.personajes[id]) return null;
+      const e = estadoPersonaje(ctx, c, tt);
+      accionesLinea(ctx, c, tt, e);
+      actuacionAutomatica(ctx, c, tt, e, cambios[id]);
+      return e;
+    },
+    [escena, ctx, cambios, datos.personajes],
+  );
+  // Cada plano de reacción, con su encuadre fijado al empezar.
+  const listaReacciones = useMemo(
+    () =>
+      reacciones(ctx).flatMap((r) => {
+        const e = estadoEn(r.quien, r.t0 + 0.05);
+        if (!e) return [];
+        return [{ ...r, encuadre: encuadrePrimerPlano(centroCara(pos[r.quien], e), pos[r.quien].escala) }];
+      }),
+    [ctx, estadoEn, pos],
+  );
+  const planos = useMemo(() => planosEscena(ctx, estadoEn, golpes, listaReacciones), [ctx, estadoEn, golpes, listaReacciones]);
   const listaGritos = useMemo(() => gritos(ctx), [ctx]);
   const tensas = useMemo(() => lineas.filter((l) => lineaTensa(ctx, l, cambios)), [ctx, lineas, cambios]);
   const entrada = transicionDe(datos.escenas, indice);
@@ -144,22 +170,51 @@ export const EscenaVideo: React.FC<{ datos: DatosVideo; indice: number }> = ({ d
   // 1. Estado de cada personaje en este instante.
   const estados: Record<string, EstadoPersonaje> = {};
   for (const c of escena.characters) {
-    if (!datos.personajes[c.id]) continue;
-    const e = estadoPersonaje(ctx, c, t);
-    accionesLinea(ctx, c, t, e);
-    actuacionAutomatica(ctx, c, t, e, cambios[c.id]);
-    estados[c.id] = e;
+    const e = estadoEn(c.id, t);
+    if (e) estados[c.id] = e;
   }
   /** Centro de la cara de un personaje en coordenadas de la escena. */
-  const cara = (id: string) => ({ x: pos[id].x + (estados[id]?.dx ?? 0), y: pos[id].caraY + (estados[id]?.dy ?? 0) });
+  const cara = (id: string) => (estados[id] ? centroCara(pos[id], estados[id]) : { x: pos[id].x, y: pos[id].caraY });
+  /**
+   * En los primeros planos la cámara está quieta, pero si la cara se sale de una zona alrededor de
+   * su sitio (se inclina, retrocede, cae de rodillas) la acompaña. La respiración y los respingos
+   * quedan dentro de la zona: se ven moverse a ellos, no a la cámara.
+   */
+  const acompanar = (a: Afin, id: string, centro: { x: number; y: number }, fuerza = 1): Afin => {
+    if (!estados[id] || fuerza <= 0) return a;
+    const P = aplicarAfin(a, cara(id));
+    const fuera = (v: number, c: number, zona: number) => (Math.abs(v - c) > zona ? v - c - Math.sign(v - c) * zona : 0);
+    return { ...a, tx: a.tx - fuerza * fuera(P.x, centro.x, 90), ty: a.ty - fuerza * fuera(P.y, centro.y, 90) };
+  };
+  const centroPrimerPlano = { x: 540, y: PRIMER_PLANO_Y };
 
-  // 2. Cámara: la de la escena, el zoom lento en las líneas dramáticas, el plano de reacción
-  //    y el golpe de cámara de las bofetadas, encadenados.
+  // 2. Cámara: la de la escena, el plano de la línea (primer plano o detalle), el zoom lento en
+  //    las líneas dramáticas, el plano de reacción y el golpe de cámara de las bofetadas, encadenados.
   const cam = camara(ctx, t);
   let afin: Afin = cam.afin;
   let vineta = cam.vineta;
+  const plano = planoEn(planos, t);
+  // En el dramatic-zoom, igual: a medida que se acerca, acompaña la cara de su personaje si se
+  // aleja de donde estaría quieto.
+  const objetivoZoom = escena.camera === "dramatic-zoom" ? escena.cameraTarget : null;
+  if (objetivoZoom && pos[objetivoZoom]) {
+    const quieta = aplicarAfin(afin, { x: pos[objetivoZoom].x, y: pos[objetivoZoom].caraY });
+    afin = acompanar(afin, objetivoZoom, quieta, sujetar((afin.s - 1.3) / 0.5));
+  }
+  /** Personaje enfocado en un primer plano: los demás se desenfocan. */
+  let foco: string | null = null;
+  let detalle = plano?.tipo === "detail" ? plano : null;
+  if (plano?.tipo === "close-up") {
+    // Corte seco al primer plano, que se acerca muy despacio mientras dura.
+    afin = acompanar(zoomEn(plano.encuadre, acercamientoLento(t - plano.inicio), centroPrimerPlano), plano.quien, centroPrimerPlano);
+    foco = plano.quien;
+  } else if (plano?.tipo === "detail") {
+    afin = plano.encuadre;
+  }
   if (escena.camera !== "dramatic-zoom") {
     for (const l of tensas) {
+      // En un primer plano solo si es de quien dice la línea.
+      if (plano && !(plano.tipo === "close-up" && plano.quien === l.speaker)) continue;
       const w = empuje(t, l.start, l.end);
       if (w <= 0 || !estados[l.speaker]) continue;
       const P = aplicarAfin(afin, cara(l.speaker));
@@ -168,13 +223,23 @@ export const EscenaVideo: React.FC<{ datos: DatosVideo; indice: number }> = ({ d
   }
   const reaccion = [...listaReacciones].reverse().find((r) => t >= r.t0 && t <= r.t1 + 0.3 && estados[r.quien]);
   if (reaccion) {
-    const entra = Easing.out(Easing.back(1.3))(sujetar((t - reaccion.t0) / 0.2));
-    const w = entra * (1 - suaveIO((t - reaccion.t1) / 0.3));
-    const P = aplicarAfin(afin, cara(reaccion.quien));
-    // La cara queda por debajo de los subtítulos y por encima de la zona de botones de TikTok.
-    const extra = Math.max(1, 1.75 / afin.s);
-    afin = zoomEn(afin, 1 + (extra - 1) * w, P, { x: P.x + (540 - P.x) * w, y: P.y + (REACCION_Y - P.y) * w });
+    // Desde el plano de conjunto, la cámara se lanza hacia su cara; desde otro primer plano, corte seco.
+    const entra = planoEn(planos, reaccion.t0 - 0.01)
+      ? 1
+      : Easing.out(Easing.back(1.3))(sujetar((t - reaccion.t0) / 0.2));
+    const sale = planoEn(planos, reaccion.t1 + 0.01) ? (t <= reaccion.t1 ? 1 : 0) : 1 - suaveIO((t - reaccion.t1) / 0.3);
+    const w = entra * sale;
+    const encuadre = acompanar(
+      zoomEn(reaccion.encuadre, acercamientoLento(t - reaccion.t0), centroPrimerPlano),
+      reaccion.quien,
+      centroPrimerPlano,
+    );
+    afin = mezclarAfin(afin, encuadre, w);
     vineta = Math.max(vineta, 0.4 * sujetar(w));
+    if (w > 0.5) {
+      foco = reaccion.quien;
+      detalle = null;
+    }
   }
   let impacto: { k: number; centro: { x: number; y: number } } | null = null;
   for (const g of golpes) {
@@ -218,8 +283,10 @@ export const EscenaVideo: React.FC<{ datos: DatosVideo; indice: number }> = ({ d
       const ladoObjeto = otro ? Math.sign(pos[otro].x - p.x) || 1 : p.x > 540 ? -1 : 1;
       const delante = p.depth === "front";
       const filtros: string[] = [];
-      if (p.depth === "back") filtros.push("blur(1.6px) brightness(0.86) saturate(0.85)");
-      if (delante) filtros.push("blur(3px) brightness(0.9)");
+      // Desenfocados: los que no son el foco de un primer plano, y los de atrás y delante.
+      if (foco && foco !== c.id) filtros.push("blur(5px) brightness(0.9)");
+      else if (!foco && p.depth === "back") filtros.push("blur(1.6px) brightness(0.86) saturate(0.85)");
+      else if (!foco && delante) filtros.push("blur(3px) brightness(0.9)");
       if (e.silueta > 0) {
         filtros.push(`brightness(${1 - 0.93 * e.silueta})`);
         filtros.push(`drop-shadow(0 0 ${26 * e.silueta}px rgba(255, 236, 190, ${0.95 * e.silueta}))`);
@@ -275,6 +342,12 @@ export const EscenaVideo: React.FC<{ datos: DatosVideo; indice: number }> = ({ d
 
   const tr = efectoTransicion(entrada, salida, frame, frame - tramo.frames);
 
+  // 4. Profundidad: el fondo se acerca menos que los personajes y se desenfoca en los primeros
+  //    planos; en el plano detalle toda la escena queda desenfocada detrás del objeto.
+  const afinFondo = paralaje(afin, cam.fondoX);
+  const desenfoqueFondo = detalle ? 16 : 7 * sujetar((afin.s - 1.25) / 0.6);
+  const quienDetalle = detalle ? datos.personajes[detalle.quien] : null;
+
   return (
     <AbsoluteFill
       style={{
@@ -286,17 +359,42 @@ export const EscenaVideo: React.FC<{ datos: DatosVideo; indice: number }> = ({ d
       <AbsoluteFill style={{ opacity: tr.contenido, overflow: "hidden", backgroundColor: "#120610" }}>
         <AbsoluteFill
           style={{
-            transformOrigin: "0 0",
-            transform: `translateX(${sacudida}px) ${cssAfin(afin)}`,
+            transform: sacudida ? `translateX(${sacudida}px)` : undefined,
             filter: camaraLenta > 0 ? `contrast(${1 + 0.15 * camaraLenta}) saturate(${1 + 0.35 * camaraLenta})` : undefined,
           }}
         >
-          <Fondo svg={datos.fondos[escena.background]} prefijo={`f${indice}`} x={cam.fondoX} />
-          {/* Luz ambiente para separar a los personajes del fondo */}
-          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(20,5,15,0.35) 100%)" }} />
-          {personajes.map((p) => p.puerta)}
-          {personajes.map((p) => p.nodo)}
+          <AbsoluteFill
+            style={{
+              transformOrigin: "0 0",
+              transform: cssAfin(afinFondo),
+              filter: desenfoqueFondo > 0.3 ? `blur(${desenfoqueFondo.toFixed(1)}px)` : undefined,
+            }}
+          >
+            <Fondo svg={datos.fondos[escena.background]} prefijo={`f${indice}`} x={cam.fondoX} />
+          </AbsoluteFill>
+          <AbsoluteFill
+            style={{
+              transformOrigin: "0 0",
+              transform: cssAfin(afin),
+              filter: detalle ? "blur(12px) brightness(0.75)" : undefined,
+            }}
+          >
+            {/* Luz ambiente para separar a los personajes del fondo */}
+            <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(20,5,15,0.35) 100%)" }} />
+            {personajes.map((p) => p.puerta)}
+            {personajes.map((p) => p.nodo)}
+          </AbsoluteFill>
         </AbsoluteFill>
+        {detalle && quienDetalle && (
+          <ObjetoDetalle
+            item={detalle.item}
+            k={t - detalle.t0}
+            dur={detalle.t1 - detalle.t0}
+            tiempo={t}
+            piel={quienDetalle.colores.skin}
+            lado={pos[detalle.quien] && pos[detalle.quien].x > 540 ? -1 : 1}
+          />
+        )}
         <AbsoluteFill
           style={{
             background: "radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 55%, rgba(10,0,8,0.55) 100%)",

@@ -181,3 +181,45 @@ export const ObjetoEnMano: React.FC<PropsObjeto> = ({ item, k, tiempo, piel, lad
     </g>
   );
 };
+
+/** Alto en pantalla del objeto en un plano detalle. */
+const ALTO_DETALLE = 580;
+/** Centro del objeto en un plano detalle: bajo los subtítulos y sobre los botones de TikTok. */
+const Y_DETALLE = 1225;
+
+/**
+ * Plano detalle: el objeto grande en el centro de la pantalla, en las manos de quien lo sostiene
+ * (la escena se ve detrás, desenfocada). Se acerca despacio y brilla un momento al entrar.
+ * `k`: segundos desde el corte; `dur`: lo que dura el plano.
+ */
+export const ObjetoDetalle: React.FC<{ item: string; k: number; dur: number; tiempo: number; piel: string; lado: number }> = ({
+  item,
+  k,
+  dur,
+  tiempo,
+  piel,
+  lado,
+}) => {
+  const Dibujo = DIBUJOS[item];
+  if (!Dibujo) return null;
+  const escala = (ALTO_DETALLE / 140) * (1 + 0.06 * Math.min(1, k / Math.max(1, dur)));
+  const giro = Math.sin(tiempo * 1.3) * 1.5 + lado * 3;
+  const flota = Math.sin(tiempo * 1.7) * 6;
+  const destello = k < 0.8 ? Math.sin((Math.max(0, k) / 0.8) * Math.PI) : 0;
+  return (
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <defs>
+        <radialGradient id="detalle-luz" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#fff4d6" stopOpacity={0.5} />
+          <stop offset="100%" stopColor="#fff4d6" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      <ellipse cx={540} cy={Y_DETALLE} rx={430} ry={430} fill="url(#detalle-luz)" opacity={0.6 + 0.4 * destello} />
+      <g transform={`translate(540 ${Y_DETALLE + flota}) rotate(${giro}) scale(${escala})`}>
+        <Dibujo tiempo={tiempo} piel={piel} />
+        <Mano x={-48} y={50} piel={piel} lado={-1} />
+        <Mano x={48} y={50} piel={piel} lado={1} />
+      </g>
+    </svg>
+  );
+};
