@@ -57,13 +57,14 @@ Los scripts leen siempre de `process.env`. En local se lanzan con `node --env-fi
 ## Temática y público
 
 - **Temas**: cada historia nueva coge al azar uno de los temas de [`temas.md`](temas.md), sin repetir el de la historia anterior. Cada tema es un apartado `## Nombre` con texto libre para Claude (de qué van las historias, tono, personajes, lugares, recursos y hashtags) y una línea opcional `Opciones:`; se pueden añadir, cambiar o quitar a mano, y el propio archivo explica cómo. De partida hay tres:
-  - **Telenovela**: telenovela latina de amores, traiciones, secretos y venganzas.
+  - **Telenovela**: amores, traiciones, secretos y venganzas, en cualquier país o sin decirlo.
   - **Horóscopo**: una telenovela protagonizada por los signos del zodiaco, cada uno actuando como su signo. Cada signo lleva una camiseta con su nombre escrito en el pecho (`shirtText`, lo escribe el programa).
   - **Paridas random**: historias absurdas y surrealistas, con giros imposibles y frases citables, para que quien hace scroll se pare en seco.
 - **Los personajes son siempre personas**, sea cual sea el tema: nada de animales, objetos con cara ni criaturas (pueden aparecer en la narración, pero no en escena ni hablando). El schema de la historia no ofrece otra cosa, la validación rechaza cualquier personaje que no sea `kind: "human"` y la revisión de cada dibujo comprueba que sea una persona.
 - La historia guarda su tema en `theme` (también en el registro); las de antes de los temas son telenovelas. Al alargar una parte se usa el mismo tema.
 - **Público**: chicas jóvenes que ven TikTok durante el día. Cada vídeo tiene que engancharlas en los 2 primeros segundos y dejarlas con ganas de ver la siguiente parte.
-- **Español neutro con sabor latino**, que se entienda en toda Latinoamérica y España.
+- **Español neutro**, que se entienda igual en España que en Latinoamérica, sin modismos de un solo país.
+- **Historias simples**, para ver en el metro con media atención, como los storytime dramáticos virales de TikTok: una premisa que se cuenta en una frase, un solo conflicto, pocos personajes (3 o 4), lugares genéricos sin país ni barrio, poca explicación y giros claros y exagerados. Es una regla del prompt (`promptSistema` en `scripts/historia.mjs`) y vale para todos los temas.
 - **Límites**, para que TikTok no limite el alcance: los personajes humanos son adultos; nada de sexo explícito, violencia gráfica, autolesiones ni drogas; nada de personas, marcas o telenovelas reales. Besos, celos, bofetadas de telenovela y lágrimas sí.
 
 ## Registro de historias (para no repetir)
@@ -242,7 +243,7 @@ El JSON Schema que se le pasa a Claude se genera **a partir de los catálogos qu
 - `voces.json` tiene dos listas: `narrators` y `voices`, cada voz con `name`, `gender` (`F`/`M`), `accent`, `profile` y `voice_id` (ElevenLabs → Voices → la voz → Copy voice ID; valen voces de la Voice Library aunque no estén en "My Voices"). Los campos que falten se completan, si se puede, con `GET /v1/voices/{voice_id}`.
 - Al crear cada historia se sortea:
   - el **narrador**, al azar entre `narrators` y distinto del de la historia anterior;
-  - **10 voces candidatas** (5 de mujer y 5 de hombre) al azar entre `voices`. Claude hace el reparto: asigna cada voz a como mucho un personaje de su mismo género, por edad y carácter, procurando que los acentos encajen con el país de la historia.
+  - **10 voces candidatas** (5 de mujer y 5 de hombre) al azar entre `voices`. Claude hace el reparto: asigna cada voz a como mucho un personaje de su mismo género, por edad y carácter; los acentos se pueden mezclar (de España y de Latinoamérica en la misma historia).
 - El narrador (`narrator`) y el `voiceId` de cada personaje se copian en `historia.json`: el narrador y cada personaje suenan igual en todas las partes aunque cambie `voces.json` a mitad de historia.
 - Claude sabe el género del narrador sorteado: si el hook o la narración van en primera persona, concuerdan con él.
 - Los personajes sin voz no hablan en directo: sus frases las cuenta el narrador en estilo indirecto.

@@ -38,8 +38,16 @@ ${tema.texto}
 
 ## Público y lenguaje
 - Público: chicas jóvenes que ven TikTok durante el día. Cada vídeo tiene que engancharlas en los 2 primeros segundos y dejarlas con ganas de ver la siguiente parte. Ritmo de storytime de TikTok.
-- Español neutro con sabor latino, que se entienda en toda Latinoamérica y España.
+- Español neutro, que se entienda igual en España que en Latinoamérica: nada de modismos de un solo país.
 - tropes: los recursos del tema que combina la historia.
+
+## Historias simples
+Se ven en el metro, en el sofá o entre dos cosas, con media atención: cada parte se tiene que entender a la primera aunque te pierdas una frase, como los storytime dramáticos que se hacen virales en TikTok.
+- Una premisa que se cuenta en una frase y un solo conflicto principal. Nada de subtramas, condiciones legales, planes en varias fases ni misterios que haya que ir atando: si para entenderla hay que explicar cómo funciona algo, es demasiado complicada.
+- Pocos personajes (con 3 o 4 basta), cada uno con un papel que se entiende al verlo: la protagonista, el novio, la mejor amiga, la suegra, el jefe…
+- Lugares genéricos que cualquiera reconoce (una mansión, la oficina, una boda, el hospital, un restaurante, un piso compartido…). El país, la ciudad o el barrio dan igual y casi nunca hace falta decirlos: nada de datos locales ni de contexto que no cambie la historia.
+- Poca explicación: el narrador cuenta lo que pasa, no los antecedentes ni los porqués. Frases cortas y directas, giros claros y exagerados, momentos que se entienden solos ("Abrió la puerta... y era su marido. Con su hermana.").
+- Personajes y emociones de trazo grueso: la villana se nota que es villana, la buena es buena, y cada parte tiene un momento fuerte.
 
 ## Límites, para que TikTok no limite el alcance
 - Los personajes humanos son adultos (18 años o más) y su edad aparece en la descripción.
@@ -71,7 +79,7 @@ ${tema.texto}
 - shirtText: texto corto en mayúsculas (máximo 12 letras) que el programa escribe en el pecho de su camiseta, solo si el tema lo pide; si no, "".
 - voiceSlot: ${
   voces.length
-    ? `para esta historia hay estas voces de personaje:\n${voces.map((v) => `  - ${v.slot}: ${v.perfil}`).join("\n")}\n  Asigna cada voz a como mucho un personaje de su mismo género, al que mejor encaje por edad y carácter; los personajes con más diálogo deben tener voz. Que los acentos encajen con el país de la historia: como el lugar lo eliges tú, puedes ambientarla donde mejor suenen las voces disponibles.`
+    ? `para esta historia hay estas voces de personaje:\n${voces.map((v) => `  - ${v.slot}: ${v.perfil}`).join("\n")}\n  Asigna cada voz a como mucho un personaje de su mismo género, al que mejor encaje por edad y carácter; los personajes con más diálogo deben tener voz. Los acentos se pueden mezclar (de España y de Latinoamérica en la misma historia): elige por la edad y el carácter, no por el país.`
     : "no hay voces de personaje: todos llevan voiceSlot null."
 }
 - Los personajes sin voz (voiceSlot null) no hablan en directo: lo que dicen lo cuenta el narrador en estilo indirecto ("Camila le juró que no sabía nada").

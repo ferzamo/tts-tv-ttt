@@ -73,7 +73,7 @@ export const esquemaHistoria = (cat, ranuras) =>
     title: texto(),
     synopsis: texto("Sinopsis completa de la historia, con el final"),
     tropes: lista(texto(), "Recursos del tema que combina"),
-    setting: texto("País, ciudad y ambiente"),
+    setting: texto("Dónde pasa, en pocas palabras (p. ej. «una mansión y una boda de ricos»); país o ciudad solo si importan"),
     characters: lista(
       objeto({
         id: texto("Slug en minúsculas, sin acentos ni espacios. Ej: valeria"),
