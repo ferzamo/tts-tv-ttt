@@ -1,0 +1,1251 @@
+{
+  "id": "2026-11-30-la-lavadora-numero-siete",
+  "theme": "paridas-random",
+  "title": "La lavadora número siete",
+  "synopsis": "En el barrio de la Viña, en Cádiz, Carmela Barroso tiene una lavandería autoservicio, La Espuma, y está arruinada. La culpa es de la tintorería de lujo de enfrente, propiedad de don Severino. Un martes, la lavadora número siete, rota desde hace años, empieza a centrifugar sola. De ella sale Paco, empapado y en esmoquin, que asegura ser el marido de Carmela en otro universo: se metió en su lavadora buscando un calcetín y apareció allí. Fermina, la gaviota más cotilla del barrio, lo cuenta en dos minutos. Don Severino quiere comprar la máquina por cien mil euros y, ante la negativa, le susurra a Carmela que él también salió de esa lavadora hace treinta años. En su tintorería, Severino revela su plan: traer a los Severinos de todos los universos para crear un imperio y que en Cádiz todo se lave en seco. Paco explica cómo se abre el portal: programa delicado, noventa grados y un calcetín que haya perdido a su pareja. Entre toallas dobladas en triángulo, Carmela y Paco se enamoran. A medianoche la lavadora gira sola y sale una gaviota con bigote: es Severino de las Plumas, el marido de Fermina, desaparecido hace veinte años. Fermina le da una bofetada y luego lo perdona. Él cuenta que es el Severino bueno y que el de enfrente es el peor de todos, expulsado de su universo por planchar los calcetines con raya. Para abrir el portal grande, el villano necesita un calcetín desparejado muy especial: el calcetín rojo de Paco. En el mercado, Paco confiesa que mintió: en su mundo vende pescado y nunca se atrevió a hablarle a Carmela. Ella llora y, en ese momento, Severino roba el calcetín y anuncia que a medianoche llegarán los Severinos. Esa noche, mil bigotes golpean el cristal del tambor. Severino de las Plumas revela que solo un beso de verdad invierte el centrifugado. Paco aparece, le declara su amor en cualquier universo, y Carmela lo besa. La lavadora gira al revés y se traga al villano, que jura volver con suavizante. Severino de las Plumas se queda con Fermina, Paco se queda con Carmela, y La Espuma se llena de clientes. La lavadora siete, a veces, todavía devuelve calcetines de otros mundos.",
+  "tropes": [
+    "Portal a otro universo dentro de una lavadora",
+    "El marido falso que llega de la nada",
+    "El villano con un plan absurdo de imperio",
+    "La vecina cotilla que lo cuenta todo",
+    "El marido desaparecido que vuelve veinte años después",
+    "La revelación del pasado secreto del villano",
+    "El objeto robado en el peor momento",
+    "El beso de verdad que lo arregla todo"
+  ],
+  "setting": "España, Cádiz, barrio de la Viña, en la actualidad: una lavandería autoservicio de barrio llamada La Espuma, la tintorería de lujo de enfrente y el mercado de abastos con sus puestos de pescado.",
+  "created": "2026-11-30",
+  "narrator": {
+    "voiceId": "Vpv1YgvVd6CHIzOTiTt8",
+    "name": "Martin Osborne 2",
+    "gender": "male"
+  },
+  "characters": [
+    {
+      "id": "carmela",
+      "name": "Carmela Barroso",
+      "kind": "human",
+      "description": "Protagonista, 34 años, dueña de la lavandería La Espuma, arruinada pero con mucho carácter. Complexión curvilínea, piel morena clara, pelo negro rizado recogido con rulos rosa chicle que no se quita nunca. Lleva una bata de trabajo turquesa con los bolsillos llenos de pinzas de colores y grandes pendientes de aro dorados.",
+      "gender": "female",
+      "colors": {
+        "skin": "#d9a27a",
+        "hair": "#1c1410",
+        "outfit": "#2bb5b0",
+        "eyes": "#5a3a22",
+        "lips": "#c4455a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_5",
+      "voiceId": "GszuzIPs4fVZTjP0EXrv",
+      "voiceName": "María"
+    },
+    {
+      "id": "paco",
+      "name": "Paco",
+      "kind": "human",
+      "description": "Hombre de 36 años que sale de la lavadora siete diciendo ser el marido de Carmela en otro universo. Alto y delgado, piel clara bronceada, pelo castaño despeinado y siempre algo húmedo. Lleva un esmoquin negro con pajarita y un único calcetín rojo asomando del bolsillo del pecho como si fuera un pañuelo.",
+      "gender": "male",
+      "colors": {
+        "skin": "#e6b993",
+        "hair": "#6b4527",
+        "outfit": "#1a1a1f",
+        "eyes": "#3f6b4a",
+        "lips": "#b5706a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_9",
+      "voiceId": "LcMajEnHqf3tUTha5ppa",
+      "voiceName": "Mateo"
+    },
+    {
+      "id": "severino",
+      "name": "Don Severino Lacalle",
+      "kind": "human",
+      "description": "Villano, 55 años, dueño de la tintorería de lujo de enfrente, llegado de otro universo hace treinta años. Corpulento, piel pálida, pelo gris peinado hacia atrás con gomina y un bigote negro engominado retorcido en dos puntas. Viste un traje burdeos impecable y lleva una percha dorada colgada al cuello como un medallón.",
+      "gender": "male",
+      "colors": {
+        "skin": "#f0cfb5",
+        "hair": "#8a8a8a",
+        "outfit": "#7a1f2b",
+        "eyes": "#2b2b2b",
+        "lips": "#a8605a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "voiceId": "sDuUJMeNJR828mXTRrDh",
+      "voiceName": "Hernán Cortés"
+    },
+    {
+      "id": "fermina",
+      "name": "Fermina",
+      "kind": "animal",
+      "description": "Gaviota antropomórfica, la vecina más cotilla del barrio, de edad madura. Plumas blancas en la cara, cabeza gris claro, pico amarillo curvado y ojos dorados. Lleva una bata de flores naranja, gafas de pasta moradas y un collar de perlas.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f5f5f2",
+        "hair": "#c9ccd1",
+        "outfit": "#f08a3c",
+        "eyes": "#e8c330",
+        "lips": "#f2b830"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_2",
+      "voiceId": "h2cd3gvcqTp3m65Dysk7",
+      "voiceName": "Carolina Ruiz"
+    },
+    {
+      "id": "severino-plumas",
+      "name": "Severino de las Plumas",
+      "kind": "animal",
+      "description": "Gaviota antropomórfica macho, el Severino bueno de otro universo y marido desaparecido de Fermina. Plumas blancas en la cara, cabeza gris oscuro, pico amarillo y un bigote negro engominado idéntico al del Severino humano. Viste un chaleco de capitán azul marino con botones dorados, gorra de marinero y una percha plateada colgada al cuello.",
+      "gender": "male",
+      "colors": {
+        "skin": "#f2f2ee",
+        "hair": "#6e737a",
+        "outfit": "#1f3466",
+        "eyes": "#e0b020",
+        "lips": "#e8a820"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_8",
+      "voiceId": "k8cFOyAg7B9qwBlDDNTC",
+      "voiceName": "Miguel"
+    }
+  ],
+  "backgrounds": [
+    "lavanderia",
+    "tintoreria",
+    "mercado"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "lavanderia",
+      "description": "Lavandería autoservicio de barrio en Cádiz: una fila de lavadoras blancas con puertas redondas de ojo de buey, una de ellas con un gran número siete pintado en rojo, banco de plástico naranja, paredes de azulejo turquesa, cestos de ropa de mimbre, máquina de jabón antigua y un ventanal a una calle de casas blancas con macetas de geranios.",
+      "closestExisting": "cocina"
+    },
+    {
+      "id": "tintoreria",
+      "description": "Tintorería de lujo exageradamente elegante: cientos de trajes y abrigos en fundas transparentes colgados de un riel que da vueltas por el techo, mostrador de mármol negro con una campanilla dorada, lámpara de araña de cristal, perchas doradas por todas partes y suelo de damero blanco y negro.",
+      "closestExisting": "joyeria"
+    },
+    {
+      "id": "mercado",
+      "description": "Mercado de abastos andaluz por la mañana: puesto de pescado con hielo picado lleno de boquerones y gambas, cajas de madera apiladas, balanza antigua, azulejos blancos y azules, arcos de hierro verde en el techo y luz de mañana entrando por las claraboyas.",
+      "closestExisting": "restaurante"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "Lo que escupió la lavadora",
+      "hook": "La lavadora número siete escupió a un hombre en esmoquin.",
+      "recap": "",
+      "caption": "La lavadora siete devolvió algo que no era un calcetín. Parte 1/4 #humor #random #storytime #absurdo #lavadoramagica",
+      "music": "mysterious-lights",
+      "scenes": [
+        {
+          "background": "lavanderia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Cádiz. Carmela, dueña de la lavandería La Espuma, estaba arruinada.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "carmela",
+              "text": "[sighs] Desde que abrió la tintorería de enfrente, aquí solo entra mi tía.",
+              "expression": "sad",
+              "action": {
+                "character": "carmela",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null
+            }
+          ],
+          "transition": "fade"
+        },
+        {
+          "background": "lavanderia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle",
+              "depth": "normal"
+            },
+            {
+              "id": "fermina",
+              "position": "right",
+              "expression": "surprised",
+              "action": "enter-right",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces entró Fermina, la gaviota más cotilla del barrio.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "fermina",
+              "text": "Niña, la lavadora siete está centrifugando sola.",
+              "expression": "surprised",
+              "action": {
+                "character": "fermina",
+                "action": "lean-in",
+                "target": "carmela"
+              },
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "carmela",
+              "text": "¡Si está rota desde el Mundial!",
+              "expression": "surprised",
+              "action": {
+                "character": "carmela",
+                "action": "step-back",
+                "target": "fermina"
+              },
+              "prop": null,
+              "reaction": null
+            }
+          ],
+          "transition": "cut"
+        },
+        {
+          "background": "lavanderia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "paco",
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle",
+              "depth": "normal"
+            },
+            {
+              "id": "paco",
+              "position": "center",
+              "expression": "in-love",
+              "action": "enter-right",
+              "depth": "normal"
+            },
+            {
+              "id": "fermina",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La puerta se abrió y salió un hombre empapado, en esmoquin.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "paco",
+              "text": "¡Carmela, mi vida! ¡Por fin te encuentro!",
+              "expression": "in-love",
+              "action": {
+                "character": "paco",
+                "action": "walk-to",
+                "target": "carmela"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "surprised"
+              }
+            },
+            {
+              "speaker": "carmela",
+              "text": "¿Y usted quién es?",
+              "expression": "surprised",
+              "action": {
+                "character": "carmela",
+                "action": "step-back",
+                "target": "paco"
+              },
+              "prop": null,
+              "reaction": null
+            }
+          ],
+          "transition": "flash"
+        },
+        {
+          "background": "lavanderia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paco",
+              "position": "left",
+              "expression": "happy",
+              "action": "approach",
+              "depth": "normal"
+            },
+            {
+              "id": "carmela",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle",
+              "depth": "front"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "paco",
+              "text": "Tu marido. En mi universo llevamos diez años casados.",
+              "expression": "happy",
+              "action": {
+                "character": "paco",
+                "action": "lean-in",
+                "target": "carmela"
+              },
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Se había metido en su lavadora buscando un calcetín.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "carmela",
+              "text": "Diez años casada y yo sin enterarme.",
+              "expression": "neutral",
+              "action": {
+                "character": "carmela",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null
+            }
+          ],
+          "transition": "cut"
+        },
+        {
+          "background": "lavanderia",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "fermina",
+              "position": "center",
+              "expression": "happy",
+              "action": "shake",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En dos minutos, lo sabía todo el barrio.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "fermina",
+              "text": "[excited] ¡Carmela tiene un marido de otro universo, y con esmoquin!",
+              "expression": "happy",
+              "action": {
+                "character": "fermina",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null
+            }
+          ],
+          "transition": "swipe"
+        },
+        {
+          "background": "lavanderia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "severino",
+              "position": "left",
+              "expression": "smug",
+              "action": "enter-left",
+              "depth": "normal"
+            },
+            {
+              "id": "carmela",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle",
+              "depth": "normal"
+            },
+            {
+              "id": "paco",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces entró don Severino, el tintorero de enfrente, con su percha dorada al cuello.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "severino",
+              "text": "Le compro la lavadora siete. Cien mil euros. Ahora.",
+              "expression": "smug",
+              "action": {
+                "character": "severino",
+                "action": "lean-in",
+                "target": "carmela"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paco",
+                "expression": "surprised"
+              }
+            },
+            {
+              "speaker": "carmela",
+              "text": "¡Ni loca! Era de mi abuela.",
+              "expression": "angry",
+              "action": {
+                "character": "carmela",
+                "action": "shake-head",
+                "target": "severino"
+              },
+              "prop": null,
+              "reaction": null
+            }
+          ],
+          "transition": "fade"
+        },
+        {
+          "background": "lavanderia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "severino",
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle",
+              "depth": "normal"
+            },
+            {
+              "id": "severino",
+              "position": "center",
+              "expression": "smug",
+              "action": "approach",
+              "depth": "normal"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "severino",
+              "text": "[whispers] Yo sé lo que hace esa máquina, señora Barroso.",
+              "expression": "smug",
+              "action": {
+                "character": "severino",
+                "action": "lean-in",
+                "target": "carmela"
+              },
+              "prop": null,
+              "reaction": null
+            },
+            {
+              "speaker": "severino",
+              "text": "[whispers] Porque yo también salí de ella. Hace treinta años.",
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "surprised"
+              }
+            }
+          ],
+          "transition": "cut"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Mil Severinos",
+      "hook": "El tintorero quería llenar Cádiz de copias de sí mismo.",
+      "recap": "La lavadora de Carmela escupió a Paco, su marido de otro universo. El tintorero también salió de ella.",
+      "caption": "Un Severino es un negocio. Mil Severinos son un imperio. Parte 2/4 #humor #random #storytime #absurdo #lavadoramagica",
+      "music": "evil-incoming",
+      "scenes": [
+        {
+          "background": "tintoreria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "severino",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Carmela cruzó la calle hasta la tintorería de Severino.",
+              "expression": null
+            },
+            {
+              "speaker": "severino",
+              "text": "En cada universo hay un Severino. Voy a traerlos a todos.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "carmela",
+              "text": "¿Más Severinos? ¡Con uno sobra!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "tintoreria",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "severino",
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "angry",
+              "action": "exit-left"
+            },
+            {
+              "id": "severino",
+              "position": "center",
+              "expression": "smug",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "severino",
+              "text": "Un Severino es un negocio. Mil Severinos son un imperio.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "severino",
+              "text": "[laughs] Todo Cádiz se lavará en seco.",
+              "expression": null
+            },
+            {
+              "speaker": "carmela",
+              "text": "[shouts] ¡Por encima de mi cadáver y de mis rulos!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "lavanderia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paco",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "carmela",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Paco le explicó cómo se abría el portal.",
+              "expression": null
+            },
+            {
+              "speaker": "paco",
+              "text": "Programa delicado, noventa grados y un calcetín que haya perdido a su pareja.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "carmela",
+              "text": "Entonces media Andalucía tiene un portal en casa.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "lavanderia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paco",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "carmela",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa tarde, doblando toallas, sus manos se rozaron.",
+              "expression": null
+            },
+            {
+              "speaker": "paco",
+              "text": "En mi mundo también doblas las toallas en triángulo.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "carmela",
+              "text": "[tenderly] Nadie había entendido nunca lo del triángulo.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "lavanderia",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "fermina",
+              "position": "right",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "A medianoche, la lavadora siete empezó a girar sola otra vez.",
+              "expression": null
+            },
+            {
+              "speaker": "fermina",
+              "text": "[nervous] ¡Ya vienen los Severinos!",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "lavanderia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "fermina",
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "severino-plumas",
+              "position": "center",
+              "expression": "neutral",
+              "action": "enter-right"
+            },
+            {
+              "id": "fermina",
+              "position": "right",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Salió una gaviota con bigote engominado y una percha plateada al cuello.",
+              "expression": null
+            },
+            {
+              "speaker": "fermina",
+              "text": "[gasps] ¡Severino! ¡Es mi marido! ¡Desapareció hace veinte años!",
+              "expression": "surprised"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "El marido con plumas",
+      "hook": "Veinte años desaparecido… y vuelve con bigote y por una lavadora.",
+      "recap": "Severino quiere traer mil copias de sí mismo por la lavadora. Y salió una gaviota: el marido de Fermina.",
+      "caption": "Nunca escondas un calcetín entre boquerones. Parte 3/4 #humor #random #storytime #absurdo #lavadoramagica",
+      "music": "patron-saint-of-heists",
+      "scenes": [
+        {
+          "background": "lavanderia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "fermina",
+              "position": "left",
+              "expression": "angry",
+              "action": "slap"
+            },
+            {
+              "id": "severino-plumas",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "fermina",
+              "text": "[angry] ¡Veinte años sin una carta, Severino!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "severino-plumas",
+              "text": "Fermina, en mi universo el correo lo llevan palomas. Y se pierden.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Fermina lo perdonó al instante.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "lavanderia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "severino-plumas",
+              "position": "center",
+              "expression": "neutral",
+              "action": "approach"
+            },
+            {
+              "id": "paco",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "severino-plumas",
+              "text": "Yo soy el Severino bueno. El de enfrente, el peor.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "severino-plumas",
+              "text": "Lo expulsaron por planchar los calcetines con raya.",
+              "expression": null
+            },
+            {
+              "speaker": "carmela",
+              "text": "Eso es imperdonable.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "lavanderia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "severino-plumas",
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "severino-plumas",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "paco",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "severino-plumas",
+              "text": "Para abrir el portal grande necesita un calcetín desparejado muy especial.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Todos miraron el calcetín rojo del esmoquin de Paco.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "mercado",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "paco",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En el mercado, escondieron el calcetín entre los boquerones.",
+              "expression": null
+            },
+            {
+              "speaker": "paco",
+              "text": "Carmela… tengo que confesarte algo. No soy tu marido.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "carmela",
+              "text": "¿Cómo que no?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "mercado",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "paco",
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "turn-away"
+            },
+            {
+              "id": "paco",
+              "position": "right",
+              "expression": "sad",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "paco",
+              "text": "En mi mundo vendo pescado y nunca te hablé.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "paco",
+              "text": "[sad] Mentí porque aquí, por fin, tú me mirabas.",
+              "expression": null
+            },
+            {
+              "speaker": "carmela",
+              "text": "[crying] ¡Me has engañado con un esmoquin!",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "mercado",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "paco",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "severino",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces, una mano con percha dorada lo robó.",
+              "expression": null
+            },
+            {
+              "speaker": "severino",
+              "text": "[sarcastic] Gracias por el calcetín, tortolitos.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "mercado",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "severino",
+          "characters": [
+            {
+              "id": "paco",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "severino",
+              "position": "center",
+              "expression": "smug",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "severino",
+              "text": "Esta noche, a las doce, ¡llegan los Severinos!",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y huyó con el calcetín ondeando como una bandera.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Centrifugado final",
+      "hook": "A medianoche, de la lavadora siete empezaron a salir bigotes.",
+      "recap": "Paco confesó que no era el marido de Carmela. Y Severino robó el calcetín que abre el portal.",
+      "caption": "Solo un beso de verdad invierte el centrifugado. Parte 4/4 #humor #random #storytime #absurdo #lavadoramagica",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "lavanderia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "severino",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "fermina",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Medianoche. Severino metió el calcetín y pulsó noventa grados.",
+              "expression": null
+            },
+            {
+              "speaker": "severino",
+              "text": "[shouts] ¡Venid, hermanos Severinos! ¡Cádiz será nuestro!",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Dentro del tambor, mil bigotes golpeaban el cristal.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "lavanderia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "severino-plumas",
+              "position": "center",
+              "expression": "neutral",
+              "action": "enter-right"
+            },
+            {
+              "id": "fermina",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "severino-plumas",
+              "text": "¡Solo un beso de verdad invierte el centrifugado!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "carmela",
+              "text": "[desperate] ¿Un beso de verdad? ¿A estas horas?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "fermina",
+              "text": "¡Mira a la puerta, niña!",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "lavanderia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "paco",
+              "position": "right",
+              "expression": "in-love",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la puerta apareció Paco, con el esmoquin recién planchado.",
+              "expression": null
+            },
+            {
+              "speaker": "paco",
+              "text": "Te mentí en todo, menos en esto. Te quiero en cualquier universo.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "carmela",
+              "text": "[tenderly] Aunque vendas boquerones.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "lavanderia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "severino",
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "in-love",
+              "action": "hug"
+            },
+            {
+              "id": "paco",
+              "position": "center",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "severino",
+              "position": "right",
+              "expression": "surprised",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Se besaron, y la lavadora empezó a girar al revés.",
+              "expression": null
+            },
+            {
+              "speaker": "severino",
+              "text": "¡No! ¡Mi percha! ¡Mi imperio!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "La espuma se tragó a Severino, con bigote y percha.",
+              "expression": null
+            },
+            {
+              "speaker": "severino",
+              "text": "[shouts] ¡Volveré… con suavizante!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "lavanderia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "severino-plumas",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "fermina",
+              "position": "right",
+              "expression": "in-love",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "fermina",
+              "text": "Severino, cariño, ¿te quedas conmigo?",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "severino-plumas",
+              "text": "Me quedo. Aquí al menos las cartas llegan.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "lavanderia",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "carmela",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "paco",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "fermina",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Un mes después, había cola hasta la esquina.",
+              "expression": null
+            },
+            {
+              "speaker": "carmela",
+              "text": "Lavado, secado y, con suerte, un marido de otro universo.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Y la lavadora siete todavía devuelve, a veces, calcetines de otros mundos.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

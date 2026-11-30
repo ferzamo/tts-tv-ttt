@@ -130,6 +130,48 @@
         "date": "2026-11-29",
         "reason": "Tema de animales retirado: no se continúa."
       }
+    },
+    {
+      "id": "2026-11-30-la-lavadora-numero-siete",
+      "theme": "paridas-random",
+      "title": "La lavadora número siete",
+      "synopsis": "En el barrio de la Viña, en Cádiz, Carmela Barroso tiene una lavandería autoservicio, La Espuma, y está arruinada. La culpa es de la tintorería de lujo de enfrente, propiedad de don Severino. Un martes, la lavadora número siete, rota desde hace años, empieza a centrifugar sola. De ella sale Paco, empapado y en esmoquin, que asegura ser el marido de Carmela en otro universo: se metió en su lavadora buscando un calcetín y apareció allí. Fermina, la gaviota más cotilla del barrio, lo cuenta en dos minutos. Don Severino quiere comprar la máquina por cien mil euros y, ante la negativa, le susurra a Carmela que él también salió de esa lavadora hace treinta años. En su tintorería, Severino revela su plan: traer a los Severinos de todos los universos para crear un imperio y que en Cádiz todo se lave en seco. Paco explica cómo se abre el portal: programa delicado, noventa grados y un calcetín que haya perdido a su pareja. Entre toallas dobladas en triángulo, Carmela y Paco se enamoran. A medianoche la lavadora gira sola y sale una gaviota con bigote: es Severino de las Plumas, el marido de Fermina, desaparecido hace veinte años. Fermina le da una bofetada y luego lo perdona. Él cuenta que es el Severino bueno y que el de enfrente es el peor de todos, expulsado de su universo por planchar los calcetines con raya. Para abrir el portal grande, el villano necesita un calcetín desparejado muy especial: el calcetín rojo de Paco. En el mercado, Paco confiesa que mintió: en su mundo vende pescado y nunca se atrevió a hablarle a Carmela. Ella llora y, en ese momento, Severino roba el calcetín y anuncia que a medianoche llegarán los Severinos. Esa noche, mil bigotes golpean el cristal del tambor. Severino de las Plumas revela que solo un beso de verdad invierte el centrifugado. Paco aparece, le declara su amor en cualquier universo, y Carmela lo besa. La lavadora gira al revés y se traga al villano, que jura volver con suavizante. Severino de las Plumas se queda con Fermina, Paco se queda con Carmela, y La Espuma se llena de clientes. La lavadora siete, a veces, todavía devuelve calcetines de otros mundos.",
+      "tropes": [
+        "Portal a otro universo dentro de una lavadora",
+        "El marido falso que llega de la nada",
+        "El villano con un plan absurdo de imperio",
+        "La vecina cotilla que lo cuenta todo",
+        "El marido desaparecido que vuelve veinte años después",
+        "La revelación del pasado secreto del villano",
+        "El objeto robado en el peor momento",
+        "El beso de verdad que lo arregla todo"
+      ],
+      "characters": [
+        "Carmela Barroso",
+        "Paco",
+        "Don Severino Lacalle",
+        "Fermina",
+        "Severino de las Plumas"
+      ],
+      "setting": "España, Cádiz, barrio de la Viña, en la actualidad: una lavandería autoservicio de barrio llamada La Espuma, la tintorería de lujo de enfrente y el mercado de abastos con sus puestos de pescado.",
+      "narrator": "Vpv1YgvVd6CHIzOTiTt8",
+      "backgrounds": [
+        "lavanderia",
+        "tintoreria",
+        "mercado"
+      ],
+      "parts": 4,
+      "created": "2026-11-30",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-11-30",
+          "hora": null,
+          "at": "2026-11-30T02:54:31.295Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46342571735"
+        }
+      ]
     }
   ]
 }
