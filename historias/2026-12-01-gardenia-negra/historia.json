@@ -575,27 +575,51 @@
               "id": "irene",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "hugo",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa tarde, en el laboratorio, llegó Hugo, el chófer de su padre, con un sobre.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "hugo",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "hugo",
               "text": "Su padre me pidió que se lo diera. Solo a usted.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "hugo",
+                "action": "lean-in",
+                "target": "irene"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "hugo"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "laboratorio-perfumes",
@@ -606,32 +630,70 @@
               "id": "irene",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "hugo",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Era una carta de su padre.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "irene",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "irene"
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Amé a tu madre toda mi vida. Leonor la echó cuando supo que estaba embarazada.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "irene",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "irene",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             },
             {
               "speaker": "irene",
               "text": "[crying] Y yo creciendo sin saber nada...",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "irene",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "laboratorio-perfumes",
@@ -642,38 +704,77 @@
               "id": "alvaro",
               "position": "left",
               "expression": "in-love",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "irene",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "hugo",
               "position": "right",
               "expression": "neutral",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Hugo se fue. Y entró Álvaro con rosas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "alvaro",
+                "item": "bouquet"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "alvaro",
               "text": "Casémonos el sábado, mi amor. Y firma aquí, que yo llevo la fábrica.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "alvaro",
+                "action": "lean-in",
+                "target": "irene"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "alvaro"
+              }
             },
             {
               "speaker": "irene",
               "text": "¿Por qué tanta prisa?",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "irene",
+                "action": "step-back",
+                "target": "alvaro"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "alvaro",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "jardin-noche",
@@ -684,21 +785,37 @@
               "id": "irene",
               "position": "left",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Irene fue a la mansión de su padre.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y junto a la fuente oyó dos voces conocidas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "jardin-noche",
@@ -709,32 +826,71 @@
               "id": "alvaro",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "leonor",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "leonor",
               "text": "El sábado se casa contigo, firma, y la echamos a la calle.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "leonor",
+                "action": "lean-in",
+                "target": "alvaro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "leonor"
+              }
             },
             {
               "speaker": "alvaro",
               "text": "Y por fin dejamos de escondernos, Leonor.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "alvaro",
+                "action": "hug",
+                "target": "leonor"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "leonor",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y la besó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "alvaro",
+                "action": "kiss",
+                "target": "leonor"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "jardin-noche",
@@ -745,21 +901,48 @@
               "id": "irene",
               "position": "center",
               "expression": "crying",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "irene",
               "text": "[whispers] No... con ella no...",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "irene",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Irene se tapó la boca. Pero una rama crujió.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "irene",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "irene",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "jardin-noche",
@@ -770,21 +953,41 @@
               "id": "leonor",
               "position": "center",
               "expression": "angry",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "leonor",
               "text": "[shouts] ¿Quién anda ahí?",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "leonor",
+                "action": "point",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y doña Leonor caminó hacia los rosales.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "leonor"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -805,27 +1008,48 @@
               "id": "irene",
               "position": "left",
               "expression": "surprised",
-              "action": "exit-left"
+              "action": "exit-left",
+              "depth": "normal"
             },
             {
               "id": "leonor",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Doña Leonor estaba a un paso. Irene contuvo la respiración.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "irene",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Hasta que una mano la sacó de allí. Era Hugo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "jardin-noche",
@@ -836,27 +1060,51 @@
               "id": "alvaro",
               "position": "left",
               "expression": "neutral",
-              "action": "exit-left"
+              "action": "exit-left",
+              "depth": "front"
             },
             {
               "id": "leonor",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "leonor",
               "text": "Habrá sido un gato. Vete, Álvaro. Que nadie te vea salir.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "leonor"
+              }
             },
             {
               "speaker": "alvaro",
               "text": "Hasta el sábado, mi reina.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "alvaro",
+                "action": "kiss",
+                "target": "leonor"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "leonor",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "laboratorio-perfumes",
@@ -867,32 +1115,71 @@
               "id": "irene",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "hugo",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En el laboratorio, Irene lloró hasta quedarse sin lágrimas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "irene",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "hugo",
               "text": "Su padre lo sospechaba. Por eso me dio la carta.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "hugo",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "hugo"
+              }
             },
             {
               "speaker": "irene",
               "text": "[crying] Iba a casarme con él. Le iba a dar todo.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "irene",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "hugo",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "laboratorio-perfumes",
@@ -903,27 +1190,51 @@
               "id": "irene",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "hugo",
               "position": "center",
               "expression": "in-love",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "hugo",
               "text": "[tenderly] Usted no le debe nada a nadie. Y no está sola.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "hugo",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "hugo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Irene lo miró. Nunca se había fijado en sus ojos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "irene",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "laboratorio-perfumes",
@@ -934,21 +1245,41 @@
               "id": "irene",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "irene",
               "text": "Si los acuso, lo negarán. Pero tengo algo que ellos no tienen.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "irene",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "irene",
               "text": "[mischievously] Mi nariz.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "laboratorio-perfumes",
@@ -959,32 +1290,63 @@
               "id": "irene",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "hugo",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Al amanecer, Irene tenía un frasco idéntico al de doña Leonor.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "irene",
               "text": "Huele a Gardenia Negra. Pero lleva canela. Mucha canela.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "irene",
+                "action": "lean-in",
+                "target": "hugo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "hugo",
               "text": "¿Y qué hago yo con esto?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "irene",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "hugo"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "laboratorio-perfumes",
@@ -995,27 +1357,48 @@
               "id": "irene",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "hugo",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "irene",
               "text": "Cámbiele el frasco a la señora. Que lo lleve el sábado.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] El sábado habría boda. Pero no la que ellos esperaban.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "irene",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -1036,27 +1419,52 @@
               "id": "alvaro",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "leonor",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El sábado, doña Leonor estrenaba perfume en primera fila.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leonor",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Una hora antes, Álvaro la había abrazado a escondidas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "alvaro",
+                "action": "hug",
+                "target": "leonor"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "iglesia",
@@ -1067,32 +1475,67 @@
               "id": "irene",
               "position": "left",
               "expression": "smug",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "alvaro",
               "position": "center",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Irene entró vestida de novia, se acercó a Álvaro... y respiró hondo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "irene",
+                "action": "walk-to",
+                "target": "alvaro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "irene",
               "text": "Álvaro... ¿por qué hueles a canela?",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "irene",
+                "action": "lean-in",
+                "target": "alvaro"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "alvaro",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             },
             {
               "speaker": "alvaro",
               "text": "[nervous] ¿Canela? Será el incienso, mi amor.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "alvaro"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "iglesia",
@@ -1103,21 +1546,41 @@
               "id": "irene",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "irene",
               "text": "Le cambié el perfume a doña Leonor. Solo ella huele a canela.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             },
             {
               "speaker": "irene",
               "text": "[shouts] ¡Explícame qué hace su olor en tu cuello!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "irene",
+                "action": "point",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "iglesia",
@@ -1128,38 +1591,74 @@
               "id": "leonor",
               "position": "left",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "alvaro",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "irene",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Toda la iglesia se giró hacia doña Leonor. Olía a canela desde la puerta.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "leonor",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "alvaro",
               "text": "[nervous] ¡Fue un abrazo! ¡Solo un abrazo!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "alvaro",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "alvaro"
+              }
             },
             {
               "speaker": "leonor",
               "text": "[angry] ¡Cállate, imbécil!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "leonor",
+                "action": "point",
+                "target": "alvaro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "iglesia",
@@ -1170,38 +1669,78 @@
               "id": "irene",
               "position": "left",
               "expression": "angry",
-              "action": "slap"
+              "action": "slap",
+              "depth": "normal"
             },
             {
               "id": "alvaro",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "leonor",
               "position": "right",
               "expression": "angry",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "irene",
               "text": "Esto es por mentirme.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "irene",
+                "action": "slap",
+                "target": "alvaro"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "alvaro",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "irene",
               "text": "Y usted echó a mi madre de la fábrica. Hoy la echo yo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "irene",
+                "action": "point",
+                "target": "leonor"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Los dos salieron entre abucheos... oliendo a canela.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leonor",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "campo-lavanda",
@@ -1212,32 +1751,67 @@
               "id": "irene",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "hugo",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Un mes después, entre la lavanda, Irene presentó su primer perfume.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "irene",
               "text": "Se llama Rosa. Como mi madre.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "irene",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             },
             {
               "speaker": "hugo",
               "text": "Su padre estaría orgulloso.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "hugo",
+                "action": "nod",
+                "target": "irene"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "irene",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "hugo"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "campo-lavanda",
@@ -1248,27 +1822,52 @@
               "id": "irene",
               "position": "center",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "hugo",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "irene",
               "text": "[tenderly] Hugo... deja de llamarme de usted.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "irene",
+                "action": "lean-in",
+                "target": "hugo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y lo besó. Esta vez, sin secretos en el aire.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "irene",
+                "action": "kiss",
+                "target": "hugo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     }

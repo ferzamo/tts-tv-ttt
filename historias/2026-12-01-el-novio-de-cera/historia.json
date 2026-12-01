@@ -545,38 +545,81 @@
               "id": "nieves",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rebeca",
               "position": "center",
               "expression": "smug",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Rebeca se paró delante del galán con su ramo marchito.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rebeca",
+                "action": "walk-to",
+                "target": "benito"
+              },
+              "prop": {
+                "character": "rebeca",
+                "item": "bouquet"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rebeca",
               "text": "Qué curioso. Este muñeco huele a colonia de novio.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "rebeca",
+                "action": "lean-in",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "nieves",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "rebeca"
+              }
             },
             {
               "speaker": "nieves",
               "text": "[nervous] Es cera aromática. Edición especial. Carísima.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "nieves",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "nieves"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "museo-cera",
@@ -587,38 +630,74 @@
               "id": "nieves",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rebeca",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "rebeca",
               "text": "Se parece a alguien que me debe un sí, quiero.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "rebeca"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Le pellizcó la mejilla. A Benito le cayó una lágrima.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rebeca",
+                "action": "lean-in",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "benito",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "nieves",
               "text": "¡Humedad! Las figuras sudan con la calefacción.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "nieves",
+                "action": "point",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "museo-cera",
@@ -629,27 +708,52 @@
               "id": "rebeca",
               "position": "left",
               "expression": "smug",
-              "action": "exit-left"
+              "action": "exit-left",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "rebeca",
               "text": "Mañana vuelvo a olerte, guapo.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "rebeca",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Benito soltó el aire que aguantaba desde hacía una hora.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "benito",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "benito"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "museo-cera",
@@ -660,32 +764,71 @@
               "id": "nieves",
               "position": "left",
               "expression": "happy",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Nieves trajo croquetas y Benito bajó del pedestal crujiendo como un paquete de galletas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "benito",
+                "action": "walk-to",
+                "target": "nieves"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "benito",
               "text": "Tres años sin sentarme. [sighs] Esta silla es preciosa... casi tanto como tú.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "benito",
+                "action": "hand-on-heart",
+                "target": "nieves"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "nieves",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "nieves",
               "text": "[laughs] Eso se lo dirás a todas las vigilantes.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "nieves",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "nieves"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "museo-cera",
@@ -696,27 +839,44 @@
               "id": "nieves",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Bailaron un bolero entre las figuras, a la luz de la linterna.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "benito",
               "text": "[tenderly] Mañana me escapo contigo. Ya no quiero ser de cera.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "benito"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "museo-cera",
@@ -727,43 +887,90 @@
               "id": "nieves",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rebeca",
               "position": "center",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "A la mañana siguiente, Rebeca reunió a todos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rebeca",
               "text": "[excited] ¡Me caso! El sábado. Aquí mismo.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "rebeca",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "rebeca"
+              }
             },
             {
               "speaker": "nieves",
               "text": "¿Con quién?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "nieves",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "nieves"
+              }
             },
             {
               "speaker": "rebeca",
               "text": "[mischievously] Con él. Con el galán de cera.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "rebeca",
+                "action": "point",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "benito",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     },
@@ -784,32 +991,68 @@
               "id": "rebeca",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "gaspar",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Rebeca bajó al sótano, donde Gaspar restauraba las figuras.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rebeca",
+                "action": "walk-to",
+                "target": "gaspar"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rebeca",
               "text": "Quiero a mi novio brillante para la boda.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "rebeca",
+                "action": "hands-on-hips",
+                "target": "gaspar"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "rebeca"
+              }
             },
             {
               "speaker": "gaspar",
               "text": "Con el secador, queda nuevo.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "gaspar",
+                "action": "nod",
+                "target": "rebeca"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "gaspar"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "museo-cera",
@@ -820,27 +1063,55 @@
               "id": "gaspar",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Gaspar le apuntó con el secador. Un minuto. Dos. Al galán le chorreaba el tupé.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "benito",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "gaspar",
               "text": "[gasps] Muchacho... la cera no suda. Y tampoco pone caras.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "gaspar",
+                "action": "lean-in",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "benito",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "benito"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "museo-cera",
@@ -851,38 +1122,78 @@
               "id": "gaspar",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "nieves",
               "position": "right",
               "expression": "surprised",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "benito",
               "text": "[desperate] No me delate. Si me ve moverme, me casa.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "benito",
+                "action": "tremble",
+                "target": "gaspar"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "benito"
+              }
             },
             {
               "speaker": "nieves",
               "text": "¡Por favor! Yo lo quiero... digo, lo necesitamos.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "nieves",
+                "action": "hand-on-heart",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "benito",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "gaspar",
               "text": "Tranquilos. Yo también tengo un secreto.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "gaspar",
+                "action": "lean-in",
+                "target": "nieves"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "gaspar"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "taller-cera",
@@ -893,38 +1204,75 @@
               "id": "nieves",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "gaspar",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Gaspar quitó una sábana: el galán de cera de verdad, con la nariz derretida.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "nieves",
+                "action": "step-back",
+                "target": "gaspar"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "gaspar",
               "text": "Se derritió en la ola de calor. El mismo día que usted llegó.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "gaspar",
+                "action": "point",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "gaspar"
+              }
             },
             {
               "speaker": "nieves",
               "text": "[excited] Esta noche los cambiamos. Y tú, libre.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "nieves",
+                "action": "hug",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "museo-cera",
@@ -935,27 +1283,52 @@
               "id": "nieves",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "A medianoche lo pusieron en el pedestal, con nariz de rotulador.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "nieves",
+                "action": "walk-to",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "benito",
               "text": "[whispers] Llevo tres años queriendo moverme solo para hacer esto.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "benito",
+                "action": "lean-in",
+                "target": "nieves"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "benito"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "museo-cera",
@@ -966,38 +1339,81 @@
               "id": "nieves",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rebeca",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Iban a besarse cuando se encendieron las luces.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "benito",
+                "action": "lean-in",
+                "target": "nieves"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rebeca",
               "text": "Hola, Benito. Lo supe desde el primer día.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "rebeca",
+                "action": "point",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "nieves",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rebeca",
               "text": "[mischievously] ¿Por qué crees que compré el museo?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rebeca",
+                "action": "hands-on-hips",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "benito",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "rebeca"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },
@@ -1018,38 +1434,81 @@
               "id": "nieves",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rebeca",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "rebeca",
               "text": "Tres años esperando que parpadearas.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "rebeca",
+                "action": "lean-in",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rebeca",
               "text": "Cásate conmigo mañana, o despido a tu vigilante.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "rebeca",
+                "action": "point",
+                "target": "nieves"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "nieves",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "rebeca"
+              }
             },
             {
               "speaker": "benito",
               "text": "[sad] Me caso. Pero déjala en paz.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "benito",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "rebeca",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "benito"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "museo-cera",
@@ -1060,27 +1519,55 @@
               "id": "nieves",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "sad",
-              "action": "turn-away"
+              "action": "turn-away",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "nieves",
               "text": "[crying] ¡No lo hagas! Prefiero quedarme sin trabajo que sin ti.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "nieves",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "benito",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "nieves"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Volvió al pedestal. Por primera vez, quieto por amor.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "benito",
+                "action": "turn-away",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "museo-cera",
@@ -1091,38 +1578,74 @@
               "id": "gaspar",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rebeca",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En la boda, las figuras hicieron de invitados.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rebeca",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "gaspar",
               "text": "Benito, ¿aceptas a Rebeca como esposa?",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "gaspar"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Tardó tanto que una mosca se le posó en el tupé.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "benito",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "rebeca",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "benito"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "museo-cera",
@@ -1133,38 +1656,78 @@
               "id": "nieves",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "rebeca",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "nieves",
               "text": "[shouts] ¡Me opongo! ¡Ese hombre es mío desde que estornudó!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "nieves",
+                "action": "point",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "rebeca",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "benito",
               "text": "[excited] ¡Y yo también!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "benito",
+                "action": "walk-to",
+                "target": "nieves"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rebeca",
               "text": "[crying] ¡Dos veces plantada en el mismo museo!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "rebeca",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "rebeca"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "museo-cera",
@@ -1175,32 +1738,67 @@
               "id": "rebeca",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "gaspar",
               "position": "right",
               "expression": "happy",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Gaspar trajo al galán de cera, restaurado. Más guapo que Benito.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "gaspar",
               "text": "Este no se escapa nunca, señora.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "gaspar",
+                "action": "nod",
+                "target": "rebeca"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "gaspar"
+              }
             },
             {
               "speaker": "rebeca",
               "text": "[gasps] Por fin uno que no huye, no ronca y no contesta.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "rebeca",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "gaspar",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "rebeca"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "museo-cera",
@@ -1211,27 +1809,51 @@
               "id": "nieves",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Se casó con la figura esa tarde. No dijo que sí, pero no se fue.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "benito",
               "text": "[tenderly] Y yo no vuelvo a quedarme quieto.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "benito",
+                "action": "kiss",
+                "target": "nieves"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "nieves",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "cafeteria",
@@ -1242,27 +1864,47 @@
               "id": "nieves",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Ahora hacen juntos la guardia de noche.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "[mischievously] Y si entra un turista, Benito se queda quieto... por diversión.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "benito",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "benito"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }
