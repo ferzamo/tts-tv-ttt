@@ -126,21 +126,40 @@
               "id": "virgo",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Virgo llevaba un año organizando la boda de su hermana Cáncer.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "virgo",
               "text": "Cuarenta y siete páginas. Cada minuto, cada flor, cada lágrima. Todo controlado.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "virgo",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "virgo"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "jardin-noche",
@@ -151,32 +170,71 @@
               "id": "cancer",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "sagitario",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En la cena de la víspera, Cáncer lloraba de felicidad. Como buena Cáncer.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cancer",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "cancer",
               "text": "[crying] Mañana seremos una familia. Para siempre.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "cancer",
+                "action": "hand-on-heart",
+                "target": "sagitario"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "sagitario",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "sagitario",
               "text": "[nervous] ¿Para siempre? ¿Siempre... siempre?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "sagitario",
+                "action": "step-back",
+                "target": "cancer"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "jardin-noche",
@@ -187,32 +245,71 @@
               "id": "sagitario",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "acuario",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Sagitario se escapó al jardín. Allí estaba Acuario, su mejor amigo, a su aire.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sagitario",
+                "action": "walk-to",
+                "target": "acuario"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "sagitario",
               "text": "Acuario, me ahogo. Virgo ha planeado hasta cuándo puedo estornudar.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sagitario",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "sagitario"
+              }
             },
             {
               "speaker": "acuario",
               "text": "[laughs] Pues estornuda cuando quieras, hermano. Eres libre.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "acuario",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "sagitario",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "acuario"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "iglesia",
@@ -223,21 +320,41 @@
               "id": "cancer",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Al día siguiente, la iglesia estaba llena. Cáncer, radiante, esperaba en el altar.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "cancer",
               "text": "[excited] Hoy es el día más feliz de mi vida.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cancer",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "iglesia",
@@ -248,32 +365,67 @@
               "id": "virgo",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "cancer",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "virgo",
               "text": "[angry] Son las cinco y cuatro. El novio llega cuatro minutos tarde.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "virgo",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "cancer",
               "text": "[nervous] Vendrá. Seguro que hay tráfico.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "cancer",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "cancer"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Pasaron diez minutos. Veinte. Una hora.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "cancer",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "iglesia",
@@ -284,37 +436,85 @@
               "id": "virgo",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "cancer",
               "position": "right",
               "expression": "sad",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces a Cáncer le llegó un mensaje al móvil.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "cancer",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "cancer"
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Lo siento. Me voy a dar la vuelta al mundo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "cancer",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "detail",
+                "character": "cancer"
+              }
             },
             {
               "speaker": "cancer",
               "text": "[sobbing] ¡Sagitario!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "cancer",
+                "action": "kneel",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "virgo",
               "text": "Lo sabía. Página doce: riesgo de fuga del novio, alto.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "virgo",
+                "action": "shake-head",
+                "target": "cancer"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "cancer",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "virgo"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },
@@ -335,27 +535,51 @@
               "id": "virgo",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "cancer",
               "position": "right",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "cancer",
               "text": "[sobbing] Lo sabía. Nadie se queda conmigo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cancer",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "virgo",
               "text": "Ha escrito el mensaje sin punto final. Estaba nervioso.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "virgo",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "virgo"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "camerino-novia",
@@ -366,43 +590,89 @@
               "id": "virgo",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "cancer",
               "position": "center",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "acuario",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces Acuario, que había venido en patines, levantó la mano.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "acuario",
               "text": "Sé dónde está. Su barco sale del puerto a las ocho.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "cancer",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "acuario"
+              }
             },
             {
               "speaker": "virgo",
               "text": "[angry] ¿Y no lo has dicho antes?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "virgo",
+                "action": "point",
+                "target": "acuario"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "acuario",
               "text": "[laughs] No era asunto mío.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "acuario",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "virgo",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "acuario"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "muelle-yates",
@@ -413,27 +683,47 @@
               "id": "cancer",
               "position": "left",
               "expression": "sad",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "sagitario",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Cáncer corrió al puerto con el ramo en la mano, y Virgo y Acuario detrás.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "cancer",
+                "item": "bouquet"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Allí estaba Sagitario, con una mochila enorme, junto al barco.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "sagitario"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "muelle-yates",
@@ -444,27 +734,52 @@
               "id": "cancer",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "sagitario",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "cancer",
               "text": "[crying] ¿Por qué me haces esto? ¿Ya no me quieres?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cancer",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "cancer"
+              }
             },
             {
               "speaker": "sagitario",
               "text": "[sad] Te quiero más que a nada. Por eso me iba.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sagitario",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "muelle-yates",
@@ -475,27 +790,51 @@
               "id": "cancer",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "sagitario",
               "position": "right",
               "expression": "sad",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "sagitario",
               "text": "Cuarenta y siete páginas, Cáncer. Hasta nuestra luna de miel tenía horario.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "sagitario",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "sagitario"
+              }
             },
             {
               "speaker": "sagitario",
               "text": "Yo no huía de ti. Huía del plan de Virgo.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "sagitario",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "sagitario"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "muelle-yates",
@@ -506,21 +845,44 @@
               "id": "virgo",
               "position": "center",
               "expression": "surprised",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Todos miraron a Virgo. Virgo miró su carpeta.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "virgo",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "virgo"
+              }
             },
             {
               "speaker": "virgo",
               "text": "[gasps] Eso... no estaba en el plan.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "virgo",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "virgo"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "muelle-yates",
@@ -531,27 +893,51 @@
               "id": "cancer",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "sagitario",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "sagitario",
               "text": "[tenderly] Cáncer... vente conmigo. Ahora. Sin plan.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "cancer",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "sagitario"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Cáncer, que no había salido nunca de su barrio, se quedó sin palabras.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cancer",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "cancer"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -572,32 +958,68 @@
               "id": "virgo",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "cancer",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "virgo",
               "text": "Cáncer, no puedes irte. ¡No tienes ni maleta!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "virgo",
+                "action": "hands-on-hips",
+                "target": "cancer"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "cancer",
               "text": "[nervous] Y mi casa... mis plantas... mi abuela...",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "cancer",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "cancer"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Cáncer, como buena Cáncer, no sabía vivir lejos de su caparazón.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cancer",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "muelle-yates",
@@ -608,32 +1030,63 @@
               "id": "cancer",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "acuario",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "acuario",
               "text": "Cáncer, haz lo que te dé la gana. Por una vez.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "cancer",
               "text": "[sobbing] ¿Y si me equivoco?",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "cancer",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "cancer"
+              }
             },
             {
               "speaker": "acuario",
               "text": "Entonces te equivocas en un barco. Mucho mejor.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "cancer",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "acuario"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "muelle-yates",
@@ -644,27 +1097,51 @@
               "id": "cancer",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "sagitario",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Cáncer miró a Sagitario. Y entendió algo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "cancer"
+              }
             },
             {
               "speaker": "cancer",
               "text": "[tenderly] Mi casa no es un lugar. Mi casa eres tú.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "cancer",
+                "action": "hand-on-heart",
+                "target": "sagitario"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "sagitario",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "muelle-yates",
@@ -675,27 +1152,47 @@
               "id": "cancer",
               "position": "left",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "sagitario",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "sagitario",
               "text": "[crying] ¿Eso es un sí?",
-              "expression": "happy"
+              "expression": "happy",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "sagitario"
+              }
             },
             {
               "speaker": "cancer",
               "text": "[laughs] Es un sí. Pero el anillo me lo pones ahora.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": null,
+              "prop": {
+                "character": "sagitario",
+                "item": "ring"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "sagitario"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "muelle-yates",
@@ -706,26 +1203,55 @@
               "id": "virgo",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Virgo, sin boda que organizar, abrió su carpeta por última vez.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "virgo",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "virgo"
+              }
             },
             {
               "speaker": "virgo",
               "text": "[sighs] Página cuarenta y ocho. Plan B: boda en un barco.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "virgo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Lo tenía preparado desde el principio. Porque Virgo siempre tiene un plan B.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "virgo",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "muelle-yates",
@@ -736,27 +1262,52 @@
               "id": "virgo",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "acuario",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "acuario",
               "text": "[laughs] ¿Ves? Hasta tú sabes improvisar.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "acuario",
+                "action": "laugh",
+                "target": "virgo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "virgo",
               "text": "Improvisar no. Prever.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "virgo",
+                "action": "shake-head",
+                "target": "acuario"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "virgo"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "muelle-yates",
@@ -767,27 +1318,55 @@
               "id": "cancer",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "sagitario",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Se casaron en la cubierta al atardecer, con Acuario casándolos y Virgo llorando.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cancer",
+                "action": "kiss",
+                "target": "sagitario"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y el barco zarpó. Sin horario.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sagitario",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "cancer",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }

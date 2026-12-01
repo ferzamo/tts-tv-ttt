@@ -129,21 +129,41 @@
               "id": "natalia",
               "position": "center",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Hace diez años, Natalia limpiaba las suites del hotel más lujoso de la costa.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y estaba enamorada en secreto de Adrián, el hijo del dueño.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "natalia",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "pasillo-hotel",
@@ -154,27 +174,52 @@
               "id": "natalia",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "adrian",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "adrian",
               "text": "[whispers] Cuando vuelva de mi viaje, se lo cuento a mi padre. Lo nuestro.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "adrian",
+                "action": "lean-in",
+                "target": "natalia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "adrian"
+              }
             },
             {
               "speaker": "natalia",
               "text": "[tenderly] Te espero. Aunque sea toda la vida.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "natalia",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "recepcion-hotel",
@@ -185,27 +230,51 @@
               "id": "fausto",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "barbara",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa semana desapareció el collar de diamantes de la difunta esposa de don Fausto.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "barbara",
               "text": "Yo la vi salir de la suite, don Fausto. Fue la camarera.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "barbara",
+                "action": "lean-in",
+                "target": "fausto"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "fausto",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "barbara"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "recepcion-hotel",
@@ -216,32 +285,71 @@
               "id": "natalia",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "fausto",
               "position": "right",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "fausto",
               "text": "[shouts] ¡Ladrona! ¡Fuera de mi hotel y no vuelvas nunca!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fausto",
+                "action": "point",
+                "target": "natalia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "natalia",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "natalia",
               "text": "[crying] ¡Yo no he robado nada! ¡Se lo juro!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "natalia",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "natalia"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Nadie la creyó. Y Adrián, que estaba de viaje, nunca la llamó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fausto",
+                "action": "turn-away",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "recepcion-hotel",
@@ -252,21 +360,41 @@
               "id": "natalia",
               "position": "center",
               "expression": "smug",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Diez años después, una mujer vestida de rojo entró en ese mismo hotel.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "natalia",
               "text": "Buenas tardes. Vengo a comprar este hotel.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "natalia",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "recepcion-hotel",
@@ -277,27 +405,51 @@
               "id": "natalia",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "adrian",
               "position": "right",
               "expression": "surprised",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "adrian",
               "text": "[gasps] ¿Natalia? Te busqué durante años…",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "adrian",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "adrian"
+              }
             },
             {
               "speaker": "natalia",
               "text": "Señora Cruz, para usted. Y no me buscó tanto.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "adrian",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "natalia"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "recepcion-hotel",
@@ -308,33 +460,58 @@
               "id": "natalia",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "adrian",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "barbara",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "barbara",
               "text": "Amor, ¿no me presentas? Soy Bárbara, su prometida.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "barbara",
+                "action": "walk-to",
+                "target": "adrian"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Natalia la reconoció al instante. Era la recepcionista que la acusó.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "natalia",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "natalia"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },

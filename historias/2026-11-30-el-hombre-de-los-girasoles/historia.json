@@ -597,32 +597,73 @@
               "id": "lucia",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "gonzalo",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "A la mañana siguiente, Gonzalo llegó con unos papeles.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "gonzalo",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "gonzalo",
               "text": "Firma aquí, amor. Así llevo yo tu joyería mientras te recuperas.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "gonzalo",
+                "action": "lean-in",
+                "target": "lucia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lucia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "detail",
+                "character": "gonzalo"
+              }
             },
             {
               "speaker": "lucia",
               "text": "[nervous] Mañana... Hoy me duele la cabeza.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "lucia",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "gonzalo",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "lucia"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "hospital",
@@ -633,27 +674,55 @@
               "id": "lucia",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rosario",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "lucia",
               "text": "Rosario, necesito encontrar al hombre de los girasoles.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lucia",
+                "action": "hand-on-heart",
+                "target": "rosario"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rosario",
               "text": "[mischievously] Esta noche, en la puerta de atrás. Yo vigilo.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "rosario",
+                "action": "lean-in",
+                "target": "lucia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lucia",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "rosario"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "calle-lluvia",
@@ -664,32 +733,70 @@
               "id": "lucia",
               "position": "left",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "daniel",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche llovía. Daniel la esperaba con un girasol empapado.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "daniel",
+                "item": "bouquet"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lucia",
               "text": "Dime la verdad. ¿Quién eres?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lucia",
+                "action": "walk-to",
+                "target": "daniel"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "daniel",
               "text": "[crying] Tu marido. Gonzalo es tu exnovio. Nunca soportó perderte.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "daniel",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lucia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "daniel"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "calle-lluvia",
@@ -700,32 +807,71 @@
               "id": "lucia",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "daniel",
               "position": "right",
               "expression": "sad",
-              "action": "approach"
+              "action": "approach",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "lucia",
               "text": "¿Y por qué tendría que creerte?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lucia",
+                "action": "shake-head",
+                "target": "daniel"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lucia"
+              }
             },
             {
               "speaker": "daniel",
               "text": "[tenderly] Porque cada sábado te regalo un girasol. Desde hace cinco años.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "daniel",
+                "action": "hand-on-heart",
+                "target": "lucia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lucia",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Lucía no lo recordaba. Pero el corazón se le aceleró.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lucia",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lucia"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "hospital",
@@ -736,21 +882,44 @@
               "id": "gonzalo",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Al volver, oyó a Gonzalo hablando por teléfono en el pasillo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "gonzalo",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "gonzalo",
               "text": "[mischievously] Mañana firma y la joyería es mía. Y a Daniel, que ni se acerque.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "gonzalo",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "gonzalo"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "hospital",
@@ -761,21 +930,41 @@
               "id": "lucia",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Lucía no recordaba su pasado. Pero acababa de descubrir su presente.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lucia",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lucia",
               "text": "[whispers] Mañana firmo, Gonzalo. Pero no lo que tú crees.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lucia"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         }
       ]
     },
@@ -796,27 +985,47 @@
               "id": "gonzalo",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lucia",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Gonzalo la llevó a la joyería a firmar.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "gonzalo",
               "text": "Una firma, amor, y te olvidas de preocupaciones.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "gonzalo",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "gonzalo"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "joyeria",
@@ -827,21 +1036,41 @@
               "id": "lucia",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pero Lucía se quedó mirando una vitrina. Un anillo con forma de girasol.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lucia",
               "text": "[curious] Yo... ya he visto este anillo.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "lucia",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lucia"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "joyeria",
@@ -852,21 +1081,45 @@
               "id": "lucia",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Y de golpe lo recordó todo: Daniel, de rodillas, allí mismo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lucia",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lucia",
               "text": "[crying] Me pidió matrimonio aquí... con un girasol en la mano.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "lucia",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lucia"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "joyeria",
@@ -877,32 +1130,73 @@
               "id": "gonzalo",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lucia",
               "position": "right",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "gonzalo",
               "text": "[nervous] Firma ya, Lucía.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "gonzalo",
+                "action": "lean-in",
+                "target": "lucia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "gonzalo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Lucía cogió el bolígrafo... y rompió los papeles.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "lucia",
+                "item": "document"
+              },
+              "reaction": {
+                "character": "gonzalo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "detail",
+                "character": "lucia"
+              }
             },
             {
               "speaker": "lucia",
               "text": "[angry] Ya me acuerdo de todo. Y tú no eres mi marido.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "lucia",
+                "action": "step-back",
+                "target": "gonzalo"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "gonzalo",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "joyeria",
@@ -913,27 +1207,55 @@
               "id": "gonzalo",
               "position": "left",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "lucia",
               "position": "right",
               "expression": "angry",
-              "action": "slap"
+              "action": "slap",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "gonzalo",
               "text": "[shouts] ¡Sin mí no eres nadie!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "gonzalo",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "gonzalo"
+              }
             },
             {
               "speaker": "lucia",
               "text": "Sin ti soy Lucía. Y con eso me sobra.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lucia",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "gonzalo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "joyeria",
@@ -944,33 +1266,58 @@
               "id": "gonzalo",
               "position": "left",
               "expression": "angry",
-              "action": "exit-left"
+              "action": "exit-left",
+              "depth": "normal"
             },
             {
               "id": "lucia",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "daniel",
               "position": "right",
               "expression": "sad",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En la puerta apareció Daniel. Gonzalo huyó sin mirar atrás.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "daniel",
               "text": "[nervous] Rosario me llamó... ¿Te acuerdas de mí?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "daniel",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lucia",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "daniel"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "joyeria",
@@ -981,27 +1328,48 @@
               "id": "lucia",
               "position": "left",
               "expression": "crying",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "daniel",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "lucia",
               "text": "[crying] De cada sábado. De cada girasol.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lucia"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y lo besó delante de la vitrina.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lucia",
+                "action": "kiss",
+                "target": "daniel"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "campo-girasoles",
@@ -1012,27 +1380,54 @@
               "id": "lucia",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "daniel",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Un mes después, renovaron sus votos en un campo de girasoles.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "lucia",
+                "item": "bouquet"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "daniel",
               "text": "[tenderly] Prometo recordarte por los dos, si algún día lo olvidas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "daniel",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lucia",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "daniel"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }

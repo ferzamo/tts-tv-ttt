@@ -515,21 +515,41 @@
               "id": "rocio",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En el establo solo había una pista: la huella de un zapato de charol.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rocio",
               "text": "[angry] En este pueblo, solo hay un hombre con zapatos de charol.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "rocio",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "rocio"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "establo",
@@ -540,37 +560,75 @@
               "id": "rocio",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "tomas",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En ese momento llegó Tomás, el hijo de don Fulgencio, sin aliento.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "tomas",
               "text": "Rocío... mi padre llegó anoche a casa oliendo a vaca.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "tomas"
+              }
             },
             {
               "speaker": "rocio",
               "text": "¿Y por qué me ayudas?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "rocio"
+              }
             },
             {
               "speaker": "tomas",
               "text": "[nervous] Porque me gustas desde hace años.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "tomas",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "rocio",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "despacho-alcaldia",
@@ -581,32 +639,64 @@
               "id": "fulgencio",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "tomas",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Fueron al ayuntamiento. Don Fulgencio estaba otra vez sentado en el sillón del alcalde.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "fulgencio",
               "text": "Como la alcaldesa no aparece, vuelvo a mandar yo. Es la ley.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fulgencio",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "tomas",
               "text": "[sighs] Papá, ¿en serio?",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "tomas",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "tomas"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "despacho-alcaldia",
@@ -617,38 +707,73 @@
               "id": "rocio",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "fulgencio",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "tomas",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "rocio",
               "text": "[angry] ¿Dónde está Lola?",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "fulgencio",
               "text": "[sarcastic] Ni idea. Las vacas vienen y van. Como los votos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "rocio",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "fulgencio"
+              }
             },
             {
               "speaker": "tomas",
               "text": "Papá, tus zapatos tienen paja.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tomas",
+                "action": "point",
+                "target": "fulgencio"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "fulgencio",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "despacho-alcaldia",
@@ -659,21 +784,41 @@
               "id": "fulgencio",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Don Fulgencio escondió los pies debajo de la mesa.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fulgencio",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "fulgencio",
               "text": "[nervous] Es paja... decorativa.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "fulgencio"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "despacho-alcaldia",
@@ -684,37 +829,79 @@
               "id": "rocio",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "fulgencio",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Y entonces, desde el armario del despacho, se oyó algo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Un mugido.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fulgencio",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "fulgencio"
+              }
             },
             {
               "speaker": "fulgencio",
               "text": "[nervous] Ha sido mi estómago.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "fulgencio"
+              }
             },
             {
               "speaker": "rocio",
               "text": "[sarcastic] ¿Desde cuándo tu estómago muge?",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "rocio",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "fulgencio",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },
@@ -735,38 +922,74 @@
               "id": "rocio",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "fulgencio",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "tomas",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Rocío abrió el armario de golpe.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "fulgencio",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Allí estaba Lola, con una corbata de don Fulgencio, comiéndose el presupuesto.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tomas",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "tomas"
+              }
             },
             {
               "speaker": "rocio",
               "text": "[shouts] ¡Lo sabía!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rocio",
+                "action": "point",
+                "target": "fulgencio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "despacho-alcaldia",
@@ -777,27 +1000,51 @@
               "id": "fulgencio",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "tomas",
               "position": "right",
               "expression": "angry",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "tomas",
               "text": "[angry] Papá, ¿cómo has podido? ¡Es una alcaldesa electa!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tomas",
+                "action": "point",
+                "target": "fulgencio"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "fulgencio",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "fulgencio",
               "text": "[sad] No la secuestré... Bueno, un poco.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "fulgencio"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "despacho-alcaldia",
@@ -808,21 +1055,45 @@
               "id": "fulgencio",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "fulgencio",
               "text": "[crying] Me la llevé para esconderla. Pero pasamos la noche hablando.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "fulgencio",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "fulgencio"
+              }
             },
             {
               "speaker": "fulgencio",
               "text": "Le conté mis penas... y no me interrumpió ni una vez.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fulgencio",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "despacho-alcaldia",
@@ -833,27 +1104,55 @@
               "id": "rocio",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "fulgencio",
               "position": "center",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "fulgencio",
               "text": "[sobbing] En treinta años, nadie me había escuchado así.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fulgencio",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Rocío miró a Lola. Lola miró a don Fulgencio. Y le dio un lametón.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rocio",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "fulgencio",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "rocio"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "despacho-alcaldia",
@@ -864,27 +1163,52 @@
               "id": "rocio",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "fulgencio",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "rocio",
               "text": "[excited] Tengo una idea. Lola sigue de alcaldesa... y usted será su traductor oficial.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rocio",
+                "action": "lean-in",
+                "target": "fulgencio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "fulgencio",
               "text": "¿Yo? ¿Traductor de una vaca?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "fulgencio",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "fulgencio"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "feria-ganado",
@@ -895,32 +1219,71 @@
               "id": "rocio",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "tomas",
               "position": "right",
               "expression": "in-love",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa tarde, todo el pueblo aplaudió a su alcaldesa.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rocio",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "tomas",
               "text": "[tenderly] Rocío, ¿y si nos presentamos juntos la próxima vez?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tomas",
+                "action": "hand-on-heart",
+                "target": "rocio"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "rocio",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "tomas"
+              }
             },
             {
               "speaker": "rocio",
               "text": "[laughs] Imposible. Lola no pierde ni una.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "rocio",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "feria-ganado",
@@ -931,21 +1294,41 @@
               "id": "fulgencio",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Desde entonces, el camino no tiene baches. Y don Fulgencio traduce los discursos de Lola.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "fulgencio",
               "text": "[excited] La alcaldesa dice: ¡muuu! O sea, fiesta para todos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fulgencio",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "fulgencio"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         }
       ]
     }

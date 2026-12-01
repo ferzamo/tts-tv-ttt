@@ -124,21 +124,41 @@
               "id": "leopoldo",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Había tres horas de cola para probar sus macarrones.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "leopoldo",
               "text": "[shouts] ¡¿Quién ha tocado mi cucharón?!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leopoldo",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "leopoldo"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "restaurante",
@@ -149,32 +169,67 @@
               "id": "anacleto",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "begona",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Don Anacleto, el dueño, contrató a Begoña para un solo trabajo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "anacleto",
               "text": "[whispers] Tú no sirves mesas. Tú lo haces enfadar. Cada noche.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "anacleto",
+                "action": "lean-in",
+                "target": "begona"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "anacleto"
+              }
             },
             {
               "speaker": "begona",
               "text": "[excited] Señor, llevo toda la vida preparándome para esto.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "begona",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "anacleto",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "begona"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "cocina-restaurante",
@@ -185,32 +240,67 @@
               "id": "begona",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "leopoldo",
               "position": "right",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "begona",
               "text": "Chef, su bigote parece una escoba que ha visto cosas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "begona",
+                "action": "hands-on-hips",
+                "target": "leopoldo"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "leopoldo",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "leopoldo",
               "text": "[shouts] ¡Te odio! ¡Te odio con todo mi sofrito!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leopoldo",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "leopoldo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Esa noche, su lasaña hizo llorar a tres clientes.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "cocina-restaurante",
@@ -221,32 +311,70 @@
               "id": "begona",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "leopoldo",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Cada noche, un insulto nuevo. Hasta que una noche… se quedaron sin insultos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Leopoldo la besó. Con harina en el bigote.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leopoldo",
+                "action": "kiss",
+                "target": "begona"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "begona",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "begona",
               "text": "[tenderly] Chef… no se enfade, pero creo que me gusta.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "begona",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "leopoldo",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "begona"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "restaurante",
@@ -257,21 +385,41 @@
               "id": "leopoldo",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Al día siguiente, Leopoldo cocinó feliz por primera vez.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leopoldo",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "La sopa sabía a calcetín. Los macarrones, a pegamento.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "leopoldo"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "restaurante",
@@ -282,21 +430,45 @@
               "id": "anacleto",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "anacleto",
               "text": "[shouts] ¡¿Feliz?! ¡¿Quién ha dejado feliz a mi chef?!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "anacleto",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "anacleto",
               "text": "Y mañana viene doña Clotilde, la crítica más temida.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "anacleto",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "anacleto"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "restaurante",
@@ -307,21 +479,37 @@
               "id": "anacleto",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Don Anacleto miró a Begoña… y sonrió.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "anacleto",
               "text": "[whispers] Si el amor le quita el sabor… habrá que quitarle el amor.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "anacleto"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         }
       ]
     },
