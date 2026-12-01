@@ -1,0 +1,1079 @@
+{
+  "id": "2026-12-01-gardenia-negra",
+  "theme": "telenovela",
+  "title": "Gardenia Negra",
+  "synopsis": "Irene, perfumista humilde de la fábrica Perfumes Montero, va a la lectura del testamento del dueño, don Aurelio, sin saber por qué. Allí está doña Leonor, la viuda, que siempre lleva Gardenia Negra, un perfume que su marido creó solo para ella. El notario lee que la fábrica entera es para su hija Irene: don Aurelio era su padre secreto. Doña Leonor jura que la fábrica nunca será suya. Álvaro, el novio de Irene, la abraza para consolarla, y ella nota en su cuello el olor a Gardenia Negra. Hugo, el chófer de don Aurelio, le entrega una carta de su padre: amó a su madre toda la vida y Leonor la echó cuando supo que estaba embarazada. Álvaro le pide adelantar la boda al sábado y firmar para llevar él la fábrica. Esa noche, en el jardín de la mansión, Irene ve a Álvaro besando a doña Leonor: son amantes y quieren quitarle la fábrica. Hugo la salva de que la descubran y, en el laboratorio, Irene prepara un perfume idéntico a Gardenia Negra pero con mucha canela, y Hugo se lo cambia a la viuda. El día de la boda, en el altar, Irene huele canela en el cuello de Álvaro y lo desenmascara delante de todos: él jura que fue solo un abrazo y Leonor lo llama imbécil. Irene le da una bofetada a Álvaro y echa a doña Leonor de su fábrica. Un mes después, en los campos de lavanda, Irene presenta su primer perfume, Rosa, con el nombre de su madre, y besa a Hugo.",
+  "tropes": [
+    "La herencia",
+    "La hija secreta"
+  ],
+  "setting": "Una fábrica de perfumes familiar: el despacho del dueño, el laboratorio, el jardín de la mansión, la iglesia de la boda y los campos de lavanda.",
+  "created": "2026-12-01",
+  "narrator": {
+    "voiceId": "hyKxCTlAqtnW188CgltM",
+    "name": "Salva - The Spanish Voice",
+    "gender": null
+  },
+  "characters": [
+    {
+      "id": "irene",
+      "name": "Irene Castillo",
+      "description": "Protagonista. Perfumista humilde de la fábrica, que descubre que es la hija secreta del dueño. 27 años, delgada, piel clara dorada, ojos castaños, pelo castaño oscuro largo y ondulado recogido en una coleta baja con mechones sueltos. Blusa lila de manga corta con cuello redondo y, colgado al cuello, un pequeño frasco de perfume de cristal con cadena dorada.",
+      "gender": "female",
+      "colors": {
+        "skin": "#e8b892",
+        "hair": "#5a3522",
+        "outfit": "#b48fd9",
+        "eyes": "#6b4423",
+        "lips": "#c96b7a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_2",
+      "kind": "human",
+      "voiceId": "J4vZAFDEcpenkMp3f3R9",
+      "voiceName": "Valentina",
+      "arms": true
+    },
+    {
+      "id": "leonor",
+      "name": "Doña Leonor Montero",
+      "description": "Villana. La viuda del dueño de la fábrica, fría y elegante, amante en secreto de Álvaro. 56 años, alta y delgada, piel muy clara, pómulos marcados, pelo negro azabache recogido en un moño alto y tirante con un mechón blanco en la frente. Vestido negro de luto de cuello alto, collar de perlas grandes de dos vueltas y labios rojo oscuro.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f2d6c4",
+        "hair": "#16161c",
+        "outfit": "#1e1e24",
+        "eyes": "#3a5a40",
+        "lips": "#8e1b2e"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "9oPKasc15pfAbMr7N6Gs",
+      "voiceName": "Valeria",
+      "arms": true
+    },
+    {
+      "id": "alvaro",
+      "name": "Álvaro Rivas",
+      "description": "El novio de Irene, director comercial de la fábrica, guapo, interesado y amante de la viuda. 33 años, atlético, piel bronceada, pelo rubio oscuro peinado hacia atrás con gomina, sonrisa perfecta. Traje azul marino ajustado, camisa blanca, corbata granate y reloj de oro en la muñeca.",
+      "gender": "male",
+      "colors": {
+        "skin": "#d9a27a",
+        "hair": "#a07a3c",
+        "outfit": "#1f2f5c",
+        "eyes": "#4a6fa5",
+        "lips": "#b5776a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_6",
+      "kind": "human",
+      "voiceId": "NWqMOQLlMBaUbjKYdhbW",
+      "voiceName": "Alejandro",
+      "arms": true
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo Serrano",
+      "description": "El chófer de don Aurelio desde hace quince años, leal y bueno, que guarda la carta del padre de Irene y se enamora de ella. 35 años, corpulento y de hombros anchos, piel morena oscura, pelo negro corto y rizado, barba corta y cuidada, mirada tranquila. Uniforme de chófer gris marengo con botones dorados y gorra de chófer gris a juego.",
+      "gender": "male",
+      "colors": {
+        "skin": "#8d5a3b",
+        "hair": "#1b1410",
+        "outfit": "#4a4e57",
+        "eyes": "#3b2416",
+        "lips": "#7a4636"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_7",
+      "kind": "human",
+      "voiceId": "W1hAcdh0RNsPYUA7fkJh",
+      "voiceName": "El Faraón",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "oficina",
+    "laboratorio-perfumes",
+    "jardin-noche",
+    "iglesia",
+    "campo-lavanda"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "laboratorio-perfumes",
+      "description": "Laboratorio de una fábrica de perfumes antigua: un gran órgano de perfumista de madera en forma de media luna con cientos de frasquitos de cristal de colores en gradas, una mesa con probetas, embudos y tiras de papel blanco, flores secas de lavanda y rosas en jarrones, una lámpara de latón de luz cálida y un ventanal con cristales emplomados por el que entra el sol de la tarde.",
+      "closestExisting": "taller-costura"
+    },
+    {
+      "id": "campo-lavanda",
+      "description": "Campos de lavanda de una fábrica de perfumes en un día de verano: hileras moradas de lavanda que se pierden hacia el horizonte, un camino de tierra clara por el medio, una vieja fábrica de piedra con chimenea de ladrillo al fondo, unos cipreses, colinas suaves y un cielo azul limpio con el sol brillando.",
+      "closestExisting": "campo-girasoles"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "El testamento",
+      "hook": "El notario abrió el testamento del millonario... y la heredera era su empleada.",
+      "recap": "",
+      "caption": "Fue a la lectura del testamento sin saber por qué... y salió siendo otra persona. Parte 1/4 #telenovela #drama #storytime #herencia #perfume",
+      "music": "hidden-truth",
+      "scenes": [
+        {
+          "background": "oficina",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "alvaro",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Irene era perfumista en Perfumes Montero. La llamaron a la lectura del testamento del dueño.",
+              "expression": null
+            },
+            {
+              "speaker": "irene",
+              "text": "¿Yo? Si solo trabajo en el laboratorio...",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "alvaro",
+              "text": "Tranquila, mi amor. Yo estoy contigo.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "alvaro",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "leonor",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces entró doña Leonor, la viuda, oliendo a su perfume de siempre: Gardenia Negra.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Su marido lo creó solo para ella. No existe otro frasco.",
+              "expression": null
+            },
+            {
+              "speaker": "leonor",
+              "text": "¿Qué hace aquí la empleada?",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "alvaro",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "irene",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "leonor",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El notario abrió el sobre y leyó.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Dejo mi fábrica entera... a mi hija, Irene Castillo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "irene",
+          "characters": [
+            {
+              "id": "irene",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "irene",
+              "text": "[gasps] ¿Su hija? ¡Mi madre nunca me dijo nada!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "El hombre que la saludaba cada mañana en el pasillo era su padre.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "leonor",
+              "position": "right",
+              "expression": "angry",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leonor",
+              "text": "[shouts] ¡Mentira! ¡Mi marido no tenía hijos!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "leonor",
+              "text": "Esta fábrica nunca será tuya, niña. Te lo juro.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "alvaro",
+              "position": "center",
+              "expression": "in-love",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "alvaro",
+              "text": "No llores, mi amor. Ahora todo será más fácil para los dos.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Irene lo abrazó. Y entonces lo notó.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "irene",
+          "characters": [
+            {
+              "id": "alvaro",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "irene",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En el cuello de su novio había un olor que conocía muy bien.",
+              "expression": null
+            },
+            {
+              "speaker": "irene",
+              "text": "[whispers] Gardenia Negra...",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "El perfume que solo llevaba una mujer en el mundo. Doña Leonor.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Los besos del jardín",
+      "hook": "Su novio olía a la viuda. Y aún no sabía lo peor.",
+      "recap": "Irene heredó la fábrica de su padre secreto, y su novio olía al perfume de la viuda.",
+      "caption": "Una carta, un ramo de rosas y un jardín de noche... Parte 2/4 #telenovela #drama #storytime #herencia #infiel",
+      "music": "evil-incoming",
+      "scenes": [
+        {
+          "background": "laboratorio-perfumes",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "hugo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa tarde, en el laboratorio, llegó Hugo, el chófer de su padre, con un sobre.",
+              "expression": null
+            },
+            {
+              "speaker": "hugo",
+              "text": "Su padre me pidió que se lo diera. Solo a usted.",
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "background": "laboratorio-perfumes",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "hugo",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Era una carta de su padre.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Amé a tu madre toda mi vida. Leonor la echó cuando supo que estaba embarazada.",
+              "expression": null
+            },
+            {
+              "speaker": "irene",
+              "text": "[crying] Y yo creciendo sin saber nada...",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "laboratorio-perfumes",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "alvaro",
+              "position": "left",
+              "expression": "in-love",
+              "action": "enter-left"
+            },
+            {
+              "id": "irene",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "hugo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Hugo se fue. Y entró Álvaro con rosas.",
+              "expression": null
+            },
+            {
+              "speaker": "alvaro",
+              "text": "Casémonos el sábado, mi amor. Y firma aquí, que yo llevo la fábrica.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "irene",
+              "text": "¿Por qué tanta prisa?",
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "left",
+              "expression": "neutral",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Irene fue a la mansión de su padre.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y junto a la fuente oyó dos voces conocidas.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "alvaro",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "leonor",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leonor",
+              "text": "El sábado se casa contigo, firma, y la echamos a la calle.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "alvaro",
+              "text": "Y por fin dejamos de escondernos, Leonor.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y la besó.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "irene",
+          "characters": [
+            {
+              "id": "irene",
+              "position": "center",
+              "expression": "crying",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "irene",
+              "text": "[whispers] No... con ella no...",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Irene se tapó la boca. Pero una rama crujió.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "leonor",
+          "characters": [
+            {
+              "id": "leonor",
+              "position": "center",
+              "expression": "angry",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leonor",
+              "text": "[shouts] ¿Quién anda ahí?",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y doña Leonor caminó hacia los rosales.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "La nariz de Irene",
+      "hook": "La viuda caminaba hacia los rosales... justo donde estaba escondida Irene.",
+      "recap": "Irene descubrió que su novio y la viuda son amantes y quieren quitarle la fábrica.",
+      "caption": "Ellos tienen un plan. Ella tiene algo mejor: su nariz. Parte 3/4 #telenovela #drama #storytime #venganza #perfume",
+      "music": "patron-saint-of-heists",
+      "scenes": [
+        {
+          "background": "jardin-noche",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "left",
+              "expression": "surprised",
+              "action": "exit-left"
+            },
+            {
+              "id": "leonor",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Doña Leonor estaba a un paso. Irene contuvo la respiración.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Hasta que una mano la sacó de allí. Era Hugo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "alvaro",
+              "position": "left",
+              "expression": "neutral",
+              "action": "exit-left"
+            },
+            {
+              "id": "leonor",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leonor",
+              "text": "Habrá sido un gato. Vete, Álvaro. Que nadie te vea salir.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "alvaro",
+              "text": "Hasta el sábado, mi reina.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "laboratorio-perfumes",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "hugo",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En el laboratorio, Irene lloró hasta quedarse sin lágrimas.",
+              "expression": null
+            },
+            {
+              "speaker": "hugo",
+              "text": "Su padre lo sospechaba. Por eso me dio la carta.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "irene",
+              "text": "[crying] Iba a casarme con él. Le iba a dar todo.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "laboratorio-perfumes",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "hugo",
+              "position": "center",
+              "expression": "in-love",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "hugo",
+              "text": "[tenderly] Usted no le debe nada a nadie. Y no está sola.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Irene lo miró. Nunca se había fijado en sus ojos.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "laboratorio-perfumes",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "irene",
+              "text": "Si los acuso, lo negarán. Pero tengo algo que ellos no tienen.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "irene",
+              "text": "[mischievously] Mi nariz.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "laboratorio-perfumes",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "hugo",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al amanecer, Irene tenía un frasco idéntico al de doña Leonor.",
+              "expression": null
+            },
+            {
+              "speaker": "irene",
+              "text": "Huele a Gardenia Negra. Pero lleva canela. Mucha canela.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "hugo",
+              "text": "¿Y qué hago yo con esto?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "laboratorio-perfumes",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "irene",
+          "characters": [
+            {
+              "id": "irene",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "hugo",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "irene",
+              "text": "Cámbiele el frasco a la señora. Que lo lleve el sábado.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] El sábado habría boda. Pero no la que ellos esperaban.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Huele a canela",
+      "hook": "La novia llegó al altar... y olió a su novio.",
+      "recap": "Irene descubrió que su novio y la viuda son amantes, y le puso canela al perfume de ella.",
+      "caption": "En el altar, un olor lo cambió todo. Parte 4/4 #telenovela #drama #storytime #boda #perfume",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "iglesia",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "alvaro",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "leonor",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El sábado, doña Leonor estrenaba perfume en primera fila.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Una hora antes, Álvaro la había abrazado a escondidas.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "left",
+              "expression": "smug",
+              "action": "enter-left"
+            },
+            {
+              "id": "alvaro",
+              "position": "center",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Irene entró vestida de novia, se acercó a Álvaro... y respiró hondo.",
+              "expression": null
+            },
+            {
+              "speaker": "irene",
+              "text": "Álvaro... ¿por qué hueles a canela?",
+              "expression": "smug"
+            },
+            {
+              "speaker": "alvaro",
+              "text": "[nervous] ¿Canela? Será el incienso, mi amor.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "irene",
+          "characters": [
+            {
+              "id": "irene",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "irene",
+              "text": "Le cambié el perfume a doña Leonor. Solo ella huele a canela.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "irene",
+              "text": "[shouts] ¡Explícame qué hace su olor en tu cuello!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leonor",
+              "position": "left",
+              "expression": "angry",
+              "action": "shake"
+            },
+            {
+              "id": "alvaro",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "irene",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Toda la iglesia se giró hacia doña Leonor. Olía a canela desde la puerta.",
+              "expression": null
+            },
+            {
+              "speaker": "alvaro",
+              "text": "[nervous] ¡Fue un abrazo! ¡Solo un abrazo!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "leonor",
+              "text": "[angry] ¡Cállate, imbécil!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "left",
+              "expression": "angry",
+              "action": "slap"
+            },
+            {
+              "id": "alvaro",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "leonor",
+              "position": "right",
+              "expression": "angry",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "irene",
+              "text": "Esto es por mentirme.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "irene",
+              "text": "Y usted echó a mi madre de la fábrica. Hoy la echo yo.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Los dos salieron entre abucheos... oliendo a canela.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "campo-lavanda",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "hugo",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Un mes después, entre la lavanda, Irene presentó su primer perfume.",
+              "expression": null
+            },
+            {
+              "speaker": "irene",
+              "text": "Se llama Rosa. Como mi madre.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "hugo",
+              "text": "Su padre estaría orgulloso.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "campo-lavanda",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "irene",
+              "position": "center",
+              "expression": "in-love",
+              "action": "hug"
+            },
+            {
+              "id": "hugo",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "irene",
+              "text": "[tenderly] Hugo... deja de llamarme de usted.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y lo besó. Esta vez, sin secretos en el aire.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-01T09:13:54.016Z"
+}

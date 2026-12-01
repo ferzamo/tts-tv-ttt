@@ -173,5 +173,15 @@
     "id": "almacen-bar",
     "description": "Almacén trasero de un bar, pequeño y sin ventanas: estanterías metálicas con cajas de cartón y botellas, cajas de refrescos de plástico apiladas, una fregona dentro de un cubo amarillo, una bombilla desnuda colgando de un cable y una puerta metálica gris cerrada.",
     "story": "2026-12-01-la-reina-del-karaoke"
+  },
+  {
+    "id": "laboratorio-perfumes",
+    "description": "Laboratorio de una fábrica de perfumes antigua: un gran órgano de perfumista de madera en forma de media luna con cientos de frasquitos de cristal de colores en gradas, una mesa con probetas, embudos y tiras de papel blanco, flores secas de lavanda y rosas en jarrones, una lámpara de latón de luz cálida y un ventanal con cristales emplomados por el que entra el sol de la tarde.",
+    "story": "2026-12-01-gardenia-negra"
+  },
+  {
+    "id": "campo-lavanda",
+    "description": "Campos de lavanda de una fábrica de perfumes en un día de verano: hileras moradas de lavanda que se pierden hacia el horizonte, un camino de tierra clara por el medio, una vieja fábrica de piedra con chimenea de ladrillo al fondo, unos cipreses, colinas suaves y un cielo azul limpio con el sol brillando.",
+    "story": "2026-12-01-gardenia-negra"
   }
 ]
