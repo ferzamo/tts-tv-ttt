@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { marcarParte } from "../marcar-publicada.mjs";
-import { resumir } from "../resumen.mjs";
+import { ESTADOS, resumir } from "../resumen.mjs";
 
 const historia = (id, partes, extra = {}) => ({ id, title: `Título ${id}`, theme: "horoscopo", parts: Array.from({ length: partes }, (_, i) => ({ part: i + 1 })), ...extra });
 const pub = (part, telegram) => ({ part, date: "2026-12-01", at: `2026-12-01T0${part}:00:00Z`, telegram });
@@ -22,33 +22,33 @@ const base = () => ({
   ],
   // La 2 de "fin" ya está publicada (falló su borrado): no cuenta como preparada.
   preparados: [{ historia: "curso", parte: 3 }, { historia: "empieza", parte: 1 }, { historia: "fin", parte: 2 }],
-  temas: new Map([["telenovela", "Telenovela"], ["horoscopo", "Horóscopo"]]),
-  alDia: 3,
   cuando: "1 dic 2026, 08:06 (Europe/Madrid)",
 });
 
-test("ESTADO.md: publicados, Telegram, preparados y solo guion", () => {
-  const md = resumir(base());
-  assert.match(md, /\| Publicados \| \*\*5\*\* \|/);
-  assert.match(md, /\| …que llegaron a Telegram \| \*\*4\*\* \|/);
-  assert.match(md, /\| Con guion \+ audio \+ vídeo \| \*\*7\*\*/);
-  assert.match(md, /esperando su franja \| \*\*2\*\* \(0,7 días\) \|/);
-  // En curso: la 4 de "curso" y la 2 y 3 de "empieza" (su 1 está preparada); cola: 3 + 2.
-  assert.match(md, /\| Solo guion \(y dibujos\) \| \*\*8\*\* partes: 3 de historias en curso \+ 5 de la cola \(2,7 días\) \|/);
-  assert.match(md, /\| Título curso \| Telenovela \| 1 \(sin Telegram\), 2 \| 3 \| 4 \|/);
-  assert.match(md, /\| Título empieza \| Horóscopo \| — \| 1 \| 2, 3 \|/);
-  assert.match(md, /- Título fin · Telenovela · 2 partes\n/);
-  assert.match(md, /- Título cancelada · Telenovela · publicadas: 1; no saldrán: 2, 3/);
-  // La cola, por orden de llegada y sin la que ya empieza con un vídeo preparado.
-  assert.match(md, /1\. Título cola-a · Horóscopo · 2 partes\n2\. Título cola-b · Horóscopo · 3 partes\n/);
-  assert.doesNotMatch(md, /\d\. Título empieza/);
-});
-
-test("ESTADO.md sin cola ni historias en curso", () => {
-  const md = resumir({ ...base(), registro: { stories: [] }, historias: [], preparados: [] });
-  assert.match(md, /## En curso\n\nNinguna\./);
-  assert.match(md, /Vacía: encola más/);
-  assert.match(md, /\| Publicados \| \*\*0\*\* \|/);
+test("ESTADO.md: cada parte de cada historia con su estado", () => {
+  const filas = resumir(base()).split("\n").filter((l) => /^\| .* \| \d+\/\d+ \|/.test(l));
+  const E = ESTADOS;
+  assert.deepEqual(filas, [
+    `| Título curso | 1/4 | ${E.sinTelegram} |`,
+    `|  | 2/4 | ${E.telegram} |`,
+    `|  | 3/4 | ${E.preparada} |`,
+    `|  | 4/4 | ${E.guion} |`,
+    `| Título fin | 1/2 | ${E.telegram} |`,
+    `|  | 2/2 | ${E.telegram} |`,
+    `| Título cancelada | 1/3 | ${E.telegram} |`,
+    `|  | 2/3 | ${E.cancelada} |`,
+    `|  | 3/3 | ${E.cancelada} |`,
+    // La que empieza con un vídeo preparado va antes que la cola, y la cola por orden de llegada.
+    `| Título empieza | 1/3 | ${E.preparada} |`,
+    `|  | 2/3 | ${E.guion} |`,
+    `|  | 3/3 | ${E.guion} |`,
+    `| Título cola-a | 1/2 | ${E.guion} |`,
+    `|  | 2/2 | ${E.guion} |`,
+    `| Título cola-b | 1/3 | ${E.guion} |`,
+    `|  | 2/3 | ${E.guion} |`,
+    `|  | 3/3 | ${E.guion} |`,
+  ]);
+  assert.match(resumir(base()), /^# Estado de los vídeos\n\nActualizado el 1 dic 2026, 08:06 \(Europe\/Madrid\)\.\n/);
 });
 
 test("marcar la parte apunta si llegó a Telegram", async () => {

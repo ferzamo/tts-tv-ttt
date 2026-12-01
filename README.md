@@ -419,7 +419,7 @@ Cada vídeo llega por **Telegram** (`scripts/telegram.mjs`, paso del workflow de
 2. Subirlo a TikTok con la descripción del mensaje (es la de `descripcion.txt`).
 3. Activar la etiqueta de contenido generado por IA de TikTok, porque las voces y la historia están generadas con IA.
 
-**`ESTADO.md`**, en la raíz, resume de un vistazo cuántos vídeos se han publicado y cuántos llegaron a Telegram, cuántos esperan en la release `pendientes` y qué partes solo tienen guion, historia por historia, con la cola en orden. Lo escribe `scripts/resumen.mjs` y lo reescribe el workflow cada vez que publica un vídeo (en los dos jobs, justo después de marcar la parte), en el mismo commit que el estado; si falla, el vídeo sale igual y el resumen se queda como estaba. Como `registro.json`, solo lo commitea el workflow: no se edita a mano, para que un push desde local nunca choque con él. `node scripts/resumen.mjs` lo regenera en local para verlo.
+**`ESTADO.md`**, en la raíz, es una tabla con cada parte de cada historia y su estado: publicada (y si llegó a Telegram), vídeo hecho esperando en la release `pendientes`, solo guion o cancelada. Primero las historias empezadas y al final la cola, en el orden en que empezará. Lo escribe `scripts/resumen.mjs` y lo reescribe el workflow cada vez que publica un vídeo (en los dos jobs, justo después de marcar la parte), en el mismo commit que el estado; si falla, el vídeo sale igual y el resumen se queda como estaba. Como `registro.json`, solo lo commitea el workflow: no se edita a mano, para que un push desde local nunca choque con él. `node scripts/resumen.mjs` lo regenera en local para verlo.
 
 Configurarlo, una vez: crear un bot con @BotFather, poner su token en `TELEGRAM_BOT_TOKEN` (`.env`), escribirle un mensaje al bot, `npm run telegram:configurar` (guarda `TELEGRAM_CHAT_ID` y manda un mensaje de prueba) y `npm run github:sync`. Sin esas dos claves el paso no hace nada. Si el envío falla, el vídeo sigue en Actions y la historia avanza igual; si pasa de 50 MB (el límite de los bots), llega un aviso con el enlace a la ejecución.
 
@@ -428,7 +428,7 @@ Configurarlo, una vez: crear un bot con @BotFather, poner su token en `TELEGRAM_
 ```
 .github/workflows/diario.yml
 preparar-todo.sh        prepara en local N días de vídeos de principio a fin con Claude Code sin interfaz (historias nuevas incluidas), sin API
-ESTADO.md               resumen de los vídeos: lo reescribe el workflow en cada publicación
+ESTADO.md               cada parte de cada historia y su estado: lo reescribe el workflow en cada publicación
 scripts/
   toca-hoy.mjs          decide si toca generar (hora y si ya hay vídeo hoy)
   diario.mjs            orquesta un día completo (el respaldo cuando no hay vídeos preparados)
@@ -440,7 +440,7 @@ scripts/
   voz.mjs               ElevenLabs → salida/audio/*.mp3 + salida/tiempos.json
   render.mjs            Remotion → salida/video.mp4 (y fotogramas de revisión)
   marcar-publicada.mjs  actualiza registro.json
-  resumen.mjs           escribe ESTADO.md (lo publicado, lo preparado y lo que solo tiene guion); lo ejecuta el workflow
+  resumen.mjs           escribe ESTADO.md (cada parte de cada historia y su estado); lo ejecuta el workflow
   github-sync.mjs       sube el .env a secrets y variables de GitHub
   telegram.mjs          manda cada vídeo por Telegram (y `configurar`, para guardar el chat)
   preparar-studio.mjs   prepara salida/props.json para `npm run studio`
