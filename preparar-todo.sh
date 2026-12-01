@@ -2,10 +2,13 @@
 # Prepara de principio a fin, sin intervención, los vídeos de los próximos N días (3 al día) y los
 # deja en la release "pendientes" de GitHub: el workflow los manda por Telegram cada uno en su franja.
 #
-# - Sigue las historias en curso y empieza las de la cola. Si la cola se acaba, Claude inventa
-#   historias nuevas con la API (guion y dibujos: unos 2,5 $ cada una), las encola y las sube.
-# - Alarga y dirige cada parte con la API (céntimos), genera el audio con ElevenLabs, renderiza
-#   con la GPU del Mac y sube cada vídeo en cuanto está.
+# Sin la API de Claude: lo que harías en una sesión de Claude Code lo hace Claude Code sin interfaz
+# (`claude -p`), con tu suscripción. Solo se paga ElevenLabs.
+#
+# - Sigue las historias en curso y empieza las de la cola. Si la cola se acaba, Claude Code escribe
+#   y dibuja historias nuevas (skill historia-para-la-cola), que se encolan y se suben.
+# - Claude Code alarga y dirige cada parte (los mismos encargos que `npm run preparar`), ElevenLabs
+#   pone las voces, se renderiza con la GPU del Mac y cada vídeo se sube en cuanto está.
 # - Cuenta los que ya hay preparados: con 3 días y 4 ya en GitHub, prepara 5. Si se corta,
 #   volver a lanzarlo sigue desde ahí. Hace solo los commits y los push (rama principal).
 #

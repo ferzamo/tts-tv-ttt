@@ -19,18 +19,17 @@
 //
 // Después de subir: commit y push de historias/ (la dirección y los alargados van en historia.json).
 //
-// Todo de una vez y sin intervención, con la API de Claude en lugar de Claude Code:
+// Todo de una vez y sin intervención, también sin la API de Claude:
 //   ./preparar-todo.sh <días>         (= node --env-file=.env scripts/preparar.mjs todo <días>)
 // Deja preparados los vídeos de esos días (3 al día, contando los que ya hay en GitHub): sigue las
-// historias en curso, empieza las de la cola y, si la cola se acaba, inventa historias nuevas con
-// la API (guion y dibujos, que se encolan y se suben al momento). Alarga y dirige con la API, como
-// el vídeo diario, y se encarga de los commits y los push.
+// historias en curso, empieza las de la cola y, si la cola se acaba, escribe y dibuja historias
+// nuevas. Lo que harías tú en Claude Code (los encargos y las historias) lo hace Claude Code sin
+// interfaz (`claude -p`, lib/claude-code.mjs), con tu suscripción. Hace los commits y los push.
 import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { escribirJSON, existe, leerJSON } from "./lib/archivos.mjs";
-import { dolares, gasto } from "./lib/claude.mjs";
 import { historiasEnCola } from "./lib/cola.mjs";
 import { configHorario } from "./lib/config.mjs";
 import { clienteGitHub } from "./lib/github.mjs";
@@ -44,13 +43,12 @@ import {
   siguienteOrden,
 } from "./lib/pendientes.mjs";
 import { construirProps } from "./lib/props.mjs";
-import { conCola, conPendientes, leerRegistro, planificarVarios } from "./lib/registro.mjs";
+import { conPendientes, leerRegistro, planificarVarios } from "./lib/registro.mjs";
 import { DIR_PREPARADOS, DIR_PREPARAR, PROPS, RAIZ, VIDEO, dirHistoria } from "./lib/rutas.mjs";
 import { idTema, leerTemas } from "./lib/temas.mjs";
-import { generarAssets } from "./assets.mjs";
-import { prepararParte } from "./diario.mjs";
+import { claudeCode, llamadasClaudeCode } from "./lib/claude-code.mjs";
 import { comprobarDireccion, faltaDireccion, prepararDireccion, resumirDireccion } from "./direccion.mjs";
-import { comprobarAlargado, inventarHistoria, prepararAlargado } from "./historia.mjs";
+import { comprobarAlargado, prepararAlargado } from "./historia.mjs";
 import { renderizarVideo } from "./render.mjs";
 import { generarAudio } from "./voz.mjs";
 
@@ -91,6 +89,9 @@ const encargar = async (v, tipo, { system, usuario, schema, contexto }) => {
   await fs.mkdir(dir, { recursive: true });
   await escribirJSON(path.join(dir, "schema.json"), schema);
   await escribirJSON(path.join(dir, "contexto.json"), contexto);
+  // Las dos mitades del prompt por separado, para responderlo con `claude -p` (./preparar-todo.sh).
+  await fs.writeFile(path.join(dir, "system.md"), system);
+  await fs.writeFile(path.join(dir, "peticion.md"), usuario);
   await fs.writeFile(
     path.join(dir, "prompt.md"),
     `# Encargo: ${TITULOS[tipo](v)} (vídeo ${String(v.orden).padStart(4, "0")})
@@ -421,7 +422,7 @@ const ordenEstado = async () => {
   }
 };
 
-// --- Todo de una vez, con la API (./preparar-todo.sh) -----------------------------------------
+// --- Todo de una vez, con Claude Code sin interfaz (./preparar-todo.sh) ----------------------
 
 const DIAS_MAX = 10;
 /** Veces que se vuelve a planificar si GitHub cambia a mitad (Actions publica mientras tanto). */
@@ -448,15 +449,55 @@ const sincronizar = (mensaje) => {
   if (git("rev-list", "--count", "@{upstream}..HEAD") !== "0") git("push", "-q");
 };
 
-/** Inventa con la API una historia nueva (guion y dibujos), la deja en la cola y la sube. */
+const leerSiHay = async (ruta) => ((await existe(ruta)) ? fs.readFile(ruta, "utf8") : null);
+
+/** Veces que se responde un mismo vídeo (alargar, corregir, dirigir…) antes de rendirse. */
+const MAX_RESPUESTAS = 6;
+
+/**
+ * Responde un encargo con Claude Code sin interfaz: el mismo prompt (system y petición) y el mismo
+ * schema que recibiría la API, sin herramientas. Si la respuesta anterior no pasó la validación,
+ * se le devuelve con sus problemas (errores.md) para que la corrija.
+ */
+const responderEncargo = async (dir) => {
+  let peticion = await fs.readFile(path.join(dir, "peticion.md"), "utf8");
+  const errores = await leerSiHay(path.join(dir, "errores.md"));
+  const anterior = await leerSiHay(path.join(dir, "respuesta.json"));
+  if (errores && anterior) {
+    peticion += `\n\n---\n\nYa respondiste esto:\n\n${anterior}\nNo pasa la validación:\n${errores}\nCorrígelo y devuelve la respuesta completa otra vez.`;
+  }
+  const r = await claudeCode({
+    prompt: peticion,
+    systemFile: path.join(dir, "system.md"),
+    schema: await leerJSON(path.join(dir, "schema.json")),
+    effort: "medium",
+  });
+  await escribirJSON(path.join(dir, "respuesta.json"), r.structured_output);
+  await fs.rm(path.join(dir, "errores.md"), { force: true });
+};
+
+/** Lo que se le pide a Claude Code para escribir y dibujar una historia nueva para la cola. */
+const PEDIDO_HISTORIA = `Crea UNA historia nueva para la cola de este proyecto. Lee entero .claude/skills/historia-para-la-cola/SKILL.md y sigue sus pasos 2 a 6: encargo (sin --tema), historia hasta que valide, dibujos, revisión mirando cada PNG con el Read hasta que se vean bien, y guardar.
+
+Reglas de esta ejecución:
+- La ha lanzado un script y nadie va a contestar preguntas: decide tú y termina el trabajo.
+- No hagas nada con git (ni pull, ni commit, ni push) ni con la API de Claude: de eso se encarga el script.
+- Los únicos comandos que puedes ejecutar son \`node --env-file=.env scripts/cola.mjs …\`.
+- Cuando \`cola.mjs guardar\` haya dejado la historia en la cola, responde solo con su id.`;
+
+/** Escribe y dibuja una historia nueva con Claude Code, la deja en la cola y la sube. */
 const historiaNuevaParaLaCola = async (registro) => {
-  console.log("\nLa cola se acaba: Claude inventa una historia nueva con la API (unos 2,5 $).");
-  // Como en la skill historia-para-la-cola: lo que espera en la cola cuenta para no repetir.
-  let h = await inventarHistoria({ registro: conCola(registro, await historiasEnCola(registro)) });
-  console.log(`  «${h.title}» (${h.parts.length} partes, ${h.setting})`);
-  h = await generarAssets(h);
-  h.queued = new Date().toISOString();
-  await escribirJSON(rutaHistoria(h.id), h);
+  console.log("\nLa cola se acaba: Claude Code escribe y dibuja una historia nueva (tarda un rato)…");
+  const antes = new Set((await historiasEnCola(registro)).map((h) => h.id));
+  await claudeCode({
+    prompt: PEDIDO_HISTORIA,
+    effort: "high",
+    minutos: 60,
+    allowedTools: ["Read", "Write", "Edit", "Glob", "Grep", "Skill", "Bash(node --env-file=.env scripts/cola.mjs:*)"],
+  });
+  const h = (await historiasEnCola(registro)).find((x) => !antes.has(x.id));
+  if (!h) throw new Error("Claude Code terminó sin dejar ninguna historia nueva en la cola (lo que hizo está en salida/encargo/)");
+  console.log(`  «${h.title}» (${h.parts.length} partes), en la cola`);
   const tema = (await leerTemas()).find((t) => t.id === idTema(h))?.nombre.toLowerCase() ?? idTema(h);
   // Ya, antes de subir ningún vídeo suyo: el workflow necesita su historia.json para publicarlo.
   sincronizar(`Historia para la cola: «${h.title}» (${tema}, ${h.parts.length} partes)`);
@@ -512,9 +553,16 @@ const rondaTodo = async (gh, objetivo) => {
 
   for (const [i, v] of videos.entries()) {
     console.log(`\n[${i + 1}/${videos.length}] ${etiqueta(v)}`);
-    // Antes de gastar en la API y en ElevenLabs: ¿sigue haciendo falta? (producir lo vuelve a mirar)
+    // Antes de gastar en ElevenLabs: ¿sigue haciendo falta? (producir lo vuelve a mirar)
     await comprobarAntesDeSubir(gh, v);
-    await prepararParte({ historia: await leerHistoria(v.historia), numero: v.parte, dir: dirHistoria(v.historia) });
+    // Como `seguir`, pero los encargos (alargar, dirigir) los responde Claude Code al momento.
+    for (let n = 0; ; n++) {
+      const r = await revisar(v);
+      if (r.listo) break;
+      if (n >= MAX_RESPUESTAS) throw new Error(`Claude Code no consigue dejar listo el vídeo: mira ${rel(r.encargo)}`);
+      console.log(`  Claude Code responde ${path.basename(r.encargo)}${r.errores ? " (corrige lo que no pasó la validación)" : ""}…`);
+      await responderEncargo(r.encargo);
+    }
     await producir(gh, v);
     v.subido = true;
     await escribirJSON(PLAN, { creado: new Date().toISOString(), todo: true, videos });
@@ -532,6 +580,8 @@ const ordenTodo = async () => {
   const rama = await gh.ramaPrincipal();
   if (git("branch", "--show-current") !== rama) fallar(`Estás en otra rama: cámbiate a ${rama} (el workflow solo ve lo que hay ahí).`);
   const objetivo = dias * configHorario().horas.length;
+  // Aquí nada usa la API de Claude: sin la clave, una llamada por error fallaría en vez de cobrar.
+  delete process.env.ANTHROPIC_API_KEY;
   const inicio = Date.now();
   try {
     for (let ronda = 1; ; ronda++) {
@@ -551,7 +601,7 @@ const ordenTodo = async () => {
     console.error(`\nError: ${e.stack ?? e.message}\nVuelve a ejecutar ./preparar-todo.sh ${dias}: sigue desde lo que ya está subido.`);
     process.exitCode = 1;
   } finally {
-    console.log(`\nTiempo: ${Math.round((Date.now() - inicio) / 60_000)} min. Claude: ${gasto.llamadas} llamadas, ~${dolares().toFixed(2)} $ (más los caracteres de ElevenLabs).`);
+    console.log(`\nTiempo: ${Math.round((Date.now() - inicio) / 60_000)} min. Claude Code: ${llamadasClaudeCode.total} llamadas, de tu suscripción (sin API). ElevenLabs: lo de cada audio nuevo.`);
   }
 };
 
