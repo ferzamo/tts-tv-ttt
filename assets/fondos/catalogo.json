@@ -193,5 +193,15 @@
     "id": "taller-cera",
     "description": "Taller de restauración de figuras de cera en el sótano de un museo: paredes de ladrillo, una mesa de trabajo de madera llena de botes de cera de colores, pinceles y espátulas, un hornillo con un cazo de cera derretida, una lámpara de trabajo con lupa articulada, estanterías con pelucas sobre soportes y frascos de pigmentos, un carrito con una sábana blanca encima y una bombilla colgante de luz cálida.",
     "story": "2026-12-01-el-novio-de-cera"
+  },
+  {
+    "id": "taller-ceramica",
+    "description": "Taller de cerámica pequeño y luminoso por la tarde: un torno de alfarero con una bola de barro en el centro, estanterías de madera llenas de tazas y jarrones de colores sin terminar (algunos un poco torcidos), sacos de arcilla en el suelo, un horno de cerámica redondo en un rincón, delantales manchados colgados de ganchos, paredes de ladrillo blanco y un gran ventanal a la calle.",
+    "story": "2026-12-01-el-pelo-azul"
+  },
+  {
+    "id": "rellano-edificio",
+    "description": "Rellano de la escalera de un edificio de pisos antiguo: dos puertas de madera de vecinos con felpudos, una fila de buzones metálicos en la pared, una escalera con barandilla de hierro forjado que sube, suelo de baldosas hidráulicas de colores, una maceta con una planta grande, una lámpara de techo de luz cálida y una ventana pequeña con luz de tarde.",
+    "story": "2026-12-01-el-pelo-azul"
   }
 ]
