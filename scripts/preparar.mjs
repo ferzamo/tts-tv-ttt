@@ -250,6 +250,14 @@ const comprobarAntesDeSubir = async (gh, v) => {
   return { ...remoto, yaSubido: false };
 };
 
+/** Borra de preparados/ las copias de lo que ya no está en la release (lo publicado). */
+const limpiarCopias = async (remoto) => {
+  const enRelease = new Set(remoto.videos.map((v) => v.mp4.name));
+  for (const f of await fs.readdir(DIR_PREPARADOS).catch(() => [])) {
+    if (f.endsWith(".mp4") && !enRelease.has(f)) await fs.rm(path.join(DIR_PREPARADOS, f), { force: true });
+  }
+};
+
 /** Renderiza un vídeo listo y lo sube a la release, con su JSON. */
 const producir = async (gh, v) => {
   // Antes de gastar minutos de render: ¿sigue haciendo falta?
@@ -415,11 +423,7 @@ const ordenEstado = async () => {
     }
   }
 
-  // Las copias locales de lo que ya no está en la release (publicado) sobran.
-  const enRelease = new Set(remoto.videos.map((v) => v.mp4.name));
-  for (const f of await fs.readdir(DIR_PREPARADOS).catch(() => [])) {
-    if (f.endsWith(".mp4") && !enRelease.has(f)) await fs.rm(path.join(DIR_PREPARADOS, f), { force: true });
-  }
+  await limpiarCopias(remoto);
 };
 
 // --- Todo de una vez, con Claude Code sin interfaz (./preparar-todo.sh) ----------------------
@@ -515,6 +519,7 @@ const rondaTodo = async (gh, objetivo) => {
   await fs.rm(DIR_PREPARAR, { recursive: true, force: true });
 
   const remoto = await estadoRemoto(gh);
+  await limpiarCopias(remoto);
   const registro = await leerRegistro();
   if (JSON.stringify(registro) !== JSON.stringify(remoto.registro)) {
     throw conflicto(`historias/registro.json acaba de cambiar en GitHub (${remoto.rama})`);
