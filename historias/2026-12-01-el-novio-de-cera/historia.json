@@ -1,0 +1,1078 @@
+{
+  "id": "2026-12-01-el-novio-de-cera",
+  "theme": "paridas-random",
+  "title": "El novio de cera",
+  "synopsis": "Nieves lleva diez años de vigilante nocturna en un museo de cera y cada noche le cuenta su vida a su figura favorita, el galán. Una madrugada, el galán estornuda: es Benito, un hombre de verdad que hace tres años huyó de su propia boda por la ventana del baño, se metió corriendo en el museo y, cuando su novia entró a buscarlo, se quedó quieto en un pedestal vacío. Lleva tres años sin moverse, comiendo las palomitas que le tiran los turistas. Nieves y él hablan hasta el amanecer, pero a las nueve llega la nueva directora del museo: Rebeca, la novia plantada, que no se ha quitado el vestido de novia en tres años. Rebeca huele al galán, le pellizca la mejilla y dice que se parece a alguien que le debe un sí, quiero. Por las noches, Benito baja del pedestal, come las croquetas de Nieves y se enamoran bailando un bolero entre las figuras. Entonces Rebeca anuncia que el sábado se casa, allí mismo, con la figura del galán. Rebeca le pide a Gaspar, el restaurador del sótano, que deje brillante a su novio; Gaspar le apunta con el secador, el galán empieza a sudar y Gaspar descubre el secreto. En lugar de delatarlo, les enseña el galán de cera de verdad, que se derritió en una ola de calor el mismo día que Benito ocupó su pedestal, y que él lleva tres años restaurando. A medianoche lo cambian por Benito, pero cuando él y Nieves van a besarse se encienden las luces: Rebeca sabía desde el primer día que era él, y por eso compró el museo. Le da un ultimátum: o se casa con ella o Nieves pierde su trabajo por esconderlo. Benito acepta y vuelve al pedestal. En la boda, entre figuras de cera como invitados, Gaspar pregunta si acepta y Nieves se opone a gritos; Benito, por fin, se opone también. Rebeca llora porque la han plantado dos veces en el mismo museo, hasta que Gaspar le trae en un carrito el galán de cera restaurado, más guapo que Benito y sin ninguna intención de escaparse. Rebeca se casa con la figura esa misma tarde. Benito y Nieves se besan, y ahora hacen juntos la guardia de noche; cuando entra alguien, Benito se queda quieto, solo por diversión.",
+  "tropes": [
+    "El hombre que lleva tres años haciéndose pasar por figura de cera",
+    "La novia plantada que no se quita el vestido",
+    "La boda con un novio que no se puede mover",
+    "La villana que lo sabía todo desde el principio",
+    "El cambiazo a medianoche"
+  ],
+  "setting": "Un museo de figuras de cera: su gran sala de noche, el taller de restauración del sótano, una calle bajo la lluvia y una cafetería de barrio.",
+  "created": "2026-12-01",
+  "narrator": {
+    "voiceId": "g10k86KeEUyBqW9lcKYg",
+    "name": "Lizy",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "nieves",
+      "name": "Nieves Carrasco",
+      "description": "Protagonista. Vigilante nocturna del museo de cera, 34 años, solitaria, romántica y valiente. Menuda, piel clara con pecas. Pelo pelirrojo intenso recogido en un moño alto y redondo; el pelo no cae por delante del pecho. Uniforme de vigilante azul marino con camisa de botones, una gorra de plato azul con visera negra y una linterna amarilla enorme colgada del hombro con una correa.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f2cfb3",
+        "hair": "#c8501e",
+        "outfit": "#1f2d4f",
+        "eyes": "#4f7a3a",
+        "lips": "#c46a5c"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_6",
+      "kind": "human",
+      "voiceId": "yiWEefwu5z3DQCM79clN",
+      "voiceName": "Laura López",
+      "arms": true
+    },
+    {
+      "id": "benito",
+      "name": "Benito Lozada",
+      "description": "El falso galán de cera, 37 años: un novio que huyó de su boda y lleva tres años quieto en un pedestal del museo. Dulce, miedoso y con chistes malos. Delgado, piel muy pálida y brillante, como de cera de tanto estar a la sombra. Tupé negro brillante enorme y perfecto y un bigote fino de galán antiguo. Esmoquin de terciopelo granate con solapas negras, camisa blanca con chorreras y una pajarita negra.",
+      "gender": "male",
+      "colors": {
+        "skin": "#f1dcc8",
+        "hair": "#1a1a1a",
+        "outfit": "#7a1f2b",
+        "eyes": "#5a3a22",
+        "lips": "#c98a7a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_5",
+      "kind": "human",
+      "voiceId": "NWqMOQLlMBaUbjKYdhbW",
+      "voiceName": "Alejandro",
+      "arms": true
+    },
+    {
+      "id": "rebeca",
+      "name": "Rebeca Villalobos",
+      "description": "La villana: la novia plantada por Benito y nueva directora del museo, 45 años, teatral, rencorosa y obsesionada con casarse. Alta, piel morena clara y labios granate. Pelo negro con un mechón blanco, recogido en un moño muy alto del que cae un velo de novia blanco por la espalda. Vestido de novia de color marfil con mangas abullonadas y escote recto, que no se quita desde hace tres años, y un ramo de rosas secas y marchitas en la mano.",
+      "gender": "female",
+      "colors": {
+        "skin": "#d9a07a",
+        "hair": "#2a1a14",
+        "outfit": "#f4ecdc",
+        "eyes": "#3a2a1a",
+        "lips": "#8e1f36"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_8",
+      "kind": "human",
+      "voiceId": "9oPKasc15pfAbMr7N6Gs",
+      "voiceName": "Valeria",
+      "arms": true
+    },
+    {
+      "id": "gaspar",
+      "name": "Gaspar Méndez",
+      "description": "El restaurador de figuras de cera del sótano, 62 años, tranquilo, bonachón y con sentido del humor. Robusto y barrigón, piel clara rosada. Calvo en lo alto, con dos matas de pelo blanco esponjoso a los lados y un bigote blanco grande. Camisa de color mostaza con las mangas remangadas bajo un delantal de cuero marrón lleno de manchas de cera de colores, y unas gafas redondas con lupas enormes que le agrandan los ojos.",
+      "gender": "male",
+      "colors": {
+        "skin": "#e8b89c",
+        "hair": "#ececec",
+        "outfit": "#8a5a2b",
+        "eyes": "#4a5a6a",
+        "lips": "#b8786a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "5egO01tkUjEzu7xSSE8M",
+      "voiceName": "Carmelo",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "museo-cera",
+    "calle-lluvia",
+    "taller-cera",
+    "cafeteria"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "museo-cera",
+      "description": "Gran sala de un museo de figuras de cera, de noche: suelo de mármol a cuadros blancos y negros, varios pedestales redondos de madera oscura vacíos rodeados de cordones de terciopelo rojo sujetos por postes dorados, un pedestal central más alto bajo un foco de luz, placas doradas lisas, cortinas granates en las paredes, una gran lámpara de araña apagada y un ventanal alto por el que entra la luz azulada de la luna.",
+      "closestExisting": "pasarela"
+    },
+    {
+      "id": "taller-cera",
+      "description": "Taller de restauración de figuras de cera en el sótano de un museo: paredes de ladrillo, una mesa de trabajo de madera llena de botes de cera de colores, pinceles y espátulas, un hornillo con un cazo de cera derretida, una lámpara de trabajo con lupa articulada, estanterías con pelucas sobre soportes y frascos de pigmentos, un carrito con una sábana blanca encima y una bombilla colgante de luz cálida.",
+      "closestExisting": "taller-costura"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "El galán estornudó",
+      "hook": "A las tres de la mañana, la figura de cera estornudó.",
+      "recap": "",
+      "caption": "Diez años hablando con una figura de cera... y una noche le contestó. Parte 1/4 #humor #random #storytime #absurdo #museodecera",
+      "music": "mysterious-lights",
+      "scenes": [
+        {
+          "background": "museo-cera",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Nieves, vigilante nocturna del museo de cera, hablaba cada noche con su figura favorita: el galán.",
+              "expression": null
+            },
+            {
+              "speaker": "nieves",
+              "text": "Buenas noches, guapo. [sighs] Hoy tampoco me ha llamado nadie.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y entonces el galán estornudó.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "benito",
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "surprised",
+              "action": "shake"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "nieves",
+              "text": "[shouts] ¡Las figuras de cera no estornudan!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "benito",
+              "text": "[whispers] Por favor, no grite. Llevo tres años sin rascarme la nariz.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Se rascó. Fue el momento más feliz de su vida.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "calle-lluvia",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "benito",
+              "position": "center",
+              "expression": "surprised",
+              "action": "exit-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "benito",
+              "text": "Soy Benito. No soy de cera. Soy un novio a la fuga.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Hace tres años huyó de su boda por la ventana del baño.",
+              "expression": null
+            },
+            {
+              "speaker": "benito",
+              "text": "Me escondí aquí, ella entró detrás... y me quedé quieto.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "nieves",
+              "text": "¿Tres años quieto? ¿Y cómo comes?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "benito",
+              "text": "Los turistas me tiran palomitas. Tengo buena puntería.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Nieves se rio por primera vez en meses.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Hablaron hasta el amanecer.",
+              "expression": null
+            },
+            {
+              "speaker": "nieves",
+              "text": "[tenderly] Mañana te traigo croquetas. De verdad, no de cera.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "rebeca",
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "rebeca",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "A las nueve llegó la nueva directora, Rebeca. Con vestido de novia. Y velo.",
+              "expression": null
+            },
+            {
+              "speaker": "rebeca",
+              "text": "Me dejaron plantada hace tres años. No pienso quitármelo.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Benito se puso más pálido que la cera. Era su novia.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Huele a novio",
+      "hook": "La novia plantada olió a la figura de cera... y sonrió.",
+      "recap": "El galán de cera es Benito, un novio fugado. Y su novia es la nueva directora.",
+      "caption": "La novia plantada se acercó demasiado a la figura de cera. Parte 2/4 #humor #random #storytime #absurdo #museodecera",
+      "music": "the-drama",
+      "scenes": [
+        {
+          "background": "museo-cera",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "rebeca",
+              "position": "center",
+              "expression": "smug",
+              "action": "approach"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Rebeca se paró delante del galán con su ramo marchito.",
+              "expression": null
+            },
+            {
+              "speaker": "rebeca",
+              "text": "Qué curioso. Este muñeco huele a colonia de novio.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "nieves",
+              "text": "[nervous] Es cera aromática. Edición especial. Carísima.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "rebeca",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "rebeca",
+              "text": "Se parece a alguien que me debe un sí, quiero.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Le pellizcó la mejilla. A Benito le cayó una lágrima.",
+              "expression": null
+            },
+            {
+              "speaker": "nieves",
+              "text": "¡Humedad! Las figuras sudan con la calefacción.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rebeca",
+              "position": "left",
+              "expression": "smug",
+              "action": "exit-left"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "rebeca",
+              "text": "Mañana vuelvo a olerte, guapo.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Benito soltó el aire que aguantaba desde hacía una hora.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "happy",
+              "action": "enter-left"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Nieves trajo croquetas y Benito bajó del pedestal crujiendo como un paquete de galletas.",
+              "expression": null
+            },
+            {
+              "speaker": "benito",
+              "text": "Tres años sin sentarme. [sighs] Esta silla es preciosa... casi tanto como tú.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "nieves",
+              "text": "[laughs] Eso se lo dirás a todas las vigilantes.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "in-love",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Bailaron un bolero entre las figuras, a la luz de la linterna.",
+              "expression": null
+            },
+            {
+              "speaker": "benito",
+              "text": "[tenderly] Mañana me escapo contigo. Ya no quiero ser de cera.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "rebeca",
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "rebeca",
+              "position": "center",
+              "expression": "happy",
+              "action": "enter-right"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "A la mañana siguiente, Rebeca reunió a todos.",
+              "expression": null
+            },
+            {
+              "speaker": "rebeca",
+              "text": "[excited] ¡Me caso! El sábado. Aquí mismo.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "nieves",
+              "text": "¿Con quién?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "rebeca",
+              "text": "[mischievously] Con él. Con el galán de cera.",
+              "expression": "smug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "La cera no suda",
+      "hook": "Le apuntó con el secador... y el novio de cera empezó a sudar.",
+      "recap": "Benito finge ser de cera, y su novia plantada quiere casarse con la figura.",
+      "caption": "La cera no suda. Y este novio estaba empapado. Parte 3/4 #humor #random #storytime #absurdo #museodecera",
+      "music": "patron-saint-of-heists",
+      "scenes": [
+        {
+          "background": "taller-cera",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rebeca",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "gaspar",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Rebeca bajó al sótano, donde Gaspar restauraba las figuras.",
+              "expression": null
+            },
+            {
+              "speaker": "rebeca",
+              "text": "Quiero a mi novio brillante para la boda.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "gaspar",
+              "text": "Con el secador, queda nuevo.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "gaspar",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Gaspar le apuntó con el secador. Un minuto. Dos. Al galán le chorreaba el tupé.",
+              "expression": null
+            },
+            {
+              "speaker": "gaspar",
+              "text": "[gasps] Muchacho... la cera no suda. Y tampoco pone caras.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "gaspar",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "nieves",
+              "position": "right",
+              "expression": "surprised",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "benito",
+              "text": "[desperate] No me delate. Si me ve moverme, me casa.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "nieves",
+              "text": "¡Por favor! Yo lo quiero... digo, lo necesitamos.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "gaspar",
+              "text": "Tranquilos. Yo también tengo un secreto.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "taller-cera",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "gaspar",
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "gaspar",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Gaspar quitó una sábana: el galán de cera de verdad, con la nariz derretida.",
+              "expression": null
+            },
+            {
+              "speaker": "gaspar",
+              "text": "Se derritió en la ola de calor. El mismo día que usted llegó.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "nieves",
+              "text": "[excited] Esta noche los cambiamos. Y tú, libre.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "A medianoche lo pusieron en el pedestal, con nariz de rotulador.",
+              "expression": null
+            },
+            {
+              "speaker": "benito",
+              "text": "[whispers] Llevo tres años queriendo moverme solo para hacer esto.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "rebeca",
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "rebeca",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Iban a besarse cuando se encendieron las luces.",
+              "expression": null
+            },
+            {
+              "speaker": "rebeca",
+              "text": "Hola, Benito. Lo supe desde el primer día.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "rebeca",
+              "text": "[mischievously] ¿Por qué crees que compré el museo?",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "El novio que no se escapa",
+      "hook": "La novia lo sabía todo. Y la boda era mañana.",
+      "recap": "Rebeca siempre supo que el galán era Benito. Y lo ha pillado con Nieves.",
+      "caption": "Una boda entre figuras de cera y un novio que no se puede mover. Parte 4/4 #humor #random #storytime #absurdo #museodecera",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "museo-cera",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "rebeca",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "rebeca",
+              "text": "Tres años esperando que parpadearas.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "rebeca",
+              "text": "Cásate conmigo mañana, o despido a tu vigilante.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "benito",
+              "text": "[sad] Me caso. Pero déjala en paz.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "sad",
+              "action": "turn-away"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "nieves",
+              "text": "[crying] ¡No lo hagas! Prefiero quedarme sin trabajo que sin ti.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Volvió al pedestal. Por primera vez, quieto por amor.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "gaspar",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "rebeca",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la boda, las figuras hicieron de invitados.",
+              "expression": null
+            },
+            {
+              "speaker": "gaspar",
+              "text": "Benito, ¿aceptas a Rebeca como esposa?",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Tardó tanto que una mosca se le posó en el tupé.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "nieves",
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "rebeca",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "nieves",
+              "text": "[shouts] ¡Me opongo! ¡Ese hombre es mío desde que estornudó!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "benito",
+              "text": "[excited] ¡Y yo también!",
+              "expression": "happy"
+            },
+            {
+              "speaker": "rebeca",
+              "text": "[crying] ¡Dos veces plantada en el mismo museo!",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rebeca",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "gaspar",
+              "position": "right",
+              "expression": "happy",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Gaspar trajo al galán de cera, restaurado. Más guapo que Benito.",
+              "expression": null
+            },
+            {
+              "speaker": "gaspar",
+              "text": "Este no se escapa nunca, señora.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "rebeca",
+              "text": "[gasps] Por fin uno que no huye, no ronca y no contesta.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "museo-cera",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "in-love",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Se casó con la figura esa tarde. No dijo que sí, pero no se fue.",
+              "expression": null
+            },
+            {
+              "speaker": "benito",
+              "text": "[tenderly] Y yo no vuelvo a quedarme quieto.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "nieves",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "benito",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Ahora hacen juntos la guardia de noche.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[mischievously] Y si entra un turista, Benito se queda quieto... por diversión.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-01T09:28:15.364Z"
+}

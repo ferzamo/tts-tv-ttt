@@ -183,5 +183,15 @@
     "id": "campo-lavanda",
     "description": "Campos de lavanda de una fábrica de perfumes en un día de verano: hileras moradas de lavanda que se pierden hacia el horizonte, un camino de tierra clara por el medio, una vieja fábrica de piedra con chimenea de ladrillo al fondo, unos cipreses, colinas suaves y un cielo azul limpio con el sol brillando.",
     "story": "2026-12-01-gardenia-negra"
+  },
+  {
+    "id": "museo-cera",
+    "description": "Gran sala de un museo de figuras de cera, de noche: suelo de mármol a cuadros blancos y negros, varios pedestales redondos de madera oscura vacíos rodeados de cordones de terciopelo rojo sujetos por postes dorados, un pedestal central más alto bajo un foco de luz, placas doradas lisas, cortinas granates en las paredes, una gran lámpara de araña apagada y un ventanal alto por el que entra la luz azulada de la luna.",
+    "story": "2026-12-01-el-novio-de-cera"
+  },
+  {
+    "id": "taller-cera",
+    "description": "Taller de restauración de figuras de cera en el sótano de un museo: paredes de ladrillo, una mesa de trabajo de madera llena de botes de cera de colores, pinceles y espátulas, un hornillo con un cazo de cera derretida, una lámpara de trabajo con lupa articulada, estanterías con pelucas sobre soportes y frascos de pigmentos, un carrito con una sábana blanca encima y una bombilla colgante de luz cálida.",
+    "story": "2026-12-01-el-novio-de-cera"
   }
 ]
