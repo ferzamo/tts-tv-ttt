@@ -27,6 +27,11 @@ Solo se paga ElevenLabs. El proceso completo está en el README, "Vídeos prepar
 6. Commit de `historias/` ("Vídeos preparados en local: …"), `git pull --rebase` y push a main
    (autorizado en este repo): la dirección y lo alargado quedan en `historia.json`.
 
+Si piden hacerlo todo de una vez, sin intervención o "con la API" (también inventar historias si la
+cola se acaba), es `./preparar-todo.sh <días>`: lo hace con la API de Claude (unos 2,5 $ por historia
+nueva, céntimos por vídeo) y se encarga de los commits y los push. Avisa del gasto antes de lanzarlo;
+tarda varios minutos por vídeo, así que va en segundo plano.
+
 Los vídeos subidos quedan copiados en `preparados/` por si se quieren ver antes de que salgan.
 Si algo se tuerce a medias, `npm run preparar -- seguir` retoma donde se quedó (lo subido no se repite);
 `npm run preparar -- descartar` olvida el plan.

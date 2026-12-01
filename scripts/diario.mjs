@@ -63,15 +63,13 @@ const historiaDeHoy = async () => {
   return historia;
 };
 
-export const diario = async () => {
-  let historia = await historiaDeHoy();
-  const registro = await leerRegistro();
-  const entrada = registro.stories.find((s) => s.id === historia.id);
-  const numero = siguienteParte(entrada);
-  const total = historia.parts.length;
-  const dir = dirHistoria(historia.id);
-  console.log(`Parte ${numero} de ${total} de «${historia.title}»`);
-
+/**
+ * Deja una parte lista para renderizar, con la API: la alarga si se queda corta (de palabras o de
+ * audio), genera el audio y le pone la dirección de escena. Lo usan el vídeo diario y la
+ * preparación automática en local (./preparar-todo.sh). alargarParte y dirigirParte guardan
+ * historia.json. Devuelve { historia, tiempos }.
+ */
+export const prepararParte = async ({ historia, numero, dir }) => {
   // 1. Antes de pagar el audio: ¿llega a las palabras mínimas?
   const palabras = contarPalabras(historia.parts.find((p) => p.part === numero));
   if (palabras < PALABRAS_MIN) {
@@ -103,6 +101,19 @@ export const diario = async () => {
   } catch (e) {
     console.warn(`  sin dirección de escena: ${e.message}`);
   }
+  return { historia, tiempos };
+};
+
+export const diario = async () => {
+  const deHoy = await historiaDeHoy();
+  const registro = await leerRegistro();
+  const entrada = registro.stories.find((s) => s.id === deHoy.id);
+  const numero = siguienteParte(entrada);
+  const total = deHoy.parts.length;
+  const dir = dirHistoria(deHoy.id);
+  console.log(`Parte ${numero} de ${total} de «${deHoy.title}»`);
+
+  const { historia, tiempos } = await prepararParte({ historia: deHoy, numero, dir });
 
   // 4. Vídeo.
   const datos = await construirProps({ historia, numeroParte: numero, tiempos, dir });

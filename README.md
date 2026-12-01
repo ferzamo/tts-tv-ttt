@@ -128,10 +128,12 @@ Pasos (`scripts/cola.mjs`, no llama a la API de Claude):
 
 El render en los runners de Actions va por software (swangle) y es lento; en un Mac, Remotion usa la GPU (`gl: "angle"`, ver `glRender` en `scripts/render.mjs`) y va mucho más rápido. Por eso los vídeos se preparan por adelantado en local y Actions solo los publica:
 
-1. **En local**, `npm run preparar -- plan [N]` (`scripts/preparar.mjs`) decide los próximos N vídeos con las mismas reglas de turnos que el vídeo diario (`planificarVarios` en `scripts/lib/registro.mjs`), contando como publicados los que ya están preparados (`conPendientes`). Las historias nuevas salen de la cola; si hace falta una y la cola está vacía, el plan para ahí (en local no se inventan con la API). Genera el audio de cada uno (ElevenLabs, lo mismo que antes; lo ya generado sale de `.cache/elevenlabs`).
+1. **En local**, `npm run preparar -- plan [N]` (`scripts/preparar.mjs`) decide los próximos N vídeos con las mismas reglas de turnos que el vídeo diario (`planificarVarios` en `scripts/lib/registro.mjs`), contando como publicados los que ya están preparados (`conPendientes`). Las historias nuevas salen de la cola; si hace falta una y la cola está vacía, el plan para ahí (en local no se inventan con la API, salvo con `./preparar-todo.sh`: ver "Todo de una vez" más abajo). Genera el audio de cada uno (ElevenLabs, lo mismo que antes; lo ya generado sale de `.cache/elevenlabs`).
 2. Lo que hacía la API en cada vídeo (la dirección de escena y, si una parte se queda corta de palabras o de audio, alargarla) queda como **encargo** para Claude Code en `salida/preparar/<orden>-direccion/` o `<orden>-alargar/`: `prompt.md` (el mismo prompt que recibiría la API), `schema.json` y, cuando se responde, `respuesta.json`. Así no se gasta API: solo ElevenLabs. La skill `preparar-videos` lo explica paso a paso.
 3. `npm run preparar -- seguir` aplica las respuestas con las mismas validaciones que la API (si una no pasa, los problemas quedan en `errores.md` del encargo) y, cuando no falta ninguno, renderiza los vídeos en orden y sube cada uno a GitHub en cuanto está: una copia queda en `preparados/` para verlos antes de que se publiquen.
 4. Commit y push de `historias/`: la dirección y lo alargado quedan en `historia.json`.
+
+**Todo de una vez, con la API.** `./preparar-todo.sh <días>` (en la raíz; es `node --env-file=.env scripts/preparar.mjs todo <días>` con `caffeinate` para que el Mac no se duerma) hace lo mismo sin intervención y sin Claude Code: deja preparados los vídeos de esos días (`días × 3`, **contando los que ya hay** en la release: con 3 días y 4 ya subidos, prepara 5). Sigue las historias en curso y empieza las de la cola; si la cola se acaba, Claude **inventa historias nuevas con la API** (guion y dibujos, como el vídeo diario: unos 2,5 $ cada una), las guarda en la cola (`queued`, sin tocar el registro) y las sube al momento, antes que ninguno de sus vídeos, porque el workflow necesita su `historia.json` para publicarlos. Cada parte se alarga si hace falta y se dirige con la API (`prepararParte` de `scripts/diario.mjs`, lo mismo que en Actions; céntimos), se renderiza y se sube en cuanto está. Hace solo los commits y los push (exige estar en la rama principal) y al final dice el gasto de Claude. Si GitHub cambia a mitad (Actions publica o renderiza un vídeo mientras tanto), vuelve a planificar con el estado nuevo (hasta 3 veces). Si se corta, volver a lanzarlo sigue desde lo que ya está subido.
 
 **Dónde esperan.** Cada vídeo son dos assets de la release **borrador** `pendientes` (`scripts/lib/pendientes.mjs`): el mp4 y un JSON con la historia, la parte, la duración y la descripción para TikTok. Se llaman `<orden>.<id de la historia>.parte-<n>.mp4`/`.json` y se publican del orden más bajo al más alto. Al ser un borrador no son públicos aunque el repo lo sea, no crean etiqueta y no engordan el historial de git (meter los mp4 en el repo sí lo haría). El JSON se sube después del mp4: un mp4 sin su JSON es una subida a medias y no cuenta. La release se crea sola con la primera subida. En local la API de GitHub se usa con el token de la CLI (`gh auth login` una vez).
 
@@ -148,6 +150,7 @@ npm run preparar                  # lo preparado en GitHub (y para cuántos día
 npm run preparar -- plan 9        # los próximos 9 vídeos (3 días a 3 al día): audio y encargos
 npm run preparar -- seguir        # aplica las respuestas a los encargos; con todas, renderiza y sube
 npm run preparar -- descartar     # olvida el plan a medias (lo ya subido se queda)
+./preparar-todo.sh 3              # todo de una vez con la API: 3 días de vídeos, historias nuevas si hacen falta
 ```
 
 Para quitar un vídeo preparado antes de que salga, borra sus dos assets de la release (en GitHub, Releases → `pendientes` → editar) y descarta y rehaz el plan de los que van detrás si eran de la misma historia (se comprobaría que falta la parte anterior).
@@ -399,7 +402,7 @@ Coste: el repo es público, así que los minutos de Actions no cuentan. Si fuera
 
 - Antes de escribir el código, consultar la documentación actual de la API de Claude (o el skill `claude-api` de Claude Code). La API cambia y lo que recuerdes puede estar desfasado.
 - SDK oficial `@anthropic-ai/sdk`, modelo `claude-opus-5-5`.
-- Se llama a Claude al crear una historia (solo si la cola está vacía): una llamada para la historia, una por cada SVG que haya que dibujar y las revisiones con visión. En cada vídeo que renderiza Actions (solo cuando no quedan vídeos preparados en local), una llamada para la dirección de escena y, si una parte se queda corta, otra para alargarla. Los vídeos preparados en local no llaman a la API: eso lo hace Claude Code (ver "Vídeos preparados en local").
+- Se llama a Claude al crear una historia (solo si la cola está vacía): una llamada para la historia, una por cada SVG que haya que dibujar y las revisiones con visión. En cada vídeo que renderiza Actions (solo cuando no quedan vídeos preparados en local), una llamada para la dirección de escena y, si una parte se queda corta, otra para alargarla. Los vídeos preparados en local no llaman a la API: eso lo hace Claude Code (ver "Vídeos preparados en local"), salvo con `./preparar-todo.sh`, que usa la API para todo (también para inventar historias si la cola se acaba).
 - Salida estructurada (`output_config.format` con el JSON Schema generado desde los catálogos), para que el JSON siempre sea válido.
 - Son respuestas largas: usar streaming y `finalMessage()`.
 - Comprobar `stop_reason` (`refusal`, `max_tokens`) antes de usar la respuesta. Activar el fallback del servidor para rechazos (ver documentación).
@@ -420,6 +423,7 @@ Configurarlo, una vez: crear un bot con @BotFather, poner su token en `TELEGRAM_
 
 ```
 .github/workflows/diario.yml
+preparar-todo.sh        prepara en local N días de vídeos de principio a fin, con la API (historias nuevas incluidas)
 ESTADO.md               resumen de los vídeos: lo reescribe el workflow en cada publicación
 scripts/
   toca-hoy.mjs          decide si toca generar (hora y si ya hay vídeo hoy)
@@ -469,6 +473,7 @@ npm run github:sync                               # sube el .env a GitHub (requi
 npm run telegram:configurar                       # guarda el chat de Telegram al que llegan los vídeos
 node --env-file=.env scripts/cola.mjs             # historias en curso y en la cola (ver "Cola de historias hechas en local")
 npm run preparar -- plan 9                        # prepara en local los próximos 9 vídeos (ver "Vídeos preparados en local")
+./preparar-todo.sh 3                              # lo mismo, de principio a fin y con la API: 3 días de vídeos (y las historias que falten)
 node scripts/resumen.mjs                          # regenera ESTADO.md (no lo commitees: lo hace el workflow)
 ```
 

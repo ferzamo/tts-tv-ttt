@@ -18,10 +18,19 @@
 //   npm run preparar -- descartar     olvida el plan a medias (lo ya subido se queda en GitHub)
 //
 // Después de subir: commit y push de historias/ (la dirección y los alargados van en historia.json).
+//
+// Todo de una vez y sin intervención, con la API de Claude en lugar de Claude Code:
+//   ./preparar-todo.sh <días>         (= node --env-file=.env scripts/preparar.mjs todo <días>)
+// Deja preparados los vídeos de esos días (3 al día, contando los que ya hay en GitHub): sigue las
+// historias en curso, empieza las de la cola y, si la cola se acaba, inventa historias nuevas con
+// la API (guion y dibujos, que se encolan y se suben al momento). Alarga y dirige con la API, como
+// el vídeo diario, y se encarga de los commits y los push.
+import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { escribirJSON, existe, leerJSON } from "./lib/archivos.mjs";
+import { dolares, gasto } from "./lib/claude.mjs";
 import { historiasEnCola } from "./lib/cola.mjs";
 import { configHorario } from "./lib/config.mjs";
 import { clienteGitHub } from "./lib/github.mjs";
@@ -35,10 +44,13 @@ import {
   siguienteOrden,
 } from "./lib/pendientes.mjs";
 import { construirProps } from "./lib/props.mjs";
-import { conPendientes, leerRegistro, planificarVarios } from "./lib/registro.mjs";
+import { conCola, conPendientes, leerRegistro, planificarVarios } from "./lib/registro.mjs";
 import { DIR_PREPARADOS, DIR_PREPARAR, PROPS, RAIZ, VIDEO, dirHistoria } from "./lib/rutas.mjs";
+import { idTema, leerTemas } from "./lib/temas.mjs";
+import { generarAssets } from "./assets.mjs";
+import { prepararParte } from "./diario.mjs";
 import { comprobarDireccion, faltaDireccion, prepararDireccion, resumirDireccion } from "./direccion.mjs";
-import { comprobarAlargado, prepararAlargado } from "./historia.mjs";
+import { comprobarAlargado, inventarHistoria, prepararAlargado } from "./historia.mjs";
 import { renderizarVideo } from "./render.mjs";
 import { generarAudio } from "./voz.mjs";
 
@@ -197,6 +209,12 @@ const revisar = async (v) => {
 
 // --- GitHub ----------------------------------------------------------------------------------
 
+/**
+ * Error porque GitHub cambió mientras se preparaba (p. ej. Actions publicó o renderizó un vídeo):
+ * `./preparar-todo.sh` vuelve a planificar con el estado nuevo; a mano, se descarta el plan.
+ */
+const conflicto = (mensaje) => Object.assign(new Error(mensaje), { conflicto: true });
+
 /** Lo que hay en GitHub: el registro de la rama principal y los vídeos ya preparados. */
 const estadoRemoto = async (gh, { crear = false } = {}) => {
   const rama = await gh.ramaPrincipal();
@@ -215,15 +233,15 @@ const estadoRemoto = async (gh, { crear = false } = {}) => {
 const comprobarAntesDeSubir = async (gh, v) => {
   const remoto = await estadoRemoto(gh, { crear: true });
   if (estaPublicada(remoto.registro, v.historia, v.parte)) {
-    throw new Error(`La parte ${v.parte} de «${v.titulo}» ya se publicó (¿lo generó Actions mientras tanto?). Descarta el plan y haz otro.`);
+    throw conflicto(`La parte ${v.parte} de «${v.titulo}» ya se publicó (¿lo generó Actions mientras tanto?). Descarta el plan y haz otro.`);
   }
   const mismo = (x) => x.historia === v.historia && x.parte === v.parte;
   const preparado = remoto.videos.find(mismo);
   if (preparado && preparado.orden === v.orden) return { ...remoto, yaSubido: true };
-  if (preparado) throw new Error(`La parte ${v.parte} de «${v.titulo}» ya está preparada en GitHub (${preparado.mp4.name}). Descarta el plan y haz otro.`);
+  if (preparado) throw conflicto(`La parte ${v.parte} de «${v.titulo}» ya está preparada en GitHub (${preparado.mp4.name}). Descarta el plan y haz otro.`);
   const anterior = v.parte - 1;
   if (anterior >= 1 && !estaPublicada(remoto.registro, v.historia, anterior) && !remoto.videos.some((x) => x.historia === v.historia && x.parte === anterior)) {
-    throw new Error(`La parte ${anterior} de «${v.titulo}» no está publicada ni preparada: no se sube la ${v.parte} para no saltársela.`);
+    throw conflicto(`La parte ${anterior} de «${v.titulo}» no está publicada ni preparada: no se sube la ${v.parte} para no saltársela.`);
   }
   for (const a of remoto.incompletos) {
     if (a.name === nombreAsset(v, "mp4") || a.name === nombreAsset(v, "json")) await gh.borrarAsset(a);
@@ -403,12 +421,146 @@ const ordenEstado = async () => {
   }
 };
 
+// --- Todo de una vez, con la API (./preparar-todo.sh) -----------------------------------------
+
+const DIAS_MAX = 10;
+/** Veces que se vuelve a planificar si GitHub cambia a mitad (Actions publica mientras tanto). */
+const RONDAS = 3;
+
+const git = (...args) => {
+  const r = spawnSync("git", args, { cwd: RAIZ, encoding: "utf8" });
+  if (r.status !== 0) throw new Error(`git ${args.join(" ")}: ${(r.stderr || r.stdout).trim()}`);
+  return r.stdout.trim();
+};
+
+/**
+ * Commitea lo que haya cambiado en historias/ y assets/ (solo eso, aunque haya más cosas
+ * preparadas para commit) y sincroniza con GitHub: pull --rebase y push.
+ */
+const sincronizar = (mensaje) => {
+  const rutas = ["historias", "assets"];
+  git("add", "-A", "--", ...rutas);
+  if (spawnSync("git", ["diff", "--cached", "--quiet", "--", ...rutas], { cwd: RAIZ }).status !== 0) {
+    git("commit", "-q", "-m", mensaje, "--", ...rutas);
+    console.log(`  commit: ${mensaje}`);
+  }
+  git("pull", "-q", "--rebase", "--autostash");
+  if (git("rev-list", "--count", "@{upstream}..HEAD") !== "0") git("push", "-q");
+};
+
+/** Inventa con la API una historia nueva (guion y dibujos), la deja en la cola y la sube. */
+const historiaNuevaParaLaCola = async (registro) => {
+  console.log("\nLa cola se acaba: Claude inventa una historia nueva con la API (unos 2,5 $).");
+  // Como en la skill historia-para-la-cola: lo que espera en la cola cuenta para no repetir.
+  let h = await inventarHistoria({ registro: conCola(registro, await historiasEnCola(registro)) });
+  console.log(`  «${h.title}» (${h.parts.length} partes, ${h.setting})`);
+  h = await generarAssets(h);
+  h.queued = new Date().toISOString();
+  await escribirJSON(rutaHistoria(h.id), h);
+  const tema = (await leerTemas()).find((t) => t.id === idTema(h))?.nombre.toLowerCase() ?? idTema(h);
+  // Ya, antes de subir ningún vídeo suyo: el workflow necesita su historia.json para publicarlo.
+  sincronizar(`Historia para la cola: «${h.title}» (${tema}, ${h.parts.length} partes)`);
+};
+
+/**
+ * Una ronda: sincroniza, planifica lo que falta para llegar a `objetivo` vídeos preparados
+ * (inventando historias si la cola se acaba) y prepara, renderiza y sube cada vídeo, en orden.
+ */
+const rondaTodo = async (gh, objetivo) => {
+  // Lo que quedara de una ejecución anterior (dirección, alargados) y lo último de GitHub.
+  sincronizar("Vídeos preparados en local");
+  const anterior = await leerPlan();
+  if (anterior?.videos.some((v) => !v.subido)) console.log("Descarto el plan a medias que había: se rehace con el estado de ahora.");
+  await fs.rm(DIR_PREPARAR, { recursive: true, force: true });
+
+  const remoto = await estadoRemoto(gh);
+  const registro = await leerRegistro();
+  if (JSON.stringify(registro) !== JSON.stringify(remoto.registro)) {
+    throw conflicto(`historias/registro.json acaba de cambiar en GitHub (${remoto.rama})`);
+  }
+  const pendientes = remoto.videos.filter((p) => !estaPublicada(registro, p.historia, p.parte));
+  const { horas } = configHorario();
+  const falta = objetivo - pendientes.length;
+  console.log(`\nPreparados en GitHub: ${pendientes.length} de ${objetivo} (${objetivo / horas.length} días a ${horas.length} al día).`);
+  if (falta <= 0) {
+    console.log("No falta ninguno.");
+    return;
+  }
+
+  const historias = new Map();
+  for (const p of pendientes) {
+    if (historias.has(p.historia) || registro.stories.some((s) => s.id === p.historia)) continue;
+    historias.set(p.historia, await leerHistoria(p.historia));
+  }
+  const futuro = conPendientes(registro, pendientes, historias);
+  let plan;
+  for (let nuevas = 0; ; nuevas++) {
+    const { videos, agotada } = planificarVarios(futuro, await historiasEnCola(futuro), falta);
+    if (!agotada) {
+      plan = videos;
+      break;
+    }
+    if (nuevas >= falta) throw new Error("Las historias nuevas no bastan para planificar los vídeos que faltan");
+    await historiaNuevaParaLaCola(registro);
+  }
+
+  let orden = siguienteOrden(remoto.assets);
+  const videos = plan.map((v) => ({ orden: orden++, ...v, subido: false }));
+  await escribirJSON(PLAN, { creado: new Date().toISOString(), todo: true, videos });
+  console.log(`Plan de ${videos.length} ${videos.length === 1 ? "vídeo" : "vídeos"}:`);
+  for (const v of videos) console.log(`  ${etiqueta(v)}${v.nueva ? " (empieza, de la cola)" : ""}`);
+
+  for (const [i, v] of videos.entries()) {
+    console.log(`\n[${i + 1}/${videos.length}] ${etiqueta(v)}`);
+    // Antes de gastar en la API y en ElevenLabs: ¿sigue haciendo falta? (producir lo vuelve a mirar)
+    await comprobarAntesDeSubir(gh, v);
+    await prepararParte({ historia: await leerHistoria(v.historia), numero: v.parte, dir: dirHistoria(v.historia) });
+    await producir(gh, v);
+    v.subido = true;
+    await escribirJSON(PLAN, { creado: new Date().toISOString(), todo: true, videos });
+  }
+  await fs.rm(DIR_PREPARAR, { recursive: true, force: true });
+  sincronizar(`Vídeos preparados en local: ${videos.length} ${videos.length === 1 ? "vídeo" : "vídeos"}`);
+};
+
+const ordenTodo = async () => {
+  const dias = Number(process.argv[3]);
+  if (!Number.isInteger(dias) || dias < 1 || dias > DIAS_MAX) {
+    fallar(`Uso: ./preparar-todo.sh <días>, entre 1 y ${DIAS_MAX} (p. ej. 3: deja preparados los vídeos de 3 días, contando los que ya hay).`);
+  }
+  const gh = clienteGitHub();
+  const rama = await gh.ramaPrincipal();
+  if (git("branch", "--show-current") !== rama) fallar(`Estás en otra rama: cámbiate a ${rama} (el workflow solo ve lo que hay ahí).`);
+  const objetivo = dias * configHorario().horas.length;
+  const inicio = Date.now();
+  try {
+    for (let ronda = 1; ; ronda++) {
+      try {
+        await rondaTodo(gh, objetivo);
+        break;
+      } catch (e) {
+        if (!e.conflicto || ronda >= RONDAS) throw e;
+        console.warn(`\n${e.message}. GitHub cambió mientras preparaba: vuelvo a planificar (ronda ${ronda + 1} de ${RONDAS}).`);
+      }
+    }
+  } catch (e) {
+    // Lo hecho hasta aquí no se pierde: lo subido sigue en GitHub y lo dirigido se commitea.
+    try {
+      sincronizar("Vídeos preparados en local (a medias)");
+    } catch {}
+    console.error(`\nError: ${e.stack ?? e.message}\nVuelve a ejecutar ./preparar-todo.sh ${dias}: sigue desde lo que ya está subido.`);
+    process.exitCode = 1;
+  } finally {
+    console.log(`\nTiempo: ${Math.round((Date.now() - inicio) / 60_000)} min. Claude: ${gasto.llamadas} llamadas, ~${dolares().toFixed(2)} $ (más los caracteres de ElevenLabs).`);
+  }
+};
+
 const ordenDescartar = async () => {
   await fs.rm(DIR_PREPARAR, { recursive: true, force: true });
   console.log("Plan descartado. Lo ya subido sigue en GitHub; la dirección ya aplicada sigue en historia.json.");
 };
 
-const ordenes = { estado: ordenEstado, plan: ordenPlan, seguir: () => ordenSeguir(), descartar: ordenDescartar };
+const ordenes = { estado: ordenEstado, plan: ordenPlan, seguir: () => ordenSeguir(), descartar: ordenDescartar, todo: ordenTodo };
 const orden = process.argv[2] ?? "estado";
 if (!ordenes[orden]) fallar(`Orden desconocida "${orden}". Valen: ${Object.keys(ordenes).join(", ")}`);
 try {
