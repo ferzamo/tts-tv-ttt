@@ -105,21 +105,41 @@
               "id": "bruno",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Bruno Valdemar tenía una mansión, tres yates y diez años de hipo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "bruno",
               "text": "[desperate] Quien me quite este hipo... ¡hip!... se casa conmigo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "bruno",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "bruno"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "salon-mansion",
@@ -130,32 +150,67 @@
               "id": "bruno",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "priscila",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Al día siguiente llegó Priscila, influencer de remedios caseros.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "priscila",
               "text": "Yo curo el hipo, el desamor y las patas de gallo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "priscila",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "priscila",
               "text": "Bebe agua boca abajo mientras te leo tu cuenta bancaria.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "priscila",
+                "action": "lean-in",
+                "target": "bruno"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "bruno",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "priscila"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "salon-mansion",
@@ -166,32 +221,64 @@
               "id": "priscila",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "bruno",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Bruno bebió boca abajo cuarenta minutos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "bruno",
               "text": "Ya no siento los pies... ¡hip!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "bruno",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "bruno"
+              }
             },
             {
               "speaker": "priscila",
               "text": "[angry] ¡Pues tu hipo tiene muy mala educación!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "priscila",
+                "action": "point",
+                "target": "bruno"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "cocina",
@@ -202,26 +289,57 @@
               "id": "toni",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Toñi, la cocinera, llevaba diez años oyendo ese hipo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "toni",
               "text": "Hip, hip hip, hip... Siempre el mismo ritmo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "toni",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "toni"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Su abuelo, marinero, le enseñó código morse.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "toni",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "cocina",
@@ -232,21 +350,44 @@
               "id": "toni",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "toni",
               "text": "[gasps] ¿Y si no es hipo? ¿Y si es morse?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "toni",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "toni"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Apuntó cada hipo en una servilleta.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "toni",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "toni"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -257,38 +398,73 @@
               "id": "bruno",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "priscila",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "toni",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Toñi entró al salón con la servilleta.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "toni",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "priscila",
               "text": "[sarcastic] Mira, la de las croquetas. ¿Vienes a curarlo con caldo?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "priscila",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "priscila"
+              }
             },
             {
               "speaker": "toni",
               "text": "No vengo a curarlo. Vengo a leerlo.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "priscila",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "toni"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "salon-mansion",
@@ -299,27 +475,51 @@
               "id": "bruno",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "toni",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "bruno",
               "text": "¿Y qué dice mi hipo?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "bruno",
+                "action": "lean-in",
+                "target": "toni"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "bruno"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Toñi leyó la servilleta... y se puso pálida.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "toni",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "toni"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -330,27 +530,58 @@
               "id": "bruno",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "toni",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "toni",
               "text": "[whispers] Dice... Toñi. Lleva diez años diciendo mi nombre.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "toni",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "bruno",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "toni"
+              }
             },
             {
               "speaker": "bruno",
               "text": "[nervous] ¡Hip!",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "bruno",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "toni",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "bruno"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },

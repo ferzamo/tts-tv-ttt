@@ -940,38 +940,73 @@
               "id": "mariana",
               "position": "left",
               "expression": "angry",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             },
             {
               "id": "sebastian",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "dona-victoria",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Toda la iglesia se volteó. Mariana caminó hasta el altar.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "mariana",
+                "action": "walk-to",
+                "target": "sebastian"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "mariana",
               "text": "Tú me escribiste cada semana. Aquí están todas tus cartas.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": null,
+              "prop": {
+                "character": "mariana",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "mariana"
+              }
             },
             {
               "speaker": "mariana",
               "text": "Tu madre las escondió. Y escondió también las mías.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "dona-victoria",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "mariana"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "iglesia",
@@ -982,27 +1017,51 @@
               "id": "sebastian",
               "position": "center",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "dona-victoria",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "sebastian",
               "text": "¿Es verdad, mamá? ¿Me dejaste creer que ella se había casado?",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "sebastian",
+                "action": "step-back",
+                "target": "dona-victoria"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "dona-victoria",
               "text": "Lo hice para salvar la hacienda, hijo. Estamos en quiebra.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "sebastian",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "dona-victoria"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "iglesia",
@@ -1013,33 +1072,58 @@
               "id": "mariana",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "sebastian",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "daniela",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "mariana",
               "text": "Y Daniela iba a convertir el cafetal en un hotel.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "daniela",
               "text": "¿Y qué? Un cafetal no da plata. Un hotel, sí.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "daniela",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "sebastian",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "daniela"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "iglesia",
@@ -1050,27 +1134,52 @@
               "id": "sebastian",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "daniela",
               "position": "right",
               "expression": "angry",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "sebastian",
               "text": "Se acabó, Daniela. Esta boda no existe.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "sebastian",
+                "action": "shake-head",
+                "target": "daniela"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "sebastian"
+              }
             },
             {
               "speaker": "daniela",
               "text": "Sin mi dinero, en un mes no tendrás ni las botas.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "daniela",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "iglesia",
@@ -1081,38 +1190,73 @@
               "id": "sebastian",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "mariana",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "dona-victoria",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             }
           ],
           "lines": [
             {
               "speaker": "mariana",
               "text": "No necesitan su dinero. Mi cooperativa firmó un contrato por diez años.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": null,
+              "prop": {
+                "character": "mariana",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "mariana"
+              }
             },
             {
               "speaker": "mariana",
               "text": "Las recolectoras vamos a salvar La Esperanza... como socias, no como sirvientas.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "mariana"
+              }
             },
             {
               "speaker": "dona-victoria",
               "text": "Yo te humillé... y tú salvas mi casa. Perdóname, Mariana.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "dona-victoria",
+                "action": "kneel",
+                "target": "mariana"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "mariana",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "iglesia",
@@ -1123,27 +1267,52 @@
               "id": "sebastian",
               "position": "left",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "mariana",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "sebastian",
               "text": "Cinco años perdidos, Mariana. No pienso perder ni un día más.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "sebastian",
+                "action": "lean-in",
+                "target": "mariana"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "sebastian"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y frente al mismo altar, la besó delante de todo el pueblo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sebastian",
+                "action": "kiss",
+                "target": "mariana"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cafetal",
@@ -1154,27 +1323,51 @@
               "id": "mariana",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "sebastian",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Un año después, se casaron entre los cafetos, rodeados de recolectoras.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sebastian",
+                "action": "hug",
+                "target": "mariana"
+              },
+              "prop": {
+                "character": "mariana",
+                "item": "bouquet"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "mariana",
               "text": "Esta vez no hubo cartas escondidas. Solo un amor que esperó.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "mariana"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }

@@ -941,32 +941,70 @@
               "id": "fermina",
               "position": "left",
               "expression": "angry",
-              "action": "slap"
+              "action": "slap",
+              "depth": "normal"
             },
             {
               "id": "severino-plumas",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "fermina",
               "text": "[angry] ¡Veinte años sin una carta, Severino!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "fermina",
+                "action": "slap",
+                "target": "severino-plumas"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "severino-plumas",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "severino-plumas",
               "text": "Fermina, en mi universo el correo lo llevan palomas. Y se pierden.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "severino-plumas"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Fermina lo perdonó al instante.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fermina",
+                "action": "hug",
+                "target": "severino-plumas"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "fermina",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "lavanderia",
@@ -977,38 +1015,74 @@
               "id": "carmela",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "severino-plumas",
               "position": "center",
               "expression": "neutral",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             },
             {
               "id": "paco",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "severino-plumas",
               "text": "Yo soy el Severino bueno. El de enfrente, el peor.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "severino-plumas",
               "text": "Lo expulsaron por planchar los calcetines con raya.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "severino-plumas",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "severino-plumas"
+              }
             },
             {
               "speaker": "carmela",
               "text": "Eso es imperdonable.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "carmela",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "carmela"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "lavanderia",
@@ -1019,33 +1093,62 @@
               "id": "carmela",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "severino-plumas",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "paco",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "severino-plumas",
               "text": "Para abrir el portal grande necesita un calcetín desparejado muy especial.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "severino-plumas",
+                "action": "lean-in",
+                "target": "paco"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paco",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "severino-plumas"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Todos miraron el calcetín rojo del esmoquin de Paco.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "paco",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "mercado",
@@ -1056,32 +1159,59 @@
               "id": "carmela",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "paco",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En el mercado, escondieron el calcetín entre los boquerones.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "paco",
               "text": "Carmela… tengo que confesarte algo. No soy tu marido.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "paco"
+              }
             },
             {
               "speaker": "carmela",
               "text": "¿Cómo que no?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "carmela"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "mercado",
@@ -1092,32 +1222,70 @@
               "id": "carmela",
               "position": "left",
               "expression": "surprised",
-              "action": "turn-away"
+              "action": "turn-away",
+              "depth": "normal"
             },
             {
               "id": "paco",
               "position": "right",
               "expression": "sad",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "paco",
               "text": "En mi mundo vendo pescado y nunca te hablé.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "paco",
+                "action": "walk-to",
+                "target": "carmela"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "paco",
               "text": "[sad] Mentí porque aquí, por fin, tú me mirabas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "paco"
+              }
             },
             {
               "speaker": "carmela",
               "text": "[crying] ¡Me has engañado con un esmoquin!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "carmela",
+                "action": "push",
+                "target": "paco"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paco",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "mercado",
@@ -1128,33 +1296,65 @@
               "id": "carmela",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "paco",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "severino",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces, una mano con percha dorada lo robó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "severino",
+                "action": "lean-in",
+                "target": "paco"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "severino",
               "text": "[sarcastic] Gracias por el calcetín, tortolitos.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "severino",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paco",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "severino"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "mercado",
@@ -1165,27 +1365,52 @@
               "id": "paco",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "severino",
               "position": "center",
               "expression": "smug",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "severino",
               "text": "Esta noche, a las doce, ¡llegan los Severinos!",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "severino",
+                "action": "lean-in",
+                "target": "paco"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "severino"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y huyó con el calcetín ondeando como una bandera.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "severino",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -1206,38 +1431,78 @@
               "id": "carmela",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "severino",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "fermina",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Medianoche. Severino metió el calcetín y pulsó noventa grados.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "severino",
+                "action": "lean-in",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "severino",
               "text": "[shouts] ¡Venid, hermanos Severinos! ¡Cádiz será nuestro!",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "severino",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "severino"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Dentro del tambor, mil bigotes golpeaban el cristal.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "carmela",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "lavanderia",
@@ -1248,38 +1513,73 @@
               "id": "carmela",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "severino-plumas",
               "position": "center",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             },
             {
               "id": "fermina",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "severino-plumas",
               "text": "¡Solo un beso de verdad invierte el centrifugado!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "carmela",
               "text": "[desperate] ¿Un beso de verdad? ¿A estas horas?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "carmela",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "carmela"
+              }
             },
             {
               "speaker": "fermina",
               "text": "¡Mira a la puerta, niña!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "fermina"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "lavanderia",
@@ -1290,32 +1590,69 @@
               "id": "carmela",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "paco",
               "position": "right",
               "expression": "in-love",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En la puerta apareció Paco, con el esmoquin recién planchado.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "paco",
               "text": "Te mentí en todo, menos en esto. Te quiero en cualquier universo.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "paco"
+              }
             },
             {
               "speaker": "carmela",
               "text": "[tenderly] Aunque vendas boquerones.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "carmela",
+                "action": "walk-to",
+                "target": "paco"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paco",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "lavanderia",
@@ -1326,43 +1663,97 @@
               "id": "carmela",
               "position": "left",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "paco",
               "position": "center",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "severino",
               "position": "right",
               "expression": "surprised",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Se besaron, y la lavadora empezó a girar al revés.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "carmela",
+                "action": "kiss",
+                "target": "paco"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "severino",
               "text": "¡No! ¡Mi percha! ¡Mi imperio!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "severino",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "carmela",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "severino"
+              }
             },
             {
               "speaker": "narrator",
               "text": "La espuma se tragó a Severino, con bigote y percha.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "severino",
+                "action": "step-back",
+                "target": "carmela"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "severino",
               "text": "[shouts] ¡Volveré… con suavizante!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "severino",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paco",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "lavanderia",
@@ -1373,27 +1764,58 @@
               "id": "severino-plumas",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "fermina",
               "position": "right",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "fermina",
               "text": "Severino, cariño, ¿te quedas conmigo?",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "fermina",
+                "action": "lean-in",
+                "target": "severino-plumas"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "severino-plumas",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "fermina"
+              }
             },
             {
               "speaker": "severino-plumas",
               "text": "Me quedo. Aquí al menos las cartas llegan.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "severino-plumas",
+                "action": "hug",
+                "target": "fermina"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "fermina",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "lavanderia",
@@ -1404,38 +1826,74 @@
               "id": "carmela",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "paco",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "fermina",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Un mes después, había cola hasta la esquina.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "carmela",
               "text": "Lavado, secado y, con suerte, un marido de otro universo.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "carmela",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paco",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "carmela"
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Y la lavadora siete todavía devuelve, a veces, calcetines de otros mundos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "paco",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }

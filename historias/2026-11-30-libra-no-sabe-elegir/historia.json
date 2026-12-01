@@ -124,26 +124,57 @@
               "id": "libra",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Libra tenía dos pretendientes y no sabía cuál elegir. Típico de Libra.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "libra",
               "text": "Aries es fuego... Tauro es paz... ¿Y por qué no los dos?",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "libra",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "libra"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Les dijo que sí a los dos. Misma hora, mismo restaurante.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "libra",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "restaurante",
@@ -154,37 +185,80 @@
               "id": "libra",
               "position": "left",
               "expression": "happy",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "piscis",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Allí trabajaba Piscis, el camarero, enamorado de ella en silencio.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "piscis",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "piscis",
               "text": "[tenderly] ¿Mesa para dos, Libra?",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "piscis"
+              }
             },
             {
               "speaker": "libra",
               "text": "[nervous] Para dos... dos veces.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "libra",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "libra"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Piscis, como buen Piscis, la ayudó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "piscis",
+                "action": "nod",
+                "target": "libra"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "restaurante",
@@ -195,32 +269,63 @@
               "id": "aries",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "libra",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En la mesa cinco, Aries ya había pedido por ella.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aries",
               "text": "[excited] ¡Te pedí lo más picante de la carta!",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "libra",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "aries"
+              }
             },
             {
               "speaker": "libra",
               "text": "Qué intenso... Voy un segundito al baño.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "libra",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "restaurante",
@@ -231,32 +336,64 @@
               "id": "libra",
               "position": "left",
               "expression": "happy",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "front"
             },
             {
               "id": "tauro",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En la mesa ocho, Tauro iba por el tercer pan.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "tauro",
               "text": "Pide lo que quieras. De mi plato, nada.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "tauro",
+                "action": "shake-head",
+                "target": "libra"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "tauro"
+              }
             },
             {
               "speaker": "libra",
               "text": "Qué tranquilo... Voy un segundito al baño.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "libra",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "restaurante",
@@ -267,27 +404,51 @@
               "id": "libra",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "piscis",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Libra fue al baño once veces en media hora.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "piscis",
               "text": "[whispers] La ocho pregunta si se puede comer tu postre.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "piscis",
+                "action": "lean-in",
+                "target": "libra"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "libra",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "piscis"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "restaurante",
@@ -298,27 +459,51 @@
               "id": "aries",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "tauro",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Hasta que Aries se levantó a buscarla... y chocó con Tauro.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aries",
+                "action": "walk-to",
+                "target": "tauro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "tauro",
               "text": "¿Aries? ¿Qué haces tú aquí?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "aries",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "tauro"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "restaurante",
@@ -329,33 +514,62 @@
               "id": "aries",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "libra",
               "position": "center",
               "expression": "surprised",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             },
             {
               "id": "tauro",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Libra se quedó helada. Se conocían.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "libra",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "libra"
+              }
             },
             {
               "speaker": "aries",
               "text": "[shouts] ¿Tú también sales con ella? ¡Eres mi hermano!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "aries",
+                "action": "point",
+                "target": "tauro"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "tauro",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },

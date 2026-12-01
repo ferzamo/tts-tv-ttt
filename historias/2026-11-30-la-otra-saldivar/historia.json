@@ -133,21 +133,41 @@
               "id": "camila",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Camila arreglaba vestidos ajenos en un taller diminuto, cobrando casi nada.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "camila",
               "text": "[sighs] Algún día coseré un vestido para mí.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "camila",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "camila"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "taller-costura",
@@ -158,32 +178,67 @@
               "id": "camila",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "renata",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa tarde entró Renata, con prisa y cara de asco.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "renata",
               "text": "Mi amiga desfila mañana. Arregla su vestido y no toques nada más.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "renata",
+                "action": "point",
+                "target": "camila"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "renata"
+              }
             },
             {
               "speaker": "camila",
               "text": "[sarcastic] Buenas tardes a usted también, señora.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "camila",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "renata",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "taller-costura",
@@ -194,38 +249,74 @@
               "id": "camila",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "isabela",
               "position": "center",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             },
             {
               "id": "renata",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Detrás de ella entró la dueña del vestido, Isabela Saldívar, la heredera.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y las dos se quedaron heladas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "camila",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "camila"
+              }
             },
             {
               "speaker": "isabela",
               "text": "[gasps] ¿Por qué tienes mi cara?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "isabela",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "camila",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "isabela"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "taller-costura",
@@ -236,32 +327,64 @@
               "id": "camila",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "isabela",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "camila",
               "text": "[nervous] Yo... yo nací el doce de mayo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "camila",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "camila"
+              }
             },
             {
               "speaker": "isabela",
               "text": "[whispers] Yo también.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "isabela",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "isabela"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Mismo día, mismo hospital. Eran gemelas, y nadie se lo había dicho.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "taller-costura",
@@ -272,32 +395,68 @@
               "id": "camila",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "isabela",
               "position": "right",
               "expression": "crying",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "isabela",
               "text": "[crying] Siempre sentí que me faltaba alguien.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "isabela",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "isabela"
+              }
             },
             {
               "speaker": "camila",
               "text": "[crying] Yo de niña le hablaba al espejo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "camila",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "camila"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Se abrazaron como si se conocieran de toda la vida.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "isabela",
+                "action": "hug",
+                "target": "camila"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "taller-costura",
@@ -308,27 +467,52 @@
               "id": "isabela",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "renata",
               "position": "right",
               "expression": "angry",
-              "action": "approach"
+              "action": "approach",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "renata",
               "text": "Isabela, despierta. Es una estafadora. Quiere tu dinero.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "renata",
+                "action": "lean-in",
+                "target": "isabela"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "isabela",
               "text": "No sé, Renata... Tiene mis ojos.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "isabela",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "isabela"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "oficina",
@@ -339,26 +523,60 @@
               "id": "renata",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Renata se quedó sola en la oficina.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "renata",
               "text": "[whispers] Diez años fingiendo ser su amiga... y ahora aparece una gemela.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "renata",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "renata"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y tenía un plan para el desfile.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "renata",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "renata",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     },
@@ -379,21 +597,41 @@
               "id": "camila",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Camila pasó la noche cosiendo el vestido de su hermana.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "camila",
               "text": "[tenderly] Va a ser la más guapa del desfile.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "camila",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "taller-costura",
@@ -404,21 +642,41 @@
               "id": "renata",
               "position": "center",
               "expression": "smug",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pero cuando salió a por un café, Renata entró con unas tijeras.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "renata",
               "text": "[mischievously] Ups. Qué costurera tan descuidada.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "renata",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "renata"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "taller-costura",
@@ -429,38 +687,77 @@
               "id": "camila",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "isabela",
               "position": "center",
               "expression": "angry",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             },
             {
               "id": "renata",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Por la mañana, el vestido estaba hecho trizas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "renata",
               "text": "¡Te lo dije! Te tiene envidia.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "renata",
+                "action": "point",
+                "target": "camila"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "camila",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "camila",
               "text": "[desperate] ¡Yo no fui! ¡Lo cosí toda la noche!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "camila",
+                "action": "shake-head",
+                "target": "isabela"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "isabela",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "camila"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "taller-costura",
@@ -471,27 +768,55 @@
               "id": "camila",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "isabela",
               "position": "right",
               "expression": "angry",
-              "action": "turn-away"
+              "action": "turn-away",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "isabela",
               "text": "[angry] Confié en ti. Ni se te ocurra venir al desfile.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "isabela",
+                "action": "point",
+                "target": "camila"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "camila",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Camila se quedó sola, llorando entre retazos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "camila",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "camila"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "muelle-yates",
@@ -502,21 +827,37 @@
               "id": "julian",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, en el yate de Julián, el prometido de Isabela...",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "julian",
               "text": "Isabela está destrozada. Algo no me cuadra en esa historia.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "julian"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "muelle-yates",
@@ -527,32 +868,69 @@
               "id": "renata",
               "position": "left",
               "expression": "in-love",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             },
             {
               "id": "julian",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces Renata se le acercó, con dos copas y una sonrisa.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "renata",
+                "item": "wine-glass"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "renata",
               "text": "Olvídate de Isabela. Conmigo lo tendrías todo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "renata",
+                "action": "lean-in",
+                "target": "julian"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "julian",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "julian",
               "text": "[angry] ¿Estás loca? Eres su mejor amiga.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "renata",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "julian"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "muelle-yates",
@@ -563,27 +941,54 @@
               "id": "renata",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "julian",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "renata",
               "text": "[laughs] Corté el vestido y culparon a la costurera. Mañana desfilo yo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "renata",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "julian",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Detrás de ella, Julián lo estaba grabando todo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "julian",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "julian"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },

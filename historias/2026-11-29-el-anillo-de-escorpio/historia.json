@@ -899,32 +899,67 @@
               "id": "geminis",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "leo",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Viernes. Géminis citó a Leo para advertirla.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "geminis",
               "text": "Leo, mañana en tu fiesta Capricornio va a...",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "geminis",
+                "action": "lean-in",
+                "target": "leo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             },
             {
               "speaker": "leo",
               "text": "[excited] ¿Pedirme matrimonio? ¡Lo sabía! ¡Lo sabía!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "leo",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "geminis",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "leo"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "restaurante",
@@ -935,32 +970,63 @@
               "id": "geminis",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "leo",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "leo",
               "text": "Necesito vestido nuevo, fotógrafo y una pantalla gigante.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "leo"
+              }
             },
             {
               "speaker": "geminis",
               "text": "¡Espera, hay algo más... es sobre el anillo!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Pero Leo ya estaba llamando a su estilista.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leo",
+                "action": "turn-away",
+                "target": "geminis"
+              },
+              "prop": {
+                "character": "leo",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "leo"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "azotea-fiesta",
@@ -971,21 +1037,41 @@
               "id": "leo",
               "position": "center",
               "expression": "happy",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Sábado. Leo llegó tarde a su fiesta, a propósito, para que todos la miraran.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "leo",
               "text": "[laughs] ¡Ay, no se hubieran molestado!",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "leo",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "leo"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "azotea-fiesta",
@@ -996,37 +1082,84 @@
               "id": "capricornio",
               "position": "left",
               "expression": "in-love",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             },
             {
               "id": "leo",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Capricornio apagó la música, se arrodilló y abrió la cajita.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "capricornio",
+                "action": "kneel",
+                "target": "leo"
+              },
+              "prop": {
+                "character": "capricornio",
+                "item": "ring"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "capricornio",
               "text": "Leo, eres mi mejor inversión. ¿Te casas conmigo?",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "leo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "detail",
+                "character": "capricornio"
+              }
             },
             {
               "speaker": "leo",
               "text": "[gasps] ¡Ay, no puede ser! ¡Qué sorpresa!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "capricornio",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "leo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Una sorpresa que Leo llevaba ensayando desde ayer.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "leo",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "azotea-fiesta",
@@ -1037,33 +1170,61 @@
               "id": "capricornio",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "leo",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Y entonces, alguien le arrebató el micrófono al animador.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "capricornio",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "escorpio",
               "text": "Antes de contestar, Leo... lee lo que dice por dentro.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "escorpio",
+                "action": "lean-in",
+                "target": "leo"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "leo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "escorpio"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "azotea-fiesta",
@@ -1074,43 +1235,95 @@
               "id": "capricornio",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "leo",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Leo giró el anillo. Y palideció.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "leo",
+                "item": "ring"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "leo"
+              }
             },
             {
               "speaker": "leo",
               "text": "[whispers] Para siempre... E.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "leo",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "escorpio",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "leo"
+              }
             },
             {
               "speaker": "escorpio",
               "text": "Ese anillo te lo di yo. Y tú lo vendiste.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "capricornio",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "escorpio"
+              }
             },
             {
               "speaker": "leo",
               "text": "[shouts] ¿Me estás pidiendo matrimonio... con el anillo de mi ex?",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "leo",
+                "action": "step-back",
+                "target": "capricornio"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "capricornio",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -1131,32 +1344,63 @@
               "id": "capricornio",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "leo",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Capricornio se levantó y sacó una libreta.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "capricornio",
+                "action": "walk-to",
+                "target": "leo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "capricornio",
               "text": "Cinco personas quisieron comprarme este anillo. Una ofreció el triple.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": null,
+              "prop": {
+                "character": "capricornio",
+                "item": "ring"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "capricornio"
+              }
             },
             {
               "speaker": "capricornio",
               "text": "Dije que no las cinco veces.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "capricornio"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "azotea-fiesta",
@@ -1167,32 +1411,63 @@
               "id": "capricornio",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "leo",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "leo",
               "text": "¿Tú? ¿Rechazando dinero?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "leo"
+              }
             },
             {
               "speaker": "capricornio",
               "text": "Es el día que te conocí. Lo único que nunca quise vender.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "capricornio",
+                "action": "lean-in",
+                "target": "leo"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "leo",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "capricornio"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Para un Capricornio, eso es una declaración de amor eterno.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "azotea-fiesta",
@@ -1203,27 +1478,52 @@
               "id": "capricornio",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "leo",
               "position": "center",
               "expression": "crying",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "leo",
               "text": "[crying] ¡Sí! ¡Claro que sí, mi amor!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "leo",
+                "action": "hug",
+                "target": "capricornio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Cien celulares grabando y Leo en el centro. Nunca fue tan feliz.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leo",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "leo"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "azotea-fiesta",
@@ -1234,33 +1534,58 @@
               "id": "capricornio",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "leo",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "right",
               "expression": "sad",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "leo",
               "text": "[sarcastic] Escorpio, gracias. Mi propuesta acaba de hacerse viral.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "escorpio",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "leo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "La venganza perfecta de Escorpio... le había salido al revés.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "escorpio",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "calle-lluvia",
@@ -1271,32 +1596,63 @@
               "id": "geminis",
               "position": "left",
               "expression": "in-love",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Escorpio bajó a la calle. Géminis corrió tras él.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "escorpio",
               "text": "Vete, Géminis. No necesito que nadie me consuele.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "escorpio",
+                "action": "turn-away",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "escorpio"
+              }
             },
             {
               "speaker": "geminis",
               "text": "[desperate] ¡No vengo a consolarte! ¡Me gustas desde hace dos años!",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "escorpio",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "calle-lluvia",
@@ -1307,32 +1663,67 @@
               "id": "geminis",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "center",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "geminis",
               "text": "[gasps] Ay, no... ese secreto tampoco lo supe guardar.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             },
             {
               "speaker": "escorpio",
               "text": "[tenderly] Esto, Géminis... no lo voy a olvidar jamás.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "escorpio",
+                "action": "lean-in",
+                "target": "geminis"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "geminis",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "escorpio"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y la besó bajo la lluvia. Y Escorpio, como buen Escorpio, jamás lo olvidó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "escorpio",
+                "action": "kiss",
+                "target": "geminis"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     }
