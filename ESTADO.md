@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 1 dic 2026, 13:10 (Europe/Madrid).
+Actualizado el 1 dic 2026, 15:47 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -56,10 +56,10 @@ Actualizado el 1 dic 2026, 13:10 (Europe/Madrid).
 |  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | Gardenia Negra | 1/4 | 📦 Vídeo hecho, esperando en Releases |
-|  | 2/4 | 📝 Solo guion |
-|  | 3/4 | 📝 Solo guion |
-|  | 4/4 | 📝 Solo guion |
+|  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
 | El novio de cera | 1/4 | 📦 Vídeo hecho, esperando en Releases |
-|  | 2/4 | 📝 Solo guion |
-|  | 3/4 | 📝 Solo guion |
-|  | 4/4 | 📝 Solo guion |
+|  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
