@@ -130,21 +130,45 @@
               "id": "eusebio",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Eusebio era árbitro de barrio. Un balonazo en el pecho… y glup.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "eusebio",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "eusebio",
               "text": "[nervous] Tranquilos… creo que me he tragado el silbato.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "eusebio",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "eusebio"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "hospital",
@@ -155,26 +179,57 @@
               "id": "eusebio",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En el hospital, la enfermera le juró que la inyección no dolería.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y de su pecho salió un ruido. ¡Piiiii!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "eusebio",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "eusebio",
               "text": "[gasps] ¿Eso ha sonado dentro de mí?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "eusebio",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "eusebio"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "peluqueria",
@@ -185,27 +240,52 @@
               "id": "marisol",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "eusebio",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En la peluquería de Marisol, una clienta dijo que le encantaba su flequillo. ¡Piiii!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "eusebio",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "marisol",
               "text": "[laughs] Eusebio, me vas a espantar a la clientela.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marisol",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "marisol"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "peluqueria",
@@ -216,32 +296,67 @@
               "id": "marisol",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "eusebio",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Marisol, su amiga del colegio, ganó la lotería. Y el sábado se casaba con Ricardo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marisol",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "eusebio",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "marisol",
               "text": "[excited] Esta noche cenamos en su mansión. ¡Ven a conocerlo!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "marisol",
+                "action": "lean-in",
+                "target": "eusebio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "eusebio",
               "text": "[sad] Claro… allí estaré.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "eusebio"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -252,33 +367,58 @@
               "id": "eusebio",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "marisol",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ricardo",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "ricardo",
               "text": "Eusebio, por fin. Marisol me ha hablado maravillas de ti.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "¡Piiii!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "eusebio",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ricardo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "eusebio"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "salon-mansion",
@@ -289,27 +429,52 @@
               "id": "eusebio",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ricardo",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "ricardo",
               "text": "Soy piloto. Y esta mansión es de mi familia.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ricardo",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "¡Piiiiiii! Eusebio se tapó el pecho con un cojín.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "eusebio",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "eusebio"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -320,32 +485,71 @@
               "id": "marisol",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "ricardo",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "marisol",
               "text": "[tenderly] Mi amor… ¿me quieres?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marisol",
+                "action": "lean-in",
+                "target": "ricardo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ricardo",
               "text": "[tenderly] Más que a mi propia vida.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "ricardo",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ricardo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "El pitido fue tan largo… que estallaron todas las copas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ricardo",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ricardo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -356,32 +560,71 @@
               "id": "marisol",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "eusebio",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "marisol",
               "text": "[angry] Eusebio. ¿Tú estás celoso?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marisol",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "eusebio",
               "text": "[nervous] ¿Yo? Para nada.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "eusebio",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "eusebio"
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Y sonó el pitido más largo de todos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "eusebio",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "marisol",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "eusebio"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },

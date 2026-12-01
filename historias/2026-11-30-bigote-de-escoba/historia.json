@@ -530,37 +530,79 @@
               "id": "leopoldo",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "anacleto",
               "position": "left",
               "expression": "smug",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Leopoldo cortaba cebollas cantando boleros.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "anacleto",
               "text": "Lástima que ella cobre veinte euros por insulto.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "anacleto",
+                "action": "lean-in",
+                "target": "leopoldo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "anacleto",
               "text": "[mischievously] Lo de la escoba fue de los caros.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "leopoldo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "anacleto"
+              }
             },
             {
               "speaker": "leopoldo",
               "text": "[gasps] ¿Me insultaba… por dinero?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "leopoldo",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "leopoldo"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "cocina-restaurante",
@@ -571,37 +613,83 @@
               "id": "leopoldo",
               "position": "left",
               "expression": "crying",
-              "action": "turn-away"
+              "action": "turn-away",
+              "depth": "normal"
             },
             {
               "id": "begona",
               "position": "right",
               "expression": "sad",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "begona",
               "text": "[nervous] Chef, puedo explicarlo. Al principio era por dinero…",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "begona",
+                "action": "hand-on-heart",
+                "target": "leopoldo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "leopoldo",
               "text": "[crying] ¿Y lo del bigote? ¿También era mentira?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leopoldo",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "leopoldo"
+              }
             },
             {
               "speaker": "begona",
               "text": "No. El bigote es horrible. [tenderly] Pero te quiero.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "begona"
+              }
             },
             {
               "speaker": "leopoldo",
               "text": "[sobbing] ¡Fuera de mi cocina!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leopoldo",
+                "action": "point",
+                "target": "begona"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "begona",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "parada-autobus",
@@ -612,21 +700,41 @@
               "id": "begona",
               "position": "center",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Don Anacleto la despidió con veinte euros de finiquito.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "begona",
               "text": "[crying] Veinte euros… lo que costaba un insulto.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "begona",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "begona"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "restaurante",
@@ -637,32 +745,60 @@
               "id": "clotilde",
               "position": "left",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "anacleto",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Y ahora Leopoldo cocinaba triste.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Entonces llegó doña Clotilde, la crítica que nunca sonreía.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "clotilde"
+              }
             },
             {
               "speaker": "clotilde",
               "text": "Tráigame lo mejor de la casa. Y no me hable.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "clotilde",
+                "action": "point",
+                "target": "anacleto"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "restaurante",
@@ -673,21 +809,45 @@
               "id": "clotilde",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Probó la sopa triste… y se echó a llorar.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "clotilde",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Lloraron los camareros. Un cliente llamó a su exnovia.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "clotilde",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "clotilde"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "restaurante",
@@ -698,27 +858,55 @@
               "id": "clotilde",
               "position": "center",
               "expression": "crying",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "anacleto",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "clotilde",
               "text": "[angry] Mañana vuelvo. Si no sonrío, este restaurante se cierra.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "clotilde",
+                "action": "point",
+                "target": "anacleto"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "anacleto",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "anacleto",
               "text": "[nervous] Señora… ¿y si sonríe un poquito hoy?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "anacleto",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "anacleto"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cocina-restaurante",
@@ -729,27 +917,51 @@
               "id": "leopoldo",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "begona",
               "position": "right",
               "expression": "angry",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, la puerta se abrió. Era Begoña. Con una escoba.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "leopoldo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "begona",
               "text": "[shouts] Chef, ¡hoy le voy a decir el peor insulto de su vida!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "begona",
+                "action": "hands-on-hips",
+                "target": "leopoldo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     },
@@ -770,27 +982,52 @@
               "id": "leopoldo",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "begona",
               "position": "right",
               "expression": "angry",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "leopoldo",
               "text": "[sad] Vete, Begoña. Ya ni enfadarme puedo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leopoldo",
+                "action": "turn-away",
+                "target": "begona"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "begona",
               "text": "Ya no me paga nadie, chef. Este insulto es gratis.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "begona",
+                "action": "hands-on-hips",
+                "target": "leopoldo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "begona"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "cocina-restaurante",
@@ -801,21 +1038,41 @@
               "id": "begona",
               "position": "center",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "begona",
               "text": "[shouts] ¡Te quiero, cabeza de champiñón!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "begona",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "begona"
+              }
             },
             {
               "speaker": "narrator",
               "text": "A Leopoldo le tembló el bigote.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cocina-restaurante",
@@ -826,32 +1083,74 @@
               "id": "leopoldo",
               "position": "left",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "begona",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "leopoldo",
               "text": "[shouts] ¡¿Champiñón?! ¡¿Y me lo dices así, con amor?!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leopoldo",
+                "action": "point",
+                "target": "begona"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "begona",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "begona",
               "text": "Con todo mi amor y toda mi rabia. Ahora, cocina.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "begona",
+                "action": "hand-on-heart",
+                "target": "leopoldo"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "leopoldo",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "begona"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Leopoldo cocinó furioso y enamorado a la vez.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leopoldo",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "restaurante",
@@ -862,21 +1161,40 @@
               "id": "clotilde",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Doña Clotilde probó un macarrón. Nadie respiraba.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y entonces… por primera vez en treinta años… sonrió.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "clotilde",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "clotilde"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "restaurante",
@@ -887,27 +1205,55 @@
               "id": "clotilde",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "anacleto",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "clotilde",
               "text": "[laughs] Esto sabe a pelearse con alguien que te quiere.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "clotilde",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "clotilde"
+              }
             },
             {
               "speaker": "anacleto",
               "text": "Es mi restaurante, señora. El mérito es mío.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "anacleto",
+                "action": "hands-on-hips",
+                "target": "clotilde"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "clotilde",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "restaurante",
@@ -918,33 +1264,61 @@
               "id": "leopoldo",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "clotilde",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "anacleto",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "leopoldo",
               "text": "Usted pagaba por insultarme… y luego me rompió el corazón.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leopoldo",
+                "action": "point",
+                "target": "anacleto"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "anacleto",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "clotilde",
               "text": "[sarcastic] Pues cinco estrellas para ellos. Y para usted, ninguna.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "anacleto",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "clotilde"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "restaurante",
@@ -955,32 +1329,67 @@
               "id": "begona",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "leopoldo",
               "position": "right",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Un mes después abrieron su propio restaurante: Bigote de Escoba.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Cada noche se pelean un poco y se besan mucho.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leopoldo",
+                "action": "kiss",
+                "target": "begona"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "leopoldo",
               "text": "[tenderly] Te odio con todo mi sofrito.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leopoldo",
+                "action": "hand-on-heart",
+                "target": "begona"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "begona",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "leopoldo"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "cocina-restaurante",
@@ -991,21 +1400,45 @@
               "id": "anacleto",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Don Anacleto acabó fregando sus platos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "anacleto",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Y Begoña le paga con insultos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "anacleto",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "anacleto"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         }
       ]
     }

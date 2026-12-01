@@ -532,32 +532,64 @@
               "id": "fausto",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "natalia",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El hotel estaba en la ruina, y Natalia era la única compradora.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "fausto",
               "text": "[angry] Jamás le venderé mi hotel a una ladrona.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fausto",
+                "action": "point",
+                "target": "natalia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "natalia",
               "text": "Entonces el banco se lo quitará el lunes.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "natalia",
+                "action": "hands-on-hips",
+                "target": "fausto"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "natalia"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "oficina",
@@ -568,27 +600,58 @@
               "id": "fausto",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "natalia",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Don Fausto firmó. Le temblaba la mano.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fausto",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": {
+                "character": "fausto",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "fausto"
+              }
             },
             {
               "speaker": "natalia",
               "text": "Hace diez años me echó sin escucharme. Hoy le toca a usted.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "natalia",
+                "action": "lean-in",
+                "target": "fausto"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "fausto",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "fausto"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "pasillo-hotel",
@@ -599,32 +662,67 @@
               "id": "adrian",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "natalia",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "adrian",
               "text": "Volví del viaje y ya no estabas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "natalia",
               "text": "[angry] ¡Me echaron por ladrona y tú nunca me llamaste!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "natalia",
+                "action": "point",
+                "target": "adrian"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "adrian",
               "text": "[sad] Mi padre me dijo que te habías ido con el collar.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "adrian",
+                "action": "hand-on-heart",
+                "target": "natalia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "natalia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "adrian"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "pasillo-hotel",
@@ -635,27 +733,55 @@
               "id": "adrian",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "natalia",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Natalia se quedó helada. Les habían mentido a los dos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "natalia",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "natalia"
+              }
             },
             {
               "speaker": "adrian",
               "text": "[crying] Me comprometí con Bárbara porque creí que me odiabas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "adrian",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "natalia",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "adrian"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "azotea-fiesta",
@@ -666,21 +792,44 @@
               "id": "barbara",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Bárbara celebró su compromiso en la azotea del hotel.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "barbara",
+                "item": "wine-glass"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "barbara",
               "text": "[laughs] Que todo el mundo me mire. Esta noche brillo yo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "barbara",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "barbara"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "azotea-fiesta",
@@ -691,27 +840,52 @@
               "id": "natalia",
               "position": "left",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "barbara",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Natalia llegó a la fiesta… y se quedó sin aire.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "natalia",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "natalia"
+              }
             },
             {
               "speaker": "narrator",
               "text": "En el cuello de Bárbara brillaba un collar de diamantes.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "barbara",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "azotea-fiesta",
@@ -722,16 +896,29 @@
               "id": "natalia",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "natalia",
               "text": "[gasps] Ese collar… es el que me acusaron de robar.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "natalia",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "natalia"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },
@@ -752,27 +939,55 @@
               "id": "natalia",
               "position": "left",
               "expression": "angry",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             },
             {
               "id": "barbara",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "natalia",
               "text": "Qué collar tan bonito, Bárbara. ¿Dónde lo compraste?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "natalia",
+                "action": "lean-in",
+                "target": "barbara"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "barbara",
               "text": "[nervous] Fue… un regalo. De Adrián.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "barbara",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "natalia",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "barbara"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "azotea-fiesta",
@@ -783,33 +998,65 @@
               "id": "natalia",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "barbara",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "adrian",
               "position": "right",
               "expression": "angry",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "adrian",
               "text": "[angry] Yo nunca te he regalado ese collar.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "adrian",
+                "action": "point",
+                "target": "barbara"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "barbara",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "barbara",
               "text": "[nervous] Lo… lo compré en una subasta.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "barbara",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "adrian",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "barbara"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "azotea-fiesta",
@@ -820,27 +1067,55 @@
               "id": "barbara",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "fausto",
               "position": "right",
               "expression": "surprised",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Don Fausto se acercó y le dio la vuelta al collar.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fausto",
+                "action": "walk-to",
+                "target": "barbara"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "fausto",
               "text": "[gasps] «Para Amelia, siempre». [crying] Es el collar de mi esposa.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "fausto",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "barbara",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "fausto"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "azotea-fiesta",
@@ -851,21 +1126,45 @@
               "id": "barbara",
               "position": "center",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "barbara",
               "text": "[shouts] ¡Sí, lo robé yo! ¡Adrián solo miraba a la camarera!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "barbara",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "barbara"
+              }
             },
             {
               "speaker": "narrator",
               "text": "La azotea entera se quedó en silencio.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "barbara",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "azotea-fiesta",
@@ -876,27 +1175,58 @@
               "id": "natalia",
               "position": "left",
               "expression": "angry",
-              "action": "slap"
+              "action": "slap",
+              "depth": "normal"
             },
             {
               "id": "barbara",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "natalia",
               "text": "Diez años me llamaron ladrona. [angry] Hoy te lo devuelvo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "natalia",
+                "action": "point",
+                "target": "barbara"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "barbara",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y le dio la bofetada que llevaba diez años guardando.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "natalia",
+                "action": "slap",
+                "target": "barbara"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "barbara",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "azotea-fiesta",
@@ -907,32 +1237,70 @@
               "id": "fausto",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "natalia",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Seguridad sacó a Bárbara del hotel. Esta vez, la que se iba era ella.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "fausto",
               "text": "[crying] Te eché sin escucharte. Perdóname, hija.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fausto",
+                "action": "kneel",
+                "target": "natalia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "natalia",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "natalia",
               "text": "Lo perdono, don Fausto. Pero el hotel sigue siendo mío.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "natalia",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "fausto",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "natalia"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "playa-atardecer",
@@ -943,32 +1311,71 @@
               "id": "adrian",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "natalia",
               "position": "right",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "adrian",
               "text": "[tenderly] Diez años tarde… ¿todavía me esperas?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "adrian",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "natalia",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "adrian"
+              }
             },
             {
               "speaker": "natalia",
               "text": "Te lo prometí. [tenderly] Aunque fuera toda la vida.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "natalia",
+                "action": "hug",
+                "target": "adrian"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y se besaron frente al mar, delante del hotel que ahora era suyo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "adrian",
+                "action": "kiss",
+                "target": "natalia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }

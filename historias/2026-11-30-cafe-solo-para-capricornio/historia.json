@@ -124,21 +124,41 @@
               "id": "piscis",
               "position": "center",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Cada mañana, a las ocho en punto, entraba el mismo cliente.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Café solo, sin azúcar y sin una sonrisa. Era Capricornio.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "piscis",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "piscis"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "cafeteria",
@@ -149,32 +169,71 @@
               "id": "piscis",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "capricornio",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "piscis",
               "text": "[tenderly] Le he dibujado un corazón en la espuma.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "piscis",
+                "action": "lean-in",
+                "target": "capricornio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "capricornio",
               "text": "Pedí café solo. La espuma cuesta cincuenta céntimos más.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "capricornio",
+                "action": "shake-head",
+                "target": "piscis"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "piscis",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "capricornio"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Piscis, como buena Piscis, se enamoró todavía más.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "piscis",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cafeteria",
@@ -185,21 +244,41 @@
               "id": "tauro",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "La cafetería era de Tauro: quince años en la misma esquina, en la misma silla.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "tauro",
               "text": "De aquí no me mueve nadie. Ni a mí ni a mis croissants.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tauro",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "cafeteria",
@@ -210,27 +289,54 @@
               "id": "capricornio",
               "position": "left",
               "expression": "smug",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "tauro",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pero un día, Capricornio no pidió café. Pidió hablar con Tauro.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "capricornio",
+                "action": "walk-to",
+                "target": "tauro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "capricornio",
               "text": "Le ofrezco trescientos mil euros por este local. Firme hoy.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "capricornio",
+                "item": "document"
+              },
+              "reaction": {
+                "character": "tauro",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "detail",
+                "character": "capricornio"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "cafeteria",
@@ -241,21 +347,45 @@
               "id": "tauro",
               "position": "center",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "tauro",
               "text": "[angry] ¿Vender mi cafetería? Antes me encadeno a la cafetera.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tauro",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "tauro"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Tauro, como buen Tauro, no lo decía en broma.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tauro",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cafeteria",
@@ -266,27 +396,48 @@
               "id": "piscis",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "geminis",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Géminis, la camarera, lo sabía todo de todos. Y lo contaba todo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "geminis",
               "text": "[excited] ¡Piscis! He buscado a tu cliente en internet. ¡Mira esto!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "geminis",
+                "action": "lean-in",
+                "target": "piscis"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "cafeteria",
@@ -297,27 +448,57 @@
               "id": "piscis",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "geminis",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "geminis",
               "text": "Compra cafeterías… y las convierte en oficinas. Quiere cerrar la nuestra.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "geminis",
+                "item": "phone"
+              },
+              "reaction": {
+                "character": "piscis",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "detail",
+                "character": "geminis"
+              }
             },
             {
               "speaker": "piscis",
               "text": "[gasps] Me he enamorado del enemigo.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "piscis",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "geminis",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "piscis"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -338,32 +519,60 @@
               "id": "piscis",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "capricornio",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Piscis lo esperó a la salida, bajo la lluvia.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "piscis",
               "text": "[sad] ¿Venías por el café… o por el local?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "piscis",
+                "action": "hand-on-heart",
+                "target": "capricornio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "piscis"
+              }
             },
             {
               "speaker": "capricornio",
               "text": "Por el local. El primer día.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "capricornio"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "calle-lluvia",
@@ -374,32 +583,71 @@
               "id": "piscis",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "capricornio",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "piscis",
               "text": "¿Y los otros treinta días?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "piscis",
+                "action": "lean-in",
+                "target": "capricornio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "piscis"
+              }
             },
             {
               "speaker": "capricornio",
               "text": "[sighs] Venía por la espuma. Y por el corazón que me dibujabas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "capricornio",
+                "action": "hand-on-heart",
+                "target": "piscis"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "piscis",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "capricornio"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Capricornio, que nunca hacía nada gratis, la besó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "capricornio",
+                "action": "kiss",
+                "target": "piscis"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cafeteria",
@@ -410,21 +658,44 @@
               "id": "geminis",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "A la mañana siguiente, Géminis ya lo había contado. A todo el mundo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "geminis",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "geminis"
+              }
             },
             {
               "speaker": "geminis",
               "text": "[excited] ¡Se besaron bajo la lluvia! ¡Como en las películas!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "geminis",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "cafeteria",
@@ -435,27 +706,55 @@
               "id": "piscis",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "tauro",
               "position": "right",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "tauro",
               "text": "[angry] ¿Con el que quiere quitarme la cafetería? ¡Traidora!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tauro",
+                "action": "point",
+                "target": "piscis"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "tauro"
+              }
             },
             {
               "speaker": "piscis",
               "text": "[crying] ¡Tauro, ha cambiado! ¡Ya no quiere cerrarla!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "piscis",
+                "action": "hand-on-heart",
+                "target": "tauro"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "tauro",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cafeteria",
@@ -466,33 +765,62 @@
               "id": "geminis",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "piscis",
               "position": "center",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "tauro",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pero Géminis tenía otro secreto. Y, claro, tampoco pudo guardarlo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "geminis",
+                "action": "walk-to",
+                "target": "piscis"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "geminis",
               "text": "[nervous] Oí a su secretaria. Capricornio ya ha comprado el edificio entero.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "geminis",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "piscis",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cafeteria",
@@ -503,21 +831,47 @@
               "id": "tauro",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa tarde llegó una carta: el lunes tenían que irse.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "tauro",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "tauro"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y la firma era de Capricornio.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tauro",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "tauro",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "tauro"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "salon-piso",
@@ -528,21 +882,45 @@
               "id": "piscis",
               "position": "center",
               "expression": "crying",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "piscis",
               "text": "[sobbing] Me besó el viernes… y nos echa el lunes.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "piscis",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "piscis"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Piscis, como buena Piscis, lloró toda la noche abrazada a una taza.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "piscis",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     },
@@ -563,21 +941,41 @@
               "id": "tauro",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El lunes, Tauro se encadenó a la cafetera. De verdad.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "tauro",
               "text": "[shouts] ¡Quince años aquí! ¡De esta silla no me levanta nadie!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tauro",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "cafeteria",
@@ -588,27 +986,54 @@
               "id": "tauro",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "geminis",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Y Géminis, que no sabe callarse nada, lo emitió en directo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "geminis",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "geminis"
+              }
             },
             {
               "speaker": "geminis",
               "text": "[excited] ¡Ya nos ven cincuenta mil personas! ¡Saluda, Tauro!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "geminis",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "tauro",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cafeteria",
@@ -619,27 +1044,55 @@
               "id": "capricornio",
               "position": "left",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "piscis",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "piscis",
               "text": "[angry] ¿Vienes a echarnos tú mismo?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "piscis",
+                "action": "point",
+                "target": "capricornio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "capricornio",
               "text": "Compré el edificio hace dos meses. Antes de conocerte.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "capricornio",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "piscis",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "capricornio"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "cafeteria",
@@ -650,21 +1103,41 @@
               "id": "capricornio",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El directo se había hecho viral. Trescientas personas querían un café.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "capricornio",
               "text": "Cerrar este sitio sería el peor negocio de mi vida. Me hago socio.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "capricornio",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "capricornio"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "cafeteria",
@@ -675,27 +1148,52 @@
               "id": "tauro",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "capricornio",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "tauro",
               "text": "¿Socio? [sighs] Vale. Pero los croissants son míos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tauro",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Tauro, como buen Tauro, no soltó ni uno.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tauro",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "tauro"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cafeteria",
@@ -706,32 +1204,71 @@
               "id": "piscis",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "capricornio",
               "position": "right",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "piscis",
               "text": "Entonces… ¿ya no vienes por el local?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "piscis",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "capricornio",
               "text": "[tenderly] Vengo por ti. Y la espuma, desde hoy, la pago.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "capricornio",
+                "action": "lean-in",
+                "target": "piscis"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "piscis",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "capricornio"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y se besaron en directo, delante de cincuenta mil personas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "capricornio",
+                "action": "kiss",
+                "target": "piscis"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "cafeteria",
@@ -742,32 +1279,70 @@
               "id": "tauro",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "geminis",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Desde entonces hay cola todas las mañanas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tauro",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "geminis",
               "text": "[mischievously] Tengo otro secreto buenísimo… y esta vez no lo cuento.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "geminis",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "tauro",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Lo contó a los cinco minutos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "geminis",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "geminis"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }

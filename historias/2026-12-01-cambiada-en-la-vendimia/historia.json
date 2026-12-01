@@ -128,21 +128,37 @@
               "id": "alba",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Alba llevaba diez años vendimiando en las viñas de los Valcárcel.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Manos moradas y ni un día libre.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "alba"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "vinedo",
@@ -153,32 +169,73 @@
               "id": "alba",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "cristina",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Hasta que llegó Cristina, la heredera, con su copa de vino.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "cristina",
+                "item": "wine-glass"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "cristina",
               "text": "[sarcastic] Uy… se me ha caído. Total, ya vas sucia.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cristina",
+                "action": "laugh",
+                "target": "alba"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "alba",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "cristina"
+              }
             },
             {
               "speaker": "alba",
               "text": "[sad] Señorita, era mi única camisa limpia.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "alba",
+                "action": "hand-on-heart",
+                "target": "cristina"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "cristina",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "alba"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "vinedo",
@@ -189,33 +246,62 @@
               "id": "alba",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "marcos",
               "position": "center",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "cristina",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "marcos",
               "text": "[angry] Cristina, ya basta. Pídele perdón.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marcos",
+                "action": "point",
+                "target": "cristina"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "cristina",
               "text": "[angry] ¿Perdón? ¿A una vendimiadora? Marcos, eres mi prometido, no el suyo.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "cristina",
+                "action": "hands-on-hips",
+                "target": "marcos"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "marcos",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "cristina"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "vinedo",
@@ -226,27 +312,51 @@
               "id": "alba",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "marcos",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Marcos, el enólogo, le dio su pañuelo. Y le rozó la mano un segundo de más.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marcos",
+                "action": "walk-to",
+                "target": "alba"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "alba",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "marcos",
               "text": "[tenderly] Algún día esta tierra sabrá quién eres.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "marcos"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "cocina",
@@ -257,21 +367,41 @@
               "id": "alba",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Alba abrió la caja de su difunta madre.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Dentro había una pulsera de bebé. Y en la pulsera decía: Valcárcel.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "alba",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "alba"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "cocina",
@@ -282,26 +412,60 @@
               "id": "alba",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Debajo, una carta con la letra de su madre.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "alba",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "alba"
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Perdóname, hija. Esa noche cambié a las niñas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "alba",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "alba"
+              }
             },
             {
               "speaker": "alba",
               "text": "[gasps] ¿Cambió… a las niñas?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "alba",
+                "action": "kneel",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cocina",
@@ -312,26 +476,61 @@
               "id": "alba",
               "position": "center",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Alba no era hija de una vendimiadora. Era la hija de los Valcárcel.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "alba",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Cristina, la que odiaba a las vendimiadoras…",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "alba",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "alba"
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] era la hija de una.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "alba",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "alba"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },
