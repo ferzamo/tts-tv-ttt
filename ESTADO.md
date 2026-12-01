@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 1 dic 2026, 12:05 (Europe/Madrid).
+Actualizado el 1 dic 2026, 13:10 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -47,19 +47,19 @@ Actualizado el 1 dic 2026, 12:05 (Europe/Madrid).
 |  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | El árbitro que pitaba mentiras | 1/3 | 📦 Vídeo hecho, esperando en Releases |
-|  | 2/3 | 📝 Solo guion |
-|  | 3/3 | 📝 Solo guion |
+|  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | Cambiada en la vendimia | 1/3 | 📦 Vídeo hecho, esperando en Releases |
-|  | 2/3 | 📝 Solo guion |
-|  | 3/3 | 📝 Solo guion |
-| La reina del karaoke | 1/3 | 📝 Solo guion |
-|  | 2/3 | 📝 Solo guion |
-|  | 3/3 | 📝 Solo guion |
-| Gardenia Negra | 1/4 | 📝 Solo guion |
+|  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
+| La reina del karaoke | 1/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
+| Gardenia Negra | 1/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 2/4 | 📝 Solo guion |
 |  | 3/4 | 📝 Solo guion |
 |  | 4/4 | 📝 Solo guion |
-| El novio de cera | 1/4 | 📝 Solo guion |
+| El novio de cera | 1/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 2/4 | 📝 Solo guion |
 |  | 3/4 | 📝 Solo guion |
 |  | 4/4 | 📝 Solo guion |
