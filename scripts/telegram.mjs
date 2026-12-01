@@ -8,9 +8,9 @@
 //                                      Sin TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID no hace nada.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { esperar, leerJSON } from "./lib/archivos.mjs";
+import { escribirJSON, esperar, leerJSON } from "./lib/archivos.mjs";
 import { exigir } from "./lib/config.mjs";
-import { DESCRIPCION, ESTADO, RAIZ, VIDEO, dirHistoria, esPrincipal } from "./lib/rutas.mjs";
+import { DESCRIPCION, ENVIO_TELEGRAM, ESTADO, RAIZ, VIDEO, dirHistoria, esPrincipal } from "./lib/rutas.mjs";
 import { MAX_BYTES, cabecera, copiable, enviarTexto, enviarVideo, llamar, pieVideo } from "./lib/telegram.mjs";
 import { slug } from "./lib/validar.mjs";
 
@@ -65,6 +65,7 @@ const enviar = async () => {
       `${cabecera(datos)}\n\nEl vídeo ocupa ${mb} MB y Telegram solo admite 50: descárgalo de ${ejecucion ?? "GitHub Actions"}\n\n${copiable(datos.descripcion)}`,
     );
     console.log(`El vídeo ocupa ${mb} MB: enviado solo el aviso con el enlace.`);
+    await escribirJSON(ENVIO_TELEGRAM, { historia: estado.historia, parte: estado.parte, video: false });
     return;
   }
 
@@ -82,6 +83,8 @@ const enviar = async () => {
   }
   // Si la descripción no cabía en el pie del vídeo, va justo después en un mensaje aparte.
   if (!pie) await enviarTexto(token, chatId, copiable(datos.descripcion));
+  // Para el registro (marcar-publicada.mjs) y ESTADO.md: este vídeo sí llegó a Telegram.
+  await escribirJSON(ENVIO_TELEGRAM, { historia: estado.historia, parte: estado.parte, video: true });
   console.log(`Enviado por Telegram: «${historia.title}», parte ${estado.parte} de ${estado.total} (${(size / 1024 / 1024).toFixed(1)} MB).`);
 };
 

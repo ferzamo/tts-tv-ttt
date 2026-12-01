@@ -89,7 +89,7 @@ Los scripts leen siempre de `process.env`. En local se lanzan con `node --env-fi
       "created": "2026-12-01",
       "status": "in-progress",
       "published": [
-        { "part": 1, "date": "2026-12-01", "hora": 8, "at": "2026-12-01T07:21:40.512Z", "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/..." }
+        { "part": 1, "date": "2026-12-01", "hora": 8, "at": "2026-12-01T07:21:40.512Z", "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/...", "telegram": true }
       ]
     }
   ]
@@ -97,6 +97,7 @@ Los scripts leen siempre de `process.env`. En local se lanzan con `node --env-fi
 ```
 
 - Las historias en curso son las que tienen `status: "in-progress"` (como mucho 3, `HISTORIAS_SIMULTANEAS` en `scripts/lib/registro.mjs`). Al publicar su última parte pasan a `"finished"`.
+- `telegram` dice si el vídeo llegó a Telegram: `telegram.mjs enviar` deja constancia en `salida/telegram.json` solo cuando lo manda, y `marcar-publicada.mjs` lo apunta (si el envío falla, no está configurado o el vídeo pasa de 50 MB, `false`). Lo usa `ESTADO.md`.
 - Una historia se puede cancelar a mano poniendo `status: "cancelled"` (y, si se quiere, `cancelled: { date, reason }`): no se continúa, deja su hueco a una nueva y se olvida para siempre (no se le pasa a Claude para no repetir ni bloquea nombres). Sus partes ya publicadas siguen contando para las franjas. Así se canceló «La oreja caída de Lucero» al retirar el tema de animales.
 - Las historias de la cola (ver abajo) no están en el registro hasta que empiezan: entonces se añaden como cualquier historia nueva, con `status: "in-progress"`.
 - Cada publicación guarda en `at` el instante real en que se marcó. Con eso `planificar` (en `scripts/lib/registro.mjs`) decide qué toca en cada vídeo: primero una historia creada que aún no publicó nada (si falló el render al crearla, se reintenta en vez de empezar otra); si hay menos de 3 en curso, una nueva; si no, la que lleva más tiempo sin publicar, nunca la del último vídeo.
@@ -384,8 +385,8 @@ Coste: el repo es público, así que los minutos de Actions no cuentan. Si fuera
 - `concurrency` para que nunca haya dos ejecuciones a la vez. Si una comprobación espera a que termine un render, al arrancar verá que esa franja ya tiene vídeo y no hará nada.
 - `permissions: contents: write`, para hacer commit del estado y leer y borrar los vídeos de la release `pendientes` con el `GITHUB_TOKEN`, y `actions: write`, para borrar las comprobaciones vacías.
 - `timeout-minutes: 30` en el job de render.
-- Jobs: `comprobar` (¿toca?), `publicar` (el vídeo preparado en local más antiguo, ver "Vídeos preparados en local") y `generar`, que solo se ejecuta si no quedaba ninguno preparado y `RESPALDO=renderizar` (o se lanzó a mano).
-- Pasos de `generar`: checkout → setup-node 22 con caché de npm → `npm ci` → `node scripts/diario.mjs` → `actions/upload-artifact` (vídeo y descripción, `retention-days: 90`) → `node scripts/marcar-publicada.mjs` → commit y push de `historias/` y `assets/`.
+- Jobs: `comprobar` (¿toca?), `publicar` (el vídeo preparado en local más antiguo, ver "Vídeos preparados en local"; después de marcarlo, `resumen.mjs` actualiza `ESTADO.md`) y `generar`, que solo se ejecuta si no quedaba ninguno preparado y `RESPALDO=renderizar` (o se lanzó a mano).
+- Pasos de `generar`: checkout → setup-node 22 con caché de npm → `npm ci` → `node scripts/diario.mjs` → `actions/upload-artifact` (vídeo y descripción, `retention-days: 90`) → `node scripts/marcar-publicada.mjs` → `node scripts/resumen.mjs` (`ESTADO.md`) → commit y push de `historias/`, `assets/` y `ESTADO.md`.
 - Si se crea una historia nueva (con sus assets) pero el render falla, se commitea igualmente (paso con `if: always()`), para no pagar otra vez a Claude en el reintento. La parte no se marca, así que se reintenta.
 - Los commits los firma `github-actions[bot]`. Además de guardar el estado, mantienen el repo activo: GitHub desactiva los cron tras 60 días sin actividad.
 - Remotion necesita Chrome Headless Shell. Comprobar que se descarga bien en el runner (`npx remotion browser ensure`) y cachearlo si tarda.
@@ -411,12 +412,15 @@ Cada vídeo llega por **Telegram** (`scripts/telegram.mjs`, paso del workflow de
 2. Subirlo a TikTok con la descripción del mensaje (es la de `descripcion.txt`).
 3. Activar la etiqueta de contenido generado por IA de TikTok, porque las voces y la historia están generadas con IA.
 
+**`ESTADO.md`**, en la raíz, resume de un vistazo cuántos vídeos se han publicado y cuántos llegaron a Telegram, cuántos esperan en la release `pendientes` y qué partes solo tienen guion, historia por historia, con la cola en orden. Lo escribe `scripts/resumen.mjs` y lo reescribe el workflow cada vez que publica un vídeo (en los dos jobs, justo después de marcar la parte), en el mismo commit que el estado; si falla, el vídeo sale igual y el resumen se queda como estaba. Como `registro.json`, solo lo commitea el workflow: no se edita a mano, para que un push desde local nunca choque con él. `node scripts/resumen.mjs` lo regenera en local para verlo.
+
 Configurarlo, una vez: crear un bot con @BotFather, poner su token en `TELEGRAM_BOT_TOKEN` (`.env`), escribirle un mensaje al bot, `npm run telegram:configurar` (guarda `TELEGRAM_CHAT_ID` y manda un mensaje de prueba) y `npm run github:sync`. Sin esas dos claves el paso no hace nada. Si el envío falla, el vídeo sigue en Actions y la historia avanza igual; si pasa de 50 MB (el límite de los bots), llega un aviso con el enlace a la ejecución.
 
 ## Estructura del repo
 
 ```
 .github/workflows/diario.yml
+ESTADO.md               resumen de los vídeos: lo reescribe el workflow en cada publicación
 scripts/
   toca-hoy.mjs          decide si toca generar (hora y si ya hay vídeo hoy)
   diario.mjs            orquesta un día completo (el respaldo cuando no hay vídeos preparados)
@@ -428,6 +432,7 @@ scripts/
   voz.mjs               ElevenLabs → salida/audio/*.mp3 + salida/tiempos.json
   render.mjs            Remotion → salida/video.mp4 (y fotogramas de revisión)
   marcar-publicada.mjs  actualiza registro.json
+  resumen.mjs           escribe ESTADO.md (lo publicado, lo preparado y lo que solo tiene guion); lo ejecuta el workflow
   github-sync.mjs       sube el .env a secrets y variables de GitHub
   telegram.mjs          manda cada vídeo por Telegram (y `configurar`, para guardar el chat)
   preparar-studio.mjs   prepara salida/props.json para `npm run studio`
@@ -464,6 +469,7 @@ npm run github:sync                               # sube el .env a GitHub (requi
 npm run telegram:configurar                       # guarda el chat de Telegram al que llegan los vídeos
 node --env-file=.env scripts/cola.mjs             # historias en curso y en la cola (ver "Cola de historias hechas en local")
 npm run preparar -- plan 9                        # prepara en local los próximos 9 vídeos (ver "Vídeos preparados en local")
+node scripts/resumen.mjs                          # regenera ESTADO.md (no lo commitees: lo hace el workflow)
 ```
 
 En la composición `Galeria` de Studio se ven las 8 expresiones de un personaje. Remotion es gratis para personas y empresas pequeñas (hasta 3 empleados); a partir de ahí necesita licencia de empresa.

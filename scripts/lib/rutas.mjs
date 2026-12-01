@@ -51,6 +51,10 @@ export const DIR_PREPARAR = path.join(DIR_SALIDA, "preparar");
 export const DIR_PREPARADOS = path.join(RAIZ, "preparados");
 /** Lo que publicar.mjs sacar deja para publicar.mjs borrar (los assets del vídeo publicado). */
 export const PUBLICAR = path.join(DIR_SALIDA, "publicar.json");
+/** Si telegram.mjs enviar mandó el vídeo de esta ejecución; marcar-publicada.mjs lo apunta en el registro. */
+export const ENVIO_TELEGRAM = path.join(DIR_SALIDA, "telegram.json");
+/** Resumen de los vídeos en la raíz del repo: lo reescribe el workflow al publicar (scripts/resumen.mjs). */
+export const RESUMEN = path.join(RAIZ, "ESTADO.md");
 
 /** Caché local de audios de ElevenLabs para no pagar dos veces la misma línea al probar. */
 export const DIR_CACHE_AUDIO = path.join(RAIZ, ".cache", "elevenlabs");

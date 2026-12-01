@@ -33,20 +33,23 @@
         {
           "part": 1,
           "date": "2026-11-28",
-          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46134034038"
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46134034038",
+          "telegram": false
         },
         {
           "part": 2,
           "date": "2026-11-28",
           "hora": 16,
-          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46170646214"
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46170646214",
+          "telegram": true
         },
         {
           "part": 3,
           "date": "2026-11-30",
           "hora": 8,
           "at": "2026-11-30T07:14:35.090Z",
-          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46371558123"
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46371558123",
+          "telegram": true
         }
       ]
     },
@@ -88,14 +91,16 @@
           "date": "2026-11-29",
           "hora": 8,
           "at": "2026-11-29T09:44:19.382Z",
-          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46248006064"
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46248006064",
+          "telegram": true
         },
         {
           "part": 2,
           "date": "2026-11-30",
           "hora": 12,
           "at": "2026-11-30T11:10:15.097Z",
-          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46405991264"
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46405991264",
+          "telegram": true
         }
       ]
     },
@@ -137,7 +142,8 @@
           "date": "2026-11-29",
           "hora": 16,
           "at": "2026-11-29T15:24:50.916Z",
-          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46277308323"
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46277308323",
+          "telegram": true
         }
       ],
       "cancelled": {
@@ -183,14 +189,16 @@
           "date": "2026-11-30",
           "hora": null,
           "at": "2026-11-30T02:54:31.295Z",
-          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46342571735"
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46342571735",
+          "telegram": true
         },
         {
           "part": 2,
           "date": "2026-11-30",
           "hora": 16,
           "at": "2026-11-30T15:10:40.387Z",
-          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46446205618"
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46446205618",
+          "telegram": true
         }
       ]
     }

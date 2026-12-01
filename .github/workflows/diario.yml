@@ -120,6 +120,12 @@ jobs:
         if: steps.sacar.outputs.preparado == 'true'
         run: node scripts/marcar-publicada.mjs
 
+      # El resumen de lo publicado, lo preparado y lo que solo tiene guion. Si falla, se queda como estaba.
+      - name: Actualizar ESTADO.md
+        if: steps.sacar.outputs.preparado == 'true'
+        continue-on-error: true
+        run: node scripts/resumen.mjs
+
       # El registro (la parte publicada, o la franja ya avisada de que no quedan vídeos).
       - name: Guardar el estado en el repo
         env:
@@ -127,7 +133,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add historias
+          git add historias ESTADO.md
           if git diff --cached --quiet; then
             echo "No hay cambios que guardar."
             exit 0
@@ -208,6 +214,12 @@ jobs:
       - name: Marcar la parte como publicada
         run: node scripts/marcar-publicada.mjs
 
+      - name: Actualizar ESTADO.md
+        continue-on-error: true
+        run: node scripts/resumen.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
       # Siempre, aunque falle el render: si se creó una historia nueva (con sus assets),
       # se guarda para no volver a pagar a Claude en el reintento.
       - name: Guardar el estado en el repo
@@ -217,7 +229,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add historias assets
+          git add historias assets ESTADO.md
           if git diff --cached --quiet; then
             echo "No hay cambios que guardar."
             exit 0
