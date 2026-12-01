@@ -34,7 +34,7 @@
           "part": 1,
           "date": "2026-11-28",
           "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46134034038",
-          "telegram": false
+          "telegram": true
         },
         {
           "part": 2,
@@ -111,53 +111,6 @@
           "telegram": true
         }
       ]
-    },
-    {
-      "id": "2026-11-29-la-oreja-caida-de-lucero",
-      "theme": "animal-con-mala-suerte",
-      "title": "La oreja caída de Lucero",
-      "synopsis": "En un olivar junto a un pueblo blanco de Cádiz vive Lucero, un burrito gris de dos años con una oreja que nunca se levanta, junto a su madre Paloma, una burra blanca. Su dueño, el abuelo Tomás, se pone enfermo y una ambulancia se lo lleva al hospital. Su sobrino aprovecha para vender a todos los animales en la feria de ganado. Un granjero compra a Paloma y se la lleva en un camión, mientras ella le promete a su hijo que lo encontrará. Nadie quiere a Lucero por su oreja caída, hasta que al anochecer un hombre lo compra por cuatro monedas para los paseos de turistas en la playa. Allí lo recibe Tizón, una cabra negra y presumida, la favorita del dueño, que se burla de su oreja, le roba las zanahorias y le dice que su madre lo vendió porque no lo quería. Durante una tormenta de verano, Lucero resbala en las rocas y se lastima una pata, y el dueño dice que un burro cojo no le sirve. Mientras tanto, el abuelo Tomás despierta en el hospital de Jerez y pregunta por sus burros. Su nieta Inés, veterinaria, le jura que los traerá de vuelta. Encuentra y recupera a Paloma, y las dos salen a buscar a Lucero. Esa noche, en la playa, Tizón le confiesa a Lucero que a él también lo abandonaron en una feria por ser negro, y que se burlaba de él para no llorar por sí mismo. Le da su vieja manta. Al amanecer, Lucero ve pasar un camión con una burra blanca y corre detrás cojeando, creyendo que es su madre. Cuando Inés y Paloma llegan a la playa, solo encuentran a Tizón. La burra del camión no era Paloma, y Lucero, sin fuerzas, se tumba en una cala bajo la lluvia. Tizón, que sabe dónde se esconde cuando está triste, guía a Inés y a Paloma bajo la tormenta. Madre e hijo se reencuentran y se abrazan cuello con cuello. Inés le cura la pata y le dice que lo reconoció precisamente por su oreja. Semanas después, el abuelo Tomás vuelve a casa y encuentra a sus burros esperándolo en el olivar. Tizón, la cabra que nadie quiso, también se queda con ellos y ahora duerme junto a Lucero, al que llama su hermano.",
-      "tropes": [
-        "El animal rechazado por ser diferente",
-        "La separación de madre e hijo",
-        "La promesa de volver a encontrarse",
-        "El abusón que esconde su propia herida",
-        "El enemigo que se convierte en hermano",
-        "La pata lastimada y la tormenta",
-        "El rescate a contrarreloj",
-        "El regreso a casa"
-      ],
-      "characters": [
-        "Lucero",
-        "Paloma",
-        "Tizón",
-        "Inés Morales"
-      ],
-      "setting": "España, Andalucía, provincia de Cádiz, en verano: un olivar con un viejo establo junto a un pueblo blanco, la feria de ganado de la plaza del pueblo, una playa de la costa gaditana con paseos en burro para turistas y un hospital de Jerez.",
-      "narrator": "Vpv1YgvVd6CHIzOTiTt8",
-      "backgrounds": [
-        "cafetal",
-        "feria-ganado",
-        "playa-atardecer",
-        "hospital"
-      ],
-      "parts": 4,
-      "created": "2026-11-29",
-      "status": "cancelled",
-      "published": [
-        {
-          "part": 1,
-          "date": "2026-11-29",
-          "hora": 16,
-          "at": "2026-11-29T15:24:50.916Z",
-          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/46277308323",
-          "telegram": true
-        }
-      ],
-      "cancelled": {
-        "date": "2026-11-29",
-        "reason": "Tema de animales retirado: no se continúa."
-      }
     },
     {
       "id": "2026-11-30-la-lavadora-numero-siete",

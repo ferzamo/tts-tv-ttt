@@ -1,10 +1,10 @@
 # Estado de los vídeos
 
-Actualizado el 1 dic 2026, 09:55 (Europe/Madrid).
+Actualizado el 1 dic 2026, 09:58 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
-| Cartas entre cafetales | 1/4 | ✅ Publicada · no llegó a Telegram |
+| Cartas entre cafetales | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | ✅ Publicada · en Telegram |
 |  | 3/4 | ✅ Publicada · en Telegram |
 |  | 4/4 | ✅ Publicada · en Telegram |
@@ -12,10 +12,6 @@ Actualizado el 1 dic 2026, 09:55 (Europe/Madrid).
 |  | 2/4 | ✅ Publicada · en Telegram |
 |  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
-| La oreja caída de Lucero | 1/4 | ✅ Publicada · en Telegram |
-|  | 2/4 | ✖️ Cancelada |
-|  | 3/4 | ✖️ Cancelada |
-|  | 4/4 | ✖️ Cancelada |
 | La lavadora número siete | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | ✅ Publicada · en Telegram |
 |  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
