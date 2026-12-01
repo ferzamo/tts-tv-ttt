@@ -203,5 +203,15 @@
     "id": "rellano-edificio",
     "description": "Rellano de la escalera de un edificio de pisos antiguo: dos puertas de madera de vecinos con felpudos, una fila de buzones metálicos en la pared, una escalera con barandilla de hierro forjado que sube, suelo de baldosas hidráulicas de colores, una maceta con una planta grande, una lámpara de techo de luz cálida y una ventana pequeña con luz de tarde.",
     "story": "2026-12-01-el-pelo-azul"
+  },
+  {
+    "id": "panaderia",
+    "description": "Interior de una panadería de barrio antigua y acogedora por la mañana: mostrador de madera con una vitrina de cristal llena de barras de pan, cruasanes y magdalenas, estanterías de mimbre con hogazas en la pared del fondo, un horno de leña de ladrillo con la boca encendida, sacos de harina apilados en una esquina, una campanilla dorada sobre la puerta y un escaparate a la calle. Luz cálida y dorada.",
+    "story": "2026-12-01-la-barra-con-cara"
+  },
+  {
+    "id": "gimnasio",
+    "description": "Gimnasio moderno y exagerado: estanterías con mancuernas cromadas, una fila de cintas de correr, un saco de boxeo rojo colgado, espejos enormes en la pared, suelo de goma negro, focos de luz fría en el techo y tiras de neón verde lima por las paredes. Sin carteles ni letras.",
+    "story": "2026-12-01-la-barra-con-cara"
   }
 ]
