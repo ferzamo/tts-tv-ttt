@@ -153,5 +153,15 @@
     "id": "peluqueria",
     "description": "Peluquería de barrio muy colorida: dos sillones de peluquería rosas frente a espejos redondos rodeados de bombillas, un secador de casco antiguo de pie, estantes con botes de champú y tintes de colores, un carrito con rulos y cepillos, suelo de damero blanco y negro, una planta grande y un escaparate a la calle.",
     "story": "2026-12-01-el-arbitro-que-pitaba-mentiras"
+  },
+  {
+    "id": "vinedo",
+    "description": "Viñedo en plena vendimia a media tarde: hileras de vides cargadas de racimos de uvas moradas que se pierden hacia unas colinas suaves, cestos de mimbre llenos de uvas en el camino de tierra, una casona de piedra con tejado de teja al fondo, cipreses y un cielo dorado de final del verano.",
+    "story": "2026-12-01-cambiada-en-la-vendimia"
+  },
+  {
+    "id": "bodega",
+    "description": "Bodega subterránea de vino: bóveda de piedra con arcos, filas de barriles de roble apilados a los lados, botelleros de pared llenos de botellas oscuras, una mesa de cata de madera con copas y una lámpara de hierro colgante con luz cálida.",
+    "story": "2026-12-01-cambiada-en-la-vendimia"
   }
 ]
