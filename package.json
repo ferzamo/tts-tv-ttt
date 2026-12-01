@@ -9,6 +9,7 @@
   },
   "scripts": {
     "diario": "node --env-file=.env scripts/diario.mjs",
+    "preparar": "node --env-file=.env scripts/preparar.mjs",
     "studio": "node scripts/preparar-studio.mjs && remotion studio src/index.ts",
     "render": "node scripts/render.mjs",
     "github:sync": "node scripts/github-sync.mjs",

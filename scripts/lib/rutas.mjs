@@ -42,6 +42,15 @@ export const DESCRIPCION = path.join(DIR_SALIDA, "descripcion.txt");
 export const DIR_REVISION = path.join(DIR_SALIDA, "revision");
 /** Historia que se está preparando en local para la cola (scripts/cola.mjs). */
 export const DIR_ENCARGO = path.join(DIR_SALIDA, "encargo");
+/** Plan y encargos de los vídeos que se están preparando en local (scripts/preparar.mjs). */
+export const DIR_PREPARAR = path.join(DIR_SALIDA, "preparar");
+/**
+ * Copia de los vídeos preparados en local, para verlos antes de que se publiquen. Fuera de
+ * salida/ para que Remotion no los meta en cada paquete (salida/ es su carpeta pública).
+ */
+export const DIR_PREPARADOS = path.join(RAIZ, "preparados");
+/** Lo que publicar.mjs sacar deja para publicar.mjs borrar (los assets del vídeo publicado). */
+export const PUBLICAR = path.join(DIR_SALIDA, "publicar.json");
 
 /** Caché local de audios de ElevenLabs para no pagar dos veces la misma línea al probar. */
 export const DIR_CACHE_AUDIO = path.join(RAIZ, ".cache", "elevenlabs");

@@ -132,12 +132,12 @@ export const aplicarDireccion = (parte, direccion) => {
 };
 
 /**
- * Completa la dirección de una parte a la que le falta y guarda historia.json.
- * Devuelve la historia (igual que estaba si no faltaba nada).
+ * El encargo de la dirección de una parte: el prompt y el schema que se le pasan a Claude, por la
+ * API (dirigirParte) o en local con Claude Code (scripts/preparar.mjs), así los dos dirigen igual.
  */
-export const dirigirParte = async ({ historia, numeroParte }) => {
+export const prepararDireccion = async ({ historia, numeroParte }) => {
   const parte = historia.parts.find((p) => p.part === numeroParte);
-  if (!parte || !faltaDireccion(parte)) return historia;
+  if (!parte) throw new Error(`La historia ${historia.id} no tiene parte ${numeroParte}`);
   const cat = await cargarCatalogos();
   const personajes = historia.characters.map((c) => c.id);
   // Solo los personajes con brazos articulados (dibujados con el contrato de brazos) hacen gestos.
@@ -161,37 +161,64 @@ Parte ${numeroParte}, escena a escena:
 ${JSON.stringify(escenas, null, 1)}
 
 Devuelve, para cada una de las ${parte.scenes.length} escenas en el mismo orden, su transition, front y back, y una entrada por cada una de sus líneas en el mismo orden. Si una línea trae algo en yaDecidido, repítelo igual. Todos los personajes que nombres tienen que estar en personajesEnEscena de esa escena.`;
+  return { system, usuario, schema: esquemaDireccion(cat, personajes, { gestos: conBrazos.length > 0 }) };
+};
 
+/**
+ * Valida una dirección en formato plano (la respuesta al encargo) y la junta con la parte.
+ * Devuelve { historia } con la parte dirigida (sin guardar) o { errores }.
+ */
+export const comprobarDireccion = async (historia, numeroParte, datos) => {
+  const parte = historia.parts.find((p) => p.part === numeroParte);
+  const cat = await cargarCatalogos();
+  const conBrazos = historia.characters.filter((c) => c.arms === true).map((c) => c.id);
+  const dirigida = parte && datos && typeof datos === "object" ? aplicarDireccion(parte, datos) : null;
+  const errores = dirigida ? validarDireccion(dirigida, cat, { conBrazos }) : ["No tiene las mismas escenas y líneas que la parte"];
+  if (errores.length) return { errores };
+  return { historia: { ...historia, parts: historia.parts.map((p) => (p.part === numeroParte ? dirigida : p)) } };
+};
+
+/** Resumen de la dirección de una parte, para los logs. */
+export const resumirDireccion = (parte) => {
+  const lineas = parte.scenes.flatMap((e) => e.lines);
+  const n = (k) => lineas.filter((l) => l[k]).length;
+  const planos = (tipo) => lineas.filter((l) => l.shot?.type === tipo).length;
+  const gestos = lineas.filter((l) => GESTOS.has(l.action?.action)).length;
+  return (
+    `${n("action")} acciones, ${n("prop")} objetos, ${n("reaction")} reacciones, ` +
+    `${planos("close-up")} primeros planos, ${planos("detail")} planos detalle, ${gestos} gestos`
+  );
+};
+
+/**
+ * Completa con la API la dirección de una parte a la que le falta y guarda historia.json.
+ * Devuelve la historia (igual que estaba si no faltaba nada).
+ */
+export const dirigirParte = async ({ historia, numeroParte }) => {
+  const parte = historia.parts.find((p) => p.part === numeroParte);
+  if (!parte || !faltaDireccion(parte)) return historia;
+  const { system, usuario, schema } = await prepararDireccion({ historia, numeroParte });
   const messages = [{ role: "user", content: usuario }];
   for (let intento = 0; ; intento++) {
     const { mensaje, datos } = await pedir({
       system,
       messages,
-      schema: esquemaDireccion(cat, personajes, { gestos: conBrazos.length > 0 }),
+      schema,
       effort: "medium",
       maxTokens: 16000,
       etiqueta: `dirección parte ${numeroParte}`,
     });
-    const dirigida = aplicarDireccion(parte, datos);
-    const errores = dirigida ? validarDireccion(dirigida, cat, { conBrazos }) : ["No tiene las mismas escenas y líneas que la parte"];
-    if (!errores.length) {
-      historia.parts = historia.parts.map((p) => (p.part === numeroParte ? dirigida : p));
-      await escribirJSON(path.join(dirHistoria(historia.id), "historia.json"), historia);
-      const lineas = dirigida.scenes.flatMap((e) => e.lines);
-      const n = (k) => lineas.filter((l) => l[k]).length;
-      const planos = (tipo) => lineas.filter((l) => l.shot?.type === tipo).length;
-      const gestos = lineas.filter((l) => GESTOS.has(l.action?.action)).length;
-      console.log(
-        `  parte ${numeroParte} dirigida: ${n("action")} acciones, ${n("prop")} objetos, ${n("reaction")} reacciones, ` +
-          `${planos("close-up")} primeros planos, ${planos("detail")} planos detalle, ${gestos} gestos`,
-      );
-      return historia;
+    const r = await comprobarDireccion(historia, numeroParte, datos);
+    if (r.historia) {
+      await escribirJSON(path.join(dirHistoria(historia.id), "historia.json"), r.historia);
+      console.log(`  parte ${numeroParte} dirigida: ${resumirDireccion(r.historia.parts.find((p) => p.part === numeroParte))}`);
+      return r.historia;
     }
-    console.warn(`  la dirección no pasa la validación:\n    - ${errores.join("\n    - ")}`);
+    console.warn(`  la dirección no pasa la validación:\n    - ${r.errores.join("\n    - ")}`);
     if (intento >= 1) throw new Error(`No se pudo dirigir la parte ${numeroParte}`);
     messages.push(
       { role: "assistant", content: mensaje.content },
-      { role: "user", content: `Problemas:\n- ${errores.join("\n- ")}\n\nCorrígelos y devuelve la dirección completa.` },
+      { role: "user", content: `Problemas:\n- ${r.errores.join("\n- ")}\n\nCorrígelos y devuelve la dirección completa.` },
     );
   }
 };

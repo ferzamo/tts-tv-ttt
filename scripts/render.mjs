@@ -53,6 +53,19 @@ export const normalizarVolumen = async (archivo) => {
 
 const concurrencia = () => Math.max(1, Math.min(8, os.availableParallelism?.() ?? os.cpus().length));
 
+/**
+ * OpenGL de Chrome para el render. En un Mac, "angle" usa la GPU y renderiza mucho más rápido que
+ * el swangle por software de los runners de Actions (lo de por defecto). REMOTION_GL lo cambia
+ * (angle, swangle, egl, swiftshader, vulkan, angle-egl).
+ */
+export const glRender = (plataforma = process.platform, valor = process.env.REMOTION_GL) =>
+  valor?.trim() || (plataforma === "darwin" ? "angle" : null);
+
+const opcionesChromium = () => {
+  const gl = glRender();
+  return gl ? { gl } : {};
+};
+
 export const renderizarVideo = async ({ datos, serveUrl, salida = VIDEO }) => {
   const url = serveUrl ?? (await empaquetar());
   const inputProps = { datos };
@@ -69,6 +82,7 @@ export const renderizarVideo = async ({ datos, serveUrl, salida = VIDEO }) => {
     outputLocation: salida,
     inputProps,
     concurrency: concurrencia(),
+    chromiumOptions: opcionesChromium(),
     timeoutInMilliseconds: 120_000,
     onProgress: ({ progress }) => {
       const pct = Math.floor(progress * 10) * 10;
@@ -87,7 +101,7 @@ export const renderizarVideo = async ({ datos, serveUrl, salida = VIDEO }) => {
 export const renderizarFotograma = async ({ serveUrl, id, inputProps, salida, escala = 1, frame = 0 }) => {
   const composition = await selectComposition({ serveUrl, id, inputProps });
   await fs.mkdir(path.dirname(salida), { recursive: true });
-  await renderStill({ composition, serveUrl, output: salida, inputProps, scale: escala, frame, imageFormat: "png" });
+  await renderStill({ composition, serveUrl, output: salida, inputProps, scale: escala, frame, imageFormat: "png", chromiumOptions: opcionesChromium() });
   return salida;
 };
 

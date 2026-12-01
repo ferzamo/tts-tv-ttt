@@ -99,3 +99,64 @@ export const cerrarTerminadas = (registro) => {
   }
   return cambio;
 };
+
+/** Instante desde el que se simulan publicaciones futuras: después de ahora y de todo lo publicado. */
+const despuesDeTodo = (registro, ahora) =>
+  Math.max(ahora, ...registro.stories.map(ultimaPublicacion).filter(Number.isFinite));
+
+/** Apunta en `entrada` una publicación simulada (no es de verdad: no tiene franja). */
+const simularPublicacion = (entrada, parte, instante) =>
+  entrada.published.push({ part: parte, date: null, hora: null, at: new Date(instante).toISOString(), simulada: true });
+
+/**
+ * El registro como quedará cuando se publiquen los vídeos ya preparados (`pendientes`, en el orden
+ * en que se publicarán: [{ historia, parte }]): cada uno cuenta como publicado, después de todo lo
+ * publicado de verdad. Las historias que empezaron con un vídeo preparado aún no están en el
+ * registro (entran al publicar su primera parte): `historias` (Map id → historia.json) da sus datos.
+ * No toca `registro`.
+ */
+export const conPendientes = (registro, pendientes, historias, ahora = Date.now()) => {
+  const r = structuredClone(registro);
+  let t = despuesDeTodo(r, ahora);
+  for (const p of pendientes) {
+    let e = r.stories.find((s) => s.id === p.historia);
+    if (!e) {
+      const h = historias.get(p.historia);
+      if (!h) throw new Error(`Hay un vídeo preparado de "${p.historia}" y no encuentro su historia.json`);
+      e = entradaRegistro(h);
+      r.stories.push(e);
+    }
+    if (!e.published.some((x) => x.part === p.parte)) simularPublicacion(e, p.parte, (t += 60_000));
+  }
+  cerrarTerminadas(r);
+  return r;
+};
+
+/**
+ * Los próximos `n` vídeos, con las mismas reglas que el vídeo diario (planificar): sobre
+ * `registro` (ya con los pendientes, conPendientes) va simulando cada publicación. Las historias
+ * nuevas salen de `cola` (historias completas, en el orden de la cola); si hace falta una y la
+ * cola está vacía, para ahí: en local no se inventan con la API.
+ * Devuelve { videos: [{ historia, titulo, parte, total, nueva, motivo }], agotada }.
+ */
+export const planificarVarios = (registro, cola, n, ahora = Date.now()) => {
+  const r = structuredClone(registro);
+  const quedan = cola.filter((h) => !r.stories.some((s) => s.id === h.id));
+  let t = despuesDeTodo(r, ahora);
+  const videos = [];
+  while (videos.length < n) {
+    cerrarTerminadas(r);
+    const plan = planificar(r);
+    let entrada = plan.entrada;
+    if (!entrada) {
+      const h = quedan.shift();
+      if (!h) return { videos, agotada: true };
+      entrada = entradaRegistro(h);
+      r.stories.push(entrada);
+    }
+    const parte = siguienteParte(entrada);
+    simularPublicacion(entrada, parte, (t += 60_000));
+    videos.push({ historia: entrada.id, titulo: entrada.title, parte, total: entrada.parts, nueva: !plan.entrada, motivo: plan.motivo });
+  }
+  return { videos, agotada: false };
+};

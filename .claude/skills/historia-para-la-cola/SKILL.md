@@ -13,7 +13,8 @@ mismas validaciones. El proceso completo está en el README, "Cola de historias 
    es exactamente lo que recibiría la API (tema, voces candidatas, fondos disponibles y los que descansan,
    historias ya contadas). Si el usuario pidió un tema, pásalo con `--tema` (ids en `temas.md`).
 3. Escribe `salida/encargo/historia.json` cumpliendo `salida/encargo/schema.json`. Apunta a la parte alta
-   del rango de palabras de cada parte: si el audio no llega a 60 s, el workflow la alarga con la API.
+   del rango de palabras de cada parte: si el audio no llega a 60 s, habrá que alargarla al preparar
+   el vídeo (un encargo más de `preparar-videos`) o, si la renderiza Actions, con la API.
 4. `node --env-file=.env scripts/cola.mjs historia`. Corrige hasta que valide; enseña las palabras por parte.
 5. Dibuja cada SVG de `salida/encargo/dibujos.md` en su ruta, mirando antes los ejemplos que cita.
    `node --env-file=.env scripts/cola.mjs revisar [id…]` y **mira cada PNG** de `salida/encargo/revision/`

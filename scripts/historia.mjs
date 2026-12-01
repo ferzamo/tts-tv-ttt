@@ -261,18 +261,20 @@ export const guardarHistoria = async (historia, registro) => {
 };
 
 /**
- * Pide a Claude que alargue una parte sin cambiar lo que pasa, y la sustituye en
- * historia.json. `palabras` es el objetivo mínimo.
+ * El encargo de alargar una parte sin cambiar lo que pasa: el prompt, el schema y el contexto con
+ * el que se valida la respuesta (comprobarAlargado). Lo usan la API (alargarParte) y la
+ * preparación en local con Claude Code (scripts/preparar.mjs). `palabras` es el objetivo mínimo.
  */
-export const alargarParte = async ({ historia, numeroParte, palabras = PALABRAS_MIN + 15, motivo }) => {
+export const prepararAlargado = async ({ historia, numeroParte, palabras = PALABRAS_MIN + 15, motivo }) => {
   const cat = await cargarCatalogos();
   const parte = historia.parts.find((p) => p.part === numeroParte);
+  if (!parte) throw new Error(`La historia ${historia.id} no tiene parte ${numeroParte}`);
   const actuales = contarPalabras(parte);
   const objetivo = Math.max(palabras, PALABRAS_MIN + 15);
-  const personajes = new Map(historia.characters.map((c) => [c.id, c]));
+  const personajes = historia.characters.map((c) => c.id);
   const hablantes = ["narrator", ...historia.characters.filter((c) => c.voiceSlot && c.voiceId).map((c) => c.id)];
   const fondos = [...new Set([...historia.backgrounds, ...parte.scenes.map((e) => e.background)])];
-  const schema = esquemaParte(cat, { fondos, personajes: [...personajes.keys()], hablantes });
+  const schema = esquemaParte(cat, { fondos, personajes, hablantes });
   // Las voces ya están repartidas: se listan solo para que el prompt sea el mismo que al crear.
   const voces = historia.characters.filter((c) => c.voiceSlot).map((c) => ({ slot: c.voiceSlot, perfil: `asignada a ${c.name}` }));
   const total = historia.parts.length;
@@ -282,30 +284,50 @@ export const alargarParte = async ({ historia, numeroParte, palabras = PALABRAS_
 ${JSON.stringify({ title: historia.title, synopsis: historia.synopsis, characters: historia.characters.map(({ id, name, description, voiceSlot }) => ({ id, name, description, voiceSlot })), parts: historia.parts }, null, 1)}
 
 La parte ${numeroParte} tiene ${actuales} palabras${motivo ? ` (${motivo})` : ""} y necesita al menos ${objetivo} (como mucho ${PALABRAS_DURO_MAX}). Alárgala sin cambiar lo que pasa: mismo hook, mismos hechos en el mismo orden y el mismo final. Añade narración y diálogo (detalles, emociones, reacciones) o alguna escena intermedia si cabe (máximo 10 escenas). Usa solo los personajes y fondos que ya tiene la historia. Devuelve la parte ${numeroParte} completa.`;
+  return { system, usuario, schema, contexto: { actuales, objetivo, fondos } };
+};
 
+/**
+ * Valida la parte alargada (la respuesta al encargo). Devuelve { historia } con la parte
+ * sustituida (sin guardar) o { errores }.
+ */
+export const comprobarAlargado = async (historia, numeroParte, datos, { objetivo, fondos }) => {
+  if (!datos || typeof datos !== "object" || Array.isArray(datos)) return { errores: ["La respuesta tiene que ser la parte completa (un objeto JSON)"] };
+  const cat = await cargarCatalogos();
+  const parte = historia.parts.find((p) => p.part === numeroParte);
+  const alargada = { ...datos, part: numeroParte };
+  // La parte alargada conserva su música (si es de antes de que hubiera música, vale la que elija Claude).
+  if (parte.music) alargada.music = parte.music;
+  const errores = validarParte(alargada, {
+    cat,
+    fondos: new Set(fondos),
+    personajes: new Map(historia.characters.map((c) => [c.id, c])),
+    numero: numeroParte,
+    total: historia.parts.length,
+    comprobarPalabras: [objetivo - 5, PALABRAS_DURO_MAX],
+  });
+  if (errores.length) return { errores };
+  return { historia: { ...historia, parts: historia.parts.map((p) => (p.part === numeroParte ? alargada : p)) } };
+};
+
+/**
+ * Pide a Claude que alargue una parte sin cambiar lo que pasa, y la sustituye en
+ * historia.json. `palabras` es el objetivo mínimo.
+ */
+export const alargarParte = async ({ historia, numeroParte, palabras = PALABRAS_MIN + 15, motivo }) => {
+  const { system, usuario, schema, contexto } = await prepararAlargado({ historia, numeroParte, palabras, motivo });
   const messages = [{ role: "user", content: usuario }];
   for (let intento = 0; ; intento++) {
     const { mensaje, datos } = await pedir({ system, messages, schema, effort: "medium", maxTokens: 32000, etiqueta: `alargar parte ${numeroParte}` });
-    datos.part = numeroParte;
-    // La parte alargada conserva su música (si es de antes de que hubiera música, vale la que elija Claude).
-    if (parte.music) datos.music = parte.music;
-    const errores = validarParte(datos, {
-      cat,
-      fondos: new Set(fondos),
-      personajes,
-      numero: numeroParte,
-      total: historia.parts.length,
-      comprobarPalabras: [objetivo - 5, PALABRAS_DURO_MAX],
-    });
-    if (!errores.length) {
-      historia.parts = historia.parts.map((p) => (p.part === numeroParte ? datos : p));
-      await escribirJSON(path.join(dirHistoria(historia.id), "historia.json"), historia);
-      console.log(`  parte ${numeroParte} alargada: ${actuales} → ${contarPalabras(datos)} palabras`);
-      return historia;
+    const r = await comprobarAlargado(historia, numeroParte, datos, contexto);
+    if (r.historia) {
+      await escribirJSON(path.join(dirHistoria(historia.id), "historia.json"), r.historia);
+      console.log(`  parte ${numeroParte} alargada: ${contexto.actuales} → ${contarPalabras(r.historia.parts.find((p) => p.part === numeroParte))} palabras`);
+      return r.historia;
     }
-    console.warn(`  la parte alargada no pasa la validación:\n    - ${errores.join("\n    - ")}`);
+    console.warn(`  la parte alargada no pasa la validación:\n    - ${r.errores.join("\n    - ")}`);
     if (intento >= 1) throw new Error(`No se pudo alargar la parte ${numeroParte}`);
-    messages.push({ role: "assistant", content: mensaje.content }, { role: "user", content: `Problemas:\n- ${errores.join("\n- ")}\n\nCorrígelos y devuelve la parte completa.` });
+    messages.push({ role: "assistant", content: mensaje.content }, { role: "user", content: `Problemas:\n- ${r.errores.join("\n- ")}\n\nCorrígelos y devuelve la parte completa.` });
   }
 };
 

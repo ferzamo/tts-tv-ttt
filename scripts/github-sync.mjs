@@ -17,6 +17,7 @@ const VARIABLES = [
   "PARTES_MAX",
   "HORAS_GENERACION",
   "ZONA_HORARIA",
+  "RESPALDO",
 ];
 
 const gh = (args, input) => spawnSync("gh", args, { input, encoding: "utf8", cwd: RAIZ });

@@ -6,7 +6,7 @@ Este README es la especificación de lo que hay que construir. Si eres una IA tr
 
 ## Objetivo
 
-Varias veces al día (por defecto a las 8:00, 12:00 y 16:00 de España) y sin ningún ordenador encendido, GitHub Actions produce **un vídeo vertical de al menos 1 minuto** que es la siguiente parte de una historia por capítulos. Hay **hasta 3 historias en curso a la vez** y los vídeos se van turnando entre ellas: dos vídeos seguidos nunca son de la misma historia.
+Varias veces al día (por defecto a las 8:00, 12:00 y 16:00 de España) y sin ningún ordenador encendido, GitHub Actions publica **un vídeo vertical de al menos 1 minuto** que es la siguiente parte de una historia por capítulos. Lo normal es que el vídeo ya esté hecho: se preparan por adelantado en local (ver "Vídeos preparados en local") y el workflow solo lo publica. Si no queda ninguno preparado, Actions lo produce entero, con los pasos de abajo. Hay **hasta 3 historias en curso a la vez** y los vídeos se van turnando entre ellas: dos vídeos seguidos nunca son de la misma historia.
 
 1. Si hay menos de 3 historias en curso, empieza una nueva: la primera de la **cola de historias hechas en local** (ver "Cola de historias hechas en local") o, si la cola está vacía, una que Claude **inventa por su cuenta** con la API: tema, personajes y trama completa, repartida en **entre 2 y 6 partes**. Antes consulta el registro de historias ya contadas para no repetirse. En ese momento se crean también todos los assets (personajes y fondos) que la historia necesita.
 2. Si no, se coge la siguiente parte pendiente de la historia en curso que lleva más tiempo sin publicar (sin repetir la del último vídeo).
@@ -34,6 +34,7 @@ Con 3 vídeos al día y 3 historias en curso, cada historia saca una parte al d�
 | ElevenLabs, `POST /v1/text-to-speech/{voice_id}/with-timestamps` | Voces y tiempos de cada carácter |
 | Remotion 4 (React) | Render del vídeo: 1080×1920, 30 fps, H.264 |
 | GitHub Actions | Ejecución diaria y almacenamiento del vídeo (artefacto) |
+| GitHub Releases (borrador `pendientes`) | Vídeos preparados en local que esperan su franja |
 
 ## Configuración
 
@@ -49,6 +50,8 @@ En local todo está en `.env` (en `.gitignore`, **nunca** se sube). En GitHub va
 | `ZONA_HORARIA` | Variable | Zona horaria de esas horas. Por defecto `Europe/Madrid` |
 | `TELEGRAM_BOT_TOKEN` | Secret | Opcional. Token del bot que manda los vídeos por Telegram (lo da @BotFather) |
 | `TELEGRAM_CHAT_ID` | Secret | Opcional. Chat al que llegan; lo rellena `npm run telegram:configurar` |
+| `RESPALDO` | Variable | Qué hace el workflow en una franja sin vídeos preparados en local: `renderizar` (por defecto: lo genera Actions, como antes, y avisa por Telegram) o `avisar` (solo avisa; la franja se queda sin vídeo hasta que prepares más). Lanzado a mano, renderiza siempre |
+| `REMOTION_GL` | Solo en local | Opcional. OpenGL de Chrome al renderizar. En un Mac se usa `angle` (la GPU) sin ponerla; en Actions, lo de Remotion por defecto (swangle, por software) |
 
 Las voces no van en el `.env`: los narradores y las voces de personaje están en `voces.json` (ver "Voces").
 
@@ -108,7 +111,7 @@ Inventar una historia con la API (guion y dibujos) cuesta unos 2,2-2,7 $; contin
 - Una historia en la cola vive en `historias/<id>/` (con su `historia.json` y sus personajes; los fondos nuevos ya en la biblioteca) con `queued` (el instante en que se encoló) y **sin entrada en `registro.json`**. Así, encolar en local nunca toca el registro que commitea el workflow y no hay conflictos al hacer push.
 - Cuando el vídeo diario tiene que empezar una historia nueva, coge la de la cola con el `queued` más antiguo y la añade al registro (`scripts/lib/cola.mjs`). Solo si la cola está vacía la inventa Claude con la API.
 - Al preparar otra historia para la cola, las que ya esperan turno cuentan como las más recientes del registro (`conCola`): no se repiten títulos ni nombres, el tema y el narrador no repiten los de la última encolada y sus fondos descansan.
-- La dirección de escena (y alargar una parte que se quede corta) la sigue haciendo la API en cada vídeo: son céntimos.
+- La dirección de escena (y alargar una parte que se quede corta) la hace Claude Code al preparar los vídeos en local (ver abajo). Solo si Actions tiene que renderizar por no quedar vídeos preparados la hace la API: son céntimos.
 
 Pasos (`scripts/cola.mjs`, no llama a la API de Claude):
 
@@ -119,6 +122,34 @@ Pasos (`scripts/cola.mjs`, no llama a la API de Claude):
 5. Commit y push de `historias/` y `assets/` (con `git pull --rebase` antes).
 
 `node --env-file=.env scripts/cola.mjs` sin más enseña las historias en curso y la cola.
+
+## Vídeos preparados en local
+
+El render en los runners de Actions va por software (swangle) y es lento; en un Mac, Remotion usa la GPU (`gl: "angle"`, ver `glRender` en `scripts/render.mjs`) y va mucho más rápido. Por eso los vídeos se preparan por adelantado en local y Actions solo los publica:
+
+1. **En local**, `npm run preparar -- plan [N]` (`scripts/preparar.mjs`) decide los próximos N vídeos con las mismas reglas de turnos que el vídeo diario (`planificarVarios` en `scripts/lib/registro.mjs`), contando como publicados los que ya están preparados (`conPendientes`). Las historias nuevas salen de la cola; si hace falta una y la cola está vacía, el plan para ahí (en local no se inventan con la API). Genera el audio de cada uno (ElevenLabs, lo mismo que antes; lo ya generado sale de `.cache/elevenlabs`).
+2. Lo que hacía la API en cada vídeo (la dirección de escena y, si una parte se queda corta de palabras o de audio, alargarla) queda como **encargo** para Claude Code en `salida/preparar/<orden>-direccion/` o `<orden>-alargar/`: `prompt.md` (el mismo prompt que recibiría la API), `schema.json` y, cuando se responde, `respuesta.json`. Así no se gasta API: solo ElevenLabs. La skill `preparar-videos` lo explica paso a paso.
+3. `npm run preparar -- seguir` aplica las respuestas con las mismas validaciones que la API (si una no pasa, los problemas quedan en `errores.md` del encargo) y, cuando no falta ninguno, renderiza los vídeos en orden y sube cada uno a GitHub en cuanto está: una copia queda en `preparados/` para verlos antes de que se publiquen.
+4. Commit y push de `historias/`: la dirección y lo alargado quedan en `historia.json`.
+
+**Dónde esperan.** Cada vídeo son dos assets de la release **borrador** `pendientes` (`scripts/lib/pendientes.mjs`): el mp4 y un JSON con la historia, la parte, la duración y la descripción para TikTok. Se llaman `<orden>.<id de la historia>.parte-<n>.mp4`/`.json` y se publican del orden más bajo al más alto. Al ser un borrador no son públicos aunque el repo lo sea, no crean etiqueta y no engordan el historial de git (meter los mp4 en el repo sí lo haría). El JSON se sube después del mp4: un mp4 sin su JSON es una subida a medias y no cuenta. La release se crea sola con la primera subida. En local la API de GitHub se usa con el token de la CLI (`gh auth login` una vez).
+
+**Publicar.** En cada franja, el job `publicar` del workflow (`scripts/publicar.mjs`, sin `npm ci`) coge el más antiguo, lo descarga, lo sube como artefacto, lo manda por Telegram, lo marca como publicado, guarda el estado con un commit y, solo entonces, lo borra de la release. Tarda segundos. Si algo falla antes del commit, el vídeo sigue en la release y se reintenta; si falla el borrado, en el siguiente intento se ve que ya está publicado y se borra.
+
+**Historias que empiezan en local.** Una historia de la cola cuya primera parte se prepara en local no entra en `registro.json` hasta que el workflow publica esa parte (`marcar-publicada.mjs` la añade entonces). Así en local nunca se toca el registro que commitea el workflow, y no hay conflictos al hacer push.
+
+**Comprobaciones.** `plan` exige que tu `registro.json` sea el de GitHub (si no, `git pull --rebase`). Justo antes de subir cada vídeo se comprueba contra GitHub que esa parte no esté publicada ni preparada ya (p. ej. si Actions la renderizó mientras tanto) y que la anterior esté publicada o preparada.
+
+**Si se acaban.** Cuando quede menos de un día de vídeos preparados, llega un aviso por Telegram en cada publicación. En una franja sin ninguno, con `RESPALDO=renderizar` (por defecto) el job `generar` lo produce en Actions como siempre (con la API para la dirección) y avisa por Telegram; con `RESPALDO=avisar` solo avisa. El aviso de una franja sin vídeos se manda una vez (queda apuntado en `registro.json`, `avisos.sinPreparados`).
+
+```bash
+npm run preparar                  # lo preparado en GitHub (y para cuántos días da), la cola y el plan a medias
+npm run preparar -- plan 9        # los próximos 9 vídeos (3 días a 3 al día): audio y encargos
+npm run preparar -- seguir        # aplica las respuestas a los encargos; con todas, renderiza y sube
+npm run preparar -- descartar     # olvida el plan a medias (lo ya subido se queda)
+```
+
+Para quitar un vídeo preparado antes de que salga, borra sus dos assets de la release (en GitHub, Releases → `pendientes` → editar) y descarta y rehaz el plan de los que van detrás si eran de la misma historia (se comprobaría que falta la parte anterior).
 
 ## Número de partes
 
@@ -330,7 +361,7 @@ El cron de GitHub no puede leer variables y va en UTC, así que:
 - **Lo que de verdad lanza los vídeos a su hora** es un cronjob de [cron-job.org](https://cron-job.org) (`tts-tv-ttt`, `5 8,12,16 * * *` en la zona Europe/Madrid del propio job) que hace `POST https://api.github.com/repos/ferzamo/tts-tv-ttt/actions/workflows/diario.yml/dispatches` con el cuerpo `{"ref":"main","inputs":{"modo":"programado"}}` y las cabeceras `Authorization: Bearer <token>`, `Accept: application/vnd.github+json` y `Content-Type: application/json`. Si va bien, GitHub responde `204`. El token es un *fine-grained token* limitado a este repo con el permiso **Actions: Read and write** (Metadata se añade sola). Cuando caduque, el cronjob empezará a dar `401`: hay que generar otro y pegarlo en la cabecera.
 - El cron de GitHub queda solo de respaldo. Es "si puede": entre el 28 y el 30 de noviembre de 2026 disparó como mucho 6 de unas 200 ejecuciones programadas, a horas sueltas, y no generó ningún vídeo. `workflow_dispatch`, en cambio, arranca al instante.
 - Con el input `modo: programado`, un lanzamiento manual se comporta como el cron: solo genera si toca por la hora, así que el programador externo nunca duplica vídeos. Por eso se puede lanzar varias veces en la misma franja como red de seguridad (p. ej. `5,35 8,12,16 * * *`); las llamadas que lleguen con la franja ya hecha no hacen nada.
-- Las comprobaciones programadas que no hacen nada se borran solas del historial de Actions (`scripts/limpiar-ejecuciones.mjs`): solo las del cron, de menos de 2 minutos, terminadas hace más de una hora y que no fallaron.
+- Las comprobaciones programadas que no hacen nada se borran solas del historial de Actions (`scripts/limpiar-ejecuciones.mjs`): solo las del cron, terminadas hace más de una hora, que no fallaron y que no dejaron ningún vídeo (sin artefactos). No vale mirar la duración: publicar un vídeo preparado también tarda menos de un minuto.
 
 Así las horas se cambian desde las variables de GitHub sin tocar código, el horario de verano se respeta solo, un retraso de GitHub no hace perder un vídeo y, si una ejecución falla, se reintenta sola en las 3 horas siguientes. Generar los vídeos del día por separado no gasta más: Claude solo se paga al crear una historia y ElevenLabs por carácter, se generen juntos o no.
 
@@ -351,9 +382,10 @@ Coste: el repo es público, así que los minutos de Actions no cuentan. Si fuera
 
 - Disparadores: `schedule` cada 5 minutos y `workflow_dispatch` (con el input `modo`).
 - `concurrency` para que nunca haya dos ejecuciones a la vez. Si una comprobación espera a que termine un render, al arrancar verá que esa franja ya tiene vídeo y no hará nada.
-- `permissions: contents: write`, para hacer commit del estado con el `GITHUB_TOKEN`, y `actions: write`, para borrar las comprobaciones vacías.
+- `permissions: contents: write`, para hacer commit del estado y leer y borrar los vídeos de la release `pendientes` con el `GITHUB_TOKEN`, y `actions: write`, para borrar las comprobaciones vacías.
 - `timeout-minutes: 30` en el job de render.
-- Pasos: checkout → setup-node 22 con caché de npm → `npm ci` → `node scripts/diario.mjs` → `actions/upload-artifact` (vídeo y descripción, `retention-days: 90`) → `node scripts/marcar-publicada.mjs` → commit y push de `historias/` y `assets/`.
+- Jobs: `comprobar` (¿toca?), `publicar` (el vídeo preparado en local más antiguo, ver "Vídeos preparados en local") y `generar`, que solo se ejecuta si no quedaba ninguno preparado y `RESPALDO=renderizar` (o se lanzó a mano).
+- Pasos de `generar`: checkout → setup-node 22 con caché de npm → `npm ci` → `node scripts/diario.mjs` → `actions/upload-artifact` (vídeo y descripción, `retention-days: 90`) → `node scripts/marcar-publicada.mjs` → commit y push de `historias/` y `assets/`.
 - Si se crea una historia nueva (con sus assets) pero el render falla, se commitea igualmente (paso con `if: always()`), para no pagar otra vez a Claude en el reintento. La parte no se marca, así que se reintenta.
 - Los commits los firma `github-actions[bot]`. Además de guardar el estado, mantienen el repo activo: GitHub desactiva los cron tras 60 días sin actividad.
 - Remotion necesita Chrome Headless Shell. Comprobar que se descarga bien en el runner (`npx remotion browser ensure`) y cachearlo si tarda.
@@ -366,14 +398,14 @@ Coste: el repo es público, así que los minutos de Actions no cuentan. Si fuera
 
 - Antes de escribir el código, consultar la documentación actual de la API de Claude (o el skill `claude-api` de Claude Code). La API cambia y lo que recuerdes puede estar desfasado.
 - SDK oficial `@anthropic-ai/sdk`, modelo `claude-opus-5-5`.
-- Se llama a Claude al crear una historia (solo si la cola está vacía): una llamada para la historia, una por cada SVG que haya que dibujar y las revisiones con visión. En cada vídeo, una llamada para la dirección de escena y, si una parte se queda corta, otra para alargarla.
+- Se llama a Claude al crear una historia (solo si la cola está vacía): una llamada para la historia, una por cada SVG que haya que dibujar y las revisiones con visión. En cada vídeo que renderiza Actions (solo cuando no quedan vídeos preparados en local), una llamada para la dirección de escena y, si una parte se queda corta, otra para alargarla. Los vídeos preparados en local no llaman a la API: eso lo hace Claude Code (ver "Vídeos preparados en local").
 - Salida estructurada (`output_config.format` con el JSON Schema generado desde los catálogos), para que el JSON siempre sea válido.
 - Son respuestas largas: usar streaming y `finalMessage()`.
 - Comprobar `stop_reason` (`refusal`, `max_tokens`) antes de usar la respuesta. Activar el fallback del servidor para rechazos (ver documentación).
 
 ## Publicación (manual, de momento)
 
-Cada vídeo llega por **Telegram** (`scripts/telegram.mjs`, paso del workflow después de subir el artefacto): un bot lo manda a tu chat con el título, la parte y la descripción para TikTok en monoespaciada, que en el móvil se copia con un toque. El chat hace de cola: los vídeos llegan en orden y se suben del más antiguo al más nuevo.
+Cada vídeo llega por **Telegram** (`scripts/telegram.mjs`, paso del workflow después de subir el artefacto, tanto si se preparó en local como si lo renderizó Actions): un bot lo manda a tu chat con el título, la parte y la descripción para TikTok en monoespaciada, que en el móvil se copia con un toque. El chat hace de cola: los vídeos llegan en orden y se suben del más antiguo al más nuevo.
 
 1. Guardar el vídeo del chat en el móvil (o descargar el artefacto desde la pestaña Actions).
 2. Subirlo a TikTok con la descripción del mensaje (es la de `descripcion.txt`).
@@ -387,7 +419,9 @@ Configurarlo, una vez: crear un bot con @BotFather, poner su token en `TELEGRAM_
 .github/workflows/diario.yml
 scripts/
   toca-hoy.mjs          decide si toca generar (hora y si ya hay vídeo hoy)
-  diario.mjs            orquesta un día completo
+  diario.mjs            orquesta un día completo (el respaldo cuando no hay vídeos preparados)
+  preparar.mjs          prepara en local los próximos vídeos (audio, encargos para Claude Code, render) y los sube a la release
+  publicar.mjs          en el workflow: publica el vídeo preparado más antiguo y lo borra de la release
   historia.mjs          Claude → historias/<id>/historia.json (+ no repetir, + alargar partes)
   cola.mjs              historias hechas en local para la cola, sin la API (encargo, historia, revisar, guardar)
   assets.mjs            Claude → SVG nuevos, con validación y respaldo
@@ -413,6 +447,8 @@ historias/
   <id>/personajes/*.svg
 salida/                 audio, tiempos, vídeo y revisiones de cada ejecución (en .gitignore)
 salida/encargo/         la historia que se está preparando en local para la cola
+salida/preparar/        el plan y los encargos de los vídeos que se están preparando en local
+preparados/             copia de los vídeos preparados en local que aún no se han publicado (en .gitignore)
 .cache/elevenlabs/      audios ya generados, para no pagarlos dos veces al probar en local (en .gitignore)
 ```
 
@@ -427,6 +463,7 @@ npm run diario                                    # un día completo en local (n
 npm run github:sync                               # sube el .env a GitHub (requiere gh)
 npm run telegram:configurar                       # guarda el chat de Telegram al que llegan los vídeos
 node --env-file=.env scripts/cola.mjs             # historias en curso y en la cola (ver "Cola de historias hechas en local")
+npm run preparar -- plan 9                        # prepara en local los próximos 9 vídeos (ver "Vídeos preparados en local")
 ```
 
 En la composición `Galeria` de Studio se ven las 8 expresiones de un personaje. Remotion es gratis para personas y empresas pequeñas (hasta 3 empleados); a partir de ahí necesita licencia de empresa.

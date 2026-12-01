@@ -62,3 +62,23 @@ export const enviarVideo = async ({ token, chatId, archivo, nombre, pie, duracio
   form.set("video", await fs.openAsBlob(archivo, { type: "video/mp4" }), nombre ?? path.basename(archivo));
   return llamar(token, "sendVideo", form);
 };
+
+/**
+ * Manda un aviso de texto (HTML) si Telegram está configurado (TELEGRAM_BOT_TOKEN y
+ * TELEGRAM_CHAT_ID). Un fallo no corta nada: solo se dice en el log. Devuelve si se mandó.
+ */
+export const avisar = async (texto) => {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
+  if (!token || !chatId) {
+    console.log(`Telegram no está configurado; el aviso era: ${texto.replace(/<[^>]+>/g, "")}`);
+    return false;
+  }
+  try {
+    await enviarTexto(token, chatId, texto);
+    return true;
+  } catch (e) {
+    console.warn(`No se pudo avisar por Telegram: ${e.message}`);
+    return false;
+  }
+};

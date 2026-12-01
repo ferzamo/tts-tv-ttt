@@ -64,10 +64,89 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-  generar:
-    name: Generar el vídeo
+  # Primero, el vídeo preparado en local más antiguo (scripts/preparar.mjs): se descarga de la
+  # release borrador "pendientes", se manda y se marca. Tarda segundos: sin npm ci, sin render y
+  # sin la API de Claude. Si no queda ninguno, avisa por Telegram y, con RESPALDO=renderizar (o
+  # lanzado a mano), deja que lo genere el job de abajo como siempre.
+  publicar:
+    name: Publicar el vídeo preparado
     needs: comprobar
     if: needs.comprobar.outputs.toca == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      renderizar: ${{ steps.sacar.outputs.renderizar }}
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      HORAS_GENERACION: ${{ vars.HORAS_GENERACION }}
+      ZONA_HORARIA: ${{ vars.ZONA_HORARIA }}
+      RESPALDO: ${{ vars.RESPALDO }}
+      EVENTO: ${{ github.event_name }}
+      MODO: ${{ inputs.modo }}
+      FRANJA: ${{ needs.comprobar.outputs.franja }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Sacar el vídeo preparado más antiguo
+        id: sacar
+        run: node scripts/publicar.mjs sacar
+
+      - name: Subir el vídeo y la descripción
+        if: steps.sacar.outputs.preparado == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.sacar.outputs.artefacto }}
+          path: |
+            salida/video.mp4
+            salida/descripcion.txt
+          retention-days: 90
+          if-no-files-found: error
+
+      # Como en el render: si Telegram falla, el vídeo sigue en el artefacto y la historia avanza.
+      - name: Enviar el vídeo por Telegram
+        if: steps.sacar.outputs.preparado == 'true'
+        continue-on-error: true
+        run: node scripts/telegram.mjs enviar
+
+      - name: Marcar la parte como publicada
+        if: steps.sacar.outputs.preparado == 'true'
+        run: node scripts/marcar-publicada.mjs
+
+      # El registro (la parte publicada, o la franja ya avisada de que no quedan vídeos).
+      - name: Guardar el estado en el repo
+        env:
+          ARTEFACTO: ${{ steps.sacar.outputs.artefacto }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historias
+          if git diff --cached --quiet; then
+            echo "No hay cambios que guardar."
+            exit 0
+          fi
+          git commit -m "Estado del vídeo diario: ${ARTEFACTO:-sin vídeos preparados}"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
+      # Solo con el estado ya guardado: si algo falla antes, el vídeo sigue en la release y se
+      # vuelve a publicar en el siguiente intento (y si ya estaba marcado, el siguiente lo borra).
+      - name: Borrarlo de la release
+        if: steps.sacar.outputs.preparado == 'true'
+        run: node scripts/publicar.mjs borrar
+
+  # Respaldo: el modo de siempre, cuando no queda ningún vídeo preparado en local.
+  generar:
+    name: Generar el vídeo
+    needs: [comprobar, publicar]
+    if: needs.publicar.outputs.renderizar == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
