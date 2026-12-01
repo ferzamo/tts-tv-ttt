@@ -143,5 +143,15 @@
     "id": "cafeteria",
     "description": "Cafetería de barrio acogedora por la mañana: barra de madera con una gran cafetera de acero brillante, vitrina de cristal con croissants y tartas, una pizarra en blanco en la pared, estantes con tazas de colores y sacos de café, lámparas colgantes de luz cálida, mesitas redondas con sillas de madera y un gran escaparate a la calle con plantas.",
     "story": "2026-11-30-cafe-solo-para-capricornio"
+  },
+  {
+    "id": "campo-futbol",
+    "description": "Campo de fútbol de barrio de tierra por la tarde: una portería blanca con la red algo rota, líneas de cal blancas en el suelo, una grada pequeña de cemento con bancos de colores, una valla metálica verde alrededor, dos focos altos apagados y, detrás, edificios de pisos y un cielo azul con nubes.",
+    "story": "2026-12-01-el-arbitro-que-pitaba-mentiras"
+  },
+  {
+    "id": "peluqueria",
+    "description": "Peluquería de barrio muy colorida: dos sillones de peluquería rosas frente a espejos redondos rodeados de bombillas, un secador de casco antiguo de pie, estantes con botes de champú y tintes de colores, un carrito con rulos y cepillos, suelo de damero blanco y negro, una planta grande y un escaparate a la calle.",
+    "story": "2026-12-01-el-arbitro-que-pitaba-mentiras"
   }
 ]

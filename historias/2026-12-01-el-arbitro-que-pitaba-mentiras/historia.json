@@ -1,0 +1,938 @@
+{
+  "id": "2026-12-01-el-arbitro-que-pitaba-mentiras",
+  "theme": "paridas-random",
+  "title": "El árbitro que pitaba mentiras",
+  "synopsis": "Eusebio, árbitro de fútbol de barrio, se traga el silbato de un balonazo en pleno partido y, desde entonces, su pecho pita cada vez que alguien miente cerca de él. Marisol, su mejor amiga desde el colegio y peluquera, acaba de ganar la lotería y el sábado se casa con Ricardo, un piloto guapísimo con mansión. En la cena de presentación, cada frase de Ricardo hace pitar a Eusebio, y cuando le jura amor a Marisol el pitido es tan largo que estallan las copas. Marisol le pregunta a Eusebio si está celoso, él dice que no y su propio pecho lo delata: lleva veinte años enamorado de ella. Ricardo la convence de que son celos. Al día siguiente, Vanessa, la supuesta hermana de Ricardo, va a peinarse a la peluquería y Eusebio, escondido bajo el secador, vuelve a pitar. Marisol no le cree y le prohíbe ir a la boda. Esa noche, Vanessa besa a Ricardo: no son hermanos y van a por la lotería. En la boda, Ricardo jura amor a Marisol y no suena nada... hasta que se oye un pitido desde dentro de la tarta. Eusebio sale de la tarta lleno de nata y le pide a Marisol que le haga dos preguntas a Ricardo. Si es piloto: pitido. Si Vanessa es su hermana: el pitido tumba la lámpara de araña y Vanessa estalla, porque le prometió una isla con la lotería. Marisol le da una bofetada a Ricardo, que huye con Vanessa jurando que volverá, y el pecho de Eusebio pita. Marisol le pregunta a Eusebio si de verdad la quiere y no suena nada. Lo besa, Eusebio tose y el silbato sale por fin. Un mes después se casan en el campo de fútbol y Marisol pita el final del partido.",
+  "tropes": [
+    "El hombre que pita cuando alguien miente",
+    "El novio estafador que va a por la lotería",
+    "La falsa hermana que es la novia del villano",
+    "El amigo enamorado en secreto desde el colegio"
+  ],
+  "setting": "Un campo de fútbol de barrio, el hospital, una peluquería de barrio y la mansión donde se celebra la boda.",
+  "created": "2026-12-01",
+  "narrator": {
+    "voiceId": "g10k86KeEUyBqW9lcKYg",
+    "name": "Lizy",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "marisol",
+      "name": "Marisol Peña",
+      "description": "Protagonista. Peluquera de 29 años, alegre, ingenua y romántica, que acaba de ganar la lotería. Menuda, piel morena clara. Pelo rosa chicle cardado en un moño enorme en lo alto de la cabeza, lleno de rulos de colores; el pelo no cae por delante del pecho. Bata de peluquera fucsia con cuello blanco y unas tijeras doradas colgadas al cuello de una cadena.",
+      "gender": "female",
+      "colors": {
+        "skin": "#d9a57f",
+        "hair": "#f27eb5",
+        "outfit": "#d6337a",
+        "eyes": "#5a3a22",
+        "lips": "#c23a64"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_5",
+      "kind": "human",
+      "voiceId": "yiWEefwu5z3DQCM79clN",
+      "voiceName": "Laura López",
+      "arms": true
+    },
+    {
+      "id": "eusebio",
+      "name": "Eusebio Calvo",
+      "description": "Árbitro de fútbol de barrio de 31 años, tímido, bueno y honrado, enamorado en secreto de Marisol desde el colegio. Delgado y desgarbado, piel clara. Pelo castaño rizado y despeinado y orejas grandes. Camiseta de árbitro amarilla fluorescente con cuello negro y, colgado al cuello, un cordón rojo sin silbato.",
+      "gender": "male",
+      "colors": {
+        "skin": "#f0c9a8",
+        "hair": "#6b4226",
+        "outfit": "#e8e23a",
+        "eyes": "#4a6a3a",
+        "lips": "#b8786a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_2",
+      "kind": "human",
+      "voiceId": "9F4C8ztpNUmXkdDDbz3J",
+      "voiceName": "Dan",
+      "arms": true
+    },
+    {
+      "id": "ricardo",
+      "name": "Ricardo Del Monte",
+      "description": "El novio de Marisol, 36 años, guapo, encantador y mentiroso de profesión; dice que es piloto. Alto, bronceado exagerado y una sonrisa blanquísima. Pelo rubio engominado con un tupé perfecto. Chaqueta de piloto azul marino con galones dorados en los hombros, camisa blanca, corbata negra y unas gafas de sol de aviador sobre el tupé.",
+      "gender": "male",
+      "colors": {
+        "skin": "#c98c5e",
+        "hair": "#e0b84a",
+        "outfit": "#1f2f5a",
+        "eyes": "#3a5a7a",
+        "lips": "#a86a5a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_4",
+      "kind": "human",
+      "voiceId": "dlGxemPxFMTY7iXagmOj",
+      "voiceName": "Fernando Martínez",
+      "arms": true
+    },
+    {
+      "id": "vanessa",
+      "name": "Vanessa Rubio",
+      "description": "La supuesta hermana de Ricardo, 33 años, en realidad su novia y cómplice: descarada y teatral. Alta, piel clara y labios rojo intenso. Pelo negro larguísimo y liso recogido en una coleta alta que cae por la espalda. Vestido de estampado de leopardo y unas gafas de sol enormes de montura blanca sobre la cabeza.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f2d0b8",
+        "hair": "#141016",
+        "outfit": "#d39a3e",
+        "eyes": "#3a2a1a",
+        "lips": "#c0102a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "kjHz50TasdqbpbfK4uaN",
+      "voiceName": "Melissa",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "campo-futbol",
+    "hospital",
+    "peluqueria",
+    "salon-mansion"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "campo-futbol",
+      "description": "Campo de fútbol de barrio de tierra por la tarde: una portería blanca con la red algo rota, líneas de cal blancas en el suelo, una grada pequeña de cemento con bancos de colores, una valla metálica verde alrededor, dos focos altos apagados y, detrás, edificios de pisos y un cielo azul con nubes.",
+      "closestExisting": "feria-ganado"
+    },
+    {
+      "id": "peluqueria",
+      "description": "Peluquería de barrio muy colorida: dos sillones de peluquería rosas frente a espejos redondos rodeados de bombillas, un secador de casco antiguo de pie, estantes con botes de champú y tintes de colores, un carrito con rulos y cepillos, suelo de damero blanco y negro, una planta grande y un escaparate a la calle.",
+      "closestExisting": "taller-costura"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "El silbato tragado",
+      "hook": "Desde que se tragó el silbato, Eusebio pita cuando alguien miente.",
+      "recap": "",
+      "caption": "Se tragó el silbato y ahora pita con cada mentira. Parte 1/3 #humor #random #storytime #absurdo #arbitro",
+      "music": "beginning-of-conflict",
+      "scenes": [
+        {
+          "background": "campo-futbol",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "eusebio",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Eusebio era árbitro de barrio. Un balonazo en el pecho… y glup.",
+              "expression": null
+            },
+            {
+              "speaker": "eusebio",
+              "text": "[nervous] Tranquilos… creo que me he tragado el silbato.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "hospital",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "eusebio",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En el hospital, la enfermera le juró que la inyección no dolería.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y de su pecho salió un ruido. ¡Piiiii!",
+              "expression": null
+            },
+            {
+              "speaker": "eusebio",
+              "text": "[gasps] ¿Eso ha sonado dentro de mí?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "peluqueria",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "marisol",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "eusebio",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la peluquería de Marisol, una clienta dijo que le encantaba su flequillo. ¡Piiii!",
+              "expression": null
+            },
+            {
+              "speaker": "marisol",
+              "text": "[laughs] Eusebio, me vas a espantar a la clientela.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "peluqueria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "marisol",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "eusebio",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Marisol, su amiga del colegio, ganó la lotería. Y el sábado se casaba con Ricardo.",
+              "expression": null
+            },
+            {
+              "speaker": "marisol",
+              "text": "[excited] Esta noche cenamos en su mansión. ¡Ven a conocerlo!",
+              "expression": "happy"
+            },
+            {
+              "speaker": "eusebio",
+              "text": "[sad] Claro… allí estaré.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "eusebio",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "marisol",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "ricardo",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "ricardo",
+              "text": "Eusebio, por fin. Marisol me ha hablado maravillas de ti.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "¡Piiii!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "eusebio",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "ricardo",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "ricardo",
+              "text": "Soy piloto. Y esta mansión es de mi familia.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "¡Piiiiiii! Eusebio se tapó el pecho con un cojín.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "ricardo",
+          "characters": [
+            {
+              "id": "marisol",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "ricardo",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "marisol",
+              "text": "[tenderly] Mi amor… ¿me quieres?",
+              "expression": null
+            },
+            {
+              "speaker": "ricardo",
+              "text": "[tenderly] Más que a mi propia vida.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "El pitido fue tan largo… que estallaron todas las copas.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "eusebio",
+          "characters": [
+            {
+              "id": "marisol",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "eusebio",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "marisol",
+              "text": "[angry] Eusebio. ¿Tú estás celoso?",
+              "expression": null
+            },
+            {
+              "speaker": "eusebio",
+              "text": "[nervous] ¿Yo? Para nada.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Y sonó el pitido más largo de todos.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "El secador del fondo",
+      "hook": "Eusebio llevaba veinte años enamorado de ella… y acababa de pitarlo.",
+      "recap": "Eusebio pita cuando alguien miente. El novio de Marisol hizo estallar las copas… y Eusebio se delató.",
+      "caption": "Nadie le cree al árbitro que pita mentiras. Parte 2/3 #humor #random #storytime #absurdo #boda",
+      "music": "patron-saint-of-heists",
+      "scenes": [
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "eusebio",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "marisol",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "marisol",
+              "text": "[gasps] Eusebio… ¿estás enamorado de mí?",
+              "expression": null
+            },
+            {
+              "speaker": "eusebio",
+              "text": "Desde que me prestaste tu goma de borrar en el colegio.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "eusebio",
+              "position": "left",
+              "expression": "in-love",
+              "action": "exit-left"
+            },
+            {
+              "id": "marisol",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "ricardo",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "ricardo",
+              "text": "[sarcastic] Está celoso, mi amor. Ese ruidito lo hace con la boca.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "¡Piiiiii!",
+              "expression": null
+            },
+            {
+              "speaker": "marisol",
+              "text": "[sad] Eusebio, vete, por favor. El sábado me caso.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "peluqueria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "marisol",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "vanessa",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al día siguiente llegó Vanessa, la hermana de Ricardo.",
+              "expression": null
+            },
+            {
+              "speaker": "vanessa",
+              "text": "[sarcastic] Peinado de boda, cariño. Mi hermanito se merece lo mejor.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y desde el secador del fondo… ¡Piiiii!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "peluqueria",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "eusebio",
+          "characters": [
+            {
+              "id": "marisol",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "eusebio",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "vanessa",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "marisol",
+              "text": "[angry] ¡Eusebio! ¿Escondido en el secador?",
+              "expression": null
+            },
+            {
+              "speaker": "eusebio",
+              "text": "[desperate] ¡No es su hermana! ¡Mi pecho nunca se equivoca!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "marisol",
+              "text": "[crying] Ni se te ocurra venir a mi boda.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "ricardo",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "vanessa",
+              "position": "right",
+              "expression": "in-love",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Vanessa besó a Ricardo. Muy poco de hermana.",
+              "expression": null
+            },
+            {
+              "speaker": "vanessa",
+              "text": "[mischievously] El sábado dice sí, quiero… y la lotería es nuestra.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "ricardo",
+              "text": "[laughs] Y ese árbitro no pitará en mi boda.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "marisol",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "ricardo",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El sábado, el juez le preguntó si la amaba.",
+              "expression": null
+            },
+            {
+              "speaker": "ricardo",
+              "text": "[tenderly] Con todo mi corazón.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Silencio. Ni un pitido.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "ricardo",
+          "characters": [
+            {
+              "id": "marisol",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "ricardo",
+              "position": "right",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y entonces, desde dentro de la tarta de cinco pisos…",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] ¡Piiiiiiiiii!",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Dos preguntas",
+      "hook": "Eusebio salió de la tarta de boda… cubierto de nata y pitando.",
+      "recap": "Ricardo quiere la lotería de Marisol. Y Eusebio, que pita mentiras, se coló en la boda.",
+      "caption": "Dos preguntas bastaron para destapar al novio. Parte 3/3 #humor #random #storytime #absurdo #boda",
+      "music": "inspiration",
+      "scenes": [
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "eusebio",
+              "position": "center",
+              "expression": "angry",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La tarta explotó y de dentro salió Eusebio, lleno de nata.",
+              "expression": null
+            },
+            {
+              "speaker": "eusebio",
+              "text": "[shouts] ¡Alto el partido! ¡Esta boda tiene falta!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "eusebio",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "marisol",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "ricardo",
+              "position": "right",
+              "expression": "angry",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "ricardo",
+              "text": "[shouts] ¡Seguridad! ¡Saquen a este pastel!",
+              "expression": null
+            },
+            {
+              "speaker": "eusebio",
+              "text": "Marisol, hazle dos preguntas. Solo dos.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "marisol",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "ricardo",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "marisol",
+              "text": "Ricardo, ¿eres piloto?",
+              "expression": null
+            },
+            {
+              "speaker": "ricardo",
+              "text": "[nervous] Claro, mi amor.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "¡Piiii! No tenía ni carnet de conducir.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "vanessa",
+          "characters": [
+            {
+              "id": "marisol",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "ricardo",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "vanessa",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "marisol",
+              "text": "[angry] ¿Y Vanessa es tu hermana?",
+              "expression": null
+            },
+            {
+              "speaker": "ricardo",
+              "text": "[desperate] ¡Sí! ¡Mi hermana del alma!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "El pitido tumbó la lámpara de araña.",
+              "expression": null
+            },
+            {
+              "speaker": "vanessa",
+              "text": "[angry] ¿Hermana? ¡Me prometiste una isla con su lotería!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "marisol",
+              "position": "left",
+              "expression": "angry",
+              "action": "slap"
+            },
+            {
+              "id": "ricardo",
+              "position": "right",
+              "expression": "surprised",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "marisol",
+              "text": "[angry] ¡Mentiroso! ¡Esto por mis copas!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Ricardo huyó con Vanessa jurando que volvería. ¡Piiii! Nunca volvió.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "marisol",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "eusebio",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "marisol",
+              "text": "[tenderly] Eusebio… ¿de verdad me quieres?",
+              "expression": null
+            },
+            {
+              "speaker": "eusebio",
+              "text": "[tenderly] Desde la goma de borrar.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Silencio. Ni un pitido. El silencio más bonito del mundo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "marisol",
+              "position": "left",
+              "expression": "in-love",
+              "action": "hug"
+            },
+            {
+              "id": "eusebio",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Lo besó con nata y todo. Eusebio tosió… y el silbato salió por fin.",
+              "expression": null
+            },
+            {
+              "speaker": "marisol",
+              "text": "[laughs] Me lo quedo. Por si algún día me mientes.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "campo-futbol",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "marisol",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "eusebio",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Un mes después se casaron en el campo de fútbol.",
+              "expression": null
+            },
+            {
+              "speaker": "marisol",
+              "text": "[excited] ¡Final del partido! Eusebio, uno. Mentirosos, cero.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-01T04:01:57.245Z"
+}
