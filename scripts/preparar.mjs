@@ -428,7 +428,7 @@ const ordenEstado = async () => {
 
 // --- Todo de una vez, con Claude Code sin interfaz (./preparar-todo.sh) ----------------------
 
-const DIAS_MAX = 10;
+const DIAS_MAX = 20;
 /** Veces que se vuelve a planificar si GitHub cambia a mitad (Actions publica mientras tanto). */
 const RONDAS = 3;
 
