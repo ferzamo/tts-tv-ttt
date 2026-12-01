@@ -551,27 +551,54 @@
               "id": "alba",
               "position": "left",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "cristina",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Alba corrió a la bodega con la carta. Cristina la esperaba.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "alba",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "cristina",
               "text": "[smug] Mi madre ya lo sabe. Le dije que vienes a por su dinero.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cristina",
+                "action": "hands-on-hips",
+                "target": "alba"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "alba",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "cristina"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "bodega",
@@ -582,27 +609,54 @@
               "id": "alba",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "cristina",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "alba",
               "text": "[desperate] ¡Tengo la carta de mi madre!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": {
+                "character": "alba",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "alba"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Cristina se la arrancó y la hundió en un barril de vino.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cristina",
+                "action": "push",
+                "target": "alba"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "alba",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "bodega",
@@ -613,33 +667,62 @@
               "id": "alba",
               "position": "left",
               "expression": "crying",
-              "action": "exit-left"
+              "action": "exit-left",
+              "depth": "normal"
             },
             {
               "id": "ines",
               "position": "center",
               "expression": "angry",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             },
             {
               "id": "cristina",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "ines",
               "text": "[angry] Fuera de mi bodega. No quiero volver a verte.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ines",
+                "action": "point",
+                "target": "alba"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "alba",
               "text": "[crying] Señora… soy su hija.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "alba",
+                "action": "hand-on-heart",
+                "target": "ines"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ines",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "alba"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "vinedo",
@@ -650,27 +733,52 @@
               "id": "alba",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "marcos",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "marcos",
               "text": "Alba, yo te creo. Y sé cómo demostrarlo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marcos",
+                "action": "hand-on-heart",
+                "target": "alba"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Una prueba de ADN. Solo hacía falta un pelo de doña Inés.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "alba",
+                "action": "nod",
+                "target": "marcos"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "alba"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "dormitorio",
@@ -681,21 +789,41 @@
               "id": "marcos",
               "position": "center",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Marcos tomó el cepillo de doña Inés.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "marcos",
               "text": "[whispers] Perdóneme, señora. Es por su hija de verdad.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marcos",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "marcos"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "dormitorio",
@@ -706,27 +834,48 @@
               "id": "marcos",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "cristina",
               "position": "right",
               "expression": "angry",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "cristina",
               "text": "[angry] ¿Qué haces con el cepillo de mi madre?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cristina",
+                "action": "point",
+                "target": "marcos"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "marcos",
               "text": "Lo que tú debiste hacer: buscar la verdad.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "marcos"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "dormitorio",
@@ -737,27 +886,55 @@
               "id": "marcos",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "cristina",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "cristina",
               "text": "[smug] Lo sé desde los quince años. Y no pienso devolver nada.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cristina",
+                "action": "hands-on-hips",
+                "target": "marcos"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "marcos",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "cristina"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Los resultados llegarían el sábado. En plena fiesta de la vendimia.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cristina",
+                "action": "turn-away",
+                "target": "marcos"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -778,27 +955,51 @@
               "id": "cristina",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ines",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Fiesta de la vendimia. Todo el pueblo bailando entre las viñas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Doña Inés iba a coronar a Cristina.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cristina",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": {
+                "character": "ines",
+                "item": "wine-glass"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "vinedo",
@@ -809,33 +1010,61 @@
               "id": "marcos",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "cristina",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ines",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "marcos",
               "text": "[shouts] ¡Alto! Doña Inés, antes de coronarla… lea esto.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "marcos",
+                "item": "document"
+              },
+              "reaction": {
+                "character": "ines",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Era el sobre del laboratorio.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cristina",
+                "action": "step-back",
+                "target": "marcos"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "vinedo",
@@ -846,21 +1075,44 @@
               "id": "ines",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Doña Inés leyó. Y se le cayó la corona.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "ines",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "ines"
+              }
             },
             {
               "speaker": "ines",
               "text": "[crying] Noventa y nueve por ciento… Alba es mi hija.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "ines",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ines"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "vinedo",
@@ -871,27 +1123,52 @@
               "id": "alba",
               "position": "left",
               "expression": "crying",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "ines",
               "position": "right",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "alba",
               "text": "[crying] Yo no quería su dinero. Solo quería conocerla.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "alba",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ines",
               "text": "[sobbing] Y yo te eché de mi bodega.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ines",
+                "action": "hug",
+                "target": "alba"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "vinedo",
@@ -902,27 +1179,54 @@
               "id": "marcos",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "cristina",
               "position": "right",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "cristina",
               "text": "[angry] ¡Veinticinco años siendo su hija! ¿Y ahora qué soy yo?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cristina",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "cristina"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Marcos le devolvió el anillo: Cristina lo sabía desde los quince.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "marcos",
+                "item": "ring"
+              },
+              "reaction": {
+                "character": "cristina",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "detail",
+                "character": "marcos"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "vinedo",
@@ -933,27 +1237,52 @@
               "id": "ines",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "cristina",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "ines",
               "text": "[angry] Lo sabías… y dejaste que humillaran a mi hija.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ines",
+                "action": "point",
+                "target": "cristina"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "cristina",
               "text": "[crying] Tenía miedo de perderlo todo.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "cristina",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "cristina"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "vinedo",
@@ -964,27 +1293,55 @@
               "id": "ines",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "cristina",
               "position": "right",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "ines",
               "text": "Te crie y te quiero. Pero mañana vendimias tú.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ines",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "cristina",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Por primera vez en su vida, Cristina se manchó las manos de uva.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "cristina",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "cristina"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "vinedo",
@@ -995,27 +1352,51 @@
               "id": "alba",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "marcos",
               "position": "right",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "marcos",
               "text": "[tenderly] Te dije que esta tierra sabría quién eres.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "alba",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "marcos"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Alba lo besó entre las viñas. Esa noche la coronaron a ella.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "alba",
+                "action": "kiss",
+                "target": "marcos"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         }
       ]
     }

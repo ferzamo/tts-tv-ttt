@@ -645,27 +645,55 @@
               "id": "eusebio",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "marisol",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "marisol",
               "text": "[gasps] Eusebio… ¿estás enamorado de mí?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marisol",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "marisol"
+              }
             },
             {
               "speaker": "eusebio",
               "text": "Desde que me prestaste tu goma de borrar en el colegio.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "eusebio",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "marisol",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "salon-mansion",
@@ -676,38 +704,73 @@
               "id": "eusebio",
               "position": "left",
               "expression": "in-love",
-              "action": "exit-left"
+              "action": "exit-left",
+              "depth": "normal"
             },
             {
               "id": "marisol",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ricardo",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "ricardo",
               "text": "[sarcastic] Está celoso, mi amor. Ese ruidito lo hace con la boca.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ricardo",
+                "action": "walk-to",
+                "target": "marisol"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "¡Piiiiii!",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "ricardo",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "marisol",
               "text": "[sad] Eusebio, vete, por favor. El sábado me caso.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "ricardo",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "marisol"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "peluqueria",
@@ -718,32 +781,67 @@
               "id": "marisol",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "vanessa",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Al día siguiente llegó Vanessa, la hermana de Ricardo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "vanessa",
               "text": "[sarcastic] Peinado de boda, cariño. Mi hermanito se merece lo mejor.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "vanessa",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "vanessa"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y desde el secador del fondo… ¡Piiiii!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marisol",
+                "action": "step-back",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "marisol",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "peluqueria",
@@ -754,38 +852,81 @@
               "id": "marisol",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "eusebio",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "vanessa",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "marisol",
               "text": "[angry] ¡Eusebio! ¿Escondido en el secador?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marisol",
+                "action": "point",
+                "target": "eusebio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "eusebio",
               "text": "[desperate] ¡No es su hermana! ¡Mi pecho nunca se equivoca!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "eusebio",
+                "action": "point",
+                "target": "vanessa"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "vanessa",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "marisol",
               "text": "[crying] Ni se te ocurra venir a mi boda.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "marisol",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "eusebio",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "marisol"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -796,32 +937,71 @@
               "id": "ricardo",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "vanessa",
               "position": "right",
               "expression": "in-love",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Vanessa besó a Ricardo. Muy poco de hermana.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "vanessa",
+                "action": "kiss",
+                "target": "ricardo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "vanessa",
               "text": "[mischievously] El sábado dice sí, quiero… y la lotería es nuestra.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "vanessa",
+                "action": "lean-in",
+                "target": "ricardo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "vanessa"
+              }
             },
             {
               "speaker": "ricardo",
               "text": "[laughs] Y ese árbitro no pitará en mi boda.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ricardo",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "vanessa",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "salon-mansion",
@@ -832,32 +1012,69 @@
               "id": "marisol",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ricardo",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El sábado, el juez le preguntó si la amaba.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "marisol",
+                "item": "bouquet"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ricardo",
               "text": "[tenderly] Con todo mi corazón.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "ricardo",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "marisol",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ricardo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Silencio. Ni un pitido.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "ricardo",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "salon-mansion",
@@ -868,27 +1085,55 @@
               "id": "marisol",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ricardo",
               "position": "right",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Y entonces, desde dentro de la tarta de cinco pisos…",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ricardo",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] ¡Piiiiiiiiii!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marisol",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ricardo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "marisol"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },
@@ -909,21 +1154,41 @@
               "id": "eusebio",
               "position": "center",
               "expression": "angry",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "La tarta explotó y de dentro salió Eusebio, lleno de nata.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "eusebio",
               "text": "[shouts] ¡Alto el partido! ¡Esta boda tiene falta!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "eusebio",
+                "action": "point",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "salon-mansion",
@@ -934,33 +1199,59 @@
               "id": "eusebio",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "marisol",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ricardo",
               "position": "right",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "ricardo",
               "text": "[shouts] ¡Seguridad! ¡Saquen a este pastel!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ricardo",
+                "action": "point",
+                "target": "eusebio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "eusebio",
               "text": "Marisol, hazle dos preguntas. Solo dos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "eusebio",
+                "action": "lean-in",
+                "target": "marisol"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "eusebio"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -971,32 +1262,63 @@
               "id": "marisol",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ricardo",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "marisol",
               "text": "Ricardo, ¿eres piloto?",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "marisol"
+              }
             },
             {
               "speaker": "ricardo",
               "text": "[nervous] Claro, mi amor.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ricardo",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ricardo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "¡Piiii! No tenía ni carnet de conducir.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "marisol",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -1007,43 +1329,90 @@
               "id": "marisol",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ricardo",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "vanessa",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "marisol",
               "text": "[angry] ¿Y Vanessa es tu hermana?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marisol",
+                "action": "hands-on-hips",
+                "target": "ricardo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ricardo",
               "text": "[desperate] ¡Sí! ¡Mi hermana del alma!",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ricardo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "El pitido tumbó la lámpara de araña.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ricardo",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "vanessa",
               "text": "[angry] ¿Hermana? ¡Me prometiste una isla con su lotería!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "vanessa",
+                "action": "point",
+                "target": "ricardo"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "marisol",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -1054,27 +1423,55 @@
               "id": "marisol",
               "position": "left",
               "expression": "angry",
-              "action": "slap"
+              "action": "slap",
+              "depth": "normal"
             },
             {
               "id": "ricardo",
               "position": "right",
               "expression": "surprised",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "marisol",
               "text": "[angry] ¡Mentiroso! ¡Esto por mis copas!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marisol",
+                "action": "slap",
+                "target": "ricardo"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ricardo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Ricardo huyó con Vanessa jurando que volvería. ¡Piiii! Nunca volvió.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ricardo",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -1085,32 +1482,67 @@
               "id": "marisol",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "eusebio",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "marisol",
               "text": "[tenderly] Eusebio… ¿de verdad me quieres?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marisol",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "marisol"
+              }
             },
             {
               "speaker": "eusebio",
               "text": "[tenderly] Desde la goma de borrar.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "eusebio",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "marisol",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "eusebio"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Silencio. Ni un pitido. El silencio más bonito del mundo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "salon-mansion",
@@ -1121,27 +1553,52 @@
               "id": "marisol",
               "position": "left",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "eusebio",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Lo besó con nata y todo. Eusebio tosió… y el silbato salió por fin.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "marisol",
+                "action": "kiss",
+                "target": "eusebio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "marisol",
               "text": "[laughs] Me lo quedo. Por si algún día me mientes.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "marisol",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "marisol"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "campo-futbol",
@@ -1152,27 +1609,47 @@
               "id": "marisol",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "eusebio",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Un mes después se casaron en el campo de fútbol.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "marisol",
+                "item": "bouquet"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "marisol",
               "text": "[excited] ¡Final del partido! Eusebio, uno. Mentirosos, cero.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "marisol"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }

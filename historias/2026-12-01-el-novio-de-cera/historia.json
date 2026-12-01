@@ -131,32 +131,67 @@
               "id": "nieves",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Nieves, vigilante nocturna del museo de cera, hablaba cada noche con su figura favorita: el galán.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "nieves",
+                "action": "walk-to",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "nieves",
               "text": "Buenas noches, guapo. [sighs] Hoy tampoco me ha llamado nadie.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "nieves",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "nieves"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y entonces el galán estornudó.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "nieves",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "benito"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "museo-cera",
@@ -167,32 +202,67 @@
               "id": "nieves",
               "position": "left",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "nieves",
               "text": "[shouts] ¡Las figuras de cera no estornudan!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "nieves",
+                "action": "step-back",
+                "target": "benito"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "benito",
               "text": "[whispers] Por favor, no grite. Llevo tres años sin rascarme la nariz.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "benito",
+                "action": "lean-in",
+                "target": "nieves"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "benito"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Se rascó. Fue el momento más feliz de su vida.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "benito",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "calle-lluvia",
@@ -203,26 +273,57 @@
               "id": "benito",
               "position": "center",
               "expression": "surprised",
-              "action": "exit-left"
+              "action": "exit-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "benito",
               "text": "Soy Benito. No soy de cera. Soy un novio a la fuga.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "benito",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "benito"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Hace tres años huyó de su boda por la ventana del baño.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "benito",
               "text": "Me escondí aquí, ella entró detrás... y me quedé quieto.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "benito",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "museo-cera",
@@ -233,32 +334,64 @@
               "id": "nieves",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "nieves",
               "text": "¿Tres años quieto? ¿Y cómo comes?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "nieves",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "nieves"
+              }
             },
             {
               "speaker": "benito",
               "text": "Los turistas me tiran palomitas. Tengo buena puntería.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Nieves se rio por primera vez en meses.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "nieves",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "nieves"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "museo-cera",
@@ -269,27 +402,51 @@
               "id": "nieves",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Hablaron hasta el amanecer.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "nieves",
               "text": "[tenderly] Mañana te traigo croquetas. De verdad, no de cera.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "nieves",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "benito",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "nieves"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "museo-cera",
@@ -300,38 +457,74 @@
               "id": "nieves",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "benito",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rebeca",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "A las nueve llegó la nueva directora, Rebeca. Con vestido de novia. Y velo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rebeca",
               "text": "Me dejaron plantada hace tres años. No pienso quitármelo.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "rebeca",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "rebeca"
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Benito se puso más pálido que la cera. Era su novia.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "benito",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "benito",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "benito"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         }
       ]
     },

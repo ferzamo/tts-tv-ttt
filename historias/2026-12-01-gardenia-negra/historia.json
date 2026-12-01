@@ -129,32 +129,64 @@
               "id": "irene",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "alvaro",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Irene era perfumista en Perfumes Montero. La llamaron a la lectura del testamento del dueño.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "irene",
               "text": "¿Yo? Si solo trabajo en el laboratorio...",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "irene",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "alvaro",
               "text": "Tranquila, mi amor. Yo estoy contigo.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "alvaro",
+                "action": "lean-in",
+                "target": "irene"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "oficina",
@@ -165,38 +197,71 @@
               "id": "irene",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "alvaro",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "leonor",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces entró doña Leonor, la viuda, oliendo a su perfume de siempre: Gardenia Negra.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Su marido lo creó solo para ella. No existe otro frasco.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leonor",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "leonor"
+              }
             },
             {
               "speaker": "leonor",
               "text": "¿Qué hace aquí la empleada?",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "leonor",
+                "action": "point",
+                "target": "irene"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "oficina",
@@ -207,33 +272,54 @@
               "id": "alvaro",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             },
             {
               "id": "irene",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "leonor",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El notario abrió el sobre y leyó.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Dejo mi fábrica entera... a mi hija, Irene Castillo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "irene",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "leonor"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "oficina",
@@ -244,21 +330,45 @@
               "id": "irene",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "irene",
               "text": "[gasps] ¿Su hija? ¡Mi madre nunca me dijo nada!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "irene",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             },
             {
               "speaker": "narrator",
               "text": "El hombre que la saludaba cada mañana en el pasillo era su padre.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "irene",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "oficina",
@@ -269,27 +379,55 @@
               "id": "irene",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "leonor",
               "position": "right",
               "expression": "angry",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "leonor",
               "text": "[shouts] ¡Mentira! ¡Mi marido no tenía hijos!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "leonor",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "leonor"
+              }
             },
             {
               "speaker": "leonor",
               "text": "Esta fábrica nunca será tuya, niña. Te lo juro.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "leonor",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "irene",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "oficina",
@@ -300,27 +438,48 @@
               "id": "irene",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "alvaro",
               "position": "center",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "alvaro",
               "text": "No llores, mi amor. Ahora todo será más fácil para los dos.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "alvaro",
+                "action": "hug",
+                "target": "irene"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Irene lo abrazó. Y entonces lo notó.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "oficina",
@@ -331,32 +490,71 @@
               "id": "alvaro",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "irene",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En el cuello de su novio había un olor que conocía muy bien.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "irene",
+                "action": "lean-in",
+                "target": "alvaro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "irene",
               "text": "[whispers] Gardenia Negra...",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "irene",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "irene"
+              }
             },
             {
               "speaker": "narrator",
               "text": "El perfume que solo llevaba una mujer en el mundo. Doña Leonor.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "irene",
+                "action": "step-back",
+                "target": "alvaro"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "irene",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
