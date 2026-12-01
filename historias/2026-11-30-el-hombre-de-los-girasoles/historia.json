@@ -123,21 +123,41 @@
               "id": "lucia",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Lucía despertó en un hospital sin recordar nada. Ni siquiera su nombre.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lucia",
               "text": "[nervous] ¿Dónde estoy? ¿Quién soy?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "lucia",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lucia"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "hospital",
@@ -148,37 +168,82 @@
               "id": "lucia",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "gonzalo",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces entró un hombre con un ramo de rosas rojas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "gonzalo",
+                "item": "bouquet"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "gonzalo",
               "text": "[tenderly] Mi amor, soy Gonzalo. Tu marido. Tuviste un accidente.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "lucia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "gonzalo"
+              }
             },
             {
               "speaker": "lucia",
               "text": "Lo siento... No te recuerdo.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "lucia",
+                "action": "shake-head",
+                "target": "gonzalo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lucia"
+              }
             },
             {
               "speaker": "gonzalo",
               "text": "No importa. Yo me acuerdo por los dos.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "gonzalo",
+                "action": "lean-in",
+                "target": "lucia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "hospital",
@@ -189,27 +254,51 @@
               "id": "rosario",
               "position": "left",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "lucia",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pero cada mañana aparecía un girasol en su mesilla. Y nadie sabía quién lo dejaba.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rosario",
               "text": "[whispers] Lo trae un hombre, de madrugada. Y llora mirándote dormir.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rosario",
+                "action": "lean-in",
+                "target": "lucia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lucia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "rosario"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "hospital",
@@ -220,21 +309,37 @@
               "id": "lucia",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Lucía se hizo la dormida.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] A las tres, la puerta se abrió despacio.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lucia"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "hospital",
@@ -245,27 +350,55 @@
               "id": "lucia",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "daniel",
               "position": "right",
               "expression": "sad",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "daniel",
               "text": "[whispers] Vuelve a mí, Lucía. Por favor.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "daniel",
+                "action": "hand-on-heart",
+                "target": "lucia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lucia",
               "text": "[gasps] ¿Quién eres tú?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "lucia",
+                "action": "hand-to-mouth",
+                "target": "daniel"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "daniel",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "lucia"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "hospital",
@@ -276,38 +409,74 @@
               "id": "gonzalo",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "lucia",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "daniel",
               "position": "right",
               "expression": "crying",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pero antes de que él contestara, entró Gonzalo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "gonzalo",
               "text": "[shouts] ¡Seguridad! ¡Otra vez este loco!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "gonzalo",
+                "action": "point",
+                "target": "daniel"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lucia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Dos guardias se llevaron al desconocido a rastras.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lucia",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lucia"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "hospital",
@@ -318,27 +487,48 @@
               "id": "gonzalo",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "lucia",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "gonzalo",
               "text": "Es un acosador, amor. No te acerques a él.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "gonzalo",
+                "action": "lean-in",
+                "target": "lucia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Pero al irse, al desconocido se le había caído algo al suelo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lucia"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "hospital",
@@ -349,21 +539,44 @@
               "id": "lucia",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Un anillo de boda. Por dentro tenía grabado: Lucía y Daniel.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "lucia",
+                "item": "ring"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "lucia"
+              }
             },
             {
               "speaker": "lucia",
               "text": "[gasps] Si mi marido es Gonzalo... ¿quién es Daniel?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lucia",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lucia"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },

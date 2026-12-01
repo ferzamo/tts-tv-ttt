@@ -1009,32 +1009,66 @@
               "id": "camila",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "isabela",
               "position": "right",
               "expression": "crying",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "A primera hora, Julián le enseñó el vídeo a Isabela.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Ella corrió al taller de su hermana.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "camila",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "isabela",
               "text": "[crying] Perdóname. Elegí creer a la víbora equivocada.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "isabela",
+                "action": "cover-face",
+                "target": "camila"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "camila",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "isabela"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "taller-costura",
@@ -1045,27 +1079,51 @@
               "id": "camila",
               "position": "left",
               "expression": "happy",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "isabela",
               "position": "right",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "camila",
               "text": "[tenderly] Ya está. Y mira lo que hice anoche.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "camila"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Con los retazos, Camila había cosido dos vestidos iguales.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "isabela",
+                "action": "hand-to-mouth",
+                "target": "camila"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "isabela",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "pasarela",
@@ -1076,21 +1134,41 @@
               "id": "renata",
               "position": "center",
               "expression": "smug",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En el desfile, Renata salió a la pasarela como la nueva estrella.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "renata",
               "text": "Isabela no vendrá. Hoy la reina soy yo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "renata",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "renata"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "pasarela",
@@ -1101,33 +1179,61 @@
               "id": "camila",
               "position": "left",
               "expression": "happy",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "renata",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "isabela",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces se apagaron las luces... y salieron las gemelas, vestidas iguales.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "renata",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "renata",
               "text": "[gasps] ¡No! ¡Tú no tenías vestido!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "renata",
+                "action": "point",
+                "target": "camila"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "camila",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "pasarela",
@@ -1138,37 +1244,86 @@
               "id": "julian",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "renata",
               "position": "center",
               "expression": "surprised",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En la pantalla gigante apareció Renata con las tijeras.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "renata",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "julian",
               "text": "Todos lo vieron, Renata. Se acabó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "julian",
+                "action": "point",
+                "target": "renata"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "renata",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "renata",
               "text": "[shouts] ¡Esa vida tenía que ser mía!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "renata",
+                "action": "tremble",
+                "target": "julian"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "renata"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Seguridad la sacó entre abucheos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "renata",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "pasarela",
@@ -1179,27 +1334,55 @@
               "id": "camila",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "isabela",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "isabela",
               "text": "Nos separaron al nacer. Nadie nos vuelve a separar.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "isabela",
+                "action": "hand-on-heart",
+                "target": "camila"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "camila",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "isabela"
+              }
             },
             {
               "speaker": "camila",
               "text": "[laughs] Y ahora tendrás que compartir el armario.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "camila",
+                "action": "hug",
+                "target": "isabela"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "pasarela",
@@ -1210,33 +1393,59 @@
               "id": "camila",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "isabela",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "julian",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, el vestido de la costurera fue portada en todas partes.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "camila",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y las gemelas desfilaron juntas, de la mano, como siempre debió ser.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "isabela",
+                "action": "nod",
+                "target": "camila"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }

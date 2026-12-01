@@ -110,21 +110,41 @@
               "id": "fulgencio",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En el pueblo nadie se presentaba nunca contra don Fulgencio.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "fulgencio",
               "text": "Treinta años arreglando este pueblo. Bueno... prometiendo arreglarlo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fulgencio",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "feria-ganado",
@@ -135,32 +155,71 @@
               "id": "rocio",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "fulgencio",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "rocio",
               "text": "[angry] ¡Treinta años con el camino lleno de baches! ¡Hasta mi vaca lo haría mejor!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rocio",
+                "action": "point",
+                "target": "fulgencio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "fulgencio",
               "text": "[laughs] Pues que se presente tu vaca.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "fulgencio",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "rocio",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "fulgencio"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Rocío, la granjera, la presentó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rocio",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "mercado",
@@ -171,21 +230,41 @@
               "id": "rocio",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "La candidata se llamaba Lola. Pesaba seiscientos kilos y no prometía nada.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rocio",
               "text": "[excited] Lola no miente, no roba y no da discursos. ¡Todos con Lola!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rocio",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "rocio"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "feria-ganado",
@@ -196,21 +275,40 @@
               "id": "fulgencio",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "La noche de las elecciones, contaron los votos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Lola, ochocientos doce votos. Don Fulgencio... tres.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "fulgencio",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "fulgencio"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "feria-ganado",
@@ -221,16 +319,29 @@
               "id": "fulgencio",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "fulgencio",
               "text": "[shouts] ¿Tres? ¡Pero si en mi casa somos cuatro!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "fulgencio",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "fulgencio"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "feria-ganado",
@@ -241,32 +352,63 @@
               "id": "fulgencio",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "tomas",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El cuarto voto era de su hijo, Tomás.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "tomas",
               "text": "[nervous] Papá... yo voté a la vaca. Tiene mejores ideas.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "tomas"
+              }
             },
             {
               "speaker": "fulgencio",
               "text": "[angry] ¡Traidor! ¡Una vaca no va a gobernar mi pueblo!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "fulgencio",
+                "action": "point",
+                "target": "tomas"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "tomas",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "establo",
@@ -277,21 +419,37 @@
               "id": "rocio",
               "position": "center",
               "expression": "happy",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "A la mañana siguiente, Rocío fue al establo a peinar a la alcaldesa para su primer día.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rocio",
               "text": "[excited] Buenos días, señora alcaldesa...",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "rocio"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "establo",
@@ -302,21 +460,41 @@
               "id": "rocio",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pero el establo estaba vacío.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rocio",
               "text": "[gasps] ¡Lola! ¡Han secuestrado a la alcaldesa!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rocio",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "rocio"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },

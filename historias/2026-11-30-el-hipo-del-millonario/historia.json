@@ -602,32 +602,71 @@
               "id": "bruno",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "toni",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "bruno",
               "text": "[nervous] Toñi, yo... ¡hip!... nunca me atreví a hablarte.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "bruno",
+                "action": "hand-on-heart",
+                "target": "toni"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "toni",
               "text": "Diez años y solo me has dicho buenos días... y hip.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "toni",
+                "action": "hands-on-hips",
+                "target": "bruno"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "toni"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Bruno se puso rojo como un tomate.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "bruno",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "toni",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "bruno"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "salon-mansion",
@@ -638,21 +677,45 @@
               "id": "priscila",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Detrás de la cortina, Priscila lo oyó todo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "priscila",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "priscila",
               "text": "[mischievously] Si esa cocinera desaparece... adiós hipo y adiós competencia.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "priscila",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "priscila"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cocina",
@@ -663,32 +726,74 @@
               "id": "toni",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "priscila",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "priscila",
               "text": "Recoge tus cucharas. Bruno dice que estás despedida.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "priscila",
+                "action": "point",
+                "target": "toni"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "toni",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "toni",
               "text": "[crying] ¿Despedida? ¡Pero si su hipo dice que me quiere!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "toni",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "toni"
+              }
             },
             {
               "speaker": "priscila",
               "text": "[sarcastic] El hipo no firma nóminas, querida.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "priscila",
+                "action": "hands-on-hips",
+                "target": "toni"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "toni",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "parada-autobus",
@@ -699,21 +804,41 @@
               "id": "toni",
               "position": "center",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Toñi se fue con una maleta y una olla.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "toni",
               "text": "[sobbing] Diez años haciendo sopa... para nada.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "toni",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "toni"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "salon-mansion",
@@ -724,32 +849,74 @@
               "id": "bruno",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "priscila",
               "position": "right",
               "expression": "sad",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Priscila fue a ver a Bruno, con lágrimas de cocodrilo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "priscila",
+                "action": "walk-to",
+                "target": "bruno"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "priscila",
               "text": "[sad] Tu cocinera se ha ido. Para siempre.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "priscila",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "bruno",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "priscila"
+              }
             },
             {
               "speaker": "bruno",
               "text": "¿Toñi... se ha ido?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "bruno",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "priscila",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "bruno"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "salon-mansion",
@@ -760,27 +927,58 @@
               "id": "bruno",
               "position": "left",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "priscila",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Bruno se quedó blanco. Y pasó algo increíble...",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "bruno",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "priscila",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Silencio. El susto le quitó el hipo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "bruno",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "bruno",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "bruno"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -791,32 +989,67 @@
               "id": "bruno",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "priscila",
               "position": "right",
               "expression": "smug",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "priscila",
               "text": "[excited] ¡Te lo he quitado yo! Ya sabes lo que prometiste.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "priscila",
+                "action": "laugh",
+                "target": "bruno"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "priscila"
+              }
             },
             {
               "speaker": "bruno",
               "text": "[sad] Prometí casarme con quien me lo quitara.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "priscila",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "bruno"
+              }
             },
             {
               "speaker": "narrator",
               "text": "La boda sería mañana. Y nadie iba a avisar a Toñi.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "bruno",
+                "action": "turn-away",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -837,32 +1070,63 @@
               "id": "bruno",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "priscila",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "La iglesia estaba llena y Priscila, radiante.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "priscila",
               "text": "[excited] Sonríe, cariño. Nos ven cuatro millones de seguidores.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "priscila",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "priscila"
+              }
             },
             {
               "speaker": "bruno",
               "text": "[sighs] Sin hipo... me siento vacío.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "bruno",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "bruno"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "parada-autobus",
@@ -873,26 +1137,61 @@
               "id": "toni",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En la parada, Toñi se enteró: Bruno se casaba hoy.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "toni",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "toni"
+              }
             },
             {
               "speaker": "toni",
               "text": "[angry] ¡Pero si él no la quiere! ¡Lo dice su hipo!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "toni",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Agarró la olla y echó a correr.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "toni",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "iglesia",
@@ -903,27 +1202,48 @@
               "id": "bruno",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "priscila",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El cura preguntó si alguien se oponía a la boda.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Silencio total. Priscila sonrió.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "priscila",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "priscila"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "iglesia",
@@ -934,33 +1254,58 @@
               "id": "toni",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "bruno",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "priscila",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces se abrió la puerta. Era Toñi, sudando, con su olla.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "priscila",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "bruno",
               "text": "¡Hip! ¡Hip, hip, hip!",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "bruno",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "bruno"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "iglesia",
@@ -971,33 +1316,62 @@
               "id": "toni",
               "position": "left",
               "expression": "angry",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             },
             {
               "id": "bruno",
               "position": "center",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "priscila",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "toni",
               "text": "¡Me opongo! Ese hipo dice Toñi, Toñi, Toñi.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "toni",
+                "action": "point",
+                "target": "bruno"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "bruno",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "priscila",
               "text": "[shouts] ¡Mentira! ¡Ese hipo está comprado!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "priscila",
+                "action": "point",
+                "target": "toni"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "iglesia",
@@ -1008,27 +1382,52 @@
               "id": "bruno",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "priscila",
               "position": "right",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "priscila",
               "text": "[shouts] ¡Bu! ¡Buuu! ¡Que se te quite!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "priscila",
+                "action": "lean-in",
+                "target": "bruno"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Pero ningún susto funcionaba. Ese hipo era de amor.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "bruno",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "bruno"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "iglesia",
@@ -1039,27 +1438,54 @@
               "id": "toni",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "bruno",
               "position": "center",
               "expression": "in-love",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "bruno",
               "text": "[tenderly] Toñi... ¡hip!... ¿te casas conmigo?",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "bruno",
+                "item": "ring"
+              },
+              "reaction": {
+                "character": "toni",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "detail",
+                "character": "bruno"
+              }
             },
             {
               "speaker": "toni",
               "text": "[laughs] Solo si me dejas curarte con un beso.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "toni",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "toni"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "iglesia",
@@ -1070,22 +1496,36 @@
               "id": "toni",
               "position": "left",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "bruno",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Toñi lo besó. Y el hipo de Bruno desapareció para siempre.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "toni",
+                "action": "kiss",
+                "target": "bruno"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "iglesia",
@@ -1096,26 +1536,57 @@
               "id": "priscila",
               "position": "center",
               "expression": "angry",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "priscila",
               "text": "[angry] ¡Esto es un escándalo! ¡Hip!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "priscila",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Desde ese día, Priscila tiene hipo. Y en morse dice...",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "priscila",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "priscila"
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Dinero.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     }

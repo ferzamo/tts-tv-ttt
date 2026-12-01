@@ -590,38 +590,74 @@
               "id": "aries",
               "position": "left",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "libra",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "tauro",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "aries",
               "text": "[angry] ¡Siempre te quedas con todo lo mío!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aries",
+                "action": "point",
+                "target": "tauro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "tauro",
               "text": "Yo la vi primero. Y lo que es mío, es mío.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "aries",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "tauro"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Aries explotó. Tauro no soltó el pan. Típico.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aries",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "restaurante",
@@ -632,38 +668,74 @@
               "id": "aries",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "libra",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "tauro",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "libra",
               "text": "[nervous] Chicos, calma... Los dos me gustan muchísimo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "libra",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aries",
               "text": "[shouts] ¡Pues elige! ¡Ahora!",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "libra",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "aries"
+              }
             },
             {
               "speaker": "tauro",
               "text": "Sin prisa... pero elígeme a mí.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "tauro",
+                "action": "lean-in",
+                "target": "libra"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "restaurante",
@@ -674,21 +746,41 @@
               "id": "libra",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Libra abrió la boca. La cerró. La volvió a abrir.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "libra",
               "text": "[desperate] ¡No puedo! ¡Si ni siquiera sé elegir postre!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "libra",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "libra"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "restaurante",
@@ -699,21 +791,41 @@
               "id": "piscis",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Piscis lo miraba todo desde la barra.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "piscis",
               "text": "[sighs] Y yo escribiéndole un poema en cada servilleta...",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "piscis",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "piscis"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "salon-piso",
@@ -724,26 +836,60 @@
               "id": "libra",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En casa, Libra hizo una lista de pros y contras: empate.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "libra",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "libra"
+              }
             },
             {
               "speaker": "libra",
               "text": "[desperate] ¡El universo me odia!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "libra",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "libra"
+              }
             },
             {
               "speaker": "libra",
               "text": "Ya sé... ¡Que lo decidan ellos!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "libra",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "restaurante",
@@ -754,32 +900,63 @@
               "id": "aries",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "tauro",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Les mandó un mensaje: en su cumpleaños, el mejor regalo gana.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "aries",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "aries"
+              }
             },
             {
               "speaker": "aries",
               "text": "[mischievously] Prepárate, hermanito. Nadie olvidará mi regalo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "aries"
+              }
             },
             {
               "speaker": "tauro",
               "text": "Y yo, algo que nadie dejará en el plato.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tauro",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "salon-piso",
@@ -790,26 +967,59 @@
               "id": "libra",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Libra encontró en su bolso una servilleta con un poema.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "libra",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "libra"
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Firmado solo con una letra: P.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "libra",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "libra"
+              }
             },
             {
               "speaker": "libra",
               "text": "[gasps] ¿P? ¿Quién es P?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "libra",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     },
@@ -830,27 +1040,48 @@
               "id": "libra",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "aries",
               "position": "left",
               "expression": "happy",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Sábado, en la azotea. Aries llegó con una caja enorme.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aries",
               "text": "[excited] ¡Fuegos artificiales! ¡Tu nombre escrito en el cielo!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aries",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "azotea-fiesta",
@@ -861,32 +1092,68 @@
               "id": "aries",
               "position": "left",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "libra",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Los encendió sin leer las instrucciones... y reventó todos los globos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aries",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "libra",
               "text": "[gasps] ¡Aries! ¡Casi quemas el edificio!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "libra",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "libra"
+              }
             },
             {
               "speaker": "aries",
               "text": "¡Pero ha sido épico!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "aries",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "aries"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "azotea-fiesta",
@@ -897,32 +1164,67 @@
               "id": "libra",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "tauro",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces llegó Tauro, con una tarta de cinco pisos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "libra",
               "text": "[excited] ¡Qué maravilla! ¿Me das un trozo?",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "libra",
+                "action": "lean-in",
+                "target": "tauro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "libra"
+              }
             },
             {
               "speaker": "tauro",
               "text": "Del piso de arriba no. Ese es mío.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tauro",
+                "action": "shake-head",
+                "target": "libra"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "libra",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "tauro"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "azotea-fiesta",
@@ -933,38 +1235,74 @@
               "id": "aries",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "libra",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "tauro",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "aries",
               "text": "[angry] ¡Mi regalo fue más grande!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aries",
+                "action": "point",
+                "target": "tauro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "tauro",
               "text": "¡Pero el mío se puede comer!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tauro",
+                "action": "hands-on-hips",
+                "target": "aries"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "tauro"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y ninguno le preguntó a Libra qué quería.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "libra",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "azotea-fiesta",
@@ -975,32 +1313,59 @@
               "id": "libra",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "piscis",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces apareció Piscis, con una servilleta.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "piscis",
               "text": "[nervous] Feliz cumpleaños, Libra. Te escribí esto... como cada día.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "piscis",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "piscis"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Firmado con una P.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "piscis"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "azotea-fiesta",
@@ -1011,27 +1376,55 @@
               "id": "libra",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "piscis",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "libra",
               "text": "[gasps] ¿P de Piscis? ¿Eras tú?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "libra",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "libra"
+              }
             },
             {
               "speaker": "piscis",
               "text": "[tenderly] Cada servilleta. Durante un año.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "piscis",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "libra",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "azotea-fiesta",
@@ -1042,32 +1435,64 @@
               "id": "libra",
               "position": "left",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "piscis",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Y por primera vez en su vida, Libra no dudó.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "libra",
               "text": "[tenderly] Elijo al que me escucha.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "libra",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "libra"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y besó a Piscis delante de todos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "libra",
+                "action": "kiss",
+                "target": "piscis"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "azotea-fiesta",
@@ -1078,27 +1503,51 @@
               "id": "aries",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "tauro",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Aries y Tauro se miraron. Y por fin compartieron algo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "tauro",
               "text": "[sighs] Toma, hermano. Del piso de arriba.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "tauro",
+                "action": "walk-to",
+                "target": "aries"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "aries",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         }
       ]
     }

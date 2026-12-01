@@ -123,26 +123,52 @@
               "id": "maripaz",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Maripaz ordenaba veinte años de fotos de vacaciones cuando lo vio.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "maripaz",
+                "item": "photo"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "maripaz",
               "text": "[curious] ¿Y este señor quién es?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "maripaz"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Camisa hawaiana roja, sombrero de paja y helado de fresa. Al fondo. En todas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "maripaz"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "dormitorio",
@@ -153,32 +179,67 @@
               "id": "maripaz",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "chelo",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Llamó a su hermana Chelo, la que hacía todas las fotos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "maripaz",
               "text": "Sale en la playa, en la nieve... ¡y en la boda de la prima!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "maripaz",
+                "action": "point",
+                "target": "chelo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "chelo",
               "text": "[nervous] Será un fantasma. O un turista muy pesado.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "chelo",
+                "action": "step-back",
+                "target": "maripaz"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "maripaz",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "dormitorio",
@@ -189,27 +250,48 @@
               "id": "maripaz",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "chelo",
               "position": "right",
               "expression": "surprised",
-              "action": "turn-away"
+              "action": "turn-away",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Chelo no la miró a los ojos. Y Chelo siempre miraba a los ojos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "maripaz",
               "text": "Pues lo voy a encontrar.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "maripaz",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "maripaz"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "dormitorio",
@@ -220,26 +302,56 @@
               "id": "maripaz",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche subió todas las fotos a internet. Por la mañana, tres millones de visitas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "maripaz",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y un mensaje. De él. Se llamaba Anselmo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "maripaz"
+              }
             },
             {
               "speaker": "maripaz",
               "text": "[nervous] ¿Y qué me dice?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "maripaz",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "maripaz"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "playa-atardecer",
@@ -250,21 +362,44 @@
               "id": "anselmo",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Solo le mandaba una foto: él en la playa, hace veinte años.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Sonriendo a la cámara, con su sombrero de paja.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "anselmo",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "anselmo",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "anselmo"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "dormitorio",
@@ -275,26 +410,60 @@
               "id": "maripaz",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Y al fondo, comiéndose un helado de fresa...",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "maripaz",
               "text": "[gasps] ¡Esa soy yo!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "maripaz",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "maripaz"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Él salía en todas sus fotos. Y ella, en todas las de él.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "maripaz",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "maripaz",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -315,32 +484,60 @@
               "id": "maripaz",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "anselmo",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Quedaron en el chiringuito de siempre. Él llegó con la camisa hawaiana. Claro.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "anselmo",
               "text": "[nervous] Hola... Soy el del fondo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "anselmo"
+              }
             },
             {
               "speaker": "maripaz",
               "text": "[laughs] Y yo, la del helado.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "maripaz",
+                "action": "laugh",
+                "target": "anselmo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "chiringuito",
@@ -351,27 +548,55 @@
               "id": "maripaz",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "anselmo",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "maripaz",
               "text": "¿Me estabas siguiendo?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "maripaz",
+                "action": "lean-in",
+                "target": "anselmo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "maripaz"
+              }
             },
             {
               "speaker": "anselmo",
               "text": "[tenderly] Hace veinte años te vi comerte un helado... y no me atreví a hablarte.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "anselmo",
+                "action": "hand-on-heart",
+                "target": "maripaz"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "maripaz",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "chiringuito",
@@ -382,27 +607,48 @@
               "id": "maripaz",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "anselmo",
               "position": "right",
               "expression": "in-love",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Así que cada verano volvía a la misma playa. Por si acaso.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "maripaz",
               "text": "[crying] Es lo más bonito que me han dicho nunca.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "maripaz",
+                "action": "hug",
+                "target": "anselmo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "chiringuito",
@@ -413,32 +659,63 @@
               "id": "maripaz",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "anselmo",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "maripaz",
               "text": "Pero yo no elegía las vacaciones. Las elegía mi hermana.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "anselmo",
               "text": "¿Tu hermana? ¿La de la cámara?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Maripaz se quedó callada. Las fotos no las hacía ella. Las hacía Chelo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "maripaz",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "maripaz",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "maripaz"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "chiringuito",
@@ -449,38 +726,74 @@
               "id": "chelo",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "maripaz",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "anselmo",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Y en ese momento apareció Chelo. Con la cámara, claro.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "chelo",
               "text": "[angry] ¡Aléjate de él, Maripaz! ¡Anselmo es mío!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "chelo",
+                "action": "point",
+                "target": "maripaz"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "anselmo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "chelo"
+              }
             },
             {
               "speaker": "maripaz",
               "text": "¿Tuyo? ¡Si no lo conoces!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "maripaz",
+                "action": "hands-on-hips",
+                "target": "chelo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "chiringuito",
@@ -491,43 +804,89 @@
               "id": "chelo",
               "position": "left",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "maripaz",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "anselmo",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "chelo",
               "text": "[shouts] ¡Llevo veinte años siguiéndolo de vacaciones!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "chelo",
+                "action": "hand-on-heart",
+                "target": "anselmo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "chelo"
+              }
             },
             {
               "speaker": "anselmo",
               "text": "[gasps] ¿A mí? ¡Yo creía que era casualidad!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "anselmo",
+                "action": "step-back",
+                "target": "chelo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Las fotos nunca fueron de Maripaz.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "chelo",
+                "item": "photo"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "chelo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Chelo llevaba veinte años fotografiándolo a él.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "chelo",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "anselmo"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },
@@ -548,38 +907,74 @@
               "id": "maripaz",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "chelo",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "anselmo",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "chelo",
               "text": "Yo elegía los hoteles. Yo hacía las fotos. ¡Me lo merezco!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "chelo",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "anselmo",
               "text": "[sad] Perdona, Chelo... pero yo solo miraba a tu hermana.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "maripaz",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "anselmo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y él nunca la había visto.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "chelo",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "chelo"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "playa-atardecer",
@@ -590,21 +985,41 @@
               "id": "chelo",
               "position": "center",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Chelo corrió hasta la orilla, con la cámara en la mano.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "chelo",
               "text": "[sobbing] ¡A mí no me ha mirado nunca nadie!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "chelo",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "chelo"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "playa-atardecer",
@@ -615,27 +1030,47 @@
               "id": "maripaz",
               "position": "left",
               "expression": "sad",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "chelo",
               "position": "right",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "maripaz",
               "text": "[tenderly] Chelo... ¿Tú has mirado alguna vez tus propias fotos?",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Le quitó la cámara y fue pasando las fotos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "maripaz",
+                "item": "photo"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "maripaz"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "playa-atardecer",
@@ -646,27 +1081,50 @@
               "id": "maripaz",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "chelo",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Al fondo de todas salía un socorrista con un tupé enorme.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "maripaz",
+                "item": "photo"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "maripaz"
+              }
             },
             {
               "speaker": "maripaz",
               "text": "[gasps] ¡Chelo! ¡Este sale en todas!",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "chelo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "maripaz"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "playa-atardecer",
@@ -677,32 +1135,67 @@
               "id": "chelo",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rogelio",
               "position": "right",
               "expression": "in-love",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces sonó un silbato.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rogelio",
               "text": "Soy Rogelio. Llevo veinte años en esta playa... mirándote a ti.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rogelio",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "chelo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "chelo",
               "text": "[gasps] ¿A mí?",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "chelo",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "chelo"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "playa-atardecer",
@@ -713,27 +1206,47 @@
               "id": "chelo",
               "position": "left",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "rogelio",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Por primera vez en veinte años, Chelo soltó la cámara.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "chelo",
               "text": "[crying] Nadie me había esperado nunca en una playa.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "rogelio",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "chelo"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "chiringuito",
@@ -744,32 +1257,63 @@
               "id": "maripaz",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "anselmo",
               "position": "right",
               "expression": "in-love",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa tarde, Maripaz y Anselmo se hicieron su primera foto juntos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "anselmo",
+                "item": "photo"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "anselmo"
+              }
             },
             {
               "speaker": "anselmo",
               "text": "[laughs] Por fin delante, y no al fondo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "anselmo",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "anselmo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y al fondo, claro, salían Chelo y Rogelio. Besándose.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }
