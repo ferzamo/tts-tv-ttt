@@ -163,5 +163,15 @@
     "id": "bodega",
     "description": "Bodega subterránea de vino: bóveda de piedra con arcos, filas de barriles de roble apilados a los lados, botelleros de pared llenos de botellas oscuras, una mesa de cata de madera con copas y una lámpara de hierro colgante con luz cálida.",
     "story": "2026-12-01-cambiada-en-la-vendimia"
+  },
+  {
+    "id": "bar-karaoke",
+    "description": "Bar de karaoke de barrio por la noche: un pequeño escenario de madera con un micrófono de pie y una pantalla grande en blanco, focos de colores rosa y morado, una bola de discoteca colgando del techo, una cortina de espumillón dorado detrás del escenario, mesitas redondas y, a un lado, una barra con taburetes y botellas.",
+    "story": "2026-12-01-la-reina-del-karaoke"
+  },
+  {
+    "id": "almacen-bar",
+    "description": "Almacén trasero de un bar, pequeño y sin ventanas: estanterías metálicas con cajas de cartón y botellas, cajas de refrescos de plástico apiladas, una fregona dentro de un cubo amarillo, una bombilla desnuda colgando de un cable y una puerta metálica gris cerrada.",
+    "story": "2026-12-01-la-reina-del-karaoke"
   }
 ]

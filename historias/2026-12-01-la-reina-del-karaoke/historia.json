@@ -1,0 +1,844 @@
+{
+  "id": "2026-12-01-la-reina-del-karaoke",
+  "theme": "horoscopo",
+  "title": "La reina del karaoke",
+  "synopsis": "Leo lleva seis años ganando cada viernes el karaoke del bar del barrio, y Cáncer, la camarera tímida y su mejor amiga, le sujeta el bolso y llora de emoción. Una noche, al cerrar, Cáncer canta bajito mientras friega el suelo y Aries, el presentador, la oye y, como buen Aries, la apunta al concurso sin preguntarle. El viernes, Cáncer canta, el bar entero llora y Aries la proclama nueva reina: cantará con él en la gran final. Por primera vez nadie mira a Leo, que la felicita y le susurra que lo disfrute mientras dure. Leo le dice a Cáncer que Aries se enamora de una voz nueva cada semana, pero Aries le confiesa que no le gusta su voz, le gusta ella. Escorpio, la dueña del bar, avisa a Cáncer de que Leo le hizo algo hace diez años y ella no lo olvida. La noche de la final, Leo lleva a Cáncer al almacén, la encierra con llave y sube al escenario diciendo que Cáncer se ha asustado. Escorpio abre la puerta: hace diez años Leo la encerró allí mismo para ganar su primera corona, así que compró el bar y esperó. En pleno escenario, Escorpio desenchufa el micrófono de Leo y, desde el fondo, Cáncer empieza a cantar sin micrófono; el bar se gira y Aries la llama a subir. Leo llora: solo quería que la miraran. Cáncer, como buena Cáncer, llora y la perdona, y le regala el estribillo. Cantan juntas, Aries besa a Cáncer y Escorpio la perdona también, pero cuelga la llave del almacén detrás de la barra.",
+  "tropes": [
+    "Leo necesita ser el centro",
+    "Cáncer llora y perdona",
+    "Aries actúa sin pensar",
+    "Escorpio no olvida y se venga",
+    "La mejor amiga celosa"
+  ],
+  "setting": "Un bar de karaoke de barrio, su almacén trasero y una parada de autobús de noche.",
+  "created": "2026-12-01",
+  "narrator": {
+    "voiceId": "g10k86KeEUyBqW9lcKYg",
+    "name": "Lizy",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "cancer",
+      "name": "Cáncer",
+      "description": "Protagonista. Cáncer, de 27 años, camarera del bar: tímida, dulce, sensible y llorona, con una voz preciosa que nadie conoce. Menuda, piel morena clara. Pelo castaño oscuro en una media melena con flequillo ladeado y una diadema plateada; el pelo no cae por delante del pecho. Camiseta lisa azul cielo, sin dibujos, un delantal corto negro atado a la cintura y pendientes plateados con forma de luna.",
+      "gender": "female",
+      "colors": {
+        "skin": "#d8a682",
+        "hair": "#4a2c1c",
+        "outfit": "#8cc4ea",
+        "eyes": "#4a3020",
+        "lips": "#c06070"
+      },
+      "shirtText": "CÁNCER",
+      "voiceSlot": "VOZ_7",
+      "kind": "human",
+      "voiceId": "J4vZAFDEcpenkMp3f3R9",
+      "voiceName": "Valentina",
+      "arms": true
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "description": "Leo, de 28 años, la reina del karaoke del barrio y mejor amiga de Cáncer: presumida, teatral y siempre en el centro de todo. Piel bronceada. Melena enorme, rizada y voluminosa de color dorado, como la de un león, que se abre a los lados de la cabeza y cae por detrás de los hombros, nunca por delante del pecho. Camiseta lisa amarillo oro, sin dibujos, aros dorados enormes y una pequeña tiara brillante.",
+      "gender": "female",
+      "colors": {
+        "skin": "#d49a6a",
+        "hair": "#c8862a",
+        "outfit": "#f6c830",
+        "eyes": "#6a4a20",
+        "lips": "#c84a4a"
+      },
+      "shirtText": "LEO",
+      "voiceSlot": "VOZ_6",
+      "kind": "human",
+      "voiceId": "5vkxOzoz40FrElmLP4P7",
+      "voiceName": "Gaby",
+      "arms": true
+    },
+    {
+      "id": "aries",
+      "name": "Aries",
+      "description": "Aries, de 30 años, el presentador del karaoke: impulsivo, apasionado y ruidoso, actúa antes de pensar. Atlético, piel clara. Pelo pelirrojo corto y de punta. Camiseta lisa roja intensa, sin dibujos, y unos auriculares grandes de DJ colgados del cuello.",
+      "gender": "male",
+      "colors": {
+        "skin": "#f0c8a8",
+        "hair": "#c8502a",
+        "outfit": "#d82a2a",
+        "eyes": "#3a5a3a",
+        "lips": "#b06a5a"
+      },
+      "shirtText": "ARIES",
+      "voiceSlot": "VOZ_4",
+      "kind": "human",
+      "voiceId": "9F4C8ztpNUmXkdDDbz3J",
+      "voiceName": "Dan",
+      "arms": true
+    },
+    {
+      "id": "escorpio",
+      "name": "Escorpio",
+      "description": "Escorpio, de 36 años, la dueña del bar: misteriosa, intensa y rencorosa; nunca olvida nada. Delgada, piel muy clara. Pelo negro liso por los hombros con flequillo recto; el pelo no cae por delante del pecho. Camiseta lisa morado oscuro, sin dibujos, una gargantilla negra y un manojo de llaves colgado del cinturón.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f4dccc",
+        "hair": "#141016",
+        "outfit": "#4a1f5a",
+        "eyes": "#3a2a3a",
+        "lips": "#7a2a4a"
+      },
+      "shirtText": "ESCORPIO",
+      "voiceSlot": "VOZ_9",
+      "kind": "human",
+      "voiceId": "h2cd3gvcqTp3m65Dysk7",
+      "voiceName": "Carolina Ruiz",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "bar-karaoke",
+    "parada-autobus",
+    "almacen-bar"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "bar-karaoke",
+      "description": "Bar de karaoke de barrio por la noche: un pequeño escenario de madera con un micrófono de pie y una pantalla grande en blanco, focos de colores rosa y morado, una bola de discoteca colgando del techo, una cortina de espumillón dorado detrás del escenario, mesitas redondas y, a un lado, una barra con taburetes y botellas.",
+      "closestExisting": "restaurante"
+    },
+    {
+      "id": "almacen-bar",
+      "description": "Almacén trasero de un bar, pequeño y sin ventanas: estanterías metálicas con cajas de cartón y botellas, cajas de refrescos de plástico apiladas, una fregona dentro de un cubo amarillo, una bombilla desnuda colgando de un cable y una puerta metálica gris cerrada.",
+      "closestExisting": "cocina"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "La voz de la camarera",
+      "hook": "Leo llevaba seis años siendo la reina del karaoke… hasta que cantó su amiga.",
+      "recap": "",
+      "caption": "Típico de Leo: no soportar que el foco apunte a otra. Parte 1/3 #horoscopo #signos #zodiaco #storytime #leo #cancer #aries",
+      "music": "beginning-of-conflict",
+      "scenes": [
+        {
+          "background": "bar-karaoke",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leo",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Cada viernes, Leo subía al escenario del bar y ganaba. Siempre.",
+              "expression": null
+            },
+            {
+              "speaker": "leo",
+              "text": "[excited] Gracias, gracias. Ya sé que soy un regalo.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "leo",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y cada viernes, Cáncer, la camarera y su mejor amiga, le sujetaba el bolso y lloraba de emoción.",
+              "expression": null
+            },
+            {
+              "speaker": "cancer",
+              "text": "[crying] Amiga, es que cantas precioso.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero una noche, al cerrar, Cáncer cantó mientras fregaba el suelo.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Bajito. Para nadie.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "aries",
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "aries",
+              "position": "right",
+              "expression": "surprised",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Aries, el presentador, se quedó con la boca abierta.",
+              "expression": null
+            },
+            {
+              "speaker": "aries",
+              "text": "[excited] ¡Esa voz! ¡El viernes cantas tú! ¡Ya te he apuntado!",
+              "expression": "happy"
+            },
+            {
+              "speaker": "cancer",
+              "text": "[nervous] ¿Qué? Aries, yo no canto delante de nadie…",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Aries, como buen Aries, no la escuchó.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El viernes, Cáncer subió temblando. Y empezó a cantar.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "El bar entero se quedó en silencio. Y luego, lloró.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "aries",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "aries",
+              "text": "[shouts] ¡Tenemos nueva reina! ¡Y cantará conmigo en la gran final!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Por primera vez en seis años, nadie miraba a Leo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "leo",
+          "characters": [
+            {
+              "id": "leo",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "cancer",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leo",
+              "text": "[sarcastic] Felicidades, amiga. Qué bonito.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Leo, como buena Leo, no soportaba que el foco apuntara a otra.",
+              "expression": null
+            },
+            {
+              "speaker": "leo",
+              "text": "[whispers] Disfrútalo… mientras dure.",
+              "expression": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "El almacén",
+      "hook": "Mi mejor amiga me encerró… para que no cantara la final.",
+      "recap": "Cáncer, la amiga tímida de Leo, le quitó la corona del karaoke, y Leo no lo soporta.",
+      "caption": "Leo no piensa soltar su corona. Parte 2/3 #horoscopo #signos #zodiaco #storytime #leo #cancer #escorpio",
+      "music": "satin-danger",
+      "scenes": [
+        {
+          "background": "parada-autobus",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leo",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "cancer",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la parada, Leo abrazó a Cáncer.",
+              "expression": null
+            },
+            {
+              "speaker": "leo",
+              "text": "[tenderly] Amiga, Aries se enamora de una voz nueva cada semana.",
+              "expression": null
+            },
+            {
+              "speaker": "cancer",
+              "text": "[crying] ¿Tú crees? Pensaba que le gustaba de verdad.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Escorpio, la dueña del bar, la llamó aparte.",
+              "expression": null
+            },
+            {
+              "speaker": "escorpio",
+              "text": "[whispers] Cuidado con Leo. Hace diez años me hizo algo… y yo no olvido.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "aries",
+              "position": "right",
+              "expression": "in-love",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "aries",
+              "text": "[tenderly] No me gusta tu voz, Cáncer. Me gustas tú.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Cáncer lloró. De felicidad.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leo",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "cancer",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La noche de la final, el bar estaba lleno.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Leo llevó a Cáncer al almacén para darle un consejo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "almacen-bar",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "leo",
+              "position": "right",
+              "expression": "smug",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leo",
+              "text": "[smug] Mi consejo, amiga: el escenario es mío.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y cerró la puerta. Con llave.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "almacen-bar",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "cancer",
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "center",
+              "expression": "crying",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "cancer",
+              "text": "[sobbing] ¡Leo! ¡Leo, ábreme! ¡Que es la final!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Fuera, Leo subió al escenario.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leo",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "aries",
+              "position": "right",
+              "expression": "angry",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leo",
+              "text": "Cáncer se ha asustado y se ha ido. Pero tranquilos… canto yo.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "aries",
+              "text": "[angry] ¿Que se ha ido? ¡Imposible!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "almacen-bar",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "escorpio",
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces la puerta del almacén se abrió.",
+              "expression": null
+            },
+            {
+              "speaker": "escorpio",
+              "text": "[whispers] Diez años esperando a que Leo volviera a hacerlo.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "La llave de Escorpio",
+      "hook": "Escorpio esperó diez años para vengarse de Leo… y esa noche llegó su momento.",
+      "recap": "Leo encerró a Cáncer en el almacén para cantar la final, pero Escorpio abrió la puerta.",
+      "caption": "Escorpio no olvida. Nunca. Parte 3/3 #horoscopo #signos #zodiaco #storytime #escorpio #leo #cancer",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "almacen-bar",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "escorpio",
+              "text": "Hace diez años, Leo me encerró aquí para ganar su primera corona.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "escorpio",
+              "text": "Así que compré el bar. Y esperé.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Escorpio, como buena Escorpio, no olvidaba nada.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leo",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En el escenario, Leo cantaba con los ojos cerrados.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Hasta que Escorpio desenchufó el micrófono.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "leo",
+          "characters": [
+            {
+              "id": "leo",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leo",
+              "text": "[shouts] ¡¿Quién me ha quitado el sonido?!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y desde el fondo del bar, sin micrófono, empezó a sonar otra voz.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "happy",
+              "action": "enter-left"
+            },
+            {
+              "id": "aries",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Era Cáncer. Y el bar entero se giró.",
+              "expression": null
+            },
+            {
+              "speaker": "aries",
+              "text": "[excited] ¡Esa es mi reina! ¡Sube aquí ahora mismo!",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "leo",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "cancer",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "leo",
+              "text": "[crying] Yo solo quería que me miraran. Como siempre.",
+              "expression": null
+            },
+            {
+              "speaker": "cancer",
+              "text": "[crying] Yo nunca quise tu corona, Leo. Solo a mi amiga.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "happy",
+              "action": "hug"
+            },
+            {
+              "id": "leo",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y Cáncer, como buena Cáncer, lloró… y la perdonó.",
+              "expression": null
+            },
+            {
+              "speaker": "cancer",
+              "text": "[tenderly] Ven. El estribillo es tuyo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "cancer",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "aries",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Cantaron juntas. Y al terminar, Aries besó a Cáncer delante de todos.",
+              "expression": null
+            },
+            {
+              "speaker": "aries",
+              "text": "[tenderly] Mi reina.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bar-karaoke",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "escorpio",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "escorpio",
+              "text": "Yo también la perdono. Pero no lo olvido.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y colgó la llave del almacén detrás de la barra.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-01T04:17:21.230Z"
+}
