@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 1 dic 2026, 16:05 (Europe/Madrid).
+Actualizado el 2 dic 2026, 08:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -14,7 +14,7 @@ Actualizado el 1 dic 2026, 16:05 (Europe/Madrid).
 |  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
 | La lavadora número siete | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | ✅ Publicada · en Telegram |
-|  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/4 | ✅ Publicada · en Telegram |
 |  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
 | La otra Saldívar | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
