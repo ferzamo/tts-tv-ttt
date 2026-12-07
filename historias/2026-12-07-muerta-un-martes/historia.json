@@ -131,32 +131,67 @@
               "id": "aries",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "virgo",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Tras el entierro, sus tres nietos se reunieron para leer el testamento.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aries",
               "text": "[angry] ¡Lee ya! Soy el mayor, esta casa es mía.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "aries",
+                "action": "point",
+                "target": "virgo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "virgo",
               "text": "Siéntate, Aries. Y quítate los zapatos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "virgo",
+                "action": "hands-on-hips",
+                "target": "aries"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "aries",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "virgo"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "salon-mansion",
@@ -167,33 +202,58 @@
               "id": "aries",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "acuario",
               "position": "center",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             },
             {
               "id": "virgo",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Acuario llegó tarde, en bici, con una orquídea.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "acuario",
+                "item": "bouquet"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "acuario",
               "text": "Perdón. La orquídea quería despedirse.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "acuario",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "acuario"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -204,33 +264,61 @@
               "id": "aries",
               "position": "left",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "acuario",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "virgo",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El testamento decía: la casa será para el nieto que más me quiera. Lo decide Engracia, mi criada.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "virgo",
+                "item": "document"
+              },
+              "reaction": {
+                "character": "aries",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "detail",
+                "character": "virgo"
+              }
             },
             {
               "speaker": "aries",
               "text": "[shouts] ¿¡Una criada!? ¡Esto es un robo!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "aries",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "aries"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -241,38 +329,74 @@
               "id": "remedios",
               "position": "left",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "acuario",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "virgo",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Y entró Engracia: peluca gris, gafas enormes y bandeja de té.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "remedios",
               "text": "El té está servido. Dos terrones, como lo tomaba la señora.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "remedios",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "remedios"
+              }
             },
             {
               "speaker": "acuario",
               "text": "[curious] Qué raro... huele como la abuela.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "acuario",
+                "action": "lean-in",
+                "target": "remedios"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "remedios",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "acuario"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "salon-mansion",
@@ -283,21 +407,44 @@
               "id": "virgo",
               "position": "center",
               "expression": "neutral",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "virgo",
               "text": "[whispers] El testamento está firmado el miércoles... y la abuela murió el martes.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": {
+                "character": "virgo",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "virgo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Virgo, como buena Virgo, no perdona un error.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "virgo",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "virgo"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "churreria",
@@ -308,32 +455,63 @@
               "id": "remedios",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "virgo",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "back"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Al día siguiente, Virgo la siguió hasta la churrería.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "remedios",
               "text": "Chocolate espeso y dos churros, por favor.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "remedios",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Mojó cada churro tres veces.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "virgo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "remedios"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "churreria",
@@ -344,32 +522,74 @@
               "id": "remedios",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "virgo",
               "position": "right",
               "expression": "angry",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "virgo",
               "text": "Solo una persona en el mundo moja los churros tres veces.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "virgo",
+                "action": "point",
+                "target": "remedios"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Le arrancó la peluca... Era la abuela Remedios. Con chocolate en la barbilla.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "virgo",
+                "action": "walk-to",
+                "target": "remedios"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "remedios",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "remedios",
               "text": "[nervous] Hola, mi vida.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "remedios",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "virgo",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "remedios"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
