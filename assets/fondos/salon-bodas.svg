@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1920">
+  <defs>
+    <g id="rosa"><circle r="21"/><path fill="none" stroke="#b9a58f" stroke-opacity="0.6" stroke-width="3.5" stroke-linecap="round" d="M-11 -2 C-9 -13 9 -13 9 -2 C9 7 -5 9 -5 0 M-16 8 C-8 16 8 16 16 8"/></g>
+    <g id="hojas" fill="#5f9a52"><ellipse cx="-22" cy="8" rx="16" ry="8" transform="rotate(-30 -22 8)"/><ellipse cx="22" cy="10" rx="16" ry="8" transform="rotate(30 22 10)"/></g>
+    <g id="silla">
+      <rect x="-36" y="-6" width="72" height="12" rx="4" fill="#e3dacd"/>
+      <path fill="#d6ccbd" d="M-34 4 L-30 52 L-24 52 L-26 4 Z M34 4 L30 52 L24 52 L26 4 Z"/>
+      <path fill="#fbf8f3" d="M-34 0 L-34 -96 C-34 -122 34 -122 34 -96 L34 0 L24 0 L24 -84 L-24 -84 L-24 0 Z"/>
+      <path fill="#fbf8f3" d="M-14 -84 L-10 0 L-4 0 L-6 -84 Z M14 -84 L10 0 L4 0 L6 -84 Z"/>
+      <path fill="#e3dacd" d="M-34 0 L-34 -96 C-34 -108 -30 -114 -24 -116 L-26 0 Z"/>
+      <path fill="#f2a7c3" d="M0 -98 L-26 -112 L-26 -84 Z M0 -98 L26 -112 L26 -84 Z"/>
+      <path fill="#e985a8" d="M0 -98 L-12 -70 L-4 -72 Z M0 -98 L12 -70 L4 -72 Z"/>
+      <circle cy="-98" r="7" fill="#e985a8"/>
+    </g>
+    <g id="arana">
+      <path fill="none" stroke="#c9a240" stroke-width="5" d="M0 0 L0 120"/>
+      <path fill="none" stroke="#c9a240" stroke-width="8" d="M-120 190 Q-60 250 0 210 Q60 250 120 190 M-80 160 Q-40 200 0 180 Q40 200 80 160"/>
+      <ellipse cy="170" rx="30" ry="56" fill="#c9a240"/>
+      <ellipse cy="170" rx="18" ry="40" fill="#e2c26a"/>
+      <g fill="#fffaf0"><rect x="-128" y="150" width="14" height="40"/><rect x="-88" y="124" width="14" height="36"/><rect x="74" y="124" width="14" height="36"/><rect x="114" y="150" width="14" height="40"/></g>
+      <g fill="#ffb627"><circle cx="-121" cy="144" r="7"/><circle cx="-81" cy="118" r="7"/><circle cx="81" cy="118" r="7"/><circle cx="121" cy="144" r="7"/></g>
+      <g fill="#e8f4ff" stroke="#b7d3e6" stroke-width="2">
+        <path d="M-100 228 L-92 244 L-100 262 L-108 244 Z"/><path d="M-50 238 L-42 256 L-50 276 L-58 256 Z"/><path d="M0 230 L9 252 L0 278 L-9 252 Z"/>
+        <path d="M50 238 L58 256 L50 276 L42 256 Z"/><path d="M100 228 L108 244 L100 262 L92 244 Z"/><path d="M0 226 L10 250 L0 300 L-10 250 Z"/>
+      </g>
+      <circle cy="170" r="150" fill="#fff3c4" opacity="0.18"/>
+    </g>
+  </defs>
+  <rect width="1440" height="1920" fill="#f3e6d6"/>
+  <rect x="0" y="0" width="1440" height="60" fill="#e8d5bd"/>
+  <rect x="0" y="56" width="1440" height="10" fill="#d4b98a"/>
+  <g>
+    <path fill="#e9dcc8" d="M320 1110 L320 470 C320 110 1120 110 1120 470 L1120 1110 Z"/>
+    <path fill="#cfe8f5" d="M346 1100 L346 474 C346 150 1094 150 1094 474 L1094 1100 Z"/>
+    <path fill="#a7d18f" d="M346 840 C500 800 700 820 860 800 C960 790 1040 810 1094 800 L1094 1100 L346 1100 Z"/>
+    <g fill="#5f9a52"><circle cx="420" cy="760" r="80"/><circle cx="500" cy="720" r="70"/><circle cx="980" cy="740" r="90"/><circle cx="1060" cy="770" r="60"/></g>
+    <g fill="#4f8a3f"><circle cx="450" cy="800" r="60"/><circle cx="1020" cy="800" r="66"/></g>
+    <path fill="#4f8a3f" d="M560 860 C600 840 640 846 680 860 L760 860 C800 846 840 840 880 860 L880 900 L560 900 Z"/>
+    <rect x="346" y="900" width="748" height="200" fill="#8fc27a"/>
+    <path fill="#ffffff" opacity="0.3" d="M420 230 L520 190 L380 700 L346 700 L346 520 Z M1000 260 L1060 300 L940 720 L880 720 Z"/>
+    <path fill="none" stroke="#f7f1e6" stroke-width="16" d="M533 1100 L533 220 M720 1100 L720 154 M907 1100 L907 220 M346 600 L1094 600"/>
+    <path fill="none" stroke="#d4b98a" stroke-width="6" d="M346 474 C346 150 1094 150 1094 474"/>
+  </g>
+  <path fill="none" stroke="#e2d6c4" stroke-width="44" stroke-linecap="round" d="M500 1110 L500 520 C500 300 940 300 940 520 L940 1110"/>
+  <g>
+    <use href="#hojas" x="512" y="461"/><use href="#hojas" x="546" y="414"/><use href="#hojas" x="595" y="381"/><use href="#hojas" x="655" y="362"/>
+    <use href="#hojas" x="785" y="362"/><use href="#hojas" x="845" y="381"/><use href="#hojas" x="894" y="414"/><use href="#hojas" x="928" y="461"/>
+    <use href="#hojas" x="500" y="600"/><use href="#hojas" x="500" y="760"/><use href="#hojas" x="500" y="920"/><use href="#hojas" x="500" y="1060"/>
+    <use href="#hojas" x="940" y="600"/><use href="#hojas" x="940" y="760"/><use href="#hojas" x="940" y="920"/><use href="#hojas" x="940" y="1060"/>
+  </g>
+  <g>
+    <use href="#rosa" x="500" y="520" fill="#fbf7f2"/><use href="#rosa" x="512" y="461" fill="#f7dfe4"/><use href="#rosa" x="546" y="414" fill="#fbf7f2"/>
+    <use href="#rosa" x="595" y="381" fill="#f6efe2"/><use href="#rosa" x="655" y="362" fill="#fbf7f2"/><use href="#rosa" x="720" y="355" fill="#f7dfe4"/>
+    <use href="#rosa" x="785" y="362" fill="#fbf7f2"/><use href="#rosa" x="845" y="381" fill="#f6efe2"/><use href="#rosa" x="894" y="414" fill="#fbf7f2"/>
+    <use href="#rosa" x="928" y="461" fill="#f7dfe4"/><use href="#rosa" x="940" y="520" fill="#fbf7f2"/>
+    <use href="#rosa" x="690" y="336" fill="#fbf7f2"/><use href="#rosa" x="752" y="338" fill="#f6efe2"/><use href="#rosa" x="622" y="356" fill="#f7dfe4"/><use href="#rosa" x="818" y="356" fill="#f7dfe4"/>
+    <use href="#rosa" x="488" y="580" fill="#f6efe2"/><use href="#rosa" x="514" y="640" fill="#fbf7f2"/><use href="#rosa" x="486" y="700" fill="#f7dfe4"/>
+    <use href="#rosa" x="512" y="760" fill="#fbf7f2"/><use href="#rosa" x="488" y="820" fill="#f6efe2"/><use href="#rosa" x="512" y="880" fill="#fbf7f2"/>
+    <use href="#rosa" x="488" y="940" fill="#f7dfe4"/><use href="#rosa" x="512" y="1000" fill="#fbf7f2"/><use href="#rosa" x="490" y="1060" fill="#f6efe2"/>
+    <use href="#rosa" x="952" y="580" fill="#f6efe2"/><use href="#rosa" x="926" y="640" fill="#fbf7f2"/><use href="#rosa" x="954" y="700" fill="#f7dfe4"/>
+    <use href="#rosa" x="928" y="760" fill="#fbf7f2"/><use href="#rosa" x="952" y="820" fill="#f6efe2"/><use href="#rosa" x="928" y="880" fill="#fbf7f2"/>
+    <use href="#rosa" x="952" y="940" fill="#f7dfe4"/><use href="#rosa" x="928" y="1000" fill="#fbf7f2"/><use href="#rosa" x="950" y="1060" fill="#f6efe2"/>
+  </g>
+  <g>
+    <rect x="40" y="150" width="150" height="960" fill="#f7f3ec"/>
+    <g fill="#e5ddd0"><rect x="64" y="190" width="14" height="880" rx="7"/><rect x="108" y="190" width="14" height="880" rx="7"/><rect x="152" y="190" width="14" height="880" rx="7"/></g>
+    <rect x="26" y="120" width="178" height="40" rx="6" fill="#ebe3d6"/>
+    <rect x="26" y="1080" width="178" height="40" rx="6" fill="#ebe3d6"/>
+    <rect x="1250" y="150" width="150" height="960" fill="#f7f3ec"/>
+    <g fill="#e5ddd0"><rect x="1274" y="190" width="14" height="880" rx="7"/><rect x="1318" y="190" width="14" height="880" rx="7"/><rect x="1362" y="190" width="14" height="880" rx="7"/></g>
+    <rect x="1236" y="120" width="178" height="40" rx="6" fill="#ebe3d6"/>
+    <rect x="1236" y="1080" width="178" height="40" rx="6" fill="#ebe3d6"/>
+    <path fill="none" stroke="#5f9a52" stroke-width="12" stroke-linecap="round" d="M40 300 Q115 330 190 380 M40 520 Q115 550 190 600 M40 740 Q115 770 190 820 M40 960 Q115 990 190 1040 M1250 380 Q1325 330 1400 300 M1250 600 Q1325 550 1400 520 M1250 820 Q1325 770 1400 740 M1250 1040 Q1325 990 1400 960"/>
+    <use href="#rosa" x="90" y="326" fill="#f2a7c3"/><use href="#rosa" x="150" y="354" fill="#fbf7f2"/>
+    <use href="#rosa" x="90" y="546" fill="#fbf7f2"/><use href="#rosa" x="150" y="574" fill="#f2a7c3"/>
+    <use href="#rosa" x="90" y="766" fill="#f2a7c3"/><use href="#rosa" x="150" y="794" fill="#fbf7f2"/>
+    <use href="#rosa" x="90" y="986" fill="#fbf7f2"/><use href="#rosa" x="150" y="1014" fill="#f2a7c3"/>
+    <use href="#rosa" x="1350" y="326" fill="#f2a7c3"/><use href="#rosa" x="1290" y="354" fill="#fbf7f2"/>
+    <use href="#rosa" x="1350" y="546" fill="#fbf7f2"/><use href="#rosa" x="1290" y="574" fill="#f2a7c3"/>
+    <use href="#rosa" x="1350" y="766" fill="#f2a7c3"/><use href="#rosa" x="1290" y="794" fill="#fbf7f2"/>
+    <use href="#rosa" x="1350" y="986" fill="#fbf7f2"/><use href="#rosa" x="1290" y="1014" fill="#f2a7c3"/>
+  </g>
+  <path fill="none" stroke="#5f9a52" stroke-width="12" d="M0 90 Q100 170 200 90 Q260 150 320 100 M1120 100 Q1180 150 1240 90 Q1340 170 1440 90"/>
+  <use href="#rosa" x="200" y="92" fill="#fbf7f2"/><use href="#rosa" x="100" y="130" fill="#f2a7c3"/><use href="#rosa" x="320" y="100" fill="#f7dfe4"/>
+  <use href="#rosa" x="1240" y="92" fill="#fbf7f2"/><use href="#rosa" x="1340" y="130" fill="#f2a7c3"/><use href="#rosa" x="1120" y="100" fill="#f7dfe4"/>
+  <use href="#arana" x="250" y="60"/>
+  <use href="#arana" x="1190" y="60"/>
+  <rect x="0" y="1100" width="1440" height="820" fill="#e9dcc8"/>
+  <rect x="0" y="1100" width="1440" height="12" fill="#d8c6ab"/>
+  <path fill="#ddcdb5" d="M0 1300 L1440 1300 L1440 1320 L0 1320 Z M0 1560 L1440 1560 L1440 1584 L0 1584 Z"/>
+  <path fill="#fffdf9" d="M650 1110 L790 1110 L1070 1920 L370 1920 Z"/>
+  <path fill="#efe6d8" d="M650 1110 L670 1110 L420 1920 L370 1920 Z M790 1110 L770 1110 L1020 1920 L1070 1920 Z"/>
+  <g fill="#f2a7c3">
+    <ellipse cx="700" cy="1150" rx="6" ry="3"/><ellipse cx="740" cy="1190" rx="7" ry="4"/><ellipse cx="680" cy="1240" rx="8" ry="4"/>
+    <ellipse cx="760" cy="1290" rx="9" ry="5"/><ellipse cx="640" cy="1360" rx="10" ry="5"/><ellipse cx="800" cy="1420" rx="11" ry="6"/>
+    <ellipse cx="700" cy="1480" rx="12" ry="6"/><ellipse cx="590" cy="1560" rx="13" ry="7"/><ellipse cx="840" cy="1620" rx="14" ry="7"/>
+    <ellipse cx="720" cy="1700" rx="15" ry="8"/><ellipse cx="540" cy="1780" rx="16" ry="8"/><ellipse cx="900" cy="1840" rx="17" ry="9"/><ellipse cx="660" cy="1880" rx="17" ry="9"/>
+  </g>
+  <g fill="#e0263f" opacity="0.7">
+    <ellipse cx="720" cy="1250" rx="8" ry="4"/><ellipse cx="660" cy="1450" rx="11" ry="6"/><ellipse cx="780" cy="1560" rx="13" ry="7"/><ellipse cx="620" cy="1680" rx="15" ry="8"/><ellipse cx="800" cy="1800" rx="16" ry="8"/>
+  </g>
+  <g transform="translate(0 1140) scale(0.5)">
+    <use href="#silla" x="1200"/><use href="#silla" x="1080"/><use href="#silla" x="960"/><use href="#silla" x="840"/><use href="#silla" x="720"/><use href="#silla" x="600"/><use href="#silla" x="480"/><use href="#silla" x="360"/><use href="#silla" x="240"/><use href="#silla" x="120"/>
+    <use href="#silla" x="1680"/><use href="#silla" x="1800"/><use href="#silla" x="1920"/><use href="#silla" x="2040"/><use href="#silla" x="2160"/><use href="#silla" x="2280"/><use href="#silla" x="2400"/><use href="#silla" x="2520"/><use href="#silla" x="2640"/><use href="#silla" x="2760"/>
+  </g>
+  <g transform="translate(0 1290) scale(0.7)">
+    <use href="#silla" x="780"/><use href="#silla" x="660"/><use href="#silla" x="540"/><use href="#silla" x="420"/><use href="#silla" x="300"/><use href="#silla" x="180"/><use href="#silla" x="60"/>
+    <use href="#silla" x="1277"/><use href="#silla" x="1397"/><use href="#silla" x="1517"/><use href="#silla" x="1637"/><use href="#silla" x="1757"/><use href="#silla" x="1877"/><use href="#silla" x="1997"/>
+  </g>
+  <g transform="translate(0 1490) scale(0.95)">
+    <use href="#silla" x="500"/><use href="#silla" x="385"/><use href="#silla" x="270"/><use href="#silla" x="155"/><use href="#silla" x="40"/>
+    <use href="#silla" x="1016"/><use href="#silla" x="1131"/><use href="#silla" x="1246"/><use href="#silla" x="1361"/><use href="#silla" x="1476"/>
+  </g>
+  <g transform="translate(0 1740) scale(1.25)">
+    <use href="#silla" x="300"/><use href="#silla" x="190"/><use href="#silla" x="80"/>
+    <use href="#silla" x="852"/><use href="#silla" x="962"/><use href="#silla" x="1072"/>
+  </g>
+</svg>

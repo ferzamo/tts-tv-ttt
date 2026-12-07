@@ -203,5 +203,15 @@
     "id": "invernadero",
     "description": "Invernadero antiguo de cristal y hierro pintado de blanco en el jardín de una mansión, de día: techo de cristal en arco por el que entra el sol, mesas de madera llenas de orquídeas de colores en macetas, helechos colgando, plantas trepadoras por las columnas, una regadera de latón y una silla de mimbre.",
     "story": "2026-12-07-muerta-un-martes"
+  },
+  {
+    "id": "floristeria",
+    "description": "Interior de una pequeña floristería de barrio de día: cubos de metal llenos de rosas blancas, rojas y rosas, girasoles y tulipanes en el suelo, un mostrador de madera clara con papel de envolver y un rollo de cinta, plantas colgando del techo en macetas de barro, una pizarra en blanco, paredes verde menta y un escaparate con una puerta de cristal y una campanilla encima.",
+    "story": "2026-12-07-las-flores-de-su-boda"
+  },
+  {
+    "id": "salon-bodas",
+    "description": "Salón de bodas de lujo preparado para la ceremonia: un pasillo central con alfombra blanca cubierta de pétalos, filas de sillas blancas con lazos a los dos lados, al fondo un gran arco de rosas blancas delante de un ventanal enorme que da a un jardín, lámparas de araña de cristal en el techo y columnas blancas con guirnaldas de flores.",
+    "story": "2026-12-07-las-flores-de-su-boda"
   }
 ]

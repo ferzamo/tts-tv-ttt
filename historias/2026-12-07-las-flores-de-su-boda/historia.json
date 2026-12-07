@@ -1,0 +1,780 @@
+{
+  "id": "2026-12-07-las-flores-de-su-boda",
+  "theme": "telenovela",
+  "title": "Las flores de su boda",
+  "synopsis": "Valeria tiene una floristería que se arruina y un marido perfecto, Andrés, que viaja por trabajo de lunes a viernes. Un lunes entra Sofía, una chica rica que se casa el sábado y le encarga rosas blancas para toda la boda, el pedido que salva la tienda. Cuando Sofía le enseña la foto del novio, Valeria se queda helada: es su Andrés. Esa noche él la llama desde su supuesto hotel y de fondo se oye la voz de Sofía. Al día siguiente, Valeria le cuenta la verdad a Sofía, que le da una bofetada por mentirosa, hasta que ve el álbum de boda de Valeria. Lloran juntas y Sofía decide no cancelar la boda: el sábado, la novia será Valeria. El viernes, Andrés vuelve a casa y ve en la mesa el pedido de flores a nombre de Sofía; Valeria finge que es solo una clienta y él jura que no la conoce. El sábado, Sofía le pone su vestido a Valeria. Andrés dice sí, quiero, levanta el velo y encuentra a su esposa. Sofía lo grita delante de todos los invitados, Valeria le da una bofetada por siete años de viajes de trabajo, Sofía le tira el ramo y Andrés huye con pétalos en el pelo. Un mes después, Valeria y Sofía son socias en la floristería, que ahora se llama Las Dos Rosas.",
+  "tropes": [
+    "El marido infiel con doble vida",
+    "La esposa y la novia que se alían para vengarse"
+  ],
+  "setting": "Una floristería de barrio, la casa de Valeria, el camerino de la novia y un salón de bodas de lujo.",
+  "created": "2026-12-07",
+  "narrator": {
+    "voiceId": "hyKxCTlAqtnW188CgltM",
+    "name": "Salva - The Spanish Voice",
+    "gender": null
+  },
+  "characters": [
+    {
+      "id": "valeria",
+      "name": "Valeria Duarte",
+      "description": "La protagonista: florista de 32 años, buena y trabajadora, casada desde hace siete años con Andrés. Delgada, piel morena clara, pelo castaño oscuro largo y ondulado suelto sobre un hombro, ojos marrones grandes. Lleva una blusa blanca con un delantal verde de florista y una pequeña rosa roja prendida en el pelo.",
+      "gender": "female",
+      "colors": {
+        "skin": "#c98f68",
+        "hair": "#3b2418",
+        "outfit": "#4f8a5b",
+        "eyes": "#5a3a22",
+        "lips": "#c25b6a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_5",
+      "kind": "human",
+      "voiceId": "J4vZAFDEcpenkMp3f3R9",
+      "voiceName": "Valentina",
+      "arms": true
+    },
+    {
+      "id": "sofia",
+      "name": "Sofía Lagos",
+      "description": "La novia rica, de 27 años, caprichosa pero de buen corazón, que no sabe que su novio está casado. Esbelta, piel muy clara, pelo rubio platino liso y largo con raya al medio, ojos azules. Lleva un vestido rosa pastel con escote cuadrado, pendientes de perla y un anillo de compromiso con un diamante enorme.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f3d3bd",
+        "hair": "#f0dc9c",
+        "outfit": "#f2a7c3",
+        "eyes": "#4a8fd0",
+        "lips": "#e0707f"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_3",
+      "kind": "human",
+      "voiceId": "5vkxOzoz40FrElmLP4P7",
+      "voiceName": "Gaby",
+      "arms": true
+    },
+    {
+      "id": "andres",
+      "name": "Andrés Molina",
+      "description": "El marido de Valeria y novio de Sofía, de 38 años, encantador y mentiroso, con doble vida. Alto, hombros anchos, piel bronceada, pelo negro peinado hacia atrás con gomina y barba corta bien recortada, ojos oscuros. Lleva un traje azul marino con camisa blanca abierta en el cuello y un reloj dorado muy llamativo.",
+      "gender": "male",
+      "colors": {
+        "skin": "#d9a479",
+        "hair": "#141414",
+        "outfit": "#1f3a68",
+        "eyes": "#2e1c12",
+        "lips": "#a8665a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "W1hAcdh0RNsPYUA7fkJh",
+      "voiceName": "El Faraón",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "floristeria",
+    "cocina",
+    "camerino-novia",
+    "salon-bodas"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "floristeria",
+      "description": "Interior de una pequeña floristería de barrio de día: cubos de metal llenos de rosas blancas, rojas y rosas, girasoles y tulipanes en el suelo, un mostrador de madera clara con papel de envolver y un rollo de cinta, plantas colgando del techo en macetas de barro, una pizarra en blanco, paredes verde menta y un escaparate con una puerta de cristal y una campanilla encima.",
+      "closestExisting": "joyeria"
+    },
+    {
+      "id": "salon-bodas",
+      "description": "Salón de bodas de lujo preparado para la ceremonia: un pasillo central con alfombra blanca cubierta de pétalos, filas de sillas blancas con lazos a los dos lados, al fondo un gran arco de rosas blancas delante de un ventanal enorme que da a un jardín, lámparas de araña de cristal en el techo y columnas blancas con guirnaldas de flores.",
+      "closestExisting": "restaurante"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "El pedido más grande",
+      "hook": "Valeria hizo las flores de una boda... y el novio era su marido.",
+      "recap": "",
+      "caption": "Le encargaron las flores de la boda de su propio marido. Parte 1/3 #telenovela #drama #storytime #infiel #floristeria",
+      "music": "hidden-truth",
+      "scenes": [
+        {
+          "background": "floristeria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "valeria",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Valeria tenía una floristería que se arruinaba y un marido perfecto que viajaba de lunes a viernes.",
+              "expression": null
+            },
+            {
+              "speaker": "valeria",
+              "text": "[sighs] Hoy tampoco ha entrado nadie.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cocina",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "andres",
+              "position": "left",
+              "expression": "happy",
+              "action": "exit-left"
+            },
+            {
+              "id": "valeria",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Cada lunes, Andrés se despedía con un beso.",
+              "expression": null
+            },
+            {
+              "speaker": "andres",
+              "text": "Vuelvo el viernes, mi amor. Te llamo cada noche.",
+              "expression": null
+            },
+            {
+              "speaker": "valeria",
+              "text": "[tenderly] Siete años casados y todavía te echo de menos.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "floristeria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "valeria",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "sofia",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa mañana entró una chica rubia con un anillo enorme.",
+              "expression": null
+            },
+            {
+              "speaker": "sofia",
+              "text": "[excited] ¡Me caso el sábado! Quiero rosas blancas por todas partes. Pago lo que sea.",
+              "expression": null
+            },
+            {
+              "speaker": "valeria",
+              "text": "[gasps] Esto salva mi tienda.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "floristeria",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "valeria",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "sofia",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sofia",
+              "text": "Mi novio viaja toda la semana, pero los sábados son míos.",
+              "expression": null
+            },
+            {
+              "speaker": "valeria",
+              "text": "[laughs] Igual que el mío. Qué casualidad.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "floristeria",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "valeria",
+          "characters": [
+            {
+              "id": "valeria",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "sofia",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Sofía le enseñó una foto del novio.",
+              "expression": null
+            },
+            {
+              "speaker": "sofia",
+              "text": "Se llama Andrés. ¿A que es guapísimo?",
+              "expression": null
+            },
+            {
+              "speaker": "valeria",
+              "text": "[whispers] No puede ser...",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Valeria se quedó helada. Era su Andrés. Con la camisa que ella le planchó esa mañana.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cocina",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "valeria",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Andrés la llamó, como siempre, desde su hotel.",
+              "expression": null
+            },
+            {
+              "speaker": "valeria",
+              "text": "[crying] Te quiero. Descansa.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Y de fondo se oyó a Sofía: Amor, ¿con quién hablas?",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "La novia lo sabe",
+      "hook": "Le contó la verdad a la novia... y la novia le dio una bofetada.",
+      "recap": "Valeria descubrió que su marido se casa el sábado con Sofía, la clienta de las flores.",
+      "caption": "La esposa y la novia, frente a frente. Parte 2/3 #telenovela #drama #storytime #infiel #venganza",
+      "music": "patron-saint-of-heists",
+      "scenes": [
+        {
+          "background": "floristeria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "valeria",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "sofia",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al día siguiente, Sofía volvió a por las muestras.",
+              "expression": null
+            },
+            {
+              "speaker": "valeria",
+              "text": "Sofía... Andrés es mi marido. Siete años casados.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "floristeria",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "sofia",
+          "characters": [
+            {
+              "id": "valeria",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "sofia",
+              "position": "right",
+              "expression": "angry",
+              "action": "slap"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sofia",
+              "text": "[angry] ¡Mentirosa! ¡Tú lo que tienes es envidia!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "La bofetada sonó en toda la tienda.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "floristeria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "valeria",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "sofia",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "valeria",
+              "text": "Mira mi álbum de boda.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Andrés en el altar. Andrés en la playa. Con el reloj de ayer.",
+              "expression": null
+            },
+            {
+              "speaker": "sofia",
+              "text": "[crying] Me juró que era su primer amor.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "floristeria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "valeria",
+              "position": "left",
+              "expression": "crying",
+              "action": "hug"
+            },
+            {
+              "id": "sofia",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Lloraron juntas entre las rosas. Hasta que Sofía se secó las lágrimas.",
+              "expression": null
+            },
+            {
+              "speaker": "sofia",
+              "text": "[angry] La boda no se cancela.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "valeria",
+              "text": "¿Te vas a casar con él?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "sofia",
+              "text": "[mischievously] Yo no. El sábado, la novia vas a ser tú.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "cocina",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "andres",
+              "position": "left",
+              "expression": "happy",
+              "action": "enter-left"
+            },
+            {
+              "id": "valeria",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El viernes, Andrés volvió con rosas... de la floristería de enfrente.",
+              "expression": null
+            },
+            {
+              "speaker": "andres",
+              "text": "Te he echado de menos, mi vida.",
+              "expression": null
+            },
+            {
+              "speaker": "valeria",
+              "text": "[sarcastic] ¿Te quedas el fin de semana?",
+              "expression": null
+            },
+            {
+              "speaker": "andres",
+              "text": "Imposible. Mañana tengo una reunión importante.",
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "background": "cocina",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "andres",
+          "characters": [
+            {
+              "id": "andres",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "valeria",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces vio el pedido de flores en la mesa. A nombre de Sofía Lagos.",
+              "expression": null
+            },
+            {
+              "speaker": "andres",
+              "text": "[nervous] Valeria... ¿de qué conoces tú a Sofía?",
+              "expression": "surprised"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Sí, quiero... otra vez",
+      "hook": "El novio levantó el velo... y debajo estaba su esposa.",
+      "recap": "La esposa y la novia preparan su venganza... pero Andrés vio el pedido de flores.",
+      "caption": "Levantó el velo y no era la novia. Parte 3/3 #telenovela #drama #storytime #infiel #boda",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "cocina",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "valeria",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "andres",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "valeria",
+              "text": "[sarcastic] Es una clienta. Se casa mañana. ¿La conoces?",
+              "expression": null
+            },
+            {
+              "speaker": "andres",
+              "text": "[nervous] ¿Yo? No. De nada.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "camerino-novia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "sofia",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "valeria",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El sábado, Sofía le puso su vestido de novia a Valeria.",
+              "expression": null
+            },
+            {
+              "speaker": "sofia",
+              "text": "Con el velo, no te verá hasta el final.",
+              "expression": null
+            },
+            {
+              "speaker": "valeria",
+              "text": "[nervous] Me tiemblan las manos.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "salon-bodas",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "andres",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Andrés esperaba en el altar. La novia avanzó despacio, con la cara tapada.",
+              "expression": null
+            },
+            {
+              "speaker": "andres",
+              "text": "[tenderly] Estás preciosa, mi amor.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "salon-bodas",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "andres",
+          "characters": [
+            {
+              "id": "valeria",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "andres",
+              "position": "center",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Andrés dijo sí, quiero, sin dudar. Entonces levantó el velo.",
+              "expression": null
+            },
+            {
+              "speaker": "andres",
+              "text": "[gasps] ¿Valeria?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "valeria",
+              "text": "[angry] Sí, quiero... otra vez. ¿Te acuerdas de mí?",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-bodas",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "valeria",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "andres",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "sofia",
+              "position": "right",
+              "expression": "angry",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sofia",
+              "text": "[shouts] ¡Que lo oigan todos! ¡Mi novio ya tiene esposa!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Un invitado se desmayó sobre la tarta.",
+              "expression": null
+            },
+            {
+              "speaker": "andres",
+              "text": "[desperate] ¡Puedo explicarlo! ¡Las quiero a las dos!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-bodas",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "valeria",
+              "position": "left",
+              "expression": "angry",
+              "action": "slap"
+            },
+            {
+              "id": "andres",
+              "position": "center",
+              "expression": "surprised",
+              "action": "exit-right"
+            },
+            {
+              "id": "sofia",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "valeria",
+              "text": "Esto es por siete años de viajes de trabajo.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Sofía le tiró el ramo, y Andrés huyó con pétalos en el pelo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "floristeria",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "valeria",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "sofia",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Un mes después, la tienda se llamó Las Dos Rosas.",
+              "expression": null
+            },
+            {
+              "speaker": "sofia",
+              "text": "[laughs] Socias. Tú pones las flores y yo, el dinero.",
+              "expression": null
+            },
+            {
+              "speaker": "valeria",
+              "text": "Y ninguna se casa más con un hombre que viaja.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-07T07:56:21.297Z"
+}
