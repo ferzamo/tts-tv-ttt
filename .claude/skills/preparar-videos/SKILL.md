@@ -32,6 +32,6 @@ es `./preparar-todo.sh <días>`: lo mismo, con Claude Code sin interfaz (`claude
 sin API) respondiendo los encargos y escribiendo las historias, y con los commits y los push. Tarda
 varios minutos por vídeo: lo lanza el usuario (`! ./preparar-todo.sh 3`) o va en segundo plano.
 
-Los vídeos subidos quedan copiados en `preparados/` por si se quieren ver antes de que salgan.
+Los vídeos solo se guardan en la release `pendientes` (no queda copia en local).
 Si algo se tuerce a medias, `npm run preparar -- seguir` retoma donde se quedó (lo subido no se repite);
 `npm run preparar -- descartar` olvida el plan.

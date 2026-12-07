@@ -130,7 +130,7 @@ El render en los runners de Actions va por software (swangle) y es lento; en un 
 
 1. **En local**, `npm run preparar -- plan [N]` (`scripts/preparar.mjs`) decide los próximos N vídeos con las mismas reglas de turnos que el vídeo diario (`planificarVarios` en `scripts/lib/registro.mjs`), contando como publicados los que ya están preparados (`conPendientes`). Las historias nuevas salen de la cola; si hace falta una y la cola está vacía, el plan para ahí (en local no se inventan con la API; `./preparar-todo.sh` las escribe con Claude Code: ver "Todo de una vez" más abajo). Genera el audio de cada uno (ElevenLabs, lo mismo que antes; lo ya generado sale de `.cache/elevenlabs`).
 2. Lo que hacía la API en cada vídeo (la dirección de escena y, si una parte se queda corta de palabras o de audio, alargarla) queda como **encargo** para Claude Code en `salida/preparar/<orden>-direccion/` o `<orden>-alargar/`: `prompt.md` (el mismo prompt que recibiría la API), `schema.json` y, cuando se responde, `respuesta.json`. Así no se gasta API: solo ElevenLabs. La skill `preparar-videos` lo explica paso a paso.
-3. `npm run preparar -- seguir` aplica las respuestas con las mismas validaciones que la API (si una no pasa, los problemas quedan en `errores.md` del encargo) y, cuando no falta ninguno, renderiza los vídeos en orden y sube cada uno a GitHub en cuanto está: una copia queda en `preparados/` para verlos antes de que se publiquen.
+3. `npm run preparar -- seguir` aplica las respuestas con las mismas validaciones que la API (si una no pasa, los problemas quedan en `errores.md` del encargo) y, cuando no falta ninguno, renderiza los vídeos en orden y sube cada uno a GitHub en cuanto está (no queda copia en local: para verlo antes de que salga, descárgalo de la release `pendientes`).
 4. Commit y push de `historias/`: la dirección y lo alargado quedan en `historia.json`.
 
 **Todo de una vez, sin intervención.** `./preparar-todo.sh <días>` (en la raíz; es `node --env-file=.env scripts/preparar.mjs todo <días>` con `caffeinate` para que el Mac no se duerma) hace lo mismo sin que tengas que abrir Claude Code y **sin la API de Claude**: lo que harías en una sesión (responder los encargos y escribir historias) lo hace Claude Code sin interfaz, `claude -p` (`scripts/lib/claude-code.mjs`), con la suscripción con la que está iniciada la CLI. A `claude` nunca le llega `ANTHROPIC_API_KEY` (con ella cobraría por la API) y el script la borra de su entorno al empezar, así que no puede gastar API. Solo se paga ElevenLabs.
@@ -461,7 +461,6 @@ historias/
 salida/                 audio, tiempos, vídeo y revisiones de cada ejecución (en .gitignore)
 salida/encargo/         la historia que se está preparando en local para la cola
 salida/preparar/        el plan y los encargos de los vídeos que se están preparando en local
-preparados/             copia de los vídeos preparados en local que aún no se han publicado (en .gitignore)
 .cache/elevenlabs/      audios ya generados, para no pagarlos dos veces al probar en local (en .gitignore)
 ```
 
