@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 2 dic 2026, 08:05 (Europe/Madrid).
+Actualizado el 7 dic 2026, 07:47 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -17,7 +17,7 @@ Actualizado el 2 dic 2026, 08:05 (Europe/Madrid).
 |  | 3/4 | ✅ Publicada · en Telegram |
 |  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
 | La otra Saldívar | 1/3 | ✅ Publicada · en Telegram |
-|  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | El hipo del millonario | 1/3 | 📦 Vídeo hecho, esperando en Releases |
 |  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
