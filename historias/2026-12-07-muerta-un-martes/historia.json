@@ -1,0 +1,865 @@
+{
+  "id": "2026-12-07-muerta-un-martes",
+  "theme": "horoscopo",
+  "title": "Muerta un martes",
+  "synopsis": "La abuela Remedios muere un martes y, tras el entierro, sus tres nietos se reúnen en la mansión para leer el testamento: Aries, que explota y se cree el dueño por ser el mayor; Virgo, que lo critica todo; y Acuario, que llega tarde en bici con una orquídea. El testamento dice que la casa será para el nieto que más la quiera, y que lo decidirá su nueva criada, Engracia, una señora con peluca gris y gafas enormes. Virgo se da cuenta de que el testamento está firmado el día después de la muerte, sigue a Engracia hasta la churrería y, al verla mojar cada churro tres veces, le arranca la peluca: es la abuela Remedios, viva. La abuela le hace prometer silencio: quiere saber quién la quiere a ella y quién a su casa. Aries rompe un cristal del invernadero con un martillo para hacerse un gimnasio, Acuario defiende las orquídeas y Aries intenta sobornar a Engracia con mil euros. Cuando Engracia elige a Acuario, él rechaza la casa y le pide a la abuela que se quite la peluca: lo sabía desde el principio, porque alguien seguía regando las orquídeas. Aries, furioso porque la lloró tres días, se va dando un portazo. Esa noche, la abuela lo encuentra arreglando el cristal que rompió: su gimnasio cerró hace un mes y le daba vergüenza contarlo, pero la lloró de verdad. La abuela lo abraza, le hace sitio para un gimnasio entre las orquídeas y rompe el testamento: la casa sigue siendo suya. Desde entonces, los domingos son de churros para todos, tres mojadas cada uno.",
+  "tropes": [
+    "La muerte fingida para poner a prueba a la familia",
+    "La herencia que se disputan los nietos",
+    "La criada que en realidad es la dueña disfrazada",
+    "Aries explota y actúa sin pensar",
+    "Virgo lo analiza y lo critica todo",
+    "Acuario va a su aire"
+  ],
+  "setting": "La mansión de una abuela rica, su invernadero de orquídeas y la churrería del barrio.",
+  "created": "2026-12-07",
+  "narrator": {
+    "voiceId": "K3TeN3ZVK8WnOeJ0NYqZ",
+    "name": "David",
+    "gender": "male"
+  },
+  "characters": [
+    {
+      "id": "virgo",
+      "name": "Virgo",
+      "description": "Nieta de la abuela Remedios, la que lo analiza y lo critica todo y descubre el engaño. Mujer de 32 años, delgada y de postura muy recta, piel clara, pelo castaño oscuro recogido en un moño bajo impecable, sin ningún mechón suelto ni pelo por delante del pecho. Camiseta lisa verde salvia, sin dibujos ni letras. Gafas finas de montura dorada y un lápiz detrás de la oreja.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f1cdb0",
+        "hair": "#3b2416",
+        "outfit": "#8fae7e",
+        "eyes": "#5a3a22",
+        "lips": "#c97a76"
+      },
+      "shirtText": "VIRGO",
+      "voiceSlot": "VOZ_3",
+      "kind": "human",
+      "voiceId": "yiWEefwu5z3DQCM79clN",
+      "voiceName": "Laura López",
+      "arms": true
+    },
+    {
+      "id": "aries",
+      "name": "Aries",
+      "description": "El nieto mayor de la abuela Remedios, impulsivo y gritón, que quiere la mansión para hacerse un gimnasio. Hombre de 30 años, atlético y de hombros anchos, piel bronceada, pelo corto pelirrojo de punta y barba corta pelirroja. Camiseta lisa roja intensa, sin dibujos ni letras. Una muñequera negra de deporte en la muñeca.",
+      "gender": "male",
+      "colors": {
+        "skin": "#d9a27a",
+        "hair": "#b5441b",
+        "outfit": "#d62828",
+        "eyes": "#3f6b3a",
+        "lips": "#b06a58"
+      },
+      "shirtText": "ARIES",
+      "voiceSlot": "VOZ_10",
+      "kind": "human",
+      "voiceId": "NWqMOQLlMBaUbjKYdhbW",
+      "voiceName": "Alejandro",
+      "arms": true
+    },
+    {
+      "id": "acuario",
+      "name": "Acuario",
+      "description": "El nieto pequeño de la abuela Remedios, tranquilo y raro, que va a su aire y le habla a las orquídeas. Hombre de 26 años, delgado, piel morena oscura, pelo rizado corto teñido de azul turquesa. Camiseta lisa morada, sin dibujos ni letras. Unos auriculares grandes plateados colgados del cuello.",
+      "gender": "male",
+      "colors": {
+        "skin": "#7a4a2e",
+        "hair": "#2ec4c4",
+        "outfit": "#7b4fc9",
+        "eyes": "#2a1a10",
+        "lips": "#8a4a3c"
+      },
+      "shirtText": "ACUARIO",
+      "voiceSlot": "VOZ_8",
+      "kind": "human",
+      "voiceId": "Nh2zY9kknu6z4pZy6FhD",
+      "voiceName": "David Martin. 1",
+      "arms": true
+    },
+    {
+      "id": "remedios",
+      "name": "Abuela Remedios",
+      "description": "La abuela rica que finge su muerte y se disfraza de criada, Engracia, para ver qué nieto la quiere de verdad. Mujer de 74 años, bajita y regordeta, piel clara sonrosada, mejillas redondas, peluca gris rizada recogida en un moño alto. Uniforme de criada negro con cuello blanco y delantal blanco con volantes. Unas gafas redondas enormes de pasta negra y un anillo con una perla grande.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f2c9b4",
+        "hair": "#a9a9a9",
+        "outfit": "#232323",
+        "eyes": "#4a6fa5",
+        "lips": "#c46a72"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_2",
+      "kind": "human",
+      "voiceId": "x6LHvMgpXmty838MUqHh",
+      "voiceName": "Pilar Durán",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "salon-mansion",
+    "churreria",
+    "invernadero"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "churreria",
+      "description": "Churrería de barrio por la mañana: mostrador de azulejos blancos y amarillos, una gran freidora de cobre con churros dorados recién hechos, tazas de chocolate humeante sobre la barra, taburetes rojos, una pizarra en blanco en la pared, un servilletero metálico y un escaparate a una calle con farolas y árboles.",
+      "closestExisting": "restaurante"
+    },
+    {
+      "id": "invernadero",
+      "description": "Invernadero antiguo de cristal y hierro pintado de blanco en el jardín de una mansión, de día: techo de cristal en arco por el que entra el sol, mesas de madera llenas de orquídeas de colores en macetas, helechos colgando, plantas trepadoras por las columnas, una regadera de latón y una silla de mimbre.",
+      "closestExisting": "campo-girasoles"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "El testamento",
+      "hook": "La abuela Remedios murió un martes. El jueves, Virgo la vio comprando churros.",
+      "recap": "",
+      "caption": "La abuela murió un martes... y el jueves pidió churros. Parte 1/3 #horoscopo #signos #zodiaco #storytime #virgo",
+      "music": "hidden-truth",
+      "scenes": [
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aries",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "virgo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Tras el entierro, sus tres nietos se reunieron para leer el testamento.",
+              "expression": null
+            },
+            {
+              "speaker": "aries",
+              "text": "[angry] ¡Lee ya! Soy el mayor, esta casa es mía.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "virgo",
+              "text": "Siéntate, Aries. Y quítate los zapatos.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aries",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "acuario",
+              "position": "center",
+              "expression": "neutral",
+              "action": "enter-right"
+            },
+            {
+              "id": "virgo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Acuario llegó tarde, en bici, con una orquídea.",
+              "expression": null
+            },
+            {
+              "speaker": "acuario",
+              "text": "Perdón. La orquídea quería despedirse.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "aries",
+          "characters": [
+            {
+              "id": "aries",
+              "position": "left",
+              "expression": "angry",
+              "action": "shake"
+            },
+            {
+              "id": "acuario",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "virgo",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El testamento decía: la casa será para el nieto que más me quiera. Lo decide Engracia, mi criada.",
+              "expression": null
+            },
+            {
+              "speaker": "aries",
+              "text": "[shouts] ¿¡Una criada!? ¡Esto es un robo!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "remedios",
+              "position": "left",
+              "expression": "neutral",
+              "action": "enter-left"
+            },
+            {
+              "id": "acuario",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "virgo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y entró Engracia: peluca gris, gafas enormes y bandeja de té.",
+              "expression": null
+            },
+            {
+              "speaker": "remedios",
+              "text": "El té está servido. Dos terrones, como lo tomaba la señora.",
+              "expression": null
+            },
+            {
+              "speaker": "acuario",
+              "text": "[curious] Qué raro... huele como la abuela.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "virgo",
+              "position": "center",
+              "expression": "neutral",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "virgo",
+              "text": "[whispers] El testamento está firmado el miércoles... y la abuela murió el martes.",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Virgo, como buena Virgo, no perdona un error.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "churreria",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "remedios",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "virgo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al día siguiente, Virgo la siguió hasta la churrería.",
+              "expression": null
+            },
+            {
+              "speaker": "remedios",
+              "text": "Chocolate espeso y dos churros, por favor.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Mojó cada churro tres veces.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "churreria",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "remedios",
+          "characters": [
+            {
+              "id": "remedios",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "virgo",
+              "position": "right",
+              "expression": "angry",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "virgo",
+              "text": "Solo una persona en el mundo moja los churros tres veces.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Le arrancó la peluca... Era la abuela Remedios. Con chocolate en la barbilla.",
+              "expression": null
+            },
+            {
+              "speaker": "remedios",
+              "text": "[nervous] Hola, mi vida.",
+              "expression": "surprised"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "La criada Engracia",
+      "hook": "Su abuela fingió su muerte. Y Virgo prometió no decir nada.",
+      "recap": "La abuela Remedios fingió su muerte y, disfrazada de criada, elegirá al nieto heredero.",
+      "caption": "Una criada con peluca decide quién se queda la mansión. Parte 2/3 #horoscopo #signos #zodiaco #storytime #acuario",
+      "music": "patron-saint-of-heists",
+      "scenes": [
+        {
+          "background": "churreria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "remedios",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "virgo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "remedios",
+              "text": "Quiero saber quién me quiere a mí... y quién a mi casa.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "virgo",
+              "text": "De acuerdo. Pero tu plan tiene catorce fallos. Te los apunto.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "invernadero",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "remedios",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "aries",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa tarde, Aries rompió el primer cristal del invernadero con un martillo.",
+              "expression": null
+            },
+            {
+              "speaker": "aries",
+              "text": "[excited] ¡Aquí irá mi gimnasio! ¡Fuera flores!",
+              "expression": "happy"
+            },
+            {
+              "speaker": "remedios",
+              "text": "[gasps] ¡Mis orquídeas!",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "invernadero",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "remedios",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "acuario",
+              "position": "center",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "aries",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero Acuario se plantó delante de las macetas.",
+              "expression": null
+            },
+            {
+              "speaker": "acuario",
+              "text": "Aquí la abuela me enseñó que las plantas escuchan. No las toques.",
+              "expression": null
+            },
+            {
+              "speaker": "aries",
+              "text": "[laughs] ¿Las plantas escuchan? Estás loco, primo.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "remedios",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "aries",
+              "position": "right",
+              "expression": "smug",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Aries buscó a Engracia.",
+              "expression": null
+            },
+            {
+              "speaker": "aries",
+              "text": "[whispers] Mil euros si me eliges a mí. Nadie se va a enterar.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Engracia se guardó el dinero... y apuntó: Aries, cero puntos.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "virgo",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "virgo",
+              "text": "Acuario va ganando... y ni siquiera lo intenta.",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Al día siguiente, Engracia dio su veredicto.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "acuario",
+          "characters": [
+            {
+              "id": "remedios",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "acuario",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "aries",
+              "position": "right",
+              "expression": "angry",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "remedios",
+              "text": "La casa es para Acuario.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "aries",
+              "text": "[shouts] ¿¡Para el de las plantas!?",
+              "expression": "angry"
+            },
+            {
+              "speaker": "acuario",
+              "text": "No la quiero. Abuela, ya puedes quitarte la peluca.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "aries",
+          "characters": [
+            {
+              "id": "remedios",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "aries",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Acuario lo sabía desde el principio: alguien seguía regando las orquídeas.",
+              "expression": null
+            },
+            {
+              "speaker": "aries",
+              "text": "[gasps] ¿Abuela? ¿¡Estás viva!?",
+              "expression": "surprised"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Tres mojadas",
+      "hook": "Aries descubrió que su abuela estaba viva. Y no se alegró.",
+      "recap": "La abuela Remedios fingió su muerte para elegir heredero, y Acuario la descubrió delante de todos.",
+      "caption": "Aries la lloró tres días... y ella comiendo churros. Parte 3/3 #horoscopo #signos #zodiaco #storytime #aries",
+      "music": "eye-of-forgiveness",
+      "scenes": [
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "remedios",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "virgo",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "aries",
+              "position": "right",
+              "expression": "angry",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "aries",
+              "text": "[shouts] ¡Te lloré tres días! ¡Y tú comiendo churros!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "remedios",
+              "text": "Hijo, solo quería saber quién me quería.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "aries",
+              "text": "[angry] ¡Pues ya lo sabes! ¡Yo no!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "remedios",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "acuario",
+              "position": "center",
+              "expression": "sad",
+              "action": "hug"
+            },
+            {
+              "id": "virgo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "remedios",
+              "text": "[crying] Me lo merezco. Fingí mi propia muerte.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "virgo",
+              "text": "Técnicamente, abuela, eso es el fallo número quince.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Acuario la abrazó sin decir nada. Así es Acuario.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "invernadero",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "remedios",
+              "position": "left",
+              "expression": "surprised",
+              "action": "enter-left"
+            },
+            {
+              "id": "aries",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, la abuela encontró a Aries arreglando el cristal del invernadero.",
+              "expression": null
+            },
+            {
+              "speaker": "aries",
+              "text": "[sad] Lo rompí sin pensar. Como siempre.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "invernadero",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "aries",
+          "characters": [
+            {
+              "id": "remedios",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "aries",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "aries",
+              "text": "Mi gimnasio cerró hace un mes. Me daba vergüenza contártelo.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "remedios",
+              "text": "[tenderly] ¿Y por eso querías mi casa?",
+              "expression": null
+            },
+            {
+              "speaker": "aries",
+              "text": "[crying] No. Te lloré de verdad, abuela. Te echaba de menos.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "invernadero",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "remedios",
+              "position": "left",
+              "expression": "happy",
+              "action": "hug"
+            },
+            {
+              "id": "aries",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La abuela lo abrazó tan fuerte que se le cayeron las gafas.",
+              "expression": null
+            },
+            {
+              "speaker": "remedios",
+              "text": "[tenderly] Pues aquí cabe un gimnasio pequeñito. Entre las orquídeas.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "churreria",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "virgo",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "remedios",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "aries",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El domingo, la abuela rompió el testamento: la casa sigue siendo suya.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Aries entrena entre orquídeas, Acuario les habla y Virgo lleva las cuentas.",
+              "expression": null
+            },
+            {
+              "speaker": "virgo",
+              "text": "Y los domingos, churros. Tres mojadas. Sin excepciones.",
+              "expression": "happy"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-07T07:34:24.157Z"
+}

@@ -193,5 +193,15 @@
     "id": "taller-cera",
     "description": "Taller de restauración de figuras de cera en el sótano de un museo: paredes de ladrillo, una mesa de trabajo de madera llena de botes de cera de colores, pinceles y espátulas, un hornillo con un cazo de cera derretida, una lámpara de trabajo con lupa articulada, estanterías con pelucas sobre soportes y frascos de pigmentos, un carrito con una sábana blanca encima y una bombilla colgante de luz cálida.",
     "story": "2026-12-01-el-novio-de-cera"
+  },
+  {
+    "id": "churreria",
+    "description": "Churrería de barrio por la mañana: mostrador de azulejos blancos y amarillos, una gran freidora de cobre con churros dorados recién hechos, tazas de chocolate humeante sobre la barra, taburetes rojos, una pizarra en blanco en la pared, un servilletero metálico y un escaparate a una calle con farolas y árboles.",
+    "story": "2026-12-07-muerta-un-martes"
+  },
+  {
+    "id": "invernadero",
+    "description": "Invernadero antiguo de cristal y hierro pintado de blanco en el jardín de una mansión, de día: techo de cristal en arco por el que entra el sol, mesas de madera llenas de orquídeas de colores en macetas, helechos colgando, plantas trepadoras por las columnas, una regadera de latón y una silla de mimbre.",
+    "story": "2026-12-07-muerta-un-martes"
   }
 ]
