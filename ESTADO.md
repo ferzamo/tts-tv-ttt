@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 7 dic 2026, 07:47 (Europe/Madrid).
+Actualizado el 7 dic 2026, 08:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -11,7 +11,7 @@ Actualizado el 7 dic 2026, 07:47 (Europe/Madrid).
 | El anillo de Escorpio | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | ✅ Publicada · en Telegram |
 |  | 3/4 | ✅ Publicada · en Telegram |
-|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 4/4 | ✅ Publicada · en Telegram |
 | La lavadora número siete | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | ✅ Publicada · en Telegram |
 |  | 3/4 | ✅ Publicada · en Telegram |
