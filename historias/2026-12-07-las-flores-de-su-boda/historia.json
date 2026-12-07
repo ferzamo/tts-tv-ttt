@@ -109,21 +109,41 @@
               "id": "valeria",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Valeria tenía una floristería que se arruinaba y un marido perfecto que viajaba de lunes a viernes.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "valeria",
               "text": "[sighs] Hoy tampoco ha entrado nadie.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "valeria",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "valeria"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "cocina",
@@ -134,32 +154,67 @@
               "id": "andres",
               "position": "left",
               "expression": "happy",
-              "action": "exit-left"
+              "action": "exit-left",
+              "depth": "normal"
             },
             {
               "id": "valeria",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Cada lunes, Andrés se despedía con un beso.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "andres",
+                "action": "kiss",
+                "target": "valeria"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "andres",
               "text": "Vuelvo el viernes, mi amor. Te llamo cada noche.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "andres",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "valeria",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "andres"
+              }
             },
             {
               "speaker": "valeria",
               "text": "[tenderly] Siete años casados y todavía te echo de menos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "valeria"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "floristeria",
@@ -170,32 +225,67 @@
               "id": "valeria",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "sofia",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa mañana entró una chica rubia con un anillo enorme.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "sofia",
               "text": "[excited] ¡Me caso el sábado! Quiero rosas blancas por todas partes. Pago lo que sea.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sofia",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "valeria",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "sofia"
+              }
             },
             {
               "speaker": "valeria",
               "text": "[gasps] Esto salva mi tienda.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "valeria",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "valeria"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "floristeria",
@@ -206,27 +296,48 @@
               "id": "valeria",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "sofia",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "sofia",
               "text": "Mi novio viaja toda la semana, pero los sábados son míos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "valeria",
               "text": "[laughs] Igual que el mío. Qué casualidad.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "valeria",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "valeria"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "floristeria",
@@ -237,37 +348,89 @@
               "id": "valeria",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "sofia",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Sofía le enseñó una foto del novio.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "sofia",
+                "item": "photo"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "sofia"
+              }
             },
             {
               "speaker": "sofia",
               "text": "Se llama Andrés. ¿A que es guapísimo?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sofia",
+                "action": "lean-in",
+                "target": "valeria"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "valeria",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "sofia"
+              }
             },
             {
               "speaker": "valeria",
               "text": "[whispers] No puede ser...",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "valeria",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "valeria"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Valeria se quedó helada. Era su Andrés. Con la camisa que ella le planchó esa mañana.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "valeria",
+                "action": "step-back",
+                "target": "sofia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "sofia",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cocina",
@@ -278,26 +441,60 @@
               "id": "valeria",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Andrés la llamó, como siempre, desde su hotel.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "valeria",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "valeria",
               "text": "[crying] Te quiero. Descansa.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "valeria",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "valeria"
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Y de fondo se oyó a Sofía: Amor, ¿con quién hablas?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "valeria",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "valeria"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     },
