@@ -94,6 +94,16 @@ export const lineaDesdePlano = (d) => ({
   shot: d.shot ? { type: d.shot, character: d.shot === "master" ? null : d.shotCharacter || null } : null,
 });
 
+/** La parte sin nada de dirección, como la deja el guion (para volver a dirigirla desde cero). */
+export const quitarDireccion = (parte) => ({
+  ...parte,
+  scenes: parte.scenes.map(({ transition, ...e }) => ({
+    ...e,
+    characters: e.characters.map(({ depth, ...c }) => c),
+    lines: e.lines.map((l) => Object.fromEntries(Object.entries(l).filter(([k]) => !CAMPOS_LINEA.includes(k)))),
+  })),
+});
+
 /** ¿Le falta a la parte algún campo de dirección? (partes nuevas o de antes de que existiera). */
 export const faltaDireccion = (parte) =>
   parte.scenes.some((e) => !("transition" in e) || e.lines.some((l) => CAMPOS_LINEA.some((k) => !(k in l))));

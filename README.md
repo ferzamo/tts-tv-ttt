@@ -51,6 +51,7 @@ En local todo está en `.env` (en `.gitignore`, **nunca** se sube). En GitHub va
 | `TELEGRAM_BOT_TOKEN` | Secret | Opcional. Token del bot que manda los vídeos por Telegram (lo da @BotFather) |
 | `TELEGRAM_CHAT_ID` | Secret | Opcional. Chat al que llegan; lo rellena `npm run telegram:configurar` |
 | `RESPALDO` | Variable | Qué hace el workflow en una franja sin vídeos preparados en local: `renderizar` (por defecto: lo genera Actions, como antes, y avisa por Telegram) o `avisar` (solo avisa; la franja se queda sin vídeo hasta que prepares más). Lanzado a mano, renderiza siempre |
+| `MODELO_ENCARGOS` | Solo en local | Opcional. Modelo de Claude Code (`opus`, `sonnet`, `haiku`) con el que `claude -p` responde los encargos de dirección y de alargar (`npm run preparar -- responder` y `./preparar-todo.sh`). Por defecto `opus`. Las historias nuevas van siempre con `opus`. Antes de cambiarlo, compáralo con `scripts/comparar-direccion.mjs` (ver "Vídeos preparados en local") |
 | `REMOTION_GL` | Solo en local | Opcional. OpenGL de Chrome al renderizar. En un Mac se usa `angle` (la GPU) sin ponerla; en Actions, lo de Remotion por defecto (swangle, por software) |
 
 Las voces no van en el `.env`: los narradores y las voces de personaje están en `voces.json` (ver "Voces").
@@ -153,9 +154,12 @@ El render en los runners de Actions va por software (swangle) y es lento; en un 
 npm run preparar                  # lo preparado en GitHub (y para cuántos días da), la cola y el plan a medias
 npm run preparar -- plan 9        # los próximos 9 vídeos (3 días a 3 al día): audio y encargos
 npm run preparar -- seguir        # aplica las respuestas a los encargos; con todas, renderiza y sube
+npm run preparar -- responder     # responde los encargos con `claude -p` (MODELO_ENCARGOS) y sigue como `seguir`
 npm run preparar -- descartar     # olvida el plan a medias (lo ya subido se queda)
 ./preparar-todo.sh 3              # todo de una vez con Claude Code (sin API): 3 días de vídeos, historias nuevas si hacen falta
 ```
+
+**Otro modelo para los encargos.** En una sesión de Claude Code, la skill `preparar-videos` no responde los encargos con el modelo de la sesión: lanza `npm run preparar -- responder`, que los manda a `claude -p` con `MODELO_ENCARGOS` (como `./preparar-todo.sh`). Así sus prompts no llenan el contexto de la sesión. Para probar un modelo antes de cambiarlo, `node --env-file=.env scripts/comparar-direccion.mjs sonnet [orden]` le quita la dirección a un vídeo ya preparado de la release, se la pide a ese modelo con el mismo prompt y las mismas validaciones, la renderiza (el audio sale de `.cache/elevenlabs`) y deja en `comparar/` el vídeo de la release y el nuevo para verlos uno al lado del otro. No toca `historia.json` ni la release.
 
 Para quitar un vídeo preparado antes de que salga, borra sus dos assets de la release (en GitHub, Releases → `pendientes` → editar) y descarta y rehaz el plan de los que van detrás si eran de la misma historia (se comprobaría que falta la parte anterior).
 
@@ -427,12 +431,14 @@ Configurarlo, una vez: crear un bot con @BotFather, poner su token en `TELEGRAM_
 
 ```
 .github/workflows/diario.yml
+CLAUDE.md               mapa corto del repo para las sesiones de Claude Code (lo carga en cada sesión)
 preparar-todo.sh        prepara en local N días de vídeos de principio a fin con Claude Code sin interfaz (historias nuevas incluidas), sin API
 ESTADO.md               cada parte de cada historia y su estado: lo reescribe el workflow en cada publicación
 scripts/
   toca-hoy.mjs          decide si toca generar (hora y si ya hay vídeo hoy)
   diario.mjs            orquesta un día completo (el respaldo cuando no hay vídeos preparados)
   preparar.mjs          prepara en local los próximos vídeos (audio, encargos para Claude Code, render) y los sube a la release
+  comparar-direccion.mjs  prueba otro modelo en la dirección de escena contra un vídeo ya preparado (deja los dos en comparar/)
   publicar.mjs          en el workflow: publica el vídeo preparado más antiguo y lo borra de la release
   historia.mjs          Claude → historias/<id>/historia.json (+ no repetir, + alargar partes)
   cola.mjs              historias hechas en local para la cola, sin la API (encargo, historia, revisar, guardar)

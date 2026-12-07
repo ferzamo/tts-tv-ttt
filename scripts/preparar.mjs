@@ -15,6 +15,9 @@
 //                                        están preparados; genera su audio y deja los encargos
 //   npm run preparar -- seguir        2. aplica las respuestas a los encargos (respuesta.json); cuando
 //                                        no falta ninguna, renderiza y sube los vídeos, en orden
+//   npm run preparar -- responder     2 bis. responde los encargos con Claude Code sin interfaz
+//                                        (`claude -p` con MODELO_ENCARGOS, opus si no está) y sigue
+//                                        como `seguir`: renderiza y sube
 //   npm run preparar -- descartar     olvida el plan a medias (lo ya subido se queda en GitHub)
 //
 // Después de subir: commit y push de historias/ (la dirección y los alargados van en historia.json).
@@ -46,7 +49,7 @@ import { construirProps } from "./lib/props.mjs";
 import { conPendientes, leerRegistro, planificarVarios } from "./lib/registro.mjs";
 import { DIR_PREPARAR, PROPS, RAIZ, VIDEO, dirHistoria } from "./lib/rutas.mjs";
 import { idTema, leerTemas } from "./lib/temas.mjs";
-import { claudeCode, llamadasClaudeCode } from "./lib/claude-code.mjs";
+import { MODELO_HISTORIAS, claudeCode, llamadasClaudeCode, modeloEncargos } from "./lib/claude-code.mjs";
 import { comprobarDireccion, faltaDireccion, prepararDireccion, resumirDireccion } from "./direccion.mjs";
 import { comprobarAlargado, prepararAlargado } from "./historia.mjs";
 import { renderizarVideo } from "./render.mjs";
@@ -463,9 +466,21 @@ const responderEncargo = async (dir) => {
     systemFile: path.join(dir, "system.md"),
     schema: await leerJSON(path.join(dir, "schema.json")),
     effort: "medium",
+    modelo: modeloEncargos(),
   });
   await escribirJSON(path.join(dir, "respuesta.json"), r.structured_output);
   await fs.rm(path.join(dir, "errores.md"), { force: true });
+};
+
+/** Como `seguir` con un vídeo, pero los encargos (alargar, dirigir) los responde Claude Code al momento. */
+const dejarListo = async (v) => {
+  for (let n = 0; ; n++) {
+    const r = await revisar(v);
+    if (r.listo) return;
+    if (n >= MAX_RESPUESTAS) throw new Error(`Claude Code no consigue dejar listo el vídeo: mira ${rel(r.encargo)}`);
+    console.log(`  Claude Code (${modeloEncargos()}) responde ${path.basename(r.encargo)}${r.errores ? " (corrige lo que no pasó la validación)" : ""}…`);
+    await responderEncargo(r.encargo);
+  }
 };
 
 /** Lo que se le pide a Claude Code para escribir y dibujar una historia nueva para la cola. */
@@ -485,6 +500,7 @@ const historiaNuevaParaLaCola = async (registro) => {
     prompt: PEDIDO_HISTORIA,
     effort: "high",
     minutos: 60,
+    modelo: MODELO_HISTORIAS,
     allowedTools: ["Read", "Write", "Edit", "Glob", "Grep", "Skill", "Bash(node --env-file=.env scripts/cola.mjs:*)"],
   });
   const h = (await historiasEnCola(registro)).find((x) => !antes.has(x.id));
@@ -547,14 +563,7 @@ const rondaTodo = async (gh, objetivo) => {
     console.log(`\n[${i + 1}/${videos.length}] ${etiqueta(v)}`);
     // Antes de gastar en ElevenLabs: ¿sigue haciendo falta? (producir lo vuelve a mirar)
     await comprobarAntesDeSubir(gh, v);
-    // Como `seguir`, pero los encargos (alargar, dirigir) los responde Claude Code al momento.
-    for (let n = 0; ; n++) {
-      const r = await revisar(v);
-      if (r.listo) break;
-      if (n >= MAX_RESPUESTAS) throw new Error(`Claude Code no consigue dejar listo el vídeo: mira ${rel(r.encargo)}`);
-      console.log(`  Claude Code responde ${path.basename(r.encargo)}${r.errores ? " (corrige lo que no pasó la validación)" : ""}…`);
-      await responderEncargo(r.encargo);
-    }
+    await dejarListo(v);
     await producir(gh, v);
     v.subido = true;
     await escribirJSON(PLAN, { creado: new Date().toISOString(), todo: true, videos });
@@ -597,12 +606,36 @@ const ordenTodo = async () => {
   }
 };
 
+/**
+ * Los encargos del plan los responde Claude Code sin interfaz, como en ./preparar-todo.sh, y luego
+ * sigue: renderiza y sube. Así, desde una sesión de Claude Code, los encargos van al modelo de
+ * MODELO_ENCARGOS y no al de la sesión, y sus prompts no llenan el contexto de la sesión.
+ */
+const ordenResponder = async () => {
+  const plan = await leerPlan();
+  if (!plan) fallar("No hay ningún plan: empieza con `npm run preparar -- plan [N]`.");
+  delete process.env.ANTHROPIC_API_KEY;
+  for (const v of plan.videos.filter((x) => !x.subido)) {
+    console.log(`\n${etiqueta(v)}`);
+    await dejarListo(v);
+  }
+  await ordenSeguir(plan);
+  console.log(`Claude Code: ${llamadasClaudeCode.total} llamadas (${modeloEncargos()}), de tu suscripción (sin API).`);
+};
+
 const ordenDescartar = async () => {
   await fs.rm(DIR_PREPARAR, { recursive: true, force: true });
   console.log("Plan descartado. Lo ya subido sigue en GitHub; la dirección ya aplicada sigue en historia.json.");
 };
 
-const ordenes = { estado: ordenEstado, plan: ordenPlan, seguir: () => ordenSeguir(), descartar: ordenDescartar, todo: ordenTodo };
+const ordenes = {
+  estado: ordenEstado,
+  plan: ordenPlan,
+  seguir: () => ordenSeguir(),
+  responder: ordenResponder,
+  descartar: ordenDescartar,
+  todo: ordenTodo,
+};
 const orden = process.argv[2] ?? "estado";
 if (!ordenes[orden]) fallar(`Orden desconocida "${orden}". Valen: ${Object.keys(ordenes).join(", ")}`);
 try {

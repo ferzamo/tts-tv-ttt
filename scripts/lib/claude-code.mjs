@@ -6,7 +6,14 @@
 import { spawn } from "node:child_process";
 import { RAIZ } from "./rutas.mjs";
 
-export const MODELO_CLAUDE_CODE = "opus";
+/**
+ * El modelo de cada tipo de llamada. Las historias (escribir y dibujar), siempre con Opus. Los
+ * encargos (dirección de escena y alargar) son rellenar un JSON que luego se valida: con
+ * MODELO_ENCARGOS en .env se pueden mandar a otro modelo más barato para el límite de la
+ * suscripción (pruébalo antes con scripts/comparar-direccion.mjs).
+ */
+export const MODELO_HISTORIAS = "opus";
+export const modeloEncargos = (env = process.env) => env.MODELO_ENCARGOS?.trim() || "opus";
 
 /** El entorno para `claude`, sin las claves con las que cobraría por la API en vez de por la suscripción. */
 export const entornoSinApi = (env = process.env) => {
@@ -19,15 +26,21 @@ export const entornoSinApi = (env = process.env) => {
 /**
  * Argumentos de `claude -p`.
  *   respuesta  { systemFile, schema }: sin herramientas, la respuesta en JSON que cumpla `schema`.
- *   agente     { allowedTools }: con su prompt de sistema de siempre y las herramientas por defecto,
- *              editando archivos sin preguntar y solo con los comandos de `allowedTools`.
+ *   agente     { allowedTools }: con su prompt de sistema de siempre, editando archivos sin preguntar
+ *              y solo con las herramientas y los comandos de `allowedTools`.
+ * Sin servidores MCP ni la configuración de usuario (plugins, hooks; solo la del proyecto), y el
+ * agente solo con las herramientas que usa: cada turno carga ~13k tokens fijos en vez de ~23k.
  */
-export const argumentosClaude = ({ systemFile, schema, allowedTools, effort }) => {
-  const args = ["-p", "--model", MODELO_CLAUDE_CODE, "--output-format", "json", "--no-session-persistence"];
+export const argumentosClaude = ({ modelo = "opus", systemFile, schema, allowedTools, effort }) => {
+  const args = ["-p", "--model", modelo, "--output-format", "json", "--no-session-persistence"];
+  args.push("--strict-mcp-config", "--setting-sources", "project,local");
   if (effort) args.push("--effort", effort);
   if (schema) args.push("--tools", "", "--json-schema", JSON.stringify(schema));
   if (systemFile) args.push("--system-prompt-file", systemFile);
-  if (allowedTools) args.push("--permission-mode", "acceptEdits", "--allowedTools", allowedTools.join(","));
+  if (allowedTools) {
+    const herramientas = [...new Set(allowedTools.map((t) => t.replace(/\(.*$/, "")))];
+    args.push("--tools", herramientas.join(","), "--permission-mode", "acceptEdits", "--allowedTools", allowedTools.join(","));
+  }
   return args;
 };
 

@@ -14,16 +14,14 @@ Solo se paga ElevenLabs. El proceso completo está en el README, "Vídeos prepar
    historias quedan en la cola. Si piden "N días", son N × 3 vídeos (3 franjas al día).
 3. `npm run preparar -- plan N`. Genera el audio y deja los encargos en `salida/preparar/<orden>-<tipo>/`.
    Si avisa de que la cola de historias se acaba, ofrece encolar más con la skill `historia-para-la-cola`.
-4. Para cada encargo, lee **entero** su `prompt.md` (es exactamente lo que recibiría la API) y escribe
-   `respuesta.json` en la misma carpeta cumpliendo `schema.json`:
-   - `direccion`: una entrada por escena y, dentro, una por línea, en el mismo orden; `"none"`/`""` para
-     nada. Dale vida (acciones, gestos con los brazos solo a quien los tiene, 2-4 reacciones, planos
-     variados) siguiendo las reglas del prompt.
-   - `alargar`: la parte completa, con lo que pide el prompt (palabras mínimas, mismos hechos).
-5. `npm run preparar -- seguir`. Si una respuesta no pasa la validación, los problemas quedan en
-   `errores.md` de su carpeta: corrige `respuesta.json` y repite. Un alargado puede generar después un
-   encargo de dirección para esa misma parte. Cuando no falta ninguno, renderiza y sube los vídeos en
-   orden: tarda varios minutos por vídeo, así que lánzalo en segundo plano y espera a que acabe.
+4. **No respondas tú los encargos**: lanza en segundo plano `npm run preparar -- responder` y espera a
+   que acabe. Los responde `claude -p` con el modelo de `MODELO_ENCARGOS` (en `.env`; `opus` si no
+   está), con el mismo prompt, schema y validaciones, y así sus prompts no llenan esta sesión. Cuando
+   están todos, renderiza y sube los vídeos en orden (varios minutos por vídeo).
+5. Solo si `responder` se rinde con un encargo (lo dice y deja `errores.md` en su carpeta): lee
+   **entero** su `prompt.md`, escribe tú `respuesta.json` cumpliendo `schema.json` (`direccion`: una
+   entrada por escena y, dentro, una por línea, en el mismo orden, `"none"`/`""` para nada; `alargar`:
+   la parte completa con las palabras mínimas) y lanza `npm run preparar -- seguir`.
 6. Commit de `historias/` ("Vídeos preparados en local: …"), `git pull --rebase` y push a main
    (autorizado en este repo): la dirección y lo alargado quedan en `historia.json`.
 

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { aplicarDireccion, esquemaDireccion, faltaDireccion } from "../direccion.mjs";
+import { aplicarDireccion, esquemaDireccion, faltaDireccion, quitarDireccion } from "../direccion.mjs";
 import { cargarCatalogos } from "../lib/catalogos.mjs";
 import { validarDireccion, validarParte } from "../lib/validar.mjs";
 import { historiaDePrueba } from "./datos.mjs";
@@ -188,4 +188,17 @@ test("planos que no se pueden ver", () => {
   assert.match(err, /escena 4, línea 1: el plano es de "camila", que no está en la escena/);
   assert.match(err, /escena 4, línea 2: el plano "wide" no existe/);
   assert.match(err, /escena 3, línea 1: el plano es de sebastian, que todavía no ha entrado/);
+});
+
+test("quitarDireccion deja la parte como la escribió el guion, lista para dirigirla de nuevo", () => {
+  const parte = nueva();
+  const direccion = {
+    scenes: parte.scenes.map((e) => ({ transition: "flash", front: "", back: "", lines: e.lines.map(vacia) })),
+  };
+  direccion.scenes[1].front = "valeria";
+  const dirigida = aplicarDireccion(parte, direccion);
+  assert.ok(!faltaDireccion(dirigida));
+  const limpia = quitarDireccion(dirigida);
+  assert.deepEqual(limpia, parte);
+  assert.ok(faltaDireccion(limpia));
 });
