@@ -231,6 +231,43 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-11-30-el-hipo-del-millonario",
+      "theme": "paridas-random",
+      "title": "El hipo del millonario",
+      "synopsis": "Bruno Valdemar, un millonario tímido, lleva diez años con hipo y promete casarse con quien se lo quite. Priscila, una influencer de remedios caseros, lo intenta todo para quedarse con su fortuna, sin éxito. En la cocina, Toñi, la cocinera de la mansión, que lleva diez años oyendo ese hipo, se da cuenta de que siempre tiene el mismo ritmo: es código morse, y dice su nombre. Bruno confiesa que nunca se atrevió a hablarle. Priscila lo oye todo, despide a Toñi en nombre de Bruno y le dice a él que la cocinera se ha ido para siempre. El susto le quita el hipo a Bruno, Priscila se lleva el mérito y la boda se fija para el día siguiente. Toñi se entera en la parada del autobús y corre a la iglesia con su olla de sopa. Cuando el cura pregunta si alguien se opone, Bruno la ve y el hipo vuelve: Toñi, Toñi, Toñi. Priscila intenta asustarlo, pero ese hipo es de amor y no se va con sustos. Bruno le pide matrimonio a Toñi, ella lo cura con un beso y Priscila se va de la iglesia con hipo, un hipo que en morse solo dice: dinero.",
+      "tropes": [
+        "El hipo que es un mensaje en código morse",
+        "La villana interesada que se lleva el mérito",
+        "La boda interrumpida"
+      ],
+      "characters": [
+        "Toñi Rebollo",
+        "Bruno Valdemar",
+        "Priscila Montiel"
+      ],
+      "setting": "La mansión de un millonario, su cocina, una parada de autobús y la iglesia de la boda.",
+      "narrator": "cIBxLwfshLYhRB9lCXEg",
+      "backgrounds": [
+        "salon-mansion",
+        "cocina",
+        "parada-autobus",
+        "iglesia"
+      ],
+      "parts": 3,
+      "created": "2026-11-30",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-07",
+          "hora": 12,
+          "at": "2026-12-07T11:05:50.984Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/47806524431",
+          "telegram": true
+        }
+      ]
     }
   ]
 }

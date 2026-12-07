@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 7 dic 2026, 08:05 (Europe/Madrid).
+Actualizado el 7 dic 2026, 12:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -19,7 +19,7 @@ Actualizado el 7 dic 2026, 08:05 (Europe/Madrid).
 | La otra Saldívar | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
-| El hipo del millonario | 1/3 | 📦 Vídeo hecho, esperando en Releases |
+| El hipo del millonario | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | Libra no sabe elegir | 1/3 | 📦 Vídeo hecho, esperando en Releases |
@@ -63,3 +63,9 @@ Actualizado el 7 dic 2026, 08:05 (Europe/Madrid).
 |  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
+| Muerta un martes | 1/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/3 | 📝 Solo guion |
+|  | 3/3 | 📝 Solo guion |
+| Las flores de su boda | 1/3 | 📝 Solo guion |
+|  | 2/3 | 📝 Solo guion |
+|  | 3/3 | 📝 Solo guion |
