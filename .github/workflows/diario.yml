@@ -161,6 +161,11 @@ jobs:
       ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
       PARTES_MIN: ${{ vars.PARTES_MIN }}
       PARTES_MAX: ${{ vars.PARTES_MAX }}
+      # El modelo de Claude de cada tarea (opus si no están): ver "Configuración" en el README.
+      MODELO_HISTORIA: ${{ vars.MODELO_HISTORIA }}
+      MODELO_DIBUJOS: ${{ vars.MODELO_DIBUJOS }}
+      MODELO_ALARGAR: ${{ vars.MODELO_ALARGAR }}
+      MODELO_DIRECCION: ${{ vars.MODELO_DIRECCION }}
       HORAS_GENERACION: ${{ vars.HORAS_GENERACION }}
       ZONA_HORARIA: ${{ vars.ZONA_HORARIA }}
       # Franja que decidió toca-hoy.mjs ("2026-12-01 08"); marcar-publicada.mjs la apunta.

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { argumentosClaude, entornoSinApi, modeloEncargos } from "../lib/claude-code.mjs";
+import { argumentosClaude, entornoSinApi } from "../lib/claude-code.mjs";
+import { VARIABLES_MODELO, modeloClaude } from "../lib/config.mjs";
 
 test("a `claude` nunca le llega la clave de la API (cobraría por la API y no por la suscripción)", () => {
   const env = entornoSinApi({ ANTHROPIC_API_KEY: "sk-ant-x", ANTHROPIC_AUTH_TOKEN: "t", PATH: "/bin", ELEVENLABS_API_KEY: "e" });
@@ -29,8 +30,23 @@ test("argumentos de claude -p: respuesta con schema y sin herramientas, o agente
   assert.equal(s[s.indexOf("--model") + 1], "sonnet");
 });
 
-test("modelo de los encargos: opus salvo que MODELO_ENCARGOS diga otro", () => {
-  assert.equal(modeloEncargos({}), "opus");
-  assert.equal(modeloEncargos({ MODELO_ENCARGOS: " " }), "opus");
-  assert.equal(modeloEncargos({ MODELO_ENCARGOS: "sonnet" }), "sonnet");
+test("modelo de cada tarea: opus por defecto, o el que diga su variable (opus, sonnet o haiku)", () => {
+  const antes = Object.fromEntries(Object.values(VARIABLES_MODELO).map((v) => [v, process.env[v]]));
+  try {
+    for (const v of Object.values(VARIABLES_MODELO)) delete process.env[v];
+    for (const tarea of Object.keys(VARIABLES_MODELO)) assert.equal(modeloClaude(tarea), "opus");
+    process.env.MODELO_DIRECCION = " Sonnet ";
+    process.env.MODELO_DIBUJOS = " ";
+    assert.equal(modeloClaude("direccion"), "sonnet");
+    assert.equal(modeloClaude("dibujos"), "opus");
+    assert.equal(modeloClaude("historia"), "opus");
+    process.env.MODELO_ALARGAR = "gpt-5";
+    assert.throws(() => modeloClaude("alargar"), /MODELO_ALARGAR tiene que ser opus, sonnet, haiku/);
+    assert.throws(() => modeloClaude("musica"), /No hay ninguna tarea "musica"/);
+  } finally {
+    for (const [v, valor] of Object.entries(antes)) {
+      if (valor === undefined) delete process.env[v];
+      else process.env[v] = valor;
+    }
+  }
 });

@@ -5,8 +5,17 @@ description: Crear en local, sin la API de Claude, una historia nueva con sus di
 
 # Historia para la cola
 
-La historia y los dibujos los haces tú (Claude Code) en lugar de la API: mismo prompt, mismo schema y
-mismas validaciones. El proceso completo está en el README, "Cola de historias hechas en local". Resumen:
+La historia y los dibujos los hace Claude Code en lugar de la API: mismo prompt, mismo schema y
+mismas validaciones. El proceso completo está en el README, "Cola de historias hechas en local".
+
+**Por defecto, no la hagas tú**: lanza en segundo plano `npm run preparar -- historia` (con
+`--tema <id>` si piden un tema; ids en `temas.md`) y espera a que acabe. Escribe el guion con
+`claude -p` y el modelo de `MODELO_HISTORIA`, lo dibuja en otra ejecución con el de `MODELO_DIBUJOS`
+(en `.env`; `opus` si no están), lo deja en la cola y hace el commit y el push. Para varias, lánzalo
+una vez por historia, una detrás de otra.
+
+Hazla tú, con los pasos de abajo, solo si el usuario quiere participar (darle ideas, revisar el guion
+antes de dibujarlo…) o si el comando falla. Entonces va con el modelo de esta sesión:
 
 1. `git pull --rebase` (el bot de Actions commitea a diario).
 2. `node --env-file=.env scripts/cola.mjs encargo [--tema <id>]`. Lee **entero** `salida/encargo/prompt.md`:

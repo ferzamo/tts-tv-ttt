@@ -6,15 +6,6 @@
 import { spawn } from "node:child_process";
 import { RAIZ } from "./rutas.mjs";
 
-/**
- * El modelo de cada tipo de llamada. Las historias (escribir y dibujar), siempre con Opus. Los
- * encargos (dirección de escena y alargar) son rellenar un JSON que luego se valida: con
- * MODELO_ENCARGOS en .env se pueden mandar a otro modelo más barato para el límite de la
- * suscripción (pruébalo antes con scripts/comparar-direccion.mjs).
- */
-export const MODELO_HISTORIAS = "opus";
-export const modeloEncargos = (env = process.env) => env.MODELO_ENCARGOS?.trim() || "opus";
-
 /** El entorno para `claude`, sin las claves con las que cobraría por la API en vez de por la suscripción. */
 export const entornoSinApi = (env = process.env) => {
   const limpio = { ...env };

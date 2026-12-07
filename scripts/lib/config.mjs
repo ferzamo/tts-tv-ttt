@@ -48,6 +48,28 @@ export const configRespaldo = () => {
   return v;
 };
 
+/**
+ * El modelo de Claude de cada tarea: opus, sonnet o haiku (por defecto, opus). En local lo usa
+ * `claude -p` (con la suscripción) y en Actions, el respaldo con la API (variables de GitHub, que
+ * sube `npm run github:sync`).
+ */
+export const MODELOS_CLAUDE = { opus: "claude-opus-5-5", sonnet: "claude-sonnet-5-5", haiku: "claude-haiku-5-5" };
+export const VARIABLES_MODELO = {
+  historia: "MODELO_HISTORIA", // escribir el guion de una historia nueva
+  dibujos: "MODELO_DIBUJOS", // dibujar y revisar los personajes y fondos SVG
+  alargar: "MODELO_ALARGAR", // alargar una parte que se queda corta
+  direccion: "MODELO_DIRECCION", // la dirección de escena de cada parte
+};
+
+/** Alias del modelo de una tarea de VARIABLES_MODELO: "opus", "sonnet" o "haiku". */
+export const modeloClaude = (tarea) => {
+  const nombre = VARIABLES_MODELO[tarea];
+  if (!nombre) throw new Error(`No hay ninguna tarea "${tarea}" (hay: ${Object.keys(VARIABLES_MODELO).join(", ")})`);
+  const v = texto(nombre).toLowerCase() || "opus";
+  if (!MODELOS_CLAUDE[v]) throw new Error(`${nombre} tiene que ser ${Object.keys(MODELOS_CLAUDE).join(", ")} (vale "${v}")`);
+  return v;
+};
+
 /** Horas locales (0-23) a las que se genera un vídeo cada día: HORAS_GENERACION="8,12,16". */
 export const HORAS_POR_DEFECTO = "8,12,16";
 

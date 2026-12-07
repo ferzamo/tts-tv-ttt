@@ -18,6 +18,10 @@ const VARIABLES = [
   "HORAS_GENERACION",
   "ZONA_HORARIA",
   "RESPALDO",
+  "MODELO_HISTORIA",
+  "MODELO_DIBUJOS",
+  "MODELO_ALARGAR",
+  "MODELO_DIRECCION",
 ];
 
 const gh = (args, input) => spawnSync("gh", args, { input, encoding: "utf8", cwd: RAIZ });

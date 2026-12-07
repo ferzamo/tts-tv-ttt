@@ -211,7 +211,7 @@ export const inventarHistoria = async ({ registro, ahora = new Date(), tema } = 
   const { system, usuario, schema, encargo } = await prepararEncargo({ registro, ahora, tema });
   const messages = [{ role: "user", content: usuario }];
   for (let intento = 0; ; intento++) {
-    const { mensaje, datos } = await pedir({ system, messages, schema, effort: "high", etiqueta: `historia ${intento + 1}` });
+    const { mensaje, datos } = await pedir({ tarea: "historia", system, messages, schema, effort: "high", etiqueta: `historia ${intento + 1}` });
     const { historia, errores } = await comprobarHistoria(datos, encargo, registro);
     if (historia) return historia;
     console.warn(`  la historia no pasa la validación (${errores.length} problemas):\n    - ${errores.slice(0, 12).join("\n    - ")}`);
@@ -318,7 +318,7 @@ export const alargarParte = async ({ historia, numeroParte, palabras = PALABRAS_
   const { system, usuario, schema, contexto } = await prepararAlargado({ historia, numeroParte, palabras, motivo });
   const messages = [{ role: "user", content: usuario }];
   for (let intento = 0; ; intento++) {
-    const { mensaje, datos } = await pedir({ system, messages, schema, effort: "medium", maxTokens: 32000, etiqueta: `alargar parte ${numeroParte}` });
+    const { mensaje, datos } = await pedir({ tarea: "alargar", system, messages, schema, effort: "medium", maxTokens: 32000, etiqueta: `alargar parte ${numeroParte}` });
     const r = await comprobarAlargado(historia, numeroParte, datos, contexto);
     if (r.historia) {
       await escribirJSON(path.join(dirHistoria(historia.id), "historia.json"), r.historia);

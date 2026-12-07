@@ -15,9 +15,10 @@ Solo se paga ElevenLabs. El proceso completo está en el README, "Vídeos prepar
 3. `npm run preparar -- plan N`. Genera el audio y deja los encargos en `salida/preparar/<orden>-<tipo>/`.
    Si avisa de que la cola de historias se acaba, ofrece encolar más con la skill `historia-para-la-cola`.
 4. **No respondas tú los encargos**: lanza en segundo plano `npm run preparar -- responder` y espera a
-   que acabe. Los responde `claude -p` con el modelo de `MODELO_ENCARGOS` (en `.env`; `opus` si no
-   está), con el mismo prompt, schema y validaciones, y así sus prompts no llenan esta sesión. Cuando
-   están todos, renderiza y sube los vídeos en orden (varios minutos por vídeo).
+   que acabe. Los responde `claude -p`, cada uno con el modelo de su tarea (`MODELO_DIRECCION` y
+   `MODELO_ALARGAR` en `.env`; `opus` si no están), con el mismo prompt, schema y validaciones, y así
+   sus prompts no llenan esta sesión. Cuando están todos, renderiza y sube los vídeos en orden (varios
+   minutos por vídeo).
 5. Solo si `responder` se rinde con un encargo (lo dice y deja `errores.md` en su carpeta): lee
    **entero** su `prompt.md`, escribe tú `respuesta.json` cumpliendo `schema.json` (`direccion`: una
    entrada por escena y, dentro, una por línea, en el mismo orden, `"none"`/`""` para nada; `alargar`:

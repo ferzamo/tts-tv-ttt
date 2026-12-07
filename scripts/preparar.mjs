@@ -16,9 +16,12 @@
 //   npm run preparar -- seguir        2. aplica las respuestas a los encargos (respuesta.json); cuando
 //                                        no falta ninguna, renderiza y sube los vídeos, en orden
 //   npm run preparar -- responder     2 bis. responde los encargos con Claude Code sin interfaz
-//                                        (`claude -p` con MODELO_ENCARGOS, opus si no está) y sigue
+//                                        (`claude -p` con MODELO_DIRECCION y MODELO_ALARGAR) y sigue
 //                                        como `seguir`: renderiza y sube
 //   npm run preparar -- descartar     olvida el plan a medias (lo ya subido se queda en GitHub)
+//   npm run preparar -- historia [--tema <id>]
+//                                     escribe (MODELO_HISTORIA) y dibuja (MODELO_DIBUJOS) una historia
+//                                     nueva con Claude Code sin interfaz, la deja en la cola y la sube
 //
 // Después de subir: commit y push de historias/ (la dirección y los alargados van en historia.json).
 //
@@ -34,7 +37,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { escribirJSON, existe, leerJSON } from "./lib/archivos.mjs";
 import { historiasEnCola } from "./lib/cola.mjs";
-import { configHorario } from "./lib/config.mjs";
+import { VARIABLES_MODELO, configHorario, modeloClaude } from "./lib/config.mjs";
 import { clienteGitHub } from "./lib/github.mjs";
 import { DURACION_MINIMA, PALABRAS_MIN, PALABRAS_POR_SEGUNDO, contarPalabras } from "./lib/guion.mjs";
 import {
@@ -47,9 +50,9 @@ import {
 } from "./lib/pendientes.mjs";
 import { construirProps } from "./lib/props.mjs";
 import { conPendientes, leerRegistro, planificarVarios } from "./lib/registro.mjs";
-import { DIR_PREPARAR, PROPS, RAIZ, VIDEO, dirHistoria } from "./lib/rutas.mjs";
+import { DIR_ENCARGO, DIR_PREPARAR, PROPS, RAIZ, VIDEO, dirHistoria } from "./lib/rutas.mjs";
 import { idTema, leerTemas } from "./lib/temas.mjs";
-import { MODELO_HISTORIAS, claudeCode, llamadasClaudeCode, modeloEncargos } from "./lib/claude-code.mjs";
+import { claudeCode, llamadasClaudeCode } from "./lib/claude-code.mjs";
 import { comprobarDireccion, faltaDireccion, prepararDireccion, resumirDireccion } from "./direccion.mjs";
 import { comprobarAlargado, prepararAlargado } from "./historia.mjs";
 import { renderizarVideo } from "./render.mjs";
@@ -454,6 +457,9 @@ const MAX_RESPUESTAS = 6;
  * schema que recibiría la API, sin herramientas. Si la respuesta anterior no pasó la validación,
  * se le devuelve con sus problemas (errores.md) para que la corrija.
  */
+/** La tarea de un encargo ("direccion" o "alargar"), por el nombre de su carpeta: 0012-direccion. */
+const tareaDe = (dir) => path.basename(dir).replace(/^\d+-/, "");
+
 const responderEncargo = async (dir) => {
   let peticion = await fs.readFile(path.join(dir, "peticion.md"), "utf8");
   const errores = await leerSiHay(path.join(dir, "errores.md"));
@@ -466,7 +472,7 @@ const responderEncargo = async (dir) => {
     systemFile: path.join(dir, "system.md"),
     schema: await leerJSON(path.join(dir, "schema.json")),
     effort: "medium",
-    modelo: modeloEncargos(),
+    modelo: modeloClaude(tareaDe(dir)),
   });
   await escribirJSON(path.join(dir, "respuesta.json"), r.structured_output);
   await fs.rm(path.join(dir, "errores.md"), { force: true });
@@ -478,37 +484,52 @@ const dejarListo = async (v) => {
     const r = await revisar(v);
     if (r.listo) return;
     if (n >= MAX_RESPUESTAS) throw new Error(`Claude Code no consigue dejar listo el vídeo: mira ${rel(r.encargo)}`);
-    console.log(`  Claude Code (${modeloEncargos()}) responde ${path.basename(r.encargo)}${r.errores ? " (corrige lo que no pasó la validación)" : ""}…`);
+    console.log(`  Claude Code (${modeloClaude(tareaDe(r.encargo))}) responde ${path.basename(r.encargo)}${r.errores ? " (corrige lo que no pasó la validación)" : ""}…`);
     await responderEncargo(r.encargo);
   }
 };
 
-/** Lo que se le pide a Claude Code para escribir y dibujar una historia nueva para la cola. */
-const PEDIDO_HISTORIA = `Crea UNA historia nueva para la cola de este proyecto. Lee entero .claude/skills/historia-para-la-cola/SKILL.md y sigue sus pasos 2 a 6: encargo (sin --tema), historia hasta que valide, dibujos, revisión mirando cada PNG con el Read hasta que se vean bien, y guardar.
-
-Reglas de esta ejecución:
-- La ha lanzado un script y nadie va a contestar preguntas: decide tú y termina el trabajo.
+const REGLAS_SIN_INTERFAZ = `Reglas de esta ejecución:
+- La ha lanzado un script (\`npm run preparar -- historia\` o ./preparar-todo.sh): sigue los pasos numerados de la skill y no vuelvas a lanzar ese comando.
+- Nadie va a contestar preguntas: decide tú y termina el trabajo.
 - No hagas nada con git (ni pull, ni commit, ni push) ni con la API de Claude: de eso se encarga el script.
-- Los únicos comandos que puedes ejecutar son \`node --env-file=.env scripts/cola.mjs …\`.
+- Los únicos comandos que puedes ejecutar son \`node --env-file=.env scripts/cola.mjs …\`.`;
+
+/** Primera mitad de una historia nueva para la cola: el guion, hasta que valide. */
+const pedidoGuion = (tema) => `Escribe el guion de UNA historia nueva para la cola de este proyecto. Lee entero .claude/skills/historia-para-la-cola/SKILL.md y sigue solo sus pasos 2 a 4: encargo (${tema ? `con --tema ${tema}` : "sin --tema"}) e historia hasta que valide. No dibujes nada: los dibujos los hace otra ejecución después.
+
+${REGLAS_SIN_INTERFAZ}
+- Cuando \`cola.mjs historia\` dé la historia por buena (deja salida/encargo/dibujos.md), responde solo con "listo".`;
+
+/** Segunda mitad: los dibujos, su revisión y guardarla en la cola. */
+const PEDIDO_DIBUJOS = `El guion de una historia nueva para la cola de este proyecto ya está escrito y validado en salida/encargo/historia.json. Ahora sus dibujos: lee entero .claude/skills/historia-para-la-cola/SKILL.md y sigue sus pasos 5 y 6: dibuja cada SVG de salida/encargo/dibujos.md, revísalos mirando cada PNG con el Read hasta que se vean bien, y guarda. No cambies el guion.
+
+${REGLAS_SIN_INTERFAZ}
 - Cuando \`cola.mjs guardar\` haya dejado la historia en la cola, responde solo con su id.`;
 
-/** Escribe y dibuja una historia nueva con Claude Code, la deja en la cola y la sube. */
-const historiaNuevaParaLaCola = async (registro) => {
-  console.log("\nLa cola se acaba: Claude Code escribe y dibuja una historia nueva (tarda un rato)…");
+const HERRAMIENTAS_HISTORIA = ["Read", "Write", "Edit", "Glob", "Grep", "Skill", "Bash(node --env-file=.env scripts/cola.mjs:*)"];
+
+/**
+ * Escribe y dibuja una historia nueva con Claude Code, la deja en la cola y la sube. En dos
+ * ejecuciones, cada una con su modelo: el guion (MODELO_HISTORIA) y los dibujos (MODELO_DIBUJOS).
+ */
+const historiaNuevaParaLaCola = async (registro, { tema } = {}) => {
   const antes = new Set((await historiasEnCola(registro)).map((h) => h.id));
-  await claudeCode({
-    prompt: PEDIDO_HISTORIA,
-    effort: "high",
-    minutos: 60,
-    modelo: MODELO_HISTORIAS,
-    allowedTools: ["Read", "Write", "Edit", "Glob", "Grep", "Skill", "Bash(node --env-file=.env scripts/cola.mjs:*)"],
-  });
+  // Sin restos de un encargo anterior: dibujos.md dice que el guion de esta vez ya valida.
+  await fs.rm(DIR_ENCARGO, { recursive: true, force: true });
+  console.log(`  Claude Code (${modeloClaude("historia")}) escribe el guion…`);
+  await claudeCode({ prompt: pedidoGuion(tema), effort: "high", minutos: 30, modelo: modeloClaude("historia"), allowedTools: HERRAMIENTAS_HISTORIA });
+  if (!(await existe(path.join(DIR_ENCARGO, "dibujos.md")))) {
+    throw new Error(`Claude Code terminó sin dejar un guion que valide (lo que hizo está en ${rel(DIR_ENCARGO)}/)`);
+  }
+  console.log(`  Claude Code (${modeloClaude("dibujos")}) dibuja los personajes y los fondos nuevos…`);
+  await claudeCode({ prompt: PEDIDO_DIBUJOS, effort: "high", minutos: 60, modelo: modeloClaude("dibujos"), allowedTools: HERRAMIENTAS_HISTORIA });
   const h = (await historiasEnCola(registro)).find((x) => !antes.has(x.id));
-  if (!h) throw new Error("Claude Code terminó sin dejar ninguna historia nueva en la cola (lo que hizo está en salida/encargo/)");
+  if (!h) throw new Error(`Claude Code terminó sin dejar la historia en la cola (lo que hizo está en ${rel(DIR_ENCARGO)}/)`);
   console.log(`  «${h.title}» (${h.parts.length} partes), en la cola`);
-  const tema = (await leerTemas()).find((t) => t.id === idTema(h))?.nombre.toLowerCase() ?? idTema(h);
+  const nombreTema = (await leerTemas()).find((t) => t.id === idTema(h))?.nombre.toLowerCase() ?? idTema(h);
   // Ya, antes de subir ningún vídeo suyo: el workflow necesita su historia.json para publicarlo.
-  sincronizar(`Historia para la cola: «${h.title}» (${tema}, ${h.parts.length} partes)`);
+  sincronizar(`Historia para la cola: «${h.title}» (${nombreTema}, ${h.parts.length} partes)`);
 };
 
 /**
@@ -550,6 +571,7 @@ const rondaTodo = async (gh, objetivo) => {
       break;
     }
     if (nuevas >= falta) throw new Error("Las historias nuevas no bastan para planificar los vídeos que faltan");
+    console.log("\nLa cola se acaba: Claude Code escribe y dibuja una historia nueva (tarda un rato)…");
     await historiaNuevaParaLaCola(registro);
   }
 
@@ -608,8 +630,8 @@ const ordenTodo = async () => {
 
 /**
  * Los encargos del plan los responde Claude Code sin interfaz, como en ./preparar-todo.sh, y luego
- * sigue: renderiza y sube. Así, desde una sesión de Claude Code, los encargos van al modelo de
- * MODELO_ENCARGOS y no al de la sesión, y sus prompts no llenan el contexto de la sesión.
+ * sigue: renderiza y sube. Así, desde una sesión de Claude Code, los encargos van al modelo de su
+ * tarea (MODELO_DIRECCION, MODELO_ALARGAR) y no al de la sesión, y sus prompts no la llenan.
  */
 const ordenResponder = async () => {
   const plan = await leerPlan();
@@ -620,7 +642,23 @@ const ordenResponder = async () => {
     await dejarListo(v);
   }
   await ordenSeguir(plan);
-  console.log(`Claude Code: ${llamadasClaudeCode.total} llamadas (${modeloEncargos()}), de tu suscripción (sin API).`);
+  console.log(`Claude Code: ${llamadasClaudeCode.total} llamadas, de tu suscripción (sin API).`);
+};
+
+/** Una historia nueva para la cola con Claude Code sin interfaz, cada mitad con el modelo de su tarea. */
+const ordenHistoriaNueva = async () => {
+  const i = process.argv.indexOf("--tema");
+  const tema = i >= 0 ? process.argv[i + 1] : undefined;
+  const temas = await leerTemas();
+  if (i >= 0 && !temas.some((t) => t.id === tema)) fallar(`No hay ningún tema "${tema ?? ""}" (hay: ${temas.map((t) => t.id).join(", ")})`);
+  const rama = await clienteGitHub().ramaPrincipal();
+  if (git("branch", "--show-current") !== rama) fallar(`Estás en otra rama: cámbiate a ${rama} (el workflow solo ve lo que hay ahí).`);
+  delete process.env.ANTHROPIC_API_KEY;
+  const modelos = Object.entries(VARIABLES_MODELO).map(([tarea, v]) => `${v}=${modeloClaude(tarea)}`);
+  console.log(`Historia nueva para la cola${tema ? ` (tema ${tema})` : ""}. Modelos: ${modelos.join(", ")}.`);
+  git("pull", "-q", "--rebase", "--autostash");
+  await historiaNuevaParaLaCola(await leerRegistro(), { tema });
+  console.log(`Claude Code: ${llamadasClaudeCode.total} llamadas, de tu suscripción (sin API).`);
 };
 
 const ordenDescartar = async () => {
@@ -633,6 +671,7 @@ const ordenes = {
   plan: ordenPlan,
   seguir: () => ordenSeguir(),
   responder: ordenResponder,
+  historia: ordenHistoriaNueva,
   descartar: ordenDescartar,
   todo: ordenTodo,
 };

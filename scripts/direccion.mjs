@@ -211,6 +211,7 @@ export const dirigirParte = async ({ historia, numeroParte }) => {
   const messages = [{ role: "user", content: usuario }];
   for (let intento = 0; ; intento++) {
     const { mensaje, datos } = await pedir({
+      tarea: "direccion",
       system,
       messages,
       schema,

@@ -51,8 +51,13 @@ En local todo está en `.env` (en `.gitignore`, **nunca** se sube). En GitHub va
 | `TELEGRAM_BOT_TOKEN` | Secret | Opcional. Token del bot que manda los vídeos por Telegram (lo da @BotFather) |
 | `TELEGRAM_CHAT_ID` | Secret | Opcional. Chat al que llegan; lo rellena `npm run telegram:configurar` |
 | `RESPALDO` | Variable | Qué hace el workflow en una franja sin vídeos preparados en local: `renderizar` (por defecto: lo genera Actions, como antes, y avisa por Telegram) o `avisar` (solo avisa; la franja se queda sin vídeo hasta que prepares más). Lanzado a mano, renderiza siempre |
-| `MODELO_ENCARGOS` | Solo en local | Opcional. Modelo de Claude Code (`opus`, `sonnet`, `haiku`) con el que `claude -p` responde los encargos de dirección y de alargar (`npm run preparar -- responder` y `./preparar-todo.sh`). Por defecto `opus`. Las historias nuevas van siempre con `opus`. Antes de cambiarlo, compáralo con `scripts/comparar-direccion.mjs` (ver "Vídeos preparados en local") |
+| `MODELO_HISTORIA` | Variable | Opcional. Modelo de Claude (`opus`, `sonnet` o `haiku`; por defecto `opus`) que escribe el guion de las historias nuevas |
+| `MODELO_DIBUJOS` | Variable | Opcional. Modelo que dibuja y revisa los personajes y fondos SVG de las historias nuevas |
+| `MODELO_ALARGAR` | Variable | Opcional. Modelo que alarga una parte cuando se queda corta de palabras o de audio |
+| `MODELO_DIRECCION` | Variable | Opcional. Modelo que hace la dirección de escena de cada parte (acciones, gestos, reacciones, planos). Antes de cambiarlo, compáralo con `scripts/comparar-direccion.mjs` (ver "Vídeos preparados en local") |
 | `REMOTION_GL` | Solo en local | Opcional. OpenGL de Chrome al renderizar. En un Mac se usa `angle` (la GPU) sin ponerla; en Actions, lo de Remotion por defecto (swangle, por software) |
+
+Los cuatro `MODELO_*` valen igual en local, donde los usa `claude -p` con la suscripción (`npm run preparar -- responder`, `npm run preparar -- historia` y `./preparar-todo.sh`), y en el respaldo de Actions con la API, una vez subidos con `npm run github:sync`. En la API son `claude-opus-5-5`, `claude-sonnet-5-5` y `claude-haiku-5-5` (`MODELOS_CLAUDE` en `scripts/lib/config.mjs`). Lo que hagas tú en una sesión de Claude Code sin esos comandos va con el modelo de la sesión.
 
 Las voces no van en el `.env`: los narradores y las voces de personaje están en `voces.json` (ver "Voces").
 
@@ -154,12 +159,13 @@ El render en los runners de Actions va por software (swangle) y es lento; en un 
 npm run preparar                  # lo preparado en GitHub (y para cuántos días da), la cola y el plan a medias
 npm run preparar -- plan 9        # los próximos 9 vídeos (3 días a 3 al día): audio y encargos
 npm run preparar -- seguir        # aplica las respuestas a los encargos; con todas, renderiza y sube
-npm run preparar -- responder     # responde los encargos con `claude -p` (MODELO_ENCARGOS) y sigue como `seguir`
+npm run preparar -- responder     # responde los encargos con `claude -p` (MODELO_DIRECCION, MODELO_ALARGAR) y sigue como `seguir`
+npm run preparar -- historia      # una historia nueva para la cola con `claude -p` (MODELO_HISTORIA, MODELO_DIBUJOS); admite --tema <id>
 npm run preparar -- descartar     # olvida el plan a medias (lo ya subido se queda)
 ./preparar-todo.sh 3              # todo de una vez con Claude Code (sin API): 3 días de vídeos, historias nuevas si hacen falta
 ```
 
-**Otro modelo para los encargos.** En una sesión de Claude Code, la skill `preparar-videos` no responde los encargos con el modelo de la sesión: lanza `npm run preparar -- responder`, que los manda a `claude -p` con `MODELO_ENCARGOS` (como `./preparar-todo.sh`). Así sus prompts no llenan el contexto de la sesión. Para probar un modelo antes de cambiarlo, `node --env-file=.env scripts/comparar-direccion.mjs sonnet [orden]` le quita la dirección a un vídeo ya preparado de la release, se la pide a ese modelo con el mismo prompt y las mismas validaciones, la renderiza (el audio sale de `.cache/elevenlabs`) y deja en `comparar/` el vídeo de la release y el nuevo para verlos uno al lado del otro. No toca `historia.json` ni la release.
+**Un modelo por tarea.** En una sesión de Claude Code, las skills no hacen el trabajo con el modelo de la sesión: `preparar-videos` lanza `npm run preparar -- responder`, que manda cada encargo a `claude -p` con el modelo de su tarea (`MODELO_DIRECCION` o `MODELO_ALARGAR`), y `historia-para-la-cola` lanza `npm run preparar -- historia`, que escribe el guion con `MODELO_HISTORIA` y, en otra ejecución, lo dibuja con `MODELO_DIBUJOS` (igual que `./preparar-todo.sh`). Así sus prompts tampoco llenan el contexto de la sesión. Para probar un modelo antes de cambiarlo, `node --env-file=.env scripts/comparar-direccion.mjs sonnet [orden]` le quita la dirección a un vídeo ya preparado de la release, se la pide a ese modelo con el mismo prompt y las mismas validaciones, la renderiza (el audio sale de `.cache/elevenlabs`) y deja en `comparar/` el vídeo de la release y el nuevo para verlos uno al lado del otro. No toca `historia.json` ni la release.
 
 Para quitar un vídeo preparado antes de que salga, borra sus dos assets de la release (en GitHub, Releases → `pendientes` → editar) y descarta y rehaz el plan de los que van detrás si eran de la misma historia (se comprobaría que falta la parte anterior).
 

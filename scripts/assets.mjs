@@ -111,6 +111,7 @@ const imagen = async (png) => ({ type: "image", source: { type: "base64", media_
 const revisar = async ({ png, pngBrazos, contexto, criterios, criteriosBrazos = [], etiqueta }) => {
   const imagenes = [await imagen(png), ...(pngBrazos ? [await imagen(pngBrazos)] : [])];
   const { datos } = await pedir({
+    tarea: "dibujos",
     system:
       "Revisas ilustraciones para una serie animada de TikTok antes de publicarlas. Apruebas lo que se ve bien aunque no sea perfecto; rechazas solo por problemas claros y visibles. Sé concreto al describir qué corregir.",
     messages: [
@@ -158,7 +159,7 @@ const dibujar = async ({ system, pedido, validarContrato, probar, etiqueta }) =>
   for (let intento = 1; intento <= INTENTOS; intento++) {
     let respuesta;
     try {
-      respuesta = await pedir({ system, messages, schema: ESQUEMA_SVG, effort: "high", maxTokens: 64000, etiqueta: `${etiqueta} ${intento}` });
+      respuesta = await pedir({ tarea: "dibujos", system, messages, schema: ESQUEMA_SVG, effort: "high", maxTokens: 64000, etiqueta: `${etiqueta} ${intento}` });
     } catch (e) {
       console.warn(`  ${etiqueta}: ${e.message}`);
       continue;

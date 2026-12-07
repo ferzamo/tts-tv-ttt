@@ -17,7 +17,8 @@ sección con `grep -n "^#" README.md` y lee solo esa.
 ## Comandos
 - `npm test`: las pruebas (`scripts/test/*.test.mjs`, node:test). Pásalas antes de cada commit.
 - `npm run preparar`: estado; `-- plan N`, `-- responder` (encargos con `claude -p`), `-- seguir`,
-  `-- descartar`. Detalle en la cabecera de `scripts/preparar.mjs`.
+  `-- descartar`, `-- historia [--tema id]` (historia nueva con `claude -p`). Detalle en la cabecera
+  de `scripts/preparar.mjs`.
 - `node --env-file=.env scripts/cola.mjs [encargo|historia|revisar|guardar]`: historias para la cola.
 - `node --env-file=.env scripts/comparar-direccion.mjs [modelo] [orden]`: prueba otro modelo en la
   dirección de escena contra un vídeo ya preparado.
@@ -27,6 +28,9 @@ sección con `grep -n "^#" README.md` y lee solo esa.
 - Antes de cada push, `git pull --rebase`: el bot de Actions commitea `historias/` y `ESTADO.md`.
 - `historias/registro.json` y `ESTADO.md` solo los escribe el workflow. No los edites a mano.
 - `salida/` es la carpeta pública de Remotion (se empaqueta en cada render): no dejes ahí archivos grandes.
+- Cada tarea de Claude tiene su modelo en `.env` (`MODELO_HISTORIA`, `MODELO_DIBUJOS`, `MODELO_ALARGAR`,
+  `MODELO_DIRECCION`; `modeloClaude` en `scripts/lib/config.mjs`). Las skills delegan en `claude -p`
+  para que se respeten: no hagas tú esas tareas salvo que el usuario quiera participar.
 - En local, nada llama a la API de Claude. `claude -p` siempre sin `ANTHROPIC_API_KEY` (`scripts/lib/claude-code.mjs`).
 - `assets/` (60 MB de SVG y mp3) e `historias/` no son código: acota las búsquedas a `scripts/` y `src/`.
 
