@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 9 dic 2026, 08:05 (Europe/Madrid).
+Actualizado el 9 dic 2026, 12:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -23,7 +23,7 @@ Actualizado el 9 dic 2026, 08:05 (Europe/Madrid).
 |  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | Libra no sabe elegir | 1/3 | ✅ Publicada · en Telegram |
-|  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | El hombre del fondo | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
