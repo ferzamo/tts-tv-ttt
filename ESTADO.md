@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 9 dic 2026, 16:05 (Europe/Madrid).
+Actualizado el 10 dic 2026, 08:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -21,7 +21,7 @@ Actualizado el 9 dic 2026, 16:05 (Europe/Madrid).
 |  | 3/3 | ✅ Publicada · en Telegram |
 | El hipo del millonario | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | ✅ Publicada · en Telegram |
-|  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/3 | ✅ Publicada · en Telegram |
 | Libra no sabe elegir | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
