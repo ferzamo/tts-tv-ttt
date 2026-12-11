@@ -436,6 +436,43 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-11-30-la-alcaldesa-lola",
+      "theme": "paridas-random",
+      "title": "La alcaldesa Lola",
+      "synopsis": "Don Fulgencio lleva treinta años de alcalde de un pueblo sin arreglar nunca el camino lleno de baches. Rocío, la granjera, harta, presenta a las elecciones a su vaca Lola, que gana con ochocientos doce votos contra tres: hasta Tomás, el hijo del alcalde, votó a la vaca. A la mañana siguiente la alcaldesa desaparece del establo. La única pista es la huella de un zapato de charol, y Tomás, que está enamorado de Rocío, le cuenta que su padre llegó a casa oliendo a vaca. En el ayuntamiento, don Fulgencio ha vuelto a sentarse en el sillón del alcalde y lo niega todo, hasta que del armario del despacho sale un mugido. Dentro está Lola, con una corbata, comiéndose el presupuesto. Don Fulgencio confiesa que se la llevó para esconderla, pero que pasaron la noche hablando y que en treinta años nadie lo había escuchado así. Rocío propone que Lola siga de alcaldesa y que don Fulgencio sea su traductor oficial. El pueblo lo celebra en la feria, Tomás y Rocío acaban juntos y el camino, por fin, no tiene baches.",
+      "tropes": [
+        "La vaca que gana las elecciones",
+        "El villano que secuestra a la alcaldesa",
+        "El hijo del villano enamorado de la protagonista"
+      ],
+      "characters": [
+        "Rocío Pardo",
+        "Don Fulgencio Morcillo",
+        "Tomás Morcillo"
+      ],
+      "setting": "Un pueblo: la plaza en día de feria, el mercado, un establo y el despacho del alcalde.",
+      "narrator": "cIBxLwfshLYhRB9lCXEg",
+      "backgrounds": [
+        "feria-ganado",
+        "mercado",
+        "establo",
+        "despacho-alcaldia"
+      ],
+      "parts": 3,
+      "created": "2026-11-30",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-11",
+          "hora": 8,
+          "at": "2026-12-11T07:05:35.130Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/48733434424",
+          "telegram": true
+        }
+      ]
     }
   ]
 }
