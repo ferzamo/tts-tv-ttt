@@ -481,6 +481,46 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-11-30-pagina-cuarenta-y-ocho",
+      "theme": "horoscopo",
+      "title": "Página cuarenta y ocho",
+      "synopsis": "Virgo lleva un año organizando la boda de su hermana Cáncer con Sagitario: un plan de cuarenta y siete páginas con cada minuto controlado. En la cena de la víspera, Cáncer llora de felicidad y Sagitario se agobia con el «para siempre»; en el jardín, su mejor amigo Acuario le dice que es libre. Al día siguiente, Cáncer espera en el altar y Sagitario no llega: le manda un mensaje diciendo que se va a dar la vuelta al mundo. Acuario, que ha venido a la boda en patines, sabía que su barco sale del puerto a las ocho y no lo había dicho porque no era asunto suyo. Cáncer corre al puerto con Virgo y Acuario y encuentra a Sagitario con una mochila enorme: no huía de ella, sino del plan de Virgo, y le pide que se vaya con él, sin plan. Cáncer, que nunca ha salido de su barrio, duda, pero Acuario la anima y ella entiende que su casa no es un lugar, sino él. Le dice que sí. Virgo, sin boda que organizar, abre su carpeta: en la página cuarenta y ocho tenía un plan B, una boda en un barco. Se casan en la cubierta al atardecer y el barco zarpa sin horario.",
+      "tropes": [
+        "Sagitario huye del compromiso",
+        "Virgo lo planea todo",
+        "Cáncer llora y perdona",
+        "Acuario va a su aire",
+        "El novio que no llega al altar"
+      ],
+      "characters": [
+        "Cáncer",
+        "Virgo",
+        "Sagitario",
+        "Acuario"
+      ],
+      "setting": "El camerino de la novia, el jardín de la cena de la víspera, la iglesia y el muelle de un puerto.",
+      "narrator": "g10k86KeEUyBqW9lcKYg",
+      "backgrounds": [
+        "camerino-novia",
+        "jardin-noche",
+        "iglesia",
+        "muelle-yates"
+      ],
+      "parts": 3,
+      "created": "2026-11-30",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-11",
+          "hora": 16,
+          "at": "2026-12-11T15:05:44.028Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/48809494905",
+          "telegram": true
+        }
+      ]
     }
   ]
 }
