@@ -343,7 +343,7 @@ Los vídeos diarios **nunca** generan assets: solo usan los que ya existen. Todo
 
 - Composición vertical de 1080×1920 a 30 fps. La duración sale de `tiempos.json`.
 - Solo código y SVG (componentes React). Nada de imágenes ni vídeos externos. Además de las voces suenan la música de fondo y los efectos de sonido (ver "Música de fondo" y "Efectos de sonido").
-- **Primeros 2 s**: el `hook` en letras grandes y "Parte X de N".
+- **Primeros 2 s**: el `hook` en letras grandes y "Parte X de N", enteros desde el fotograma 0 (sin animación de entrada): TikTok usa ese fotograma como portada.
 - Cada escena pinta su fondo, los personajes en su posición, con su expresión y acción, y el movimiento de cámara. Fundido corto entre escenas.
 - Quien habla mueve la boca al ritmo de sus palabras y puede cambiar de expresión en su línea.
 - `dramatic-zoom`: zoom rápido a la cara del personaje, el clásico momento de telenovela.

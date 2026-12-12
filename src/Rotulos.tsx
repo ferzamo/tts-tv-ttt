@@ -4,7 +4,10 @@ import { MONTSERRAT, PLAYFAIR } from "./fuentes";
 import { SUB_ANCHO, SUB_IZQ } from "./Subtitulos";
 import type { DatosVideo } from "./tipos";
 
-/** Primeros segundos: el hook en grande y "Parte X de N". */
+/**
+ * Primeros segundos: el hook en grande y "Parte X de N". Se ve entera desde el fotograma 0, sin
+ * animación de entrada, porque TikTok usa ese fotograma como portada del vídeo.
+ */
 export const Portada: React.FC<{ datos: DatosVideo }> = ({ datos }) => {
   const frame = useCurrentFrame();
   const { tiempos } = datos;
@@ -13,7 +16,6 @@ export const Portada: React.FC<{ datos: DatosVideo }> = ({ datos }) => {
   if (frame >= fin + 8) return null;
   const t = frame / fps;
   const hook = tiempos.lines.find((l) => l.kind === "hook");
-  const entrada = spring({ frame, fps, config: { damping: 12, stiffness: 160 } });
   const salida = interpolate(frame, [fin, fin + 8], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const palabras = hook?.words.length ? hook.words : datos.hook.split(/\s+/).map((text) => ({ text, start: 0, end: 0 }));
 
@@ -30,8 +32,6 @@ export const Portada: React.FC<{ datos: DatosVideo }> = ({ datos }) => {
           flexDirection: "column",
           alignItems: "center",
           gap: 26,
-          transform: `scale(${0.7 + 0.3 * entrada})`,
-          opacity: Math.min(1, entrada * 1.5),
         }}
       >
         <div
