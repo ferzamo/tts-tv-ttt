@@ -20,6 +20,8 @@ sección con `grep -n "^#" README.md` y lee solo esa.
   `-- descartar`, `-- historia [--tema id]` (historia nueva con `claude -p`). Detalle en la cabecera
   de `scripts/preparar.mjs`.
 - `node --env-file=.env scripts/cola.mjs [encargo|historia|revisar|guardar]`: historias para la cola.
+- `node --env-file=.env scripts/rerenderizar.mjs [orden...]`: vuelve a renderizar con la plantilla actual los
+  vídeos que ya esperan en la release `pendientes` (audio de la caché, sin gastar) y los sustituye.
 - `node --env-file=.env scripts/comparar-direccion.mjs [modelo] [orden]`: prueba otro modelo en la
   dirección de escena contra un vídeo ya preparado.
 - `gh` está en `~/.local/bin` (añádelo al PATH). No hay brew ni ffmpeg.
