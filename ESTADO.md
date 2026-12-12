@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 11 dic 2026, 16:05 (Europe/Madrid).
+Actualizado el 12 dic 2026, 08:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -29,7 +29,7 @@ Actualizado el 11 dic 2026, 16:05 (Europe/Madrid).
 |  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | ✅ Publicada · en Telegram |
 | El hombre de los girasoles | 1/3 | ✅ Publicada · en Telegram |
-|  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | La alcaldesa Lola | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
