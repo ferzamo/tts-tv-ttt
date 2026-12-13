@@ -553,6 +553,44 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-11-30-bigote-de-escoba",
+      "theme": "paridas-random",
+      "title": "Bigote de escoba",
+      "synopsis": "Leopoldo es el mejor chef de la ciudad, pero solo cocina bien cuando está furioso. Don Anacleto, el dueño del restaurante, contrata a Begoña, una camarera descarada, con un único trabajo: hacerlo enfadar cada noche. Ella es buenísima: le dice que su bigote parece una escoba y los platos salen gloriosos. Pero una noche, en mitad de una pelea, se quedan sin insultos y se besan. Al día siguiente Leopoldo cocina feliz por primera vez en diez años y todo sabe a calcetín. Don Anacleto, que espera la visita de doña Clotilde, la crítica más temida, le cuenta a Leopoldo que Begoña cobraba veinte euros por insulto. Leopoldo, con el corazón roto, la echa, y Anacleto la despide. Ahora Leopoldo cocina triste, y su sopa hace llorar a todo el restaurante, crítica incluida, que da un ultimátum: mañana vuelve, y si no sonríe, el restaurante se cierra. Nadie la ha visto sonreír en treinta años. Begoña vuelve a la cocina con una escoba y le grita el peor insulto de su vida y la mejor declaración a la vez: te quiero, cabeza de champiñón. Furioso y enamorado al mismo tiempo, Leopoldo cocina el mejor plato de su vida. Doña Clotilde sonríe por primera vez en treinta años: sabe a pelearse con alguien que te quiere. Anacleto intenta llevarse el mérito, pero Leopoldo cuenta lo que hizo y la crítica se lo da todo a la pareja. Un mes después abren su propio restaurante, Bigote de Escoba, donde se pelean un poco y se besan mucho, y don Anacleto friega los platos.",
+      "tropes": [
+        "El chef que solo cocina bien cuando está furioso",
+        "La empleada pagada para hacer enfadar al jefe",
+        "El villano que rompe a la pareja contando la verdad",
+        "La crítica temida que no sonríe desde hace treinta años"
+      ],
+      "characters": [
+        "Begoña Lozano",
+        "Leopoldo Garrido",
+        "Don Anacleto Pizarro",
+        "Doña Clotilde Ruano"
+      ],
+      "setting": "Un restaurante de moda: el comedor, su cocina en plena noche de servicio y una parada de autobús.",
+      "narrator": "cIBxLwfshLYhRB9lCXEg",
+      "backgrounds": [
+        "restaurante",
+        "cocina-restaurante",
+        "parada-autobus"
+      ],
+      "parts": 3,
+      "created": "2026-11-30",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-13",
+          "hora": 12,
+          "at": "2026-12-13T11:05:49.732Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/49101761282",
+          "telegram": true
+        }
+      ]
     }
   ]
 }

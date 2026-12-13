@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 13 dic 2026, 08:05 (Europe/Madrid).
+Actualizado el 13 dic 2026, 12:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -37,7 +37,7 @@ Actualizado el 13 dic 2026, 08:05 (Europe/Madrid).
 | Página cuarenta y ocho | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
-| Bigote de escoba | 1/3 | 📦 Vídeo hecho, esperando en Releases |
+| Bigote de escoba | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | La camarera que volvió | 1/3 | 📦 Vídeo hecho, esperando en Releases |
