@@ -599,6 +599,44 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-11-30-la-camarera-que-volvio",
+      "theme": "telenovela",
+      "title": "La camarera que volvió",
+      "synopsis": "Hace diez años, Natalia era camarera de pisos en el hotel más lujoso de la costa y estaba enamorada en secreto de Adrián, el hijo del dueño. Mientras él estaba de viaje, desapareció el collar de diamantes de la difunta esposa de don Fausto, y Bárbara, la recepcionista, juró haber visto a Natalia salir de la suite. Don Fausto la echó por ladrona delante de todos y Adrián nunca la llamó. Diez años después, Natalia vuelve rica y elegante para comprar el hotel, que está en la ruina. Adrián la reconoce, pero ya está comprometido con Bárbara, la misma recepcionista que la acusó. Don Fausto, humillado, le vende el hotel. En el pasillo donde se despidieron, Adrián le cuenta que su padre le dijo que ella había huido con el collar: les mintieron a los dos, y él se comprometió con Bárbara creyendo que Natalia lo odiaba. Esa noche, en la fiesta de compromiso, Bárbara aparece con un collar de diamantes al cuello: el collar robado. Natalia le pregunta de dónde lo ha sacado, Bárbara se contradice y don Fausto lee el grabado: «Para Amelia, siempre». Bárbara confiesa que lo robó porque Adrián solo miraba a la camarera. Natalia le da la bofetada que llevaba diez años guardando, don Fausto le pide perdón y seguridad saca a Bárbara del hotel. Al atardecer, en la playa, Natalia le recuerda a Adrián que le prometió esperarlo toda la vida, y se besan frente al hotel que ahora es suyo.",
+      "tropes": [
+        "La venganza años después",
+        "La falsa acusación de robo"
+      ],
+      "characters": [
+        "Natalia Cruz",
+        "Adrián Salvatierra",
+        "Bárbara Linares",
+        "Don Fausto Salvatierra"
+      ],
+      "setting": "Un hotel de lujo junto al mar: la recepción, el pasillo de las suites, el despacho del dueño, la azotea de la fiesta y la playa.",
+      "narrator": "g10k86KeEUyBqW9lcKYg",
+      "backgrounds": [
+        "pasillo-hotel",
+        "recepcion-hotel",
+        "oficina",
+        "azotea-fiesta",
+        "playa-atardecer"
+      ],
+      "parts": 3,
+      "created": "2026-11-30",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-14",
+          "hora": 8,
+          "at": "2026-12-14T07:05:48.984Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/49232259943",
+          "telegram": true
+        }
+      ]
     }
   ]
 }
