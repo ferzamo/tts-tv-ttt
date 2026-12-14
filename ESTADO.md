@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 14 dic 2026, 12:05 (Europe/Madrid).
+Actualizado el 14 dic 2026, 16:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -43,7 +43,7 @@ Actualizado el 14 dic 2026, 12:05 (Europe/Madrid).
 | La camarera que volvió | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
-| Café solo para Capricornio | 1/3 | 📦 Vídeo hecho, esperando en Releases |
+| Café solo para Capricornio | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | El árbitro que pitaba mentiras | 1/3 | 📦 Vídeo hecho, esperando en Releases |

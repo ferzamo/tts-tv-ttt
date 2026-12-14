@@ -645,6 +645,44 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-11-30-cafe-solo-para-capricornio",
+      "theme": "horoscopo",
+      "title": "Café solo para Capricornio",
+      "synopsis": "Cada mañana a las ocho, Capricornio entra en la cafetería de Tauro y pide un café solo, sin azúcar y sin sonreír. Piscis, la barista, le dibuja un corazón en la espuma y él le recuerda que la espuma cuesta cincuenta céntimos más; ella, como buena Piscis, se enamora todavía más. Tauro lleva quince años en esa esquina y no piensa moverse. Un día Capricornio le ofrece trescientos mil euros por el local y Tauro jura que antes se encadena a la cafetera. Géminis, la camarera que no sabe guardar un secreto, busca al cliente en internet: es el empresario que compra cafeterías para convertirlas en oficinas. Piscis lo espera bajo la lluvia y él confiesa que el primer día vino por el local, pero los demás por la espuma y por ella, y la besa. A la mañana siguiente Géminis ya lo ha contado a todos, Tauro llama traidora a Piscis, y Géminis suelta otro secreto: Capricornio ya ha comprado el edificio entero. Llega la carta: el lunes tienen que irse, firmado por Capricornio. El lunes, Tauro se encadena de verdad a la cafetera y Géminis lo emite en directo. El vídeo se hace viral y se forma una cola de trescientas personas. Capricornio llega, cuenta que compró el edificio antes de conocer a Piscis, hace cuentas y decide que cerrar sería el peor negocio de su vida: se hace socio. Tauro acepta con una condición, que los croissants siguen siendo suyos. Capricornio besa a Piscis en directo y, desde entonces, paga la espuma.",
+      "tropes": [
+        "Piscis se enamora de quien no debe",
+        "Tauro no suelta lo que es suyo",
+        "Capricornio solo piensa en el dinero",
+        "Géminis no sabe guardar un secreto"
+      ],
+      "characters": [
+        "Piscis",
+        "Tauro",
+        "Capricornio",
+        "Géminis"
+      ],
+      "setting": "Una cafetería de barrio, una calle bajo la lluvia y el salón del piso de Piscis.",
+      "narrator": "cIBxLwfshLYhRB9lCXEg",
+      "backgrounds": [
+        "cafeteria",
+        "calle-lluvia",
+        "salon-piso"
+      ],
+      "parts": 3,
+      "created": "2026-11-30",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-14",
+          "hora": 16,
+          "at": "2026-12-14T15:05:40.470Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/49317018615",
+          "telegram": true
+        }
+      ]
     }
   ]
 }
