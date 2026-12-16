@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 16 dic 2026, 12:05 (Europe/Madrid).
+Actualizado el 16 dic 2026, 16:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -42,7 +42,7 @@ Actualizado el 16 dic 2026, 12:05 (Europe/Madrid).
 |  | 3/3 | ✅ Publicada · en Telegram |
 | La camarera que volvió | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | ✅ Publicada · en Telegram |
-|  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/3 | ✅ Publicada · en Telegram |
 | Café solo para Capricornio | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
