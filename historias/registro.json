@@ -715,6 +715,45 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-01-el-arbitro-que-pitaba-mentiras",
+      "theme": "paridas-random",
+      "title": "El árbitro que pitaba mentiras",
+      "synopsis": "Eusebio, árbitro de fútbol de barrio, se traga el silbato de un balonazo en pleno partido y, desde entonces, su pecho pita cada vez que alguien miente cerca de él. Marisol, su mejor amiga desde el colegio y peluquera, acaba de ganar la lotería y el sábado se casa con Ricardo, un piloto guapísimo con mansión. En la cena de presentación, cada frase de Ricardo hace pitar a Eusebio, y cuando le jura amor a Marisol el pitido es tan largo que estallan las copas. Marisol le pregunta a Eusebio si está celoso, él dice que no y su propio pecho lo delata: lleva veinte años enamorado de ella. Ricardo la convence de que son celos. Al día siguiente, Vanessa, la supuesta hermana de Ricardo, va a peinarse a la peluquería y Eusebio, escondido bajo el secador, vuelve a pitar. Marisol no le cree y le prohíbe ir a la boda. Esa noche, Vanessa besa a Ricardo: no son hermanos y van a por la lotería. En la boda, Ricardo jura amor a Marisol y no suena nada... hasta que se oye un pitido desde dentro de la tarta. Eusebio sale de la tarta lleno de nata y le pide a Marisol que le haga dos preguntas a Ricardo. Si es piloto: pitido. Si Vanessa es su hermana: el pitido tumba la lámpara de araña y Vanessa estalla, porque le prometió una isla con la lotería. Marisol le da una bofetada a Ricardo, que huye con Vanessa jurando que volverá, y el pecho de Eusebio pita. Marisol le pregunta a Eusebio si de verdad la quiere y no suena nada. Lo besa, Eusebio tose y el silbato sale por fin. Un mes después se casan en el campo de fútbol y Marisol pita el final del partido.",
+      "tropes": [
+        "El hombre que pita cuando alguien miente",
+        "El novio estafador que va a por la lotería",
+        "La falsa hermana que es la novia del villano",
+        "El amigo enamorado en secreto desde el colegio"
+      ],
+      "characters": [
+        "Marisol Peña",
+        "Eusebio Calvo",
+        "Ricardo Del Monte",
+        "Vanessa Rubio"
+      ],
+      "setting": "Un campo de fútbol de barrio, el hospital, una peluquería de barrio y la mansión donde se celebra la boda.",
+      "narrator": "g10k86KeEUyBqW9lcKYg",
+      "backgrounds": [
+        "campo-futbol",
+        "hospital",
+        "peluqueria",
+        "salon-mansion"
+      ],
+      "parts": 3,
+      "created": "2026-12-01",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-16",
+          "hora": 12,
+          "at": "2026-12-16T11:05:48.285Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/49781815832",
+          "telegram": true
+        }
+      ]
     }
   ]
 }
