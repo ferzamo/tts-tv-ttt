@@ -807,6 +807,45 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-01-la-reina-del-karaoke",
+      "theme": "horoscopo",
+      "title": "La reina del karaoke",
+      "synopsis": "Leo lleva seis años ganando cada viernes el karaoke del bar del barrio, y Cáncer, la camarera tímida y su mejor amiga, le sujeta el bolso y llora de emoción. Una noche, al cerrar, Cáncer canta bajito mientras friega el suelo y Aries, el presentador, la oye y, como buen Aries, la apunta al concurso sin preguntarle. El viernes, Cáncer canta, el bar entero llora y Aries la proclama nueva reina: cantará con él en la gran final. Por primera vez nadie mira a Leo, que la felicita y le susurra que lo disfrute mientras dure. Leo le dice a Cáncer que Aries se enamora de una voz nueva cada semana, pero Aries le confiesa que no le gusta su voz, le gusta ella. Escorpio, la dueña del bar, avisa a Cáncer de que Leo le hizo algo hace diez años y ella no lo olvida. La noche de la final, Leo lleva a Cáncer al almacén, la encierra con llave y sube al escenario diciendo que Cáncer se ha asustado. Escorpio abre la puerta: hace diez años Leo la encerró allí mismo para ganar su primera corona, así que compró el bar y esperó. En pleno escenario, Escorpio desenchufa el micrófono de Leo y, desde el fondo, Cáncer empieza a cantar sin micrófono; el bar se gira y Aries la llama a subir. Leo llora: solo quería que la miraran. Cáncer, como buena Cáncer, llora y la perdona, y le regala el estribillo. Cantan juntas, Aries besa a Cáncer y Escorpio la perdona también, pero cuelga la llave del almacén detrás de la barra.",
+      "tropes": [
+        "Leo necesita ser el centro",
+        "Cáncer llora y perdona",
+        "Aries actúa sin pensar",
+        "Escorpio no olvida y se venga",
+        "La mejor amiga celosa"
+      ],
+      "characters": [
+        "Cáncer",
+        "Leo",
+        "Aries",
+        "Escorpio"
+      ],
+      "setting": "Un bar de karaoke de barrio, su almacén trasero y una parada de autobús de noche.",
+      "narrator": "g10k86KeEUyBqW9lcKYg",
+      "backgrounds": [
+        "bar-karaoke",
+        "parada-autobus",
+        "almacen-bar"
+      ],
+      "parts": 3,
+      "created": "2026-12-01",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-17",
+          "hora": 16,
+          "at": "2026-12-17T15:05:42.327Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/50083686083",
+          "telegram": true
+        }
+      ]
     }
   ]
 }
