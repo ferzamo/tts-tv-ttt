@@ -762,6 +762,43 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-01-cambiada-en-la-vendimia",
+      "theme": "telenovela",
+      "title": "Cambiada en la vendimia",
+      "synopsis": "Alba lleva diez años vendimiando en las viñas de la familia Valcárcel. Cristina, la heredera, la humilla delante de todos tirándole vino encima, y Marcos, el enólogo y prometido de Cristina, la defiende y le promete que algún día esa tierra sabrá quién es. Esa noche, Alba abre la caja de su difunta madre y encuentra una pulsera de bebé con el apellido Valcárcel y una carta: su madre cambió a las niñas al nacer. Alba es la verdadera hija de los Valcárcel, y Cristina, la que odia a las vendimiadoras, es hija de una. Alba corre a la bodega para contárselo a doña Inés, pero Cristina llega antes, le dice a su madre que Alba viene a por su dinero y hunde la carta en un barril de vino. Doña Inés echa a Alba de la bodega. Marcos le cree y consigue un pelo del cepillo de doña Inés para una prueba de ADN, pero Cristina lo descubre y confiesa que lo sabe desde los quince años y no piensa devolver nada. En la fiesta de la vendimia, cuando doña Inés va a coronar a Cristina, Marcos le entrega el sobre del laboratorio: Alba es su hija. Doña Inés llora, Marcos le devuelve el anillo a Cristina y cuenta que ella lo sabía desde siempre. Doña Inés le dice a Cristina que la crio y la quiere, pero que al día siguiente vendimia ella, y por primera vez Cristina se mancha las manos de uva. Alba besa a Marcos entre las viñas y esa noche la coronan a ella reina de la vendimia.",
+      "tropes": [
+        "El bebé cambiado al nacer",
+        "La heredera mimada que humilla a la humilde"
+      ],
+      "characters": [
+        "Alba Moreno",
+        "Cristina Valcárcel",
+        "Doña Inés Valcárcel",
+        "Marcos Ferrán"
+      ],
+      "setting": "Unas viñas en plena vendimia, la bodega de la familia, la casa humilde de Alba y la casona de los Valcárcel.",
+      "narrator": "cIBxLwfshLYhRB9lCXEg",
+      "backgrounds": [
+        "vinedo",
+        "cocina",
+        "bodega",
+        "dormitorio"
+      ],
+      "parts": 3,
+      "created": "2026-12-01",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-17",
+          "hora": 8,
+          "at": "2026-12-17T07:05:32.047Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/49997512844",
+          "telegram": true
+        }
+      ]
     }
   ]
 }
