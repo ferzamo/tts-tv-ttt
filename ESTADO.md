@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 17 dic 2026, 16:05 (Europe/Madrid).
+Actualizado el 18 dic 2026, 08:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -47,7 +47,7 @@ Actualizado el 17 dic 2026, 16:05 (Europe/Madrid).
 |  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | ✅ Publicada · en Telegram |
 | El árbitro que pitaba mentiras | 1/3 | ✅ Publicada · en Telegram |
-|  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | Cambiada en la vendimia | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
