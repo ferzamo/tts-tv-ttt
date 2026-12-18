@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 18 dic 2026, 12:06 (Europe/Madrid).
+Actualizado el 18 dic 2026, 16:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -53,7 +53,7 @@ Actualizado el 18 dic 2026, 12:06 (Europe/Madrid).
 |  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | La reina del karaoke | 1/3 | ✅ Publicada · en Telegram |
-|  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | Gardenia Negra | 1/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
