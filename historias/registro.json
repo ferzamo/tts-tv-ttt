@@ -878,6 +878,44 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-01-gardenia-negra",
+      "theme": "telenovela",
+      "title": "Gardenia Negra",
+      "synopsis": "Irene, perfumista humilde de la fábrica Perfumes Montero, va a la lectura del testamento del dueño, don Aurelio, sin saber por qué. Allí está doña Leonor, la viuda, que siempre lleva Gardenia Negra, un perfume que su marido creó solo para ella. El notario lee que la fábrica entera es para su hija Irene: don Aurelio era su padre secreto. Doña Leonor jura que la fábrica nunca será suya. Álvaro, el novio de Irene, la abraza para consolarla, y ella nota en su cuello el olor a Gardenia Negra. Hugo, el chófer de don Aurelio, le entrega una carta de su padre: amó a su madre toda la vida y Leonor la echó cuando supo que estaba embarazada. Álvaro le pide adelantar la boda al sábado y firmar para llevar él la fábrica. Esa noche, en el jardín de la mansión, Irene ve a Álvaro besando a doña Leonor: son amantes y quieren quitarle la fábrica. Hugo la salva de que la descubran y, en el laboratorio, Irene prepara un perfume idéntico a Gardenia Negra pero con mucha canela, y Hugo se lo cambia a la viuda. El día de la boda, en el altar, Irene huele canela en el cuello de Álvaro y lo desenmascara delante de todos: él jura que fue solo un abrazo y Leonor lo llama imbécil. Irene le da una bofetada a Álvaro y echa a doña Leonor de su fábrica. Un mes después, en los campos de lavanda, Irene presenta su primer perfume, Rosa, con el nombre de su madre, y besa a Hugo.",
+      "tropes": [
+        "La herencia",
+        "La hija secreta"
+      ],
+      "characters": [
+        "Irene Castillo",
+        "Doña Leonor Montero",
+        "Álvaro Rivas",
+        "Hugo Serrano"
+      ],
+      "setting": "Una fábrica de perfumes familiar: el despacho del dueño, el laboratorio, el jardín de la mansión, la iglesia de la boda y los campos de lavanda.",
+      "narrator": "hyKxCTlAqtnW188CgltM",
+      "backgrounds": [
+        "oficina",
+        "laboratorio-perfumes",
+        "jardin-noche",
+        "iglesia",
+        "campo-lavanda"
+      ],
+      "parts": 4,
+      "created": "2026-12-01",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-19",
+          "hora": 12,
+          "at": "2026-12-19T11:05:53.540Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/50479657843",
+          "telegram": true
+        }
+      ]
     }
   ]
 }
