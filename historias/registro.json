@@ -812,7 +812,7 @@
       ],
       "parts": 3,
       "created": "2026-12-01",
-      "status": "in-progress",
+      "status": "finished",
       "published": [
         {
           "part": 1,
@@ -828,6 +828,14 @@
           "hora": 12,
           "at": "2026-12-18T11:06:11.322Z",
           "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/50282125708",
+          "telegram": true
+        },
+        {
+          "part": 3,
+          "date": "2026-12-19",
+          "hora": 16,
+          "at": "2026-12-19T15:06:05.023Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/50502607462",
           "telegram": true
         }
       ]

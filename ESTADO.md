@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 19 dic 2026, 12:05 (Europe/Madrid).
+Actualizado el 19 dic 2026, 16:06 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -51,7 +51,7 @@ Actualizado el 19 dic 2026, 12:05 (Europe/Madrid).
 |  | 3/3 | ✅ Publicada · en Telegram |
 | Cambiada en la vendimia | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | ✅ Publicada · en Telegram |
-|  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/3 | ✅ Publicada · en Telegram |
 | La reina del karaoke | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
