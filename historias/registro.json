@@ -924,6 +924,46 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-01-el-novio-de-cera",
+      "theme": "paridas-random",
+      "title": "El novio de cera",
+      "synopsis": "Nieves lleva diez años de vigilante nocturna en un museo de cera y cada noche le cuenta su vida a su figura favorita, el galán. Una madrugada, el galán estornuda: es Benito, un hombre de verdad que hace tres años huyó de su propia boda por la ventana del baño, se metió corriendo en el museo y, cuando su novia entró a buscarlo, se quedó quieto en un pedestal vacío. Lleva tres años sin moverse, comiendo las palomitas que le tiran los turistas. Nieves y él hablan hasta el amanecer, pero a las nueve llega la nueva directora del museo: Rebeca, la novia plantada, que no se ha quitado el vestido de novia en tres años. Rebeca huele al galán, le pellizca la mejilla y dice que se parece a alguien que le debe un sí, quiero. Por las noches, Benito baja del pedestal, come las croquetas de Nieves y se enamoran bailando un bolero entre las figuras. Entonces Rebeca anuncia que el sábado se casa, allí mismo, con la figura del galán. Rebeca le pide a Gaspar, el restaurador del sótano, que deje brillante a su novio; Gaspar le apunta con el secador, el galán empieza a sudar y Gaspar descubre el secreto. En lugar de delatarlo, les enseña el galán de cera de verdad, que se derritió en una ola de calor el mismo día que Benito ocupó su pedestal, y que él lleva tres años restaurando. A medianoche lo cambian por Benito, pero cuando él y Nieves van a besarse se encienden las luces: Rebeca sabía desde el primer día que era él, y por eso compró el museo. Le da un ultimátum: o se casa con ella o Nieves pierde su trabajo por esconderlo. Benito acepta y vuelve al pedestal. En la boda, entre figuras de cera como invitados, Gaspar pregunta si acepta y Nieves se opone a gritos; Benito, por fin, se opone también. Rebeca llora porque la han plantado dos veces en el mismo museo, hasta que Gaspar le trae en un carrito el galán de cera restaurado, más guapo que Benito y sin ninguna intención de escaparse. Rebeca se casa con la figura esa misma tarde. Benito y Nieves se besan, y ahora hacen juntos la guardia de noche; cuando entra alguien, Benito se queda quieto, solo por diversión.",
+      "tropes": [
+        "El hombre que lleva tres años haciéndose pasar por figura de cera",
+        "La novia plantada que no se quita el vestido",
+        "La boda con un novio que no se puede mover",
+        "La villana que lo sabía todo desde el principio",
+        "El cambiazo a medianoche"
+      ],
+      "characters": [
+        "Nieves Carrasco",
+        "Benito Lozada",
+        "Rebeca Villalobos",
+        "Gaspar Méndez"
+      ],
+      "setting": "Un museo de figuras de cera: su gran sala de noche, el taller de restauración del sótano, una calle bajo la lluvia y una cafetería de barrio.",
+      "narrator": "g10k86KeEUyBqW9lcKYg",
+      "backgrounds": [
+        "museo-cera",
+        "calle-lluvia",
+        "taller-cera",
+        "cafeteria"
+      ],
+      "parts": 4,
+      "created": "2026-12-01",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-20",
+          "hora": 8,
+          "at": "2026-12-20T07:05:47.921Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/50594486457",
+          "telegram": true
+        }
+      ]
     }
   ]
 }
