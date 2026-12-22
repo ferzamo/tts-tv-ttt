@@ -1020,6 +1020,46 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-07-muerta-un-martes",
+      "theme": "horoscopo",
+      "title": "Muerta un martes",
+      "synopsis": "La abuela Remedios muere un martes y, tras el entierro, sus tres nietos se reúnen en la mansión para leer el testamento: Aries, que explota y se cree el dueño por ser el mayor; Virgo, que lo critica todo; y Acuario, que llega tarde en bici con una orquídea. El testamento dice que la casa será para el nieto que más la quiera, y que lo decidirá su nueva criada, Engracia, una señora con peluca gris y gafas enormes. Virgo se da cuenta de que el testamento está firmado el día después de la muerte, sigue a Engracia hasta la churrería y, al verla mojar cada churro tres veces, le arranca la peluca: es la abuela Remedios, viva. La abuela le hace prometer silencio: quiere saber quién la quiere a ella y quién a su casa. Aries rompe un cristal del invernadero con un martillo para hacerse un gimnasio, Acuario defiende las orquídeas y Aries intenta sobornar a Engracia con mil euros. Cuando Engracia elige a Acuario, él rechaza la casa y le pide a la abuela que se quite la peluca: lo sabía desde el principio, porque alguien seguía regando las orquídeas. Aries, furioso porque la lloró tres días, se va dando un portazo. Esa noche, la abuela lo encuentra arreglando el cristal que rompió: su gimnasio cerró hace un mes y le daba vergüenza contarlo, pero la lloró de verdad. La abuela lo abraza, le hace sitio para un gimnasio entre las orquídeas y rompe el testamento: la casa sigue siendo suya. Desde entonces, los domingos son de churros para todos, tres mojadas cada uno.",
+      "tropes": [
+        "La muerte fingida para poner a prueba a la familia",
+        "La herencia que se disputan los nietos",
+        "La criada que en realidad es la dueña disfrazada",
+        "Aries explota y actúa sin pensar",
+        "Virgo lo analiza y lo critica todo",
+        "Acuario va a su aire"
+      ],
+      "characters": [
+        "Virgo",
+        "Aries",
+        "Acuario",
+        "Abuela Remedios"
+      ],
+      "setting": "La mansión de una abuela rica, su invernadero de orquídeas y la churrería del barrio.",
+      "narrator": "K3TeN3ZVK8WnOeJ0NYqZ",
+      "backgrounds": [
+        "salon-mansion",
+        "churreria",
+        "invernadero"
+      ],
+      "parts": 3,
+      "created": "2026-12-07",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-22",
+          "hora": 16,
+          "at": "2026-12-22T15:05:46.019Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/51090656931",
+          "telegram": true
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 22 dic 2026, 12:35 (Europe/Madrid).
+Actualizado el 22 dic 2026, 16:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -63,7 +63,7 @@ Actualizado el 22 dic 2026, 12:35 (Europe/Madrid).
 |  | 2/4 | ✅ Publicada · en Telegram |
 |  | 3/4 | ✅ Publicada · en Telegram |
 |  | 4/4 | ✅ Publicada · en Telegram |
-| Muerta un martes | 1/3 | 📦 Vídeo hecho, esperando en Releases |
+| Muerta un martes | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | 📝 Solo guion |
 |  | 3/3 | 📝 Solo guion |
 | Las flores de su boda | 1/3 | 📝 Solo guion |
