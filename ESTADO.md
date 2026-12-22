@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 22 dic 2026, 08:05 (Europe/Madrid).
+Actualizado el 22 dic 2026, 12:35 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -62,7 +62,7 @@ Actualizado el 22 dic 2026, 08:05 (Europe/Madrid).
 | El novio de cera | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | ✅ Publicada · en Telegram |
 |  | 3/4 | ✅ Publicada · en Telegram |
-|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 4/4 | ✅ Publicada · en Telegram |
 | Muerta un martes | 1/3 | 📦 Vídeo hecho, esperando en Releases |
 |  | 2/3 | 📝 Solo guion |
 |  | 3/3 | 📝 Solo guion |
