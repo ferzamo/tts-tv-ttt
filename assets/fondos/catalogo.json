@@ -273,5 +273,15 @@
     "id": "recibidor-cucu",
     "description": "Recibidor de una casa antigua de noche: puerta de entrada de madera con un cristal de colores, un gran reloj de cucú de madera tallada colgado en el centro de la pared, con su casita, su pajarito asomado y sus pesas en forma de piña, una mesita estrecha con un teléfono antiguo de disco color crema y un jarrón, papel pintado verde oscuro con hojas, una escalera con barandilla blanca a un lado, un perchero con un paraguas y una lámpara de pared de luz cálida.",
     "story": "2026-12-23-pelea-por-el"
+  },
+  {
+    "id": "feria-noria",
+    "description": "Feria de atracciones de noche: una noria enorme llena de bombillas de colores al fondo, un carrusel antiguo iluminado con caballitos de madera a un lado, un puesto de algodón de azúcar con toldo de rayas rosas y blancas al otro, guirnaldas de luces cruzando el cielo, globos de colores atados a un poste, suelo de adoquines con confeti y un cielo azul noche con estrellas. Sin personas ni texto.",
+    "story": "2026-12-23-el-gemelo-de-geminis"
+  },
+  {
+    "id": "laberinto-espejos",
+    "description": "Interior de un laberinto de espejos de feria: pasillo que se pierde hacia el fondo entre altos espejos en arco con marcos dorados llenos de bombillitas, reflejos vacíos que repiten los marcos y las luces hasta el infinito, algún espejo ondulado, luz morada y azul con destellos dorados, techo oscuro con estrellas pintadas y suelo de rombos negros y violetas brillante. Sin personas ni siluetas reflejadas ni texto.",
+    "story": "2026-12-23-el-gemelo-de-geminis"
   }
 ]

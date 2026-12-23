@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1920">
+  <defs>
+    <linearGradient id="cristal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8f7bea"/>
+      <stop offset="0.5" stop-color="#5a49b8"/>
+      <stop offset="1" stop-color="#35499c"/>
+    </linearGradient>
+    <linearGradient id="techo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#120a2c"/>
+      <stop offset="1" stop-color="#2c1758"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe0a0" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/>
+    </radialGradient>
+    <path id="estrella" d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z"/>
+
+    <g id="arco">
+      <path fill="#8a5a1c" d="M-156 276 L-156 -180 C-156 -286 -84 -338 0 -338 C84 -338 156 -286 156 -180 L156 276 Z"/>
+      <path fill="#d9a63c" d="M-150 270 L-150 -180 C-150 -280 -80 -330 0 -330 C80 -330 150 -280 150 -180 L150 270 Z"/>
+      <path fill="#8a5a1c" d="M-120 270 L-120 -176 C-120 -260 -64 -300 0 -300 C64 -300 120 -260 120 -176 L120 270 Z"/>
+      <path fill="url(#cristal)" d="M-114 270 L-114 -174 C-114 -254 -62 -293 0 -293 C62 -293 114 -254 114 -174 L114 270 Z"/>
+      <path fill="none" stroke="#fff3c4" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 34" d="M-135 256 L-135 -178 C-135 -270 -72 -315 0 -315 C72 -315 135 -270 135 -178 L135 262"/>
+    </g>
+
+    <g id="espejo">
+      <path fill="#7a4d18" d="M34 1366 L34 520 C38 318 128 218 234 226 C340 234 412 350 416 540 L416 1212 Z"/>
+      <path fill="#d9a63c" d="M46 1352 L46 520 C50 326 134 230 234 238 C332 246 402 358 406 540 L406 1206 Z"/>
+      <path fill="#7a4d18" d="M92 1316 L92 530 C96 368 158 282 234 288 C310 296 360 390 364 550 L364 1210 Z"/>
+      <path fill="url(#cristal)" d="M100 1306 L100 532 C104 376 162 290 234 296 C306 304 352 394 356 552 L356 1206 Z"/>
+      <path fill="none" stroke="#fff3c4" stroke-width="20" stroke-linecap="round" stroke-dasharray="0 52" d="M69 1318 L69 526 C73 346 146 256 234 263 C320 270 381 372 385 546 L385 1200"/>
+    </g>
+
+    <clipPath id="dentro"><path d="M100 1306 L100 532 C104 376 162 290 234 296 C306 304 352 394 356 552 L356 1206 Z"/></clipPath>
+    <clipPath id="ondas"><path d="M1086 1206 C1110 1100 1062 1000 1084 890 C1104 790 1064 690 1084 560 C1092 392 1136 304 1206 296 C1280 290 1334 376 1340 532 C1362 660 1316 780 1340 900 C1362 1040 1318 1170 1340 1306 Z"/></clipPath>
+  </defs>
+
+  <rect width="1440" height="1920" fill="#241250"/>
+  <path fill="url(#techo)" d="M0 0 L1440 0 L1440 250 L900 440 L540 440 L0 250 Z"/>
+  <path fill="none" stroke="#47288a" stroke-width="8" d="M0 250 L540 440 L900 440 L1440 250"/>
+  <path fill="none" stroke="#2f1a63" stroke-width="6" d="M300 0 L620 440 M1140 0 L820 440 M720 0 L720 440"/>
+  <g fill="#f6cf6a">
+    <use href="#estrella" transform="translate(250 120) scale(1.500)"/>
+    <use href="#estrella" transform="translate(470 210) scale(1.100)"/>
+    <use href="#estrella" transform="translate(620 90) scale(1.600)"/>
+    <use href="#estrella" transform="translate(850 170) scale(1.300)"/>
+    <use href="#estrella" transform="translate(1010 80) scale(1.200)"/>
+    <use href="#estrella" transform="translate(1190 150) scale(1.600)"/>
+    <use href="#estrella" transform="translate(690 270)"/>
+    <use href="#estrella" transform="translate(560 340) scale(0.800)"/>
+    <use href="#estrella" transform="translate(890 330) scale(0.900)"/>
+    <use href="#estrella" transform="translate(90 90) scale(1.200)"/>
+    <use href="#estrella" transform="translate(1360 60) scale(1.200)"/>
+  </g>
+  <g fill="#c9b6ff" opacity="0.8">
+    <circle cx="360" cy="70" r="5"/><circle cx="160" cy="210" r="5"/><circle cx="540" cy="160" r="4"/><circle cx="740" cy="150" r="5"/><circle cx="940" cy="240" r="4"/><circle cx="1090" cy="230" r="5"/><circle cx="1290" cy="80" r="5"/><circle cx="780" cy="360" r="4"/><circle cx="640" cy="390" r="4"/><circle cx="410" cy="300" r="4"/>
+  </g>
+
+  <path fill="#1b0d3e" d="M540 440 L900 440 L900 1040 L540 1040 Z"/>
+  <path fill="#6a3fa8" d="M0 1400 L420 1210 L560 1030 L880 1030 L1020 1210 L1440 1400 L1440 1920 L0 1920 Z"/>
+  <g fill="#150b2e">
+    <path d="M306 1030 L330 1060 L183 1098 L174 1060 Z M444 1030 L486 1060 L362 1098 L330 1060 Z M582 1030 L642 1060 L541 1098 L486 1060 Z M720 1030 L798 1060 L720 1098 L642 1060 Z M858 1030 L954 1060 L899 1098 L798 1060 Z M996 1030 L1110 1060 L1078 1098 L954 1060 Z"/>
+    <path d="M183 1098 L195 1150 L-42 1224 L-15 1150 Z M362 1098 L405 1150 L212 1224 L195 1150 Z M541 1098 L615 1150 L466 1224 L405 1150 Z M720 1098 L825 1150 L720 1224 L615 1150 Z M899 1098 L1035 1150 L974 1224 L825 1150 Z M1078 1098 L1245 1150 L1228 1224 L1035 1150 Z M1257 1098 L1455 1150 L1482 1224 L1245 1150 Z"/>
+    <path d="M212 1224 L236 1338 L-162 1535 L-87 1338 Z M466 1224 L558 1338 L279 1535 L236 1338 Z M720 1224 L882 1338 L720 1535 L558 1338 Z M974 1224 L1204 1338 L1161 1535 L882 1338 Z M1228 1224 L1528 1338 L1602 1535 L1204 1338 Z"/>
+    <path d="M279 1535 L372 1960 L-324 1960 Z M720 1535 L1068 1960 L372 1960 Z M1161 1535 L1764 1960 L1068 1960 Z"/>
+  </g>
+  <ellipse cx="720" cy="1160" rx="330" ry="260" fill="url(#halo)" opacity="0.6"/>
+
+  <path fill="#2e1865" d="M0 250 L436 404 L436 1204 L0 1402 Z M1440 250 L1004 404 L1004 1204 L1440 1402 Z"/>
+  <path fill="#1f0f49" d="M436 404 L560 446 L560 1030 L436 1204 Z M1004 404 L880 446 L880 1030 L1004 1204 Z"/>
+
+  <g>
+    <path fill="#7a4d18" d="M446 1176 L446 640 C448 520 470 470 498 474 C528 480 548 540 550 640 L550 1036 Z"/>
+    <path fill="#d9a63c" d="M452 1162 L452 640 C454 530 474 482 498 486 C524 492 542 546 544 640 L544 1040 Z"/>
+    <path fill="url(#cristal)" d="M468 1134 L468 644 C470 560 482 516 499 520 C517 526 528 570 530 644 L530 1052 Z"/>
+    <path fill="none" stroke="#fff3c4" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 32" d="M460 1140 L460 642 C462 545 478 499 498 503 C520 509 535 558 537 642 L537 1040"/>
+    <path fill="none" stroke="#d9a63c" stroke-width="6" d="M482 1100 L482 680 C484 610 492 580 501 583 C512 588 518 620 520 680 L520 1050"/>
+  </g>
+  <g transform="translate(1440 0) scale(-1 1)">
+    <path fill="#7a4d18" d="M446 1176 L446 640 C448 520 470 470 498 474 C528 480 548 540 550 640 L550 1036 Z"/>
+    <path fill="#d9a63c" d="M452 1162 L452 640 C454 530 474 482 498 486 C524 492 542 546 544 640 L544 1040 Z"/>
+    <path fill="url(#cristal)" d="M468 1134 L468 644 C470 560 482 516 499 520 C517 526 528 570 530 644 L530 1052 Z"/>
+    <path fill="none" stroke="#fff3c4" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 32" d="M460 1140 L460 642 C462 545 478 499 498 503 C520 509 535 558 537 642 L537 1040"/>
+    <path fill="none" stroke="#d9a63c" stroke-width="6" d="M482 1100 L482 680 C484 610 492 580 501 583 C512 588 518 620 520 680 L520 1050"/>
+  </g>
+
+  <g>
+    <use href="#arco" transform="translate(720 762)"/>
+    <use href="#arco" transform="translate(720 822) scale(0.720)"/>
+    <use href="#arco" transform="translate(720 860) scale(0.510)"/>
+    <use href="#arco" transform="translate(720 886) scale(0.350)"/>
+    <use href="#arco" transform="translate(720 904) scale(0.230)"/>
+    <use href="#arco" transform="translate(720 916) scale(0.140)"/>
+    <circle cx="720" cy="900" r="150" fill="url(#halo)"/>
+  </g>
+
+  <use href="#espejo"/>
+  <g clip-path="url(#dentro)">
+    <use href="#espejo" transform="translate(74 250) scale(0.720)"/>
+    <use href="#espejo" transform="translate(130 432) scale(0.510)"/>
+    <use href="#espejo" transform="translate(172 566) scale(0.350)"/>
+    <use href="#espejo" transform="translate(204 664) scale(0.230)"/>
+    <circle cx="256" cy="850" r="120" fill="url(#halo)"/>
+    <path fill="#ffffff" opacity="0.14" d="M100 700 L356 380 L356 480 L100 820 Z M100 870 L356 540 L356 570 L100 905 Z"/>
+  </g>
+
+  <g>
+    <path fill="#7a4d18" d="M1024 1212 C1048 1100 1002 1000 1024 890 C1044 790 1004 690 1024 540 C1030 350 1100 234 1206 226 C1312 218 1400 320 1406 520 C1428 660 1382 780 1406 900 C1428 1040 1384 1200 1406 1366 Z"/>
+    <path fill="#d9a63c" d="M1036 1206 C1060 1100 1014 1000 1036 890 C1056 790 1016 690 1036 544 C1042 358 1108 246 1206 238 C1304 230 1388 326 1394 520 C1416 660 1370 780 1394 900 C1416 1040 1372 1190 1394 1352 Z"/>
+    <path fill="#7a4d18" d="M1078 1212 C1102 1100 1054 1000 1076 890 C1096 790 1056 690 1076 556 C1084 386 1132 296 1206 288 C1284 282 1342 370 1348 530 C1370 660 1324 780 1348 900 C1370 1040 1326 1170 1348 1316 Z"/>
+    <path fill="url(#cristal)" d="M1086 1206 C1110 1100 1062 1000 1084 890 C1104 790 1064 690 1084 560 C1092 392 1136 304 1206 296 C1280 290 1334 376 1340 532 C1362 660 1316 780 1340 900 C1362 1040 1318 1170 1340 1306 Z"/>
+    <path fill="none" stroke="#fff3c4" stroke-width="20" stroke-linecap="round" stroke-dasharray="0 52" d="M1057 1200 C1081 1100 1034 1000 1056 890 C1076 790 1036 690 1056 548 C1062 372 1120 270 1206 263 C1294 256 1365 348 1371 526 C1393 660 1347 780 1371 900 C1393 1040 1349 1180 1371 1320"/>
+    <g clip-path="url(#ondas)">
+      <g fill="none" stroke-linecap="round">
+        <path stroke="#d9a63c" stroke-width="22" d="M1128 1300 C1152 1120 1106 1010 1128 890 C1146 790 1110 700 1130 590 C1138 450 1164 384 1208 380 C1254 378 1288 440 1294 570 C1314 680 1272 790 1294 900 C1314 1030 1274 1160 1294 1320"/>
+        <path stroke="#fff3c4" stroke-width="11" stroke-dasharray="0 34" d="M1128 1300 C1152 1120 1106 1010 1128 890 C1146 790 1110 700 1130 590 C1138 450 1164 384 1208 380 C1254 378 1288 440 1294 570 C1314 680 1272 790 1294 900 C1314 1030 1274 1160 1294 1320"/>
+        <path stroke="#c08f34" stroke-width="15" d="M1162 1300 C1182 1120 1144 1010 1162 890 C1176 800 1148 720 1162 630 C1168 530 1186 480 1210 478 C1236 476 1254 520 1258 620 C1272 710 1242 800 1258 900 C1272 1020 1244 1150 1258 1320"/>
+        <path stroke="#fff3c4" stroke-width="7" stroke-dasharray="0 24" d="M1162 1300 C1182 1120 1144 1010 1162 890 C1176 800 1148 720 1162 630 C1168 530 1186 480 1210 478 C1236 476 1254 520 1258 620 C1272 710 1242 800 1258 900 C1272 1020 1244 1150 1258 1320"/>
+        <path stroke="#9a6f2a" stroke-width="9" d="M1188 1300 C1200 1120 1176 1010 1188 890 C1196 810 1180 750 1188 680 C1192 610 1200 580 1211 578 C1222 578 1230 610 1232 680 C1240 750 1222 820 1232 900 C1240 1020 1224 1150 1232 1320"/>
+      </g>
+      <circle cx="1210" cy="820" r="110" fill="url(#halo)"/>
+      <path fill="#ffffff" opacity="0.140" d="M1070 760 C1160 640 1250 620 1360 440 L1360 540 C1260 700 1170 740 1070 880 Z"/>
+    </g>
+  </g>
+
+  <g>
+    <circle cx="234" cy="228" r="120" fill="url(#halo)"/>
+    <circle cx="1206" cy="228" r="120" fill="url(#halo)"/>
+    <circle cx="720" cy="424" r="110" fill="url(#halo)"/>
+    <g fill="#ffe08a" stroke="#8a5a1c" stroke-width="2">
+      <use href="#estrella" transform="translate(234 226) scale(2.600)"/>
+      <use href="#estrella" transform="translate(1206 226) scale(2.600)"/>
+      <use href="#estrella" transform="translate(720 424) scale(2.200)"/>
+    </g>
+  </g>
+  <g fill="#ffe9b0" opacity="0.9">
+    <use href="#estrella" transform="translate(600 1180) scale(0.900)"/>
+    <use href="#estrella" transform="translate(862 1260) scale(1.100)"/>
+    <use href="#estrella" transform="translate(720 1400)"/>
+    <use href="#estrella" transform="translate(330 1440) scale(1.200)"/>
+    <use href="#estrella" transform="translate(1120 1470) scale(1.200)"/>
+  </g>
+</svg>

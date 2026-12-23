@@ -1,0 +1,1092 @@
+{
+  "id": "2026-12-23-el-gemelo-de-geminis",
+  "theme": "horoscopo",
+  "title": "El gemelo de Géminis",
+  "synopsis": "Libra, que nunca sabe decidir, le presenta su novio Géminis a su mejor amiga, Escorpio, y ella le da una bofetada: es idéntico a Tauro, el novio que la abandonó hace dos años sin decir adiós. Géminis jura que ese es su hermano gemelo, que nació diez minutos antes de medianoche y por eso es Tauro. Nadie le cree. Escorpio exige una cena con los dos, pero en la cena nunca están juntos: cuando Géminis va al baño aparece Tauro, con un bigote enorme y sin decir una palabra, y cuando Tauro se marcha llorando vuelve Géminis. Al irse, a Géminis se le cae un sobre viejo: una carta de amor para Escorpio. Libra se la enseña a su amiga, que reconoce la letra de Tauro y se convence de que los dos son el mismo hombre. En la feria, Libra rompe con Géminis y, en el laberinto de espejos, Escorpio tira del bigote de Tauro para desenmascararlo, pero el bigote es de verdad y detrás aparece Géminis: el gemelo existe. Tauro cuenta que hace dos años le escribió para que se fuera con él y la esperó tres días. La carta se la dio a su hermano, y Géminis la olvidó en una chaqueta y luego le dio vergüenza contarlo: el signo que lo cuenta todo se calló lo único importante. Escorpio le da a Géminis la bofetada que esta vez sí era para él, y besa a Tauro, que aún guarda los dos pasajes de tren. En la noria, Géminis pasa once vueltas callado y Libra lo perdona. Un mes después cenan por fin los cuatro juntos y Géminis suelta que Tauro le va a pedir matrimonio a Escorpio el domingo. Ella dice que sí, y Géminis no vuelve a callarse nada.",
+  "tropes": [
+    "El gemelo que nadie cree que exista",
+    "El novio de la mejor amiga es idéntico al ex",
+    "La carta de amor que nunca se entregó",
+    "Géminis no se calla nunca, salvo lo importante",
+    "Escorpio no olvida y se venga",
+    "Libra no sabe decidir",
+    "Tauro no suelta lo que es suyo"
+  ],
+  "setting": "Una cafetería, un restaurante, el dormitorio de Libra y una feria de noche con su noria y su laberinto de espejos.",
+  "created": "2026-12-23",
+  "narrator": {
+    "voiceId": "g10k86KeEUyBqW9lcKYg",
+    "name": "Lizy",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "geminis",
+      "name": "Géminis",
+      "description": "El novio de Libra: encantador, nervioso y charlatán, no se calla nunca. Hombre de 28 años, delgado, piel morena clara, cara ovalada con pómulos marcados, cejas gruesas y expresivas, ojos color miel y sonrisa amplia. Pelo castaño oscuro, corto a los lados y ondulado por arriba, peinado hacia un lado. Totalmente afeitado, sin barba ni bigote. Camiseta lisa de color amarillo vivo, sin dibujos ni letras. Accesorio distintivo: unos auriculares blancos grandes colgados del cuello, pegados al cuello, sin tapar el pecho. Es el hermano gemelo de Tauro: la forma de la cara, los ojos, la nariz, las cejas y el pelo tienen que ser idénticos a los de él.",
+      "gender": "male",
+      "colors": {
+        "skin": "#d9a27a",
+        "hair": "#3b2417",
+        "outfit": "#f5c518",
+        "eyes": "#9a6a2f",
+        "lips": "#b9705a"
+      },
+      "shirtText": "GÉMINIS",
+      "voiceSlot": "VOZ_10",
+      "kind": "human",
+      "voiceId": "9F4C8ztpNUmXkdDDbz3J",
+      "voiceName": "Dan",
+      "arms": true
+    },
+    {
+      "id": "tauro",
+      "name": "Tauro",
+      "description": "El hermano gemelo de Géminis y exnovio de Escorpio: tranquilo, terco, comilón y de poquísimas palabras. Hombre de 28 años con la misma cara exacta que Géminis: piel morena clara, cara ovalada con pómulos marcados, las mismas cejas gruesas, los mismos ojos color miel, la misma nariz y el mismo pelo castaño oscuro, corto a los lados y ondulado por arriba, peinado hacia un lado. Se distingue por un bigote enorme, espeso y oscuro, con las puntas un poco hacia arriba, que deja ver la boca, y por la espalda algo más ancha. Camiseta lisa de color verde bosque, sin dibujos ni letras. Accesorio distintivo: una servilleta blanca de tela doblada sobre un hombro, sin tapar el pecho.",
+      "gender": "male",
+      "colors": {
+        "skin": "#d9a27a",
+        "hair": "#3b2417",
+        "outfit": "#2e7d4f",
+        "eyes": "#9a6a2f",
+        "lips": "#b9705a"
+      },
+      "shirtText": "TAURO",
+      "voiceSlot": "VOZ_6",
+      "kind": "human",
+      "voiceId": "W1hAcdh0RNsPYUA7fkJh",
+      "voiceName": "El Faraón",
+      "arms": true
+    },
+    {
+      "id": "escorpio",
+      "name": "Escorpio",
+      "description": "La mejor amiga de Libra: intensa, desconfiada y vengativa, no olvida nada. Mujer de 28 años, delgada, piel muy clara, cara afilada, ojos verdes de mirada penetrante con delineado negro marcado, cejas arqueadas y labios granate. Pelo negro azabache, liso, en una melena corta y recta a la altura de la mandíbula con flequillo recto, sin caer por delante del pecho. Camiseta lisa de color granate oscuro, sin dibujos ni letras. Accesorio distintivo: pendientes largos plateados en forma de aguijón y una gargantilla negra fina pegada al cuello.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f3d5c3",
+        "hair": "#15131a",
+        "outfit": "#7a1230",
+        "eyes": "#3f7d4e",
+        "lips": "#8e1b35"
+      },
+      "shirtText": "ESCORPIO",
+      "voiceSlot": "VOZ_7",
+      "kind": "human",
+      "voiceId": "yiWEefwu5z3DQCM79clN",
+      "voiceName": "Laura López",
+      "arms": true
+    },
+    {
+      "id": "libra",
+      "name": "Libra",
+      "description": "La novia de Géminis: dulce, elegante y absolutamente incapaz de decidir. Mujer de 26 años, piel canela, cara redonda y suave, ojos marrones grandes, mejillas sonrosadas y labios rosados. Pelo rubio miel, ondulado, recogido en un moño alto con dos mechones cortos y simétricos a los lados de la cara, sin caer por delante del pecho. Camiseta lisa de color azul celeste, sin dibujos ni letras. Accesorio distintivo: un pendiente dorado y otro plateado, porque no supo elegir, y una diadema fina rosa.",
+      "gender": "female",
+      "colors": {
+        "skin": "#c98f66",
+        "hair": "#d1a054",
+        "outfit": "#7cc4ea",
+        "eyes": "#6b4226",
+        "lips": "#d9727f"
+      },
+      "shirtText": "LIBRA",
+      "voiceSlot": "VOZ_2",
+      "kind": "human",
+      "voiceId": "kjHz50TasdqbpbfK4uaN",
+      "voiceName": "Melissa",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "cafeteria",
+    "dormitorio",
+    "restaurante",
+    "feria-noria",
+    "laberinto-espejos"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "feria-noria",
+      "description": "Feria de atracciones de noche: una noria enorme llena de bombillas de colores al fondo, un carrusel antiguo iluminado con caballitos de madera a un lado, un puesto de algodón de azúcar con toldo de rayas rosas y blancas al otro, guirnaldas de luces cruzando el cielo, globos de colores atados a un poste, suelo de adoquines con confeti y un cielo azul noche con estrellas. Sin personas ni texto.",
+      "closestExisting": "azotea-fiesta"
+    },
+    {
+      "id": "laberinto-espejos",
+      "description": "Interior de un laberinto de espejos de feria: pasillo que se pierde hacia el fondo entre altos espejos en arco con marcos dorados llenos de bombillitas, reflejos vacíos que repiten los marcos y las luces hasta el infinito, algún espejo ondulado, luz morada y azul con destellos dorados, techo oscuro con estrellas pintadas y suelo de rombos negros y violetas brillante. Sin personas ni siluetas reflejadas ni texto.",
+      "closestExisting": "academia-baile"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "La bofetada",
+      "hook": "Libra presentó a su novio, y su mejor amiga le dio una bofetada.",
+      "recap": "",
+      "caption": "La excusa más tonta de todo el zodiaco... o eso parecía. Parte 1/4 #horoscopo #zodiaco #signos #geminis #escorpio",
+      "music": "asking-questions",
+      "scenes": [
+        {
+          "background": "cafeteria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "libra",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "geminis",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Libra, que tarda veinte minutos en pedir un café, por fin tenía novio.",
+              "expression": null
+            },
+            {
+              "speaker": "libra",
+              "text": "[excited] Escorpio, te presento a Géminis, el amor de mi vida... creo.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "escorpio",
+          "characters": [
+            {
+              "id": "libra",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "geminis",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "angry",
+              "action": "slap"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "escorpio",
+              "text": "[angry] ¡Tauro! ¡Llevo dos años guardándote esta bofetada!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "geminis",
+              "text": "[gasps] ¿Tauro? ¡Yo soy Géminis!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Libra se quedó con la cucharilla en el aire.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Dos años antes, Escorpio tuvo un novio idéntico. Se llamaba Tauro y desapareció sin decir adiós.",
+              "expression": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "¡Ese es mi hermano gemelo!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "escorpio",
+              "text": "[sarcastic] Claro. Un gemelo... de otro signo.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "libra",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "geminis",
+              "position": "center",
+              "expression": "surprised",
+              "action": "approach"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "geminis",
+              "text": "[desperate] ¡Él nació diez minutos antes de medianoche! ¡Por eso es Tauro!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Era la excusa más tonta del zodiaco. Y cuanto más hablaba Géminis, peor sonaba.",
+              "expression": null
+            },
+            {
+              "speaker": "libra",
+              "text": "[nervous] Los dos tienen un poco de razón.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "cafeteria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "smug",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "escorpio",
+              "text": "El viernes, cena para cuatro. Trae a tu gemelo... si existe.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Géminis, por primera vez, se quedó callado.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "geminis",
+          "characters": [
+            {
+              "id": "libra",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "geminis",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Libra buscó una foto de los dos hermanos. No encontró ninguna.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y entonces lo oyó hablar por teléfono, muy bajito.",
+              "expression": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "[whispers] Escorpio no puede enterarse nunca de lo que hice.",
+              "expression": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Nunca los dos juntos",
+      "hook": "En la cena hubo un gemelo... pero nunca los dos juntos.",
+      "recap": "Escorpio cree que el novio de Libra es el ex que la abandonó. Él jura que fue su gemelo.",
+      "caption": "Misma cara, mismos ojos y un bigote muy sospechoso. Parte 2/4 #horoscopo #zodiaco #signos #tauro #geminis",
+      "music": "satin-danger",
+      "scenes": [
+        {
+          "background": "restaurante",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "happy",
+              "action": "exit-left"
+            },
+            {
+              "id": "libra",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El viernes, Géminis llegó solo y habló veinte minutos sin respirar.",
+              "expression": null
+            },
+            {
+              "speaker": "escorpio",
+              "text": "¿Y tu gemelo?",
+              "expression": "smug"
+            },
+            {
+              "speaker": "geminis",
+              "text": "[nervous] ¡Está por llegar! Yo... voy al baño.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "tauro",
+              "position": "left",
+              "expression": "neutral",
+              "action": "enter-left"
+            },
+            {
+              "id": "libra",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Salió por una puerta. Diez segundos después, por la misma puerta, entró Tauro.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "La misma cara. Los mismos ojos. Y un bigote enorme.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "tauro",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "libra",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "escorpio",
+              "text": "[sarcastic] Bonito bigote, Géminis.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Tauro no contestó. Se sentó, pidió un filete y se comió también el pan de Libra.",
+              "expression": null
+            },
+            {
+              "speaker": "libra",
+              "text": "[whispers] Géminis jamás estaría tan callado.",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "escorpio",
+              "text": "[whispers] Está actuando. Y debe de estar sufriendo muchísimo.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "escorpio",
+          "characters": [
+            {
+              "id": "tauro",
+              "position": "left",
+              "expression": "crying",
+              "action": "exit-left"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "sad",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "escorpio",
+              "text": "Dime una cosa: ¿por qué me dejaste?",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Tauro dejó de masticar. Se le cayó una lágrima en el puré... y se marchó.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "happy",
+              "action": "enter-left"
+            },
+            {
+              "id": "libra",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Diez segundos después, volvió Géminis.",
+              "expression": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "[excited] ¡Hola! ¿Qué me perdí?",
+              "expression": "happy"
+            },
+            {
+              "speaker": "escorpio",
+              "text": "[sarcastic] ¡Qué casualidad! Nunca están juntos.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "libra",
+          "characters": [
+            {
+              "id": "libra",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Géminis se fue corriendo, y de su chaqueta cayó un sobre viejo.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Decía: para Escorpio. Libra leyó la primera línea.",
+              "expression": null
+            },
+            {
+              "speaker": "libra",
+              "text": "[gasps] Nunca voy a dejar de quererte.",
+              "expression": "crying"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "El laberinto de espejos",
+      "hook": "Su novio guardaba una carta de amor... para su mejor amiga.",
+      "recap": "Escorpio está segura de que Géminis y su gemelo Tauro son el mismo hombre.",
+      "caption": "Escorpio no llora: planea. Y tiró del bigote. Parte 3/4 #horoscopo #zodiaco #signos #escorpio #libra",
+      "music": "hidden-truth",
+      "scenes": [
+        {
+          "background": "dormitorio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "libra",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "surprised",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Libra pasó la noche haciendo una lista: contarlo o no contarlo. Quedó en empate.",
+              "expression": null
+            },
+            {
+              "speaker": "libra",
+              "text": "[crying] Escorpio... tienes que leer esto.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "escorpio",
+          "characters": [
+            {
+              "id": "libra",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "angry",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Escorpio reconoció la letra. Era la de Tauro.",
+              "expression": null
+            },
+            {
+              "speaker": "escorpio",
+              "text": "[angry] ¿Lo ves? Tu novio es mi ex.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "No lloró. Un Escorpio no llora: planea.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "feria-noria",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "happy",
+              "action": "enter-left"
+            },
+            {
+              "id": "libra",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El sábado invitó a los dos hermanos a la feria, a la misma hora.",
+              "expression": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "[excited] ¡Libra! ¡Te traje algodón de azúcar de dos sabores!",
+              "expression": "happy"
+            },
+            {
+              "speaker": "libra",
+              "text": "[crying] Encontré la carta. ¿Quieres a Escorpio?",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "feria-noria",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "surprised",
+              "action": "approach"
+            },
+            {
+              "id": "libra",
+              "position": "right",
+              "expression": "angry",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "geminis",
+              "text": "[desperate] ¡Esa carta no es mía! ¡Es de mi hermano!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "libra",
+              "text": "[crying] ¡Ya no te creo! Lo nuestro terminó.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Libra, la que nunca decide nada, lo había decidido en un segundo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "laberinto-espejos",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "tauro",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "angry",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Mientras tanto, en el laberinto de espejos, Escorpio encontró al del bigote.",
+              "expression": null
+            },
+            {
+              "speaker": "escorpio",
+              "text": "[angry] Se acabó el teatro, Géminis.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Agarró el bigote y tiró con todas sus fuerzas.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "laberinto-espejos",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "geminis",
+          "characters": [
+            {
+              "id": "tauro",
+              "position": "left",
+              "expression": "surprised",
+              "action": "shake"
+            },
+            {
+              "id": "escorpio",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "geminis",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "tauro",
+              "text": "[shouts] ¡Ay!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "El bigote no se movió.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y entonces, en el espejo, apareció otra cara idéntica.",
+              "expression": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "[angry] ¿Qué le haces a mi hermano?",
+              "expression": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Lo único importante",
+      "hook": "El bigote era de verdad. Y el gemelo, también.",
+      "recap": "Géminis decía la verdad: Tauro existe, y es el ex que abandonó a Escorpio.",
+      "caption": "El signo que lo cuenta todo se calló lo único importante. Parte 4/4 #horoscopo #zodiaco #signos #geminis #tauro",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "laberinto-espejos",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "tauro",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "escorpio",
+              "text": "[gasps] ¿Por qué nunca me dijiste que tenías un gemelo?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "tauro",
+              "text": "Nunca preguntaste.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Típico de Tauro.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "laberinto-espejos",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "tauro",
+          "characters": [
+            {
+              "id": "tauro",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "escorpio",
+              "text": "[crying] ¡Te fuiste sin decirme adiós!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "tauro",
+              "text": "[sad] Te escribí. Te pedí que vinieras conmigo. Te esperé tres días.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Le dio la carta a su hermano para entregarla. Y Géminis la olvidó en una chaqueta.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "laberinto-espejos",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "escorpio",
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "angry",
+              "action": "slap"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "geminis",
+              "text": "[nervous] Cuando la encontré, me dio vergüenza contarlo.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "El signo que lo cuenta todo... se había callado lo único importante.",
+              "expression": null
+            },
+            {
+              "speaker": "escorpio",
+              "text": "[angry] ¡Esta bofetada sí era para ti!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "laberinto-espejos",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "tauro",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "in-love",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Tauro aún guardaba los dos pasajes de tren. Tauro nunca suelta lo que es suyo.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Escorpio lo besó, con bigote y todo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "feria-noria",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "libra",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la noria, Géminis estuvo once vueltas callado: su mayor prueba de amor.",
+              "expression": null
+            },
+            {
+              "speaker": "libra",
+              "text": "[tenderly] Te perdono... creo.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "libra",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "geminis",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Un mes después, por fin cenaron los cuatro. Libra seguía eligiendo el postre.",
+              "expression": null
+            },
+            {
+              "speaker": "geminis",
+              "text": "[excited] ¡Escorpio, Tauro te va a pedir matrimonio el domingo!",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "geminis",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "tauro",
+              "position": "center",
+              "expression": "angry",
+              "action": "shake"
+            },
+            {
+              "id": "escorpio",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "tauro",
+              "text": "[shouts] ¡Géminis!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "escorpio",
+              "text": "[tenderly] Sí, quiero.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Géminis había aprendido la lección: nunca más se calló nada.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-23T12:45:49.512Z"
+}

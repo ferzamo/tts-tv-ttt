@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <g id="pelo-detras">
+    <path fill="#15131a" d="M300 106 C214 104 178 164 178 244 C178 300 172 350 166 392 C190 402 222 404 246 402 L354 402 C378 404 410 402 434 392 C428 350 422 300 422 244 C422 164 386 104 300 106 Z"/>
+  </g>
+  <g id="cuerpo">
+    <path fill="#f3d5c3" d="M268 330 L268 392 C262 410 242 416 222 430 L300 480 L378 430 C358 416 338 410 332 392 L332 330 Z"/>
+    <path fill="#d9b19c" d="M268 344 C286 380 314 380 332 344 L332 384 C316 400 284 400 268 384 Z"/>
+    <path fill="#7a1230" d="M240 424 C204 432 168 440 146 464 C132 490 138 550 142 620 C146 690 146 750 144 800 L456 800 C454 750 454 690 458 620 C462 550 468 490 454 464 C432 440 396 432 360 424 C348 452 326 464 300 464 C274 464 252 452 240 424 Z"/>
+    <path fill="#590b21" d="M146 464 C134 492 139 550 143 620 C147 690 147 750 145 800 L176 800 C172 700 168 600 174 520 Z"/>
+    <path fill="#590b21" d="M454 464 C466 492 461 550 457 620 C453 690 453 750 455 800 L424 800 C428 700 432 600 426 520 Z"/>
+    <path fill="none" stroke="#590b21" stroke-width="8" stroke-linecap="round" d="M240 426 C252 455 274 467 300 467 C326 467 348 455 360 426"/>
+    <path fill="none" stroke="#590b21" stroke-width="4" stroke-linecap="round" opacity="0.8" d="M214 716 C238 732 264 736 288 734 M386 694 C370 710 352 718 334 720"/>
+    <path fill="none" stroke="#d9b19c" stroke-width="3.500" stroke-linecap="round" d="M258 440 C268 444 278 446 286 450 M342 440 C332 444 322 446 314 450"/>
+    <path fill="none" stroke="#15131a" stroke-width="11" d="M267 402 C284 414 316 414 333 402"/>
+    <path fill="none" stroke="#4a4656" stroke-width="2" d="M269 401 C286 411 314 411 331 401"/>
+    <ellipse cx="300" cy="260" rx="90" ry="110" fill="#f3d5c3"/>
+    <path fill="#b98a78" opacity="0.28" d="M212 284 C222 312 236 336 262 360 C240 352 218 326 212 284 Z M388 284 C378 312 364 336 338 360 C360 352 382 326 388 284 Z"/>
+  </g>
+  <g id="brazo-izq">
+    <circle cx="160" cy="490" r="34" fill="#7a1230"/>
+    <path fill="#f3d5c3" d="M127 490 L112 650 L168 650 L193 490 Z"/>
+    <path fill="#d9b19c" d="M127 490 L112 650 L124 650 L143 490 Z"/>
+    <path fill="#7a1230" d="M126 490 L116 588 L181 588 L194 490 Z"/>
+    <path fill="#590b21" d="M126 490 L116 588 L131 588 L142 490 Z"/>
+    <path fill="#590b21" d="M117 577 L182 577 L181 589 L116 589 Z"/>
+    <g id="antebrazo-izq">
+      <circle cx="140" cy="650" r="29" fill="#f3d5c3"/>
+      <path fill="#f3d5c3" d="M111 650 L116 790 L160 790 L169 650 Z"/>
+      <path fill="#d9b19c" d="M111 650 L116 790 L127 790 L124 650 Z"/>
+      <g fill="#f3d5c3" stroke="#c49b86" stroke-width="2"><rect x="115" y="836" width="12" height="30" rx="6"/><rect x="126" y="836" width="12" height="35" rx="6"/><rect x="137" y="836" width="12" height="33" rx="6"/><rect x="148" y="836" width="12" height="26" rx="6"/></g>
+      <g fill="#7a1230"><rect x="117" y="856" width="8" height="12" rx="4"/><rect x="128" y="861" width="8" height="12" rx="4"/><rect x="139" y="859" width="8" height="12" rx="4"/><rect x="150" y="852" width="8" height="12" rx="4"/></g>
+      <ellipse cx="161" cy="814" rx="9" ry="20" fill="#f3d5c3" transform="rotate(-22 161 814)"/>
+      <path fill="#f3d5c3" d="M116 786 C112 808 113 830 119 844 L157 844 C163 830 164 808 160 786 Z"/>
+    </g>
+  </g>
+  <g id="brazo-der">
+    <circle cx="440" cy="490" r="34" fill="#7a1230"/>
+    <path fill="#f3d5c3" d="M407 490 L432 650 L488 650 L473 490 Z"/>
+    <path fill="#d9b19c" d="M473 490 L488 650 L476 650 L457 490 Z"/>
+    <path fill="#7a1230" d="M406 490 L419 588 L484 588 L474 490 Z"/>
+    <path fill="#590b21" d="M474 490 L484 588 L469 588 L458 490 Z"/>
+    <path fill="#590b21" d="M418 577 L483 577 L484 589 L419 589 Z"/>
+    <g id="antebrazo-der">
+      <circle cx="460" cy="650" r="29" fill="#f3d5c3"/>
+      <path fill="#f3d5c3" d="M431 650 L440 790 L484 790 L489 650 Z"/>
+      <path fill="#d9b19c" d="M489 650 L484 790 L473 790 L476 650 Z"/>
+      <g fill="#f3d5c3" stroke="#c49b86" stroke-width="2"><rect x="439" y="836" width="12" height="30" rx="6"/><rect x="450" y="836" width="12" height="35" rx="6"/><rect x="461" y="836" width="12" height="33" rx="6"/><rect x="472" y="836" width="12" height="26" rx="6"/></g>
+      <g fill="#7a1230"><rect x="441" y="856" width="8" height="12" rx="4"/><rect x="452" y="861" width="8" height="12" rx="4"/><rect x="463" y="859" width="8" height="12" rx="4"/><rect x="474" y="852" width="8" height="12" rx="4"/></g>
+      <ellipse cx="439" cy="814" rx="9" ry="20" fill="#f3d5c3" transform="rotate(22 439 814)"/>
+      <path fill="#f3d5c3" d="M440 786 C436 808 437 830 443 844 L481 844 C487 830 488 808 484 786 Z"/>
+    </g>
+  </g>
+  <g id="pelo-delante">
+    <path fill="#15131a" d="M300 104 C216 100 180 160 180 240 C180 300 174 350 168 392 C186 398 204 400 220 398 C222 350 220 300 219 260 C218 234 219 212 224 193 L376 193 C381 212 382 234 381 260 C380 300 378 350 380 398 C396 400 414 398 432 392 C426 350 420 300 420 240 C420 160 384 100 300 104 Z"/>
+    <path fill="#35313f" d="M218 156 C232 128 262 116 296 116 C268 126 246 142 236 166 Z"/>
+    <path fill="none" stroke="#35313f" stroke-width="4" stroke-linecap="round" d="M330 118 C352 124 370 136 382 156 M250 188 L254 158 M276 188 L278 152 M302 188 L302 150 M328 188 L326 152 M354 188 L348 158 M192 236 C192 290 188 340 184 382 M408 236 C408 290 412 340 416 382"/>
+    <g fill="#d5d9e2" stroke="#8d93a3" stroke-width="2">
+      <path d="M199 398 C192 414 194 432 212 446 C209 430 212 414 207 398 Z"/>
+      <ellipse cx="203" cy="386" rx="8" ry="11"/>
+      <ellipse cx="203" cy="368" rx="7" ry="9"/>
+      <circle cx="203" cy="353" r="6"/>
+      <path d="M401 398 C408 414 406 432 388 446 C391 430 388 414 393 398 Z"/>
+      <ellipse cx="397" cy="386" rx="8" ry="11"/>
+      <ellipse cx="397" cy="368" rx="7" ry="9"/>
+      <circle cx="397" cy="353" r="6"/>
+    </g>
+    <path fill="none" stroke="#ffffff" stroke-width="2.500" stroke-linecap="round" d="M200 381 L200 389 M394 381 L394 389 M200 408 C199 416 201 422 203 427 M400 408 C401 416 399 422 397 427"/>
+  </g>
+</svg>
