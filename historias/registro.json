@@ -1096,6 +1096,46 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-23-el-ronquido-robado",
+      "theme": "paridas-random",
+      "title": "El ronquido robado",
+      "synopsis": "Casilda es cinco veces campeona nacional de siesta, pero guarda un secreto: solo puede dormir con el ronquido de su vecino, al que nunca ha visto y del que está enamorada a través de la pared. Días antes de la final, el ronquido desaparece y en la almohada del vecino hay una nota: si quiere volver a oírlo, tiene que perder. Tras tres noches sin dormir, una llamada le da una pista y Casilda y su entrenador, don Próspero, que siempre grita en voz baja, recorren un hotel de puntillas hasta que aparece él: Gael, sonámbulo, guapísimo y roncando. Pero Úrsula, la eterna segunda, los descubre y suelta la bomba: Gael es su hermano. Úrsula creció con ese ronquido y, desde que él se mudó hace cinco años, no ha vuelto a dormir. Gael se despierta, avergonzado porque siete novias lo dejaron por roncar, y Casilda le dice que su ronquido es lo más bonito que le ha pasado. Él se enamora tanto que pierde el sueño, y sin sueño no hay ronquido. En la final nadie puede dormir, hasta que don Próspero lee en voz alta las novecientas páginas del reglamento de la siesta: Gael ronca y se duerme el estadio entero durante dos días. Úrsula despierta feliz y pide perdón, pero el campeón es el último en despertar: don Próspero, que por primera vez grita de verdad. Úrsula alquila el apartamento de al lado, pared con pared, y Casilda besa a Gael: dicen que el amor te quita el sueño, pero el bueno te lo devuelve.",
+      "tropes": [
+        "La campeona de siesta que no sabe dormir sola",
+        "Enamorarse de un ronquido a través de la pared",
+        "El secuestro con nota de rescate",
+        "La rival que resulta ser la hermana",
+        "El ganador que nadie esperaba"
+      ],
+      "characters": [
+        "Casilda Montes",
+        "Úrsula Barrientos",
+        "Gael Barrientos",
+        "Don Próspero Lobato"
+      ],
+      "setting": "Un estadio donde se compite a dormir la siesta, el dormitorio de Casilda, el rellano de su edificio y el pasillo de un hotel.",
+      "narrator": "cIBxLwfshLYhRB9lCXEg",
+      "backgrounds": [
+        "estadio-siesta",
+        "dormitorio",
+        "rellano-edificio",
+        "pasillo-hotel"
+      ],
+      "parts": 4,
+      "created": "2026-12-23",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-23",
+          "hora": 12,
+          "at": "2026-12-23T11:05:52.057Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/51316538104",
+          "telegram": true
+        }
+      ]
     }
   ],
   "avisos": {
