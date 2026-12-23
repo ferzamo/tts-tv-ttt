@@ -557,37 +557,80 @@
               "id": "noelia",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lunes",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Noelia le prestó su sofá.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lunes",
               "text": "Cada semana, millones de personas me apagan de un manotazo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lunes",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "noelia",
               "text": "Lunes... eso es el despertador.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "noelia",
+                "action": "shake-head",
+                "target": "lunes"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "noelia"
+              }
             },
             {
               "speaker": "lunes",
               "text": "[crying] Ya, pero me lo tomo personal.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "lunes",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lunes"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "salon-piso",
@@ -598,27 +641,51 @@
               "id": "noelia",
               "position": "left",
               "expression": "in-love",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             },
             {
               "id": "lunes",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "noelia",
               "text": "[tenderly] Pues yo, contigo, duermo hasta las doce.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "noelia",
+                "action": "lean-in",
+                "target": "lunes"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lunes",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "noelia"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Lunes sonrió por primera vez, y en toda la ciudad se arreglaron las impresoras.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lunes"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-piso",
@@ -629,27 +696,55 @@
               "id": "noelia",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lunes",
               "position": "right",
               "expression": "in-love",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Iban a besarse cuando el calendario de la pared empezó a temblar. Viernes. Viernes. Todo viernes.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lunes",
+                "action": "lean-in",
+                "target": "noelia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "noelia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lunes",
               "text": "[gasps] ¡Alguien se ha sentado en mi silla!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "lunes",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lunes"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "sala-calendario",
@@ -660,27 +755,55 @@
               "id": "noelia",
               "position": "left",
               "expression": "surprised",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "viernes",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Corrieron al Calendario, la oficina donde trabajan los días. Y allí estaba Viernes, con los pies en la mesa.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "noelia",
+                "action": "point",
+                "target": "viernes"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "viernes",
               "text": "[excited] ¡Sorpresa! ¡Desde hoy, todos los días serán viernes!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "viernes",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "noelia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "viernes"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "sala-calendario",
@@ -691,27 +814,55 @@
               "id": "lunes",
               "position": "left",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "viernes",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "lunes",
               "text": "¡Eso es una locura!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lunes",
+                "action": "point",
+                "target": "viernes"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "viernes",
               "text": "[laughs] Es una fiesta, hermanito. Y tú no estás invitado.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "viernes",
+                "action": "hands-on-hips",
+                "target": "lunes"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lunes",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "viernes"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "sala-calendario",
@@ -722,32 +873,64 @@
               "id": "noelia",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "dona-domingo",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En un rincón roncaba una señora en bata: doña Domingo, la madre de todos los días. Abrió un ojo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "dona-domingo",
               "text": "[whispers] Niña, ten cuidado. Ese de ahí... no es mi hijo Viernes.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "dona-domingo",
+                "action": "lean-in",
+                "target": "noelia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "dona-domingo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y se volvió a dormir.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "dona-domingo",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         }
       ]
     },
@@ -768,21 +951,41 @@
               "id": "viernes",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "La gente bailaba llorando. Una abuela llevaba cuatro días atrapada en una conga.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "viernes",
               "text": "[shouts] ¡Que nadie se siente! ¡Es viernes!",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "viernes",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "viernes"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "bolera",
@@ -793,32 +996,74 @@
               "id": "noelia",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lunes",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "noelia",
               "text": "[desperate] ¡Tienes que volver, Lunes! ¡El mundo te necesita!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "noelia",
+                "action": "lean-in",
+                "target": "lunes"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lunes",
               "text": "El mundo necesita dormir. A mí no me quiere nadie.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lunes",
+                "action": "turn-away",
+                "target": "noelia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "noelia",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "lunes"
+              }
             },
             {
               "speaker": "noelia",
               "text": "[tenderly] Te quiero yo.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "noelia",
+                "action": "hand-on-heart",
+                "target": "lunes"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lunes",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "noelia"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "bolera",
@@ -829,27 +1074,48 @@
               "id": "noelia",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "dona-domingo",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces apareció doña Domingo. Había tardado nueve días en terminar la frase.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "dona-domingo",
               "text": "Como iba diciendo... ¡ese hombre es un impostor!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "dona-domingo",
+                "action": "point",
+                "target": "noelia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "dona-domingo"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "sala-calendario",
@@ -860,27 +1126,58 @@
               "id": "dona-domingo",
               "position": "left",
               "expression": "angry",
-              "action": "slap"
+              "action": "slap",
+              "depth": "normal"
             },
             {
               "id": "viernes",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En el Calendario, doña Domingo le dio una bofetada en bata y zapatillas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "dona-domingo",
+                "action": "slap",
+                "target": "viernes"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "viernes",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "dona-domingo",
               "text": "[angry] ¡Enseña tu tarjeta de trabajo, sinvergüenza!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "dona-domingo",
+                "action": "hands-on-hips",
+                "target": "viernes"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "viernes",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "dona-domingo"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "sala-calendario",
@@ -891,32 +1188,73 @@
               "id": "noelia",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "viernes",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Noelia se la arrancó del bolsillo. Ponía Viernes... y detrás, un número.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "noelia",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "noelia"
+              }
             },
             {
               "speaker": "noelia",
               "text": "[gasps] ¡Trece!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "noelia",
+                "action": "step-back",
+                "target": "viernes"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "viernes",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "viernes",
               "text": "[laughs] Viernes Trece. El gemelo malvado al que nadie invita.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "viernes",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "noelia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "viernes"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "sala-calendario",
@@ -927,27 +1265,47 @@
               "id": "lunes",
               "position": "left",
               "expression": "angry",
-              "action": "exit-left"
+              "action": "exit-left",
+              "depth": "normal"
             },
             {
               "id": "viernes",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "lunes",
               "text": "¿Dónde está mi hermano?",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "viernes",
               "text": "Encerrado en el treinta de febrero. Allí nadie busca.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "lunes",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "viernes"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "sala-calendario",
@@ -958,37 +1316,86 @@
               "id": "noelia",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "viernes",
               "position": "right",
               "expression": "smug",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "viernes",
               "text": "Si Lunes no marca su tarjeta antes de medianoche... ¡será viernes trece para siempre!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "viernes",
+                "action": "point",
+                "target": "noelia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "noelia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Faltaban diez minutos. Noelia se giró para avisar a Lunes.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "noelia",
+                "action": "turn-away",
+                "target": "viernes"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "noelia",
               "text": "[nervous] ¿Lunes? ¡¿Lunes?!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "noelia",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "noelia"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Lunes ya no estaba.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "viernes",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "noelia"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },
@@ -1009,32 +1416,64 @@
               "id": "noelia",
               "position": "left",
               "expression": "surprised",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "lunes",
               "position": "right",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Noelia lo encontró en una azotea, llorando detrás de una tarta.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lunes",
               "text": "[crying] ¿Para qué voy a volver? Todos me odian.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lunes",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lunes"
+              }
             },
             {
               "speaker": "noelia",
               "text": "[tenderly] Escucha.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "noelia",
+                "action": "lean-in",
+                "target": "lunes"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "noelia"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "azotea-fiesta",
@@ -1045,32 +1484,68 @@
               "id": "noelia",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lunes",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Abajo, la ciudad entera, con los pies hinchados, gritaba: ¡queremos lunes!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "noelia",
+                "action": "point",
+                "target": "lunes"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lunes",
               "text": "[gasps] ¿Me echan... de menos?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "lunes",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lunes"
+              }
             },
             {
               "speaker": "noelia",
               "text": "[shouts] ¡Corre!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "noelia",
+                "action": "point",
+                "target": "lunes"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "sala-calendario",
@@ -1081,27 +1556,54 @@
               "id": "lunes",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "viernes",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Quedaba un minuto. Viernes Trece agarró la tarjeta de Lunes y echó a correr.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "viernes",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "viernes"
+              }
             },
             {
               "speaker": "viernes",
               "text": "[laughs] ¡Nadie volverá a madrugar jamás!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "viernes",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lunes",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "viernes"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "sala-calendario",
@@ -1112,26 +1614,61 @@
               "id": "viernes",
               "position": "center",
               "expression": "surprised",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pero rompió un espejo, tiró la sal y pasó por debajo de una escalera.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "viernes",
+                "action": "step-back",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "viernes",
               "text": "[nervous] Ay, no. Qué mala suerte.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "viernes",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "viernes"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y cayó de cabeza en el treinta de febrero. De allí salió el Viernes bueno, bailando.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "viernes",
+                "action": "faint",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "sala-calendario",
@@ -1142,27 +1679,51 @@
               "id": "lunes",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "dona-domingo",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "A las doce en punto, Lunes marcó su tarjeta. Y el mundo, por fin, durmió.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "lunes",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "lunes"
+              }
             },
             {
               "speaker": "dona-domingo",
               "text": "[tenderly] Qué orgullosa estoy, hijo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "dona-domingo",
+                "action": "hand-on-heart",
+                "target": "lunes"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "dona-domingo"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "sala-calendario",
@@ -1173,38 +1734,81 @@
               "id": "noelia",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lunes",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "dona-domingo",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             }
           ],
           "lines": [
             {
               "speaker": "noelia",
               "text": "[sad] Pero yo solo descanso los lunes...",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "noelia",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lunes",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "noelia"
+              }
             },
             {
               "speaker": "lunes",
               "text": "Y yo los lunes trabajo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lunes",
+                "action": "shake-head",
+                "target": "noelia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lunes"
+              }
             },
             {
               "speaker": "dona-domingo",
               "text": "[sighs] Pues tómate alguno libre, hijo. Y déjenme dormir.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "dona-domingo",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "noelia",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "bolera",
@@ -1215,27 +1819,55 @@
               "id": "noelia",
               "position": "left",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "lunes",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "lunes",
               "text": "[tenderly] Una pista para dos, por favor.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "lunes",
+                "action": "lean-in",
+                "target": "noelia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lunes"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Noelia lo besó. Por eso existen los lunes festivos: porque ese día... Lunes tiene una cita.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "noelia",
+                "action": "kiss",
+                "target": "lunes"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lunes",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }

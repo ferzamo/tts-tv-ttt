@@ -131,27 +131,51 @@
               "id": "paloma",
               "position": "left",
               "expression": "surprised",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "ulises",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Estaba sentado en la estantería, entre dos maletas, con una etiqueta al cuello.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "paloma",
               "text": "[gasps] Aquí pone... marido. Encontrado en el autobús veintisiete.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "paloma",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ulises",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "paloma"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "objetos-perdidos",
@@ -162,32 +186,67 @@
               "id": "paloma",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ulises",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "paloma",
               "text": "¿Y usted de quién es?",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "paloma",
+                "action": "hands-on-hips",
+                "target": "ulises"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ulises",
               "text": "Soy Ulises. Y todavía no se sabe.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "ulises",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ulises"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Ese lunes no vino el señor que perdía un paraguas cada semana.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "objetos-perdidos",
@@ -198,27 +257,51 @@
               "id": "don-eladio",
               "position": "left",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "paloma",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Don Eladio, el jefe, llegó con su eterna barra de pan bajo el brazo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "don-eladio",
               "text": "Siete días. Si nadie lo reclama, se queda con nosotros.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "don-eladio",
+                "action": "point",
+                "target": "paloma"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "don-eladio"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "objetos-perdidos",
@@ -229,27 +312,55 @@
               "id": "ulises",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "paloma",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Ulises estaba en perfecto estado: emparejó trescientos guantes perdidos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ulises",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ulises",
               "text": "[tenderly] Mire, Paloma. Hasta los guantes encuentran pareja.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "ulises",
+                "action": "lean-in",
+                "target": "paloma"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ulises"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "parada-autobus",
@@ -260,32 +371,70 @@
               "id": "paloma",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ulises",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El sexto día lo sacó a tomar el aire.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "paloma",
               "text": "[sad] Nunca he perdido nada, Ulises. Porque nunca he tenido nada.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "paloma",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ulises",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "paloma"
+              }
             },
             {
               "speaker": "ulises",
               "text": "[tenderly] Pues ahora me tiene a mí.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "ulises",
+                "action": "lean-in",
+                "target": "paloma"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ulises"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "objetos-perdidos",
@@ -296,27 +445,52 @@
               "id": "paloma",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ulises",
               "position": "right",
               "expression": "in-love",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Séptimo día. Ulises le tomó la mano y se acercó despacio...",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ulises",
+                "action": "lean-in",
+                "target": "paloma"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "paloma",
               "text": "[whispers] Esto no está en el reglamento.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "paloma",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "paloma"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "objetos-perdidos",
@@ -327,27 +501,55 @@
               "id": "paloma",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "griselda",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Sonó la campanilla. Era una señora con un sombrero de plumas moradas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "paloma",
+                "action": "step-back",
+                "target": "griselda"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "griselda",
               "text": "Vengo a recoger a mi marido.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "griselda",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "griselda"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "objetos-perdidos",
@@ -358,33 +560,62 @@
               "id": "paloma",
               "position": "left",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "ulises",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "griselda",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pero no venía sola. Había cuarenta mujeres haciendo fila.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "paloma",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ulises",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "[whispers] Y todas decían lo mismo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ulises",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "paloma"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },

@@ -1357,32 +1357,63 @@
               "id": "casilda",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ursula",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Diez mil personas en silencio. Y dos rivales con los ojos como platos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "casilda",
               "text": "[whispers] Úrsula... ¿estás dormida?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "casilda",
+                "action": "lean-in",
+                "target": "ursula"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "casilda"
+              }
             },
             {
               "speaker": "ursula",
               "text": "[whispers] Sí. ¿Y tú?",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "casilda",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ursula"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "estadio-siesta",
@@ -1393,27 +1424,54 @@
               "id": "casilda",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "don-prospero",
               "position": "right",
               "expression": "neutral",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "casilda",
               "text": "[desperate] ¡Don Próspero, duerma a Gael!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "casilda",
+                "action": "hand-on-heart",
+                "target": "don-prospero"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Don Próspero sacó su arma secreta: el reglamento de la siesta. Novecientas páginas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "don-prospero",
+                "item": "document"
+              },
+              "reaction": {
+                "character": "casilda",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "detail",
+                "character": "don-prospero"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "estadio-siesta",
@@ -1424,27 +1482,55 @@
               "id": "gael",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "don-prospero",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "don-prospero",
               "text": "[whispers] Artículo uno. Se entiende por almohada todo objeto con aspecto de almohada.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "don-prospero",
+                "action": "lean-in",
+                "target": "gael"
+              },
+              "prop": {
+                "character": "don-prospero",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Gael bostezó en el artículo dos. Y en el tres...",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "gael",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "gael"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "estadio-siesta",
@@ -1455,33 +1541,65 @@
               "id": "casilda",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "gael",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ursula",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Sonó el ronquido. Como un tractor que vuelve a casa.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "gael",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ursula",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Casilda cayó dormida. Úrsula también. Y el jurado. Y el estadio entero.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "casilda",
+                "action": "faint",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ursula",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "estadio-siesta",
@@ -1492,27 +1610,51 @@
               "id": "casilda",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ursula",
               "position": "right",
               "expression": "happy",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Durmieron dos días. Úrsula despertó sonriendo por primera vez en cinco años.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "ursula",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ursula",
               "text": "[crying] Perdóname, Casilda. No era maldad... era sueño.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "ursula",
+                "action": "hug",
+                "target": "casilda"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "estadio-siesta",
@@ -1523,27 +1665,51 @@
               "id": "casilda",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "don-prospero",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pero ninguna ganó. El último en despertar fue... don Próspero.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "casilda",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "don-prospero",
               "text": "[shouts] ¡Soy campeón! [whispers] Perdón. Soy campeón.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "don-prospero",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "don-prospero"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "rellano-edificio",
@@ -1554,37 +1720,86 @@
               "id": "casilda",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "gael",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Úrsula alquiló el apartamento de al lado, pared con pared.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "casilda",
               "text": "[tenderly] Dicen que el amor te quita el sueño.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "casilda",
+                "action": "lean-in",
+                "target": "gael"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "gael",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "casilda"
+              }
             },
             {
               "speaker": "gael",
               "text": "[tenderly] El bueno te lo devuelve.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "gael",
+                "action": "hand-on-heart",
+                "target": "casilda"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "casilda",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "gael"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y se besaron. Bajito, para no despertar a nadie.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "gael",
+                "action": "kiss",
+                "target": "casilda"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }
