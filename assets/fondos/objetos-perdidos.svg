@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1920">
+  <defs>
+    <radialGradient id="brillo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe7a3" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/>
+    </radialGradient>
+    <g id="etiqueta">
+      <path fill="none" stroke="#7a5228" stroke-width="3" d="M0 0 C6 10 -4 16 0 26"/>
+      <path fill="#e6c48e" stroke="#a87a48" stroke-width="2.5" stroke-linejoin="round" d="M-9 24 L9 24 L18 34 L18 70 L-18 70 L-18 34 Z"/>
+      <circle cy="33" r="4" fill="#7a5228"/>
+    </g>
+    <g id="paraguas">
+      <path fill="none" stroke="#5a3216" stroke-width="8" stroke-linecap="round" d="M0 40 L0 10 C0 -14 28 -14 28 6"/>
+      <path d="M-7 34 L7 34 C22 70 20 120 4 168 L-4 168 C-20 120 -22 70 -7 34 Z"/>
+      <path fill="#000000" opacity="0.18" d="M7 34 C22 70 20 120 4 168 L0 168 C8 120 8 70 2 34 Z"/>
+      <rect x="-17" y="86" width="34" height="9" rx="4" fill="#ffffff" opacity="0.45"/>
+      <path stroke="#c9c2b4" stroke-width="5" stroke-linecap="round" d="M0 168 L0 184"/>
+    </g>
+    <g id="maleta">
+      <path fill="none" stroke="#3f2412" stroke-width="9" stroke-linejoin="round" d="M78 4 L78 -14 L122 -14 L122 4"/>
+      <rect width="200" height="86" rx="12"/>
+      <path fill="#000000" opacity="0.18" d="M0 60 L200 60 L200 74 C200 82 194 86 188 86 L12 86 C6 86 0 82 0 74 Z"/>
+      <path fill="#e8c88f" d="M34 0 L50 0 L50 86 L34 86 Z M150 0 L166 0 L166 86 L150 86 Z"/>
+      <path fill="#d9a62e" d="M32 34 L52 34 L52 50 L32 50 Z M148 34 L168 34 L168 50 L148 50 Z"/>
+    </g>
+    <g id="guante">
+      <path d="M8 90 L6 44 C-6 36 -10 24 -4 20 C2 18 6 26 10 30 L10 8 C10 0 20 0 20 8 L21 26 L23 2 C24 -6 34 -5 34 3 L33 26 L37 8 C39 1 48 3 47 11 L43 34 L49 22 C53 16 60 20 57 27 L48 58 L48 90 Z"/>
+      <rect x="4" y="78" width="48" height="15" rx="6" fill="#ffffff" opacity="0.4"/>
+    </g>
+  </defs>
+  <rect width="1440" height="1920" fill="#f0dfbb"/>
+  <path fill="#e6d1a6" d="M1010 0 L1050 0 L1050 1100 L1010 1100 Z M1390 0 L1440 0 L1440 1100 L1390 1100 Z"/>
+  <!-- Estantería -->
+  <rect x="0" y="0" width="1010" height="1100" fill="#5c3218"/>
+  <g fill="#744221">
+    <rect x="0" y="80" width="180" height="1000"/><rect x="204" y="80" width="262" height="1000"/><rect x="490" y="80" width="262" height="1000"/><rect x="776" y="80" width="210" height="1000"/>
+  </g>
+  <path fill="#5c3218" opacity="0.6" d="M0 80 L986 80 L986 104 L0 104 Z M0 314 L986 314 L986 336 L0 336 Z M0 544 L466 544 L466 566 L0 566 Z M0 774 L466 774 L466 796 L0 796 Z M490 544 L752 544 L752 566 L490 566 Z M776 774 L986 774 L986 796 L776 796 Z"/>
+  <!-- Columna 0 -->
+  <use href="#maleta" x="-40" y="204" fill="#a8432f"/>
+  <use href="#maleta" x="-30" y="434" fill="#3f7a78"/>
+  <g transform="translate(40 580)"><use href="#paraguas" fill="#d2582a"/><use href="#paraguas" x="60" fill="#3c6fb0"/><use href="#paraguas" x="110" fill="#d9a62e"/></g>
+  <use href="#maleta" x="-40" y="894" fill="#8c5a2c"/>
+  <!-- Columna 1: maletas, paraguas, guantes, sombreros -->
+  <use href="#maleta" x="216" y="204" fill="#b9682f"/>
+  <use href="#maleta" transform="translate(232 124) scale(0.8 0.78)" fill="#3f7a78"/>
+  <use href="#etiqueta" transform="translate(252 200) rotate(6)"/>
+  <path fill="none" stroke="#d9a62e" stroke-width="8" d="M204 344 L466 344"/>
+  <use href="#paraguas" x="232" y="346" fill="#d2303a"/>
+  <use href="#paraguas" x="282" y="346" fill="#f0b429"/>
+  <use href="#paraguas" x="332" y="346" fill="#2f8f7a"/>
+  <use href="#paraguas" x="382" y="346" fill="#6a4aa8"/>
+  <use href="#etiqueta" transform="translate(284 420) rotate(-6)"/>
+  <use href="#guante" transform="translate(222 660)" fill="#c0392b"/>
+  <use href="#guante" transform="translate(288 660)" fill="#3c6fb0"/>
+  <use href="#guante" transform="translate(354 660)" fill="#e6b04a"/>
+  <path fill="none" stroke="#cdb78c" stroke-width="4" d="M204 612 C260 640 380 640 466 612"/>
+  <use href="#etiqueta" transform="translate(312 632)"/>
+  <use href="#maleta" x="214" y="894" fill="#7a2f3d"/>
+  <g>
+    <ellipse cx="300" cy="880" rx="82" ry="14" fill="#23344f"/>
+    <path fill="#2f4569" d="M248 878 C244 820 262 806 300 806 C338 806 356 820 352 878 Z"/>
+    <path fill="#c0392b" d="M247 856 L353 856 L353 874 L247 874 Z"/>
+  </g>
+  <use href="#etiqueta" transform="translate(362 916) rotate(-8)"/>
+  <!-- Columna 2: sombreros, paraguas, maniquí -->
+  <g>
+    <ellipse cx="650" cy="284" rx="88" ry="16" fill="#d9a95a"/>
+    <path fill="#eec67c" d="M602 280 C602 226 618 210 650 210 C682 210 698 226 698 280 Z"/>
+    <path fill="#b3322f" d="M601 256 L699 256 L699 276 L601 276 Z"/>
+    <ellipse cx="640" cy="200" rx="60" ry="11" fill="#2a2430"/>
+    <path fill="#3b3344" d="M600 198 C598 150 614 134 640 134 C666 134 682 150 680 198 Z"/>
+    <path fill="#8a45a8" d="M599 178 L681 178 L681 194 L599 194 Z"/>
+    <use href="#etiqueta" transform="translate(688 206) rotate(-8) scale(0.9)"/>
+  </g>
+  <path fill="none" stroke="#d9a62e" stroke-width="8" d="M490 344 L752 344"/>
+  <use href="#paraguas" x="580" y="346" fill="#e07aa0"/>
+  <use href="#paraguas" x="632" y="346" fill="#3c6fb0"/>
+  <use href="#paraguas" x="684" y="346" fill="#d2582a"/>
+  <use href="#etiqueta" transform="translate(634 424) rotate(5)"/>
+  <g>
+    <path fill="#3f2412" d="M640 860 L652 860 L652 956 L640 956 Z"/>
+    <path fill="#3f2412" d="M596 972 C600 950 630 944 646 944 C662 944 692 950 696 972 Z"/>
+    <path fill="#e2c39a" d="M630 604 L662 604 L664 634 C692 640 714 648 720 668 C726 700 706 730 704 760 C702 800 716 830 712 866 L580 866 C576 830 590 800 588 760 C586 730 566 700 572 668 C578 648 600 640 628 634 Z"/>
+    <path fill="#c49f70" d="M700 654 C726 670 716 712 704 760 C702 800 716 830 712 866 L684 866 C690 820 680 790 684 750 C688 710 706 690 700 654 Z"/>
+    <ellipse cx="646" cy="602" rx="18" ry="8" fill="#8a5a2c"/>
+    <circle cx="646" cy="592" r="9" fill="#8a5a2c"/>
+    <path fill="none" stroke="#a87a48" stroke-width="3" stroke-dasharray="8 7" d="M646 640 L646 864 M590 764 C620 776 672 776 702 764"/>
+    <path fill="none" stroke="#f0b429" stroke-width="9" stroke-linecap="round" d="M612 642 C614 690 632 712 646 740 C660 712 678 690 680 642"/>
+    <use href="#etiqueta" transform="translate(646 740) scale(1.15)"/>
+  </g>
+  <!-- Columna 3: globo, guitarra, bolso -->
+  <g>
+    <path fill="#8a5a2c" d="M842 292 C846 276 866 274 880 274 C894 274 914 276 918 292 Z M874 256 L886 256 L886 278 L874 278 Z"/>
+    <circle cx="880" cy="196" r="58" fill="#4f9ac4"/>
+    <path fill="#7fb35f" d="M840 164 C856 146 880 148 888 160 C880 176 866 178 864 194 C852 200 836 186 840 164 Z M892 192 C912 182 930 190 932 206 C926 228 906 240 896 232 C898 216 884 208 892 192 Z M850 222 C862 218 872 226 870 240 C858 240 850 232 850 222 Z"/>
+    <path fill="#2f6f95" opacity="0.5" d="M912 148 C950 190 928 246 880 254 C914 230 926 190 912 148 Z"/>
+    <path fill="none" stroke="#d9a62e" stroke-width="8" stroke-linecap="round" d="M906 130 C960 158 962 236 902 262"/>
+    <use href="#etiqueta" transform="translate(826 212) rotate(8) scale(0.85)"/>
+  </g>
+  <g transform="rotate(7 880 560)">
+    <path fill="#4a2814" d="M868 356 L892 356 L890 580 L870 580 Z M862 338 L898 338 L894 382 L866 382 Z"/>
+    <path fill="#d9882f" d="M880 530 C916 526 930 548 924 576 C920 594 940 606 948 636 C956 690 926 724 880 724 C834 724 804 690 812 636 C820 606 840 594 836 576 C830 548 844 526 880 530 Z"/>
+    <path fill="#b0661c" d="M924 576 C920 594 940 606 948 636 C956 690 926 724 880 724 C920 710 934 670 924 636 C916 612 908 600 912 576 Z"/>
+    <circle cx="880" cy="602" r="24" fill="#3f2412"/>
+    <rect x="852" y="664" width="56" height="13" rx="4" fill="#4a2814"/>
+    <path fill="none" stroke="#f7e6c0" stroke-width="2" d="M874 360 L874 666 M880 360 L880 666 M886 360 L886 666"/>
+  </g>
+  <use href="#etiqueta" transform="translate(866 420) rotate(4)"/>
+  <g>
+    <path fill="none" stroke="#5c1f2e" stroke-width="10" d="M836 860 C836 800 916 800 916 860"/>
+    <path fill="#b23a5a" d="M806 856 L946 856 L964 972 L788 972 Z"/>
+    <path fill="#8e2a45" d="M806 856 L946 856 L950 884 C910 910 842 910 802 884 Z"/>
+    <circle cx="876" cy="902" r="10" fill="#f0c548"/>
+    <use href="#etiqueta" transform="translate(918 872) rotate(-8)"/>
+  </g>
+  <!-- Baldas y montantes -->
+  <path fill="#9a5f30" d="M0 290 L1000 290 L1000 314 L0 314 Z M0 520 L776 520 L776 544 L0 544 Z M0 750 L490 750 L490 774 L0 774 Z M752 740 L1000 740 L1000 774 L752 774 Z M0 972 L1000 972 L1000 996 L0 996 Z"/>
+  <path fill="#b87840" d="M0 290 L1000 290 L1000 297 L0 297 Z M0 520 L776 520 L776 527 L0 527 Z M0 750 L490 750 L490 757 L0 757 Z M752 740 L1000 740 L1000 747 L752 747 Z M0 972 L1000 972 L1000 979 L0 979 Z"/>
+  <path fill="#8a5228" d="M180 60 L204 60 L204 1100 L180 1100 Z M466 60 L490 60 L490 1100 L466 1100 Z M752 60 L776 60 L776 1100 L752 1100 Z M986 60 L1014 60 L1014 1100 L986 1100 Z"/>
+  <path fill="#9a5f30" d="M0 40 L1026 40 L1026 84 L0 84 Z"/>
+  <path fill="#b87840" d="M0 40 L1026 40 L1026 52 L0 52 Z"/>
+  <!-- Escalera con ruedas -->
+  <path fill="none" stroke="#d9a62e" stroke-width="10" d="M0 106 L1000 106"/>
+  <g>
+    <path fill="none" stroke="#c98a45" stroke-width="13" d="M441 210 L541 210 M436 310 L537 310 M431 410 L533 410 M426 510 L529 510 M421 610 L525 610 M416 710 L521 710 M411 810 L517 810 M406 910 L513 910 M401 1010 L509 1010"/>
+    <path fill="none" stroke="#e0a55c" stroke-width="18" stroke-linecap="round" d="M448 100 L396 1110 M546 100 L504 1110"/>
+    <path fill="none" stroke="#b87840" stroke-width="5" stroke-linecap="round" d="M455 104 L403 1100 M553 104 L511 1100"/>
+    <circle cx="448" cy="104" r="17" fill="#3b3344"/><circle cx="546" cy="104" r="17" fill="#3b3344"/>
+    <circle cx="448" cy="104" r="7" fill="#d9a62e"/><circle cx="546" cy="104" r="7" fill="#d9a62e"/>
+  </g>
+  <!-- Puerta de cristal -->
+  <rect x="1050" y="330" width="340" height="780" fill="#6b3a1c"/>
+  <rect x="1070" y="350" width="300" height="760" fill="#94572a"/>
+  <rect x="1104" y="386" width="232" height="440" fill="#ffdf9e"/>
+  <path fill="#ffc978" d="M1104 640 C1160 610 1200 640 1250 616 C1290 600 1320 612 1336 606 L1336 826 L1104 826 Z"/>
+  <path fill="#e39a52" d="M1104 720 L1140 720 L1140 670 L1190 670 L1190 736 L1236 736 L1236 690 L1290 690 L1290 726 L1336 726 L1336 826 L1104 826 Z"/>
+  <circle cx="1250" cy="500" r="42" fill="#fff4cf"/>
+  <path fill="#ffffff" opacity="0.38" d="M1130 386 L1184 386 L1104 560 L1104 442 Z M1230 386 L1254 386 L1104 712 L1104 660 Z"/>
+  <path fill="none" stroke="#6b3a1c" stroke-width="12" d="M1220 386 L1220 826 M1104 606 L1336 606"/>
+  <rect x="1104" y="386" width="232" height="440" fill="none" stroke="#6b3a1c" stroke-width="8"/>
+  <rect x="1104" y="866" width="232" height="200" rx="6" fill="#7d4722"/>
+  <rect x="1078" y="826" width="16" height="80" rx="8" fill="#f0c548"/>
+  <circle cx="1086" cy="846" r="15" fill="#d9a62e"/>
+  <!-- Lámpara verde -->
+  <path fill="#3b3344" d="M1096 0 L1104 0 L1104 120 L1096 120 Z"/>
+  <circle cx="1100" cy="240" r="230" fill="url(#brillo)"/>
+  <ellipse cx="1100" cy="218" rx="42" ry="24" fill="#fff4cf"/>
+  <path fill="#2f8f5f" d="M1078 112 L1122 112 C1130 146 1200 160 1214 216 L986 216 C1000 160 1070 146 1078 112 Z"/>
+  <path fill="#1f6b45" d="M1122 112 C1130 146 1200 160 1214 216 L1150 216 C1146 170 1110 150 1104 112 Z"/>
+  <path fill="#d9a62e" d="M1076 100 L1124 100 L1124 114 L1076 114 Z"/>
+  <!-- Luz de tarde -->
+  <path fill="#ffd98a" opacity="0.2" d="M1104 386 L1336 826 L860 1420 L240 1420 Z"/>
+  <!-- Mostrador -->
+  <rect x="0" y="1100" width="1440" height="440" fill="#8a4f26"/>
+  <path fill="#6f3d1b" d="M0 1130 L1440 1130 L1440 1156 L0 1156 Z M0 1500 L1440 1500 L1440 1540 L0 1540 Z"/>
+  <g fill="#9c5d30" stroke="#6f3d1b" stroke-width="8">
+    <rect x="40" y="1194" width="300" height="270" rx="8"/><rect x="390" y="1194" width="300" height="270" rx="8"/><rect x="750" y="1194" width="300" height="270" rx="8"/><rect x="1100" y="1194" width="300" height="270" rx="8"/>
+  </g>
+  <rect x="0" y="1072" width="1440" height="60" fill="#bd7a3e"/>
+  <rect x="0" y="1072" width="1440" height="14" fill="#dba061"/>
+  <!-- Campanilla, sello y papeles -->
+  <g>
+    <ellipse cx="720" cy="1076" rx="66" ry="12" fill="#6f3d1b"/>
+    <path fill="#f0c548" d="M664 1068 C664 1010 690 988 720 988 C750 988 776 1010 776 1068 Z"/>
+    <path fill="#c9952a" d="M750 996 C768 1010 776 1034 776 1068 L744 1068 C750 1040 754 1016 750 996 Z"/>
+    <path fill="none" stroke="#fff0b8" stroke-width="8" stroke-linecap="round" d="M682 1044 C684 1024 692 1012 704 1006"/>
+    <rect x="714" y="970" width="12" height="20" fill="#c9952a"/>
+    <circle cx="720" cy="966" r="12" fill="#f0c548"/>
+  </g>
+  <g>
+    <rect x="850" y="1056" width="200" height="20" fill="#fffaf0"/>
+    <rect x="860" y="1038" width="196" height="20" fill="#eee4cf"/>
+    <rect x="846" y="1020" width="200" height="20" fill="#fffaf0"/>
+    <path fill="#eee4cf" d="M866 1004 L1060 1010 L1056 1024 L852 1022 Z"/>
+    <path fill="none" stroke="#cdbf9f" stroke-width="3" d="M850 1048 L1052 1048 M852 1066 L1048 1066 M850 1030 L1044 1030"/>
+  </g>
+  <g>
+    <rect x="528" y="1056" width="112" height="20" rx="6" fill="#3b3344"/>
+    <rect x="538" y="1050" width="92" height="10" rx="4" fill="#b3322f"/>
+    <path fill="#8a2038" d="M556 1050 L612 1050 L606 1026 L562 1026 Z"/>
+    <path fill="#5c1f2e" d="M576 1028 L592 1028 L590 990 L578 990 Z"/>
+    <circle cx="584" cy="978" r="20" fill="#8a2038"/>
+    <circle cx="578" cy="972" r="6" fill="#c75a70"/>
+  </g>
+  <!-- Suelo -->
+  <rect x="0" y="1540" width="1440" height="380" fill="#c08a50"/>
+  <path fill="#a8733c" d="M0 1540 L1440 1540 L1440 1566 L0 1566 Z"/>
+  <path fill="none" stroke="#a06c38" stroke-width="6" d="M0 1650 L1440 1650 M0 1780 L1440 1780 M260 1566 L240 1650 M700 1566 L700 1650 M1140 1566 L1160 1650 M460 1650 L440 1780 M940 1650 L960 1780 M200 1780 L170 1920 M710 1780 L710 1920 M1220 1780 L1260 1920"/>
+</svg>

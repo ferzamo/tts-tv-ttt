@@ -1,0 +1,1260 @@
+{
+  "id": "2026-12-23-marido-en-buen-estado",
+  "theme": "paridas-random",
+  "title": "Marido en buen estado",
+  "synopsis": "Paloma trabaja en la oficina de objetos perdidos y un lunes encuentra en la estantería a Ulises, un hombre con una etiqueta al cuello que dice: marido, encontrado en el autobús veintisiete. Don Eladio, el jefe, que siempre lleva una barra de pan bajo el brazo, le recuerda la norma: si nadie lo reclama en siete días, se queda con ellos. Paloma se enamora de él, pero el séptimo día aparecen cuarenta mujeres haciendo fila y todas dicen ser su esposa. Treinta y nueve fallan las preguntas y la última, doña Griselda, una señora con un sombrero de plumas moradas, enseña un recibo de compra y se lo lleva con un lazo. Don Eladio, que estaba en el almacén, vuelve, huele su perfume y se le cae el pan. Esa noche Paloma descubre que doña Griselda ha recogido maridos en todas las oficinas de la ciudad: en su mansión tiene otros once, ordenados por altura. Paloma se presenta allí con una falsa inspección para rescatar a Ulises, y él le confiesa que no se perdió: la etiqueta la escribió él. Doña Griselda los encierra a los dos, pero don Eladio derriba la puerta con el pan. Es el marido de doña Griselda, el que salió a comprar pan hace treinta años: se perdió al volver, alguien lo entregó en la oficina, nadie fue a reclamarlo y le dieron trabajo. Ella llevaba treinta años recogiendo maridos perdidos por si alguno era él. Paloma saca el formulario y doña Griselda, por fin, reclama al suyo; los otros once quedan libres, aunque cuatro piden quedarse. En el autobús, Ulises le cuenta a Paloma que él es el señor de los paraguas: perdía uno cada semana para que ella se lo devolviera, pero ella nunca levantaba la vista del formulario, y cuando se quedó sin paraguas se perdió él. En la etiqueta puso marido por ir adelantando. Paloma lo besa. Ahora Ulises lleva una etiqueta nueva que dice reclamado, doña Griselda acompaña a don Eladio a comprar el pan, y cada lunes cuarenta mujeres preguntan si ha llegado alguno más.",
+  "tropes": [
+    "El marido entregado en objetos perdidos",
+    "Las cuarenta esposas que reclaman al mismo hombre",
+    "La villana que colecciona maridos",
+    "El marido que salió a comprar pan y no volvió",
+    "El enamorado que se pierde a propósito"
+  ],
+  "setting": "Una oficina de objetos perdidos, una parada de autobús, el autobús de la noche y la mansión de una coleccionista de maridos.",
+  "created": "2026-12-23",
+  "narrator": {
+    "voiceId": "g10k86KeEUyBqW9lcKYg",
+    "name": "Lizy",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "paloma",
+      "name": "Paloma Iriarte",
+      "description": "Protagonista. Empleada de la oficina de objetos perdidos, muy seria con el reglamento y con el corazón blandísimo. 32 años, delgada, piel clara con pecas y mejillas rosadas, melena corta pelirroja a la altura de la barbilla con flequillo recto, ojos verdes grandes. Lleva un uniforme azul marino con botones dorados y cuello blanco, una gorra de uniforme azul marino exageradamente grande con visera brillante y, colgado del cuello con un cordón amarillo, un gran manojo de llaves doradas.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f6d3bd",
+        "hair": "#d2582a",
+        "outfit": "#27407a",
+        "eyes": "#3f8f5b",
+        "lips": "#d9576a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_9",
+      "kind": "human",
+      "voiceId": "yiWEefwu5z3DQCM79clN",
+      "voiceName": "Laura López",
+      "arms": true
+    },
+    {
+      "id": "ulises",
+      "name": "Ulises Cordero",
+      "description": "El marido perdido, educado, tierno y guapo sin saberlo. 34 años, alto y delgado, piel morena, pelo negro ondulado algo despeinado con un rizo sobre la frente, cejas expresivas, barbilla sin barba, ojos color miel. Lleva una camisa verde menta, un chaleco de punto amarillo mostaza y una pajarita roja torcida, y colgada del cuello con una cuerda una gran etiqueta de cartón marrón claro, en blanco y sin texto, a la altura del pecho.",
+      "gender": "male",
+      "colors": {
+        "skin": "#c98e63",
+        "hair": "#1f1a1c",
+        "outfit": "#e0a92e",
+        "eyes": "#9a6420",
+        "lips": "#b5605a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "9F4C8ztpNUmXkdDDbz3J",
+      "voiceName": "Dan",
+      "arms": true
+    },
+    {
+      "id": "griselda",
+      "name": "Doña Griselda Monteverde",
+      "description": "La villana elegante que colecciona maridos perdidos. 61 años, porte altivo y corpulento, piel clara, pelo blanco plateado recogido en un moño voluminoso, cejas finas muy arqueadas, sombra de ojos lila y labios morados. Lleva un vestido de terciopelo morado oscuro con cuello de piel sintética blanca, un collar de perlas de tres vueltas, pendientes de amatista y un sombrero enorme con larguísimas plumas moradas que no se quita nunca.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f1cdb6",
+        "hair": "#e4e2ea",
+        "outfit": "#5b2a86",
+        "eyes": "#5a6fa8",
+        "lips": "#8e2f6f"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_6",
+      "kind": "human",
+      "voiceId": "9oPKasc15pfAbMr7N6Gs",
+      "voiceName": "Valeria",
+      "arms": true
+    },
+    {
+      "id": "don-eladio",
+      "name": "Don Eladio Ventura",
+      "description": "El jefe de la oficina de objetos perdidos, un hombre melancólico y entrañable que guarda un secreto. 64 años, bajito y regordete, piel aceitunada con arrugas, calvo por arriba con mechones grises rizados a los lados, bigote gris grande y caído, gafas redondas de montura dorada. Lleva una bata de trabajo gris claro sobre una camisa blanca con corbata granate y, siempre sujeta bajo el brazo izquierdo, una barra de pan larga y dorada que sobresale por delante.",
+      "gender": "male",
+      "colors": {
+        "skin": "#d8a27c",
+        "hair": "#8f8f94",
+        "outfit": "#b4bac2",
+        "eyes": "#4a3426",
+        "lips": "#a8605a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_3",
+      "kind": "human",
+      "voiceId": "5egO01tkUjEzu7xSSE8M",
+      "voiceName": "Carmelo",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "objetos-perdidos",
+    "parada-autobus",
+    "salon-mansion",
+    "interior-autobus"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "objetos-perdidos",
+      "description": "Oficina antigua de objetos perdidos: estanterías de madera altísimas hasta el techo repletas de paraguas de colores, maletas viejas, sombreros, guantes sueltos, una guitarra, un globo terráqueo y un maniquí sin cabeza, todos con etiquetas de cartón en blanco colgando; delante, un mostrador de madera con un sello, una pila de papeles en blanco y una campanilla dorada; una escalera con ruedas apoyada en las estanterías, una lámpara verde de techo, paredes color crema y una puerta de cristal a un lado. Luz cálida de tarde.",
+      "closestExisting": "almacen-bar"
+    },
+    {
+      "id": "interior-autobus",
+      "description": "Interior de un autobús urbano vacío de noche, visto desde el pasillo central: filas de asientos azules y naranjas a los dos lados, barras amarillas verticales con asideros colgando del techo, ventanas grandes por las que se ven luces borrosas de la ciudad y el cielo azul oscuro, luces cálidas en el techo, suelo gris y al fondo la luna trasera con farolas que se alejan.",
+      "closestExisting": "parada-autobus"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "Encontrado en el autobús",
+      "hook": "Alguien entregó un marido en la oficina de objetos perdidos.",
+      "recap": "",
+      "caption": "Venía con etiqueta y en perfecto estado. Parte 1/4 #humor #random #storytime #absurdo #maridoperdido",
+      "music": "slice-of-life",
+      "scenes": [
+        {
+          "background": "objetos-perdidos",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "surprised",
+              "action": "enter-left"
+            },
+            {
+              "id": "ulises",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Estaba sentado en la estantería, entre dos maletas, con una etiqueta al cuello.",
+              "expression": null
+            },
+            {
+              "speaker": "paloma",
+              "text": "[gasps] Aquí pone... marido. Encontrado en el autobús veintisiete.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "objetos-perdidos",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "ulises",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "paloma",
+              "text": "¿Y usted de quién es?",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "ulises",
+              "text": "Soy Ulises. Y todavía no se sabe.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Ese lunes no vino el señor que perdía un paraguas cada semana.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "objetos-perdidos",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "don-eladio",
+              "position": "left",
+              "expression": "neutral",
+              "action": "enter-left"
+            },
+            {
+              "id": "paloma",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Don Eladio, el jefe, llegó con su eterna barra de pan bajo el brazo.",
+              "expression": null
+            },
+            {
+              "speaker": "don-eladio",
+              "text": "Siete días. Si nadie lo reclama, se queda con nosotros.",
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "background": "objetos-perdidos",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "ulises",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "paloma",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Ulises estaba en perfecto estado: emparejó trescientos guantes perdidos.",
+              "expression": null
+            },
+            {
+              "speaker": "ulises",
+              "text": "[tenderly] Mire, Paloma. Hasta los guantes encuentran pareja.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "parada-autobus",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "ulises",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El sexto día lo sacó a tomar el aire.",
+              "expression": null
+            },
+            {
+              "speaker": "paloma",
+              "text": "[sad] Nunca he perdido nada, Ulises. Porque nunca he tenido nada.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "ulises",
+              "text": "[tenderly] Pues ahora me tiene a mí.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "objetos-perdidos",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "ulises",
+              "position": "right",
+              "expression": "in-love",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Séptimo día. Ulises le tomó la mano y se acercó despacio...",
+              "expression": null
+            },
+            {
+              "speaker": "paloma",
+              "text": "[whispers] Esto no está en el reglamento.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "objetos-perdidos",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "griselda",
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "griselda",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Sonó la campanilla. Era una señora con un sombrero de plumas moradas.",
+              "expression": null
+            },
+            {
+              "speaker": "griselda",
+              "text": "Vengo a recoger a mi marido.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "objetos-perdidos",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "surprised",
+              "action": "shake"
+            },
+            {
+              "id": "ulises",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "griselda",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero no venía sola. Había cuarenta mujeres haciendo fila.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Y todas decían lo mismo.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Cuarenta esposas",
+      "hook": "Cuarenta mujeres hicieron fila para reclamar al mismo marido.",
+      "recap": "Paloma se enamoró de Ulises, un marido que alguien entregó en objetos perdidos.",
+      "caption": "Treinta y nueve mentían. La última traía el recibo. Parte 2/4 #humor #random #storytime #absurdo #maridoperdido",
+      "music": "patron-saint-of-heists",
+      "scenes": [
+        {
+          "background": "objetos-perdidos",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "don-eladio",
+              "position": "left",
+              "expression": "surprised",
+              "action": "exit-left"
+            },
+            {
+              "id": "paloma",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "paloma",
+              "text": "[shouts] ¡De una en una! ¡Y con el formulario!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Don Eladio corrió al almacén a buscar cuarenta formularios.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "objetos-perdidos",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "ulises",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La primera juró que tenía barba. No tenía.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "La segunda preguntó si venía con cargador.",
+              "expression": null
+            },
+            {
+              "speaker": "paloma",
+              "text": "[sighs] ¡Siguiente!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "objetos-perdidos",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "griselda",
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "griselda",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Treinta y nueve fallaron. Solo quedaba la del sombrero de plumas.",
+              "expression": null
+            },
+            {
+              "speaker": "griselda",
+              "text": "Doña Griselda. Y yo traigo el recibo.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "objetos-perdidos",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "ulises",
+              "position": "left",
+              "expression": "surprised",
+              "action": "shake"
+            },
+            {
+              "id": "paloma",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "griselda",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Lo puso sobre el mostrador: un marido, sin devolución.",
+              "expression": null
+            },
+            {
+              "speaker": "ulises",
+              "text": "[desperate] ¡Paloma, yo a esta señora no la conozco!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "griselda",
+              "text": "[sarcastic] Todos los maridos dicen eso.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "objetos-perdidos",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "ulises",
+              "position": "center",
+              "expression": "sad",
+              "action": "exit-right"
+            },
+            {
+              "id": "griselda",
+              "position": "right",
+              "expression": "smug",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El reglamento era claro. Paloma, temblando, selló: entregado.",
+              "expression": null
+            },
+            {
+              "speaker": "ulises",
+              "text": "[desperate] ¡Paloma, no!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Doña Griselda le puso un lazo y se lo llevó.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "objetos-perdidos",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "don-eladio",
+          "characters": [
+            {
+              "id": "don-eladio",
+              "position": "left",
+              "expression": "surprised",
+              "action": "enter-left"
+            },
+            {
+              "id": "paloma",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Don Eladio volvió, olió el aire... y se le cayó el pan.",
+              "expression": null
+            },
+            {
+              "speaker": "don-eladio",
+              "text": "[whispers] Ese perfume... No puede ser.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "parada-autobus",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Paloma llamó a las otras oficinas de la ciudad.",
+              "expression": null
+            },
+            {
+              "speaker": "paloma",
+              "text": "[gasps] ¿Que doña Griselda también recogió un marido ahí? ¿Y ayer otro?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "ulises",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "griselda",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En su mansión, doña Griselda encendió la luz.",
+              "expression": null
+            },
+            {
+              "speaker": "griselda",
+              "text": "[mischievously] Pasa, querido. Te presento a los otros once.",
+              "expression": "smug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "La coleccionista",
+      "hook": "Doña Griselda tenía doce maridos, y ninguno era suyo.",
+      "recap": "Paloma, de objetos perdidos, entregó a Ulises a una coleccionista de maridos.",
+      "caption": "Los tenía ordenados por altura. Parte 3/4 #humor #random #storytime #absurdo #maridoperdido",
+      "music": "evil-incoming",
+      "scenes": [
+        {
+          "background": "salon-mansion",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "ulises",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "griselda",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Once maridos estaban sentados en el sofá, ordenados por altura.",
+              "expression": null
+            },
+            {
+              "speaker": "griselda",
+              "text": "Los lunes planchan. Los martes me dan la razón.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "objetos-perdidos",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "don-eladio",
+              "position": "right",
+              "expression": "sad",
+              "action": "turn-away"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "paloma",
+              "text": "[desperate] ¡Don Eladio, tenemos que rescatarlo!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "don-eladio",
+              "text": "[sad] No puedo. Hace treinta años que no salgo de esta oficina.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "griselda",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Paloma se presentó en la mansión.",
+              "expression": null
+            },
+            {
+              "speaker": "paloma",
+              "text": "Inspección de objetos perdidos. ¿Hay algún marido en esta casa?",
+              "expression": "angry"
+            },
+            {
+              "speaker": "griselda",
+              "text": "Ninguno.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Detrás de la cortina tosieron doce.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "ulises",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "paloma",
+              "text": "[excited] ¡Ulises, nos vamos a casa!",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Ulises salió corriendo, pero en la puerta se detuvo.",
+              "expression": null
+            },
+            {
+              "speaker": "ulises",
+              "text": "[nervous] Tengo que confesarte algo. Yo no me perdí.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "ulises",
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "ulises",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "paloma",
+              "text": "[gasps] ¿Qué?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "ulises",
+              "text": "La etiqueta la escribí yo.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "A Paloma se le cayó el sello de la mano.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "ulises",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "griselda",
+              "position": "right",
+              "expression": "angry",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Doña Griselda cerró la puerta con llave.",
+              "expression": null
+            },
+            {
+              "speaker": "griselda",
+              "text": "[shouts] ¡Entonces no es de nadie! ¡Se queda! ¡Y tú también!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "don-eladio",
+              "position": "center",
+              "expression": "angry",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "De pronto, un golpe. Otro golpe. Y la puerta cayó al suelo.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Era don Eladio. La había derribado con el pan.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "griselda",
+          "characters": [
+            {
+              "id": "don-eladio",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "paloma",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "griselda",
+              "position": "right",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Doña Griselda se puso blanca.",
+              "expression": null
+            },
+            {
+              "speaker": "griselda",
+              "text": "[gasps] ¿Eladio?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "paloma",
+              "text": "¿Se conocen?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "griselda",
+              "text": "[crying] Es mi marido.",
+              "expression": "crying"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Treinta años por un pan",
+      "hook": "Salió a comprar pan y volvió treinta años después.",
+      "recap": "Don Eladio resultó ser el marido perdido de doña Griselda.",
+      "caption": "Y por fin se sabe quién escribió la etiqueta, y por qué. Parte 4/4 #humor #random #storytime #absurdo #maridoperdido",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "salon-mansion",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "don-eladio",
+          "characters": [
+            {
+              "id": "don-eladio",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "griselda",
+              "position": "right",
+              "expression": "crying",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "griselda",
+              "text": "[crying] ¡Treinta años, Eladio! [shouts] ¡Treinta años por un pan!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "don-eladio",
+              "text": "[nervous] Había fila.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "don-eladio",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "griselda",
+              "position": "right",
+              "expression": "crying",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Se perdió volviendo a casa y alguien lo entregó en la oficina.",
+              "expression": null
+            },
+            {
+              "speaker": "don-eladio",
+              "text": "[sad] Nadie vino a reclamarme. Así que me dieron trabajo.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "griselda",
+              "text": "[sobbing] Te busqué en cada marido perdido. Y nunca eras tú.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "salon-mansion",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "don-eladio",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "paloma",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "griselda",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Paloma, llorando, sacó el formulario.",
+              "expression": null
+            },
+            {
+              "speaker": "paloma",
+              "text": "¿Reclama usted a este marido?",
+              "expression": "crying"
+            },
+            {
+              "speaker": "griselda",
+              "text": "[tenderly] Lo reclamo.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Los otros once quedaron libres. Cuatro pidieron quedarse.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "interior-autobus",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "ulises",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En el autobús, Paloma se sentó lejos de Ulises.",
+              "expression": null
+            },
+            {
+              "speaker": "paloma",
+              "text": "[angry] ¿Por qué escribiste esa etiqueta?",
+              "expression": "angry"
+            },
+            {
+              "speaker": "ulises",
+              "text": "[nervous] Soy el señor de los paraguas.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "interior-autobus",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "ulises",
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "ulises",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "ulises",
+              "text": "Perdía uno cada semana para que me lo devolvieras tú.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "ulises",
+              "text": "[sad] Nunca levantaste la vista del formulario.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "ulises",
+              "text": "[tenderly] Me quedé sin paraguas. Así que me perdí yo.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "interior-autobus",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "crying",
+              "action": "hug"
+            },
+            {
+              "id": "ulises",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "paloma",
+              "text": "[crying] ¿Y por qué pusiste marido?",
+              "expression": "crying"
+            },
+            {
+              "speaker": "ulises",
+              "text": "[tenderly] Por ir adelantando.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Paloma lo besó y el autobús entero aplaudió.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "parada-autobus",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "don-eladio",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "griselda",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Don Eladio sigue comprando pan, pero ella lo acompaña.",
+              "expression": null
+            },
+            {
+              "speaker": "griselda",
+              "text": "[mischievously] Por si hay fila.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "objetos-perdidos",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "paloma",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "ulises",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Ulises lleva una etiqueta nueva: reclamado.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y cada lunes, cuarenta mujeres preguntan si ha llegado alguno más.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-23T11:44:23.313Z"
+}

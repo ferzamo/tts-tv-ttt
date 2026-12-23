@@ -253,5 +253,15 @@
     "id": "cabina-teleferico",
     "description": "Interior de la cabina de un teleférico de montaña: paredes metálicas rojas y blancas, bancos de madera a los lados, una barra para agarrarse en el techo, una lámpara pequeña de luz cálida y grandes ventanas con algo de escarcha por las que se ven el cable, cumbres nevadas, abetos muy abajo y nieve cayendo bajo un cielo azul violeta.",
     "story": "2026-12-23-el-prometido-de-mama"
+  },
+  {
+    "id": "objetos-perdidos",
+    "description": "Oficina antigua de objetos perdidos: estanterías de madera altísimas hasta el techo repletas de paraguas de colores, maletas viejas, sombreros, guantes sueltos, una guitarra, un globo terráqueo y un maniquí sin cabeza, todos con etiquetas de cartón en blanco colgando; delante, un mostrador de madera con un sello, una pila de papeles en blanco y una campanilla dorada; una escalera con ruedas apoyada en las estanterías, una lámpara verde de techo, paredes color crema y una puerta de cristal a un lado. Luz cálida de tarde.",
+    "story": "2026-12-23-marido-en-buen-estado"
+  },
+  {
+    "id": "interior-autobus",
+    "description": "Interior de un autobús urbano vacío de noche, visto desde el pasillo central: filas de asientos azules y naranjas a los dos lados, barras amarillas verticales con asideros colgando del techo, ventanas grandes por las que se ven luces borrosas de la ciudad y el cielo azul oscuro, luces cálidas en el techo, suelo gris y al fondo la luna trasera con farolas que se alejan.",
+    "story": "2026-12-23-marido-en-buen-estado"
   }
 ]
