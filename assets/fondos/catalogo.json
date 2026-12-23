@@ -303,5 +303,15 @@
     "id": "galeria-arte",
     "description": "Gran sala de una galería de arte moderna preparada para una inauguración de noche: paredes blancas altísimas con cuadros abstractos azules, verdes y dorados en marcos finos, focos de techo que iluminan cada cuadro, una tarima baja en el centro del fondo con un caballete grande cubierto con una sábana blanca, un banco de cuero negro, una mesa alta con copas, un cordón de terciopelo azul, suelo de cemento pulido con reflejos y una puerta de cristal por la que se ve la noche.",
     "story": "2026-12-23-con-los-ojos-abiertos"
+  },
+  {
+    "id": "rotonda",
+    "description": "Gran rotonda de ciudad vista desde el borde, al anochecer: una isleta central redonda de césped muy verde con flores en círculos y una trampilla metálica redonda entreabierta de la que sale luz dorada, un seto recortado en forma de espiral gigante, el asfalto que gira alrededor con líneas blancas curvas, un taxi amarillo vacío aparcado a un lado, señales de tráfico azules redondas con flechas curvas y sin texto, farolas encendidas y, al fondo, edificios con ventanas iluminadas bajo un cielo violeta y naranja.",
+    "story": "2026-12-23-en-doscientos-metros-no-te-cases"
+  },
+  {
+    "id": "central-navegador",
+    "description": "Central subterránea secreta desde la que se dan las indicaciones a los coches: una sala redonda de ladrillo con un mapa gigante de la ciudad que ocupa toda la pared del fondo, con calles brillantes, muchas rotondas y cientos de lucecitas de colores, sin texto; una mesa de control curva de madera y latón con palancas, botones y un gran micrófono antiguo plateado, una silla giratoria verde, cochecitos de juguete sobre la mesa, cables que suben por las paredes, una escalera de caracol metálica a un lado y lámparas de luz cálida.",
+    "story": "2026-12-23-en-doscientos-metros-no-te-cases"
   }
 ]

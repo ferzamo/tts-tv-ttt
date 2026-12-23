@@ -1,0 +1,1138 @@
+{
+  "id": "2026-12-23-en-doscientos-metros-no-te-cases",
+  "theme": "paridas-random",
+  "title": "En doscientos metros, no te cases",
+  "synopsis": "Candela, taxista, se casa mañana con Damián Redondo, el rey de las rotondas, cuando el navegador de su taxi le dice: en doscientos metros, no te cases con él. Esa noche la voz le pide que tome la salida cero de la rotonda, que resulta ser una trampilla en el centro. Debajo hay una central con un mapa gigante y un hombre al micrófono: Ismael, el navegador, que guía en directo a cuatro millones de conductores y está enamorado de ella porque es la única que le da las gracias. Con él trabaja doña Socorro, que desde hace treinta años solo dice una palabra: recalculando. Ismael le cuenta que Damián solo quiere su casa para construir encima la rotonda más grande del mundo. Candela descubre la maqueta, le da una bofetada y cancela la boda, pero Damián llama por teléfono a su madre, y la respuesta es: recalculando. Doña Socorro es su madre. Ella le abre la puerta de la central, Damián se queda con el micrófono y echa a la calle a Ismael, que lleva cinco años sin salir y no sabe llegar ni a la esquina. Candela da seiscientas vueltas a la rotonda, por educación, y la ciudad entera gira con ella. Al amanecer Ismael la encuentra tras nueve horas perdido, aunque la central estaba justo debajo. Cuando van a besarse, todos los navegadores mandan a la ciudad entera a la iglesia, donde Damián espera en el altar: o se casa con él o nadie volverá a encontrar su casa. Candela le pregunta por qué tantas rotondas, y él confiesa que de niño le preguntó a su madre si lo quería y ella contestó: recalculando. Doña Socorro se quita los auriculares y por fin le dice otra cosa: hijo, has llegado a tu destino. Se abrazan y la ciudad deja de girar. Ismael llega tarde a oponerse, porque se ha perdido once veces, y Candela le da la última indicación: en cero metros, bésame. Un mes después recorren juntos la ciudad perdiéndose cada día, Damián construye una rotonda pequeñita con un banco para sentarse con su madre, y doña Socorro es la nueva voz del navegador: en doscientos metros, ponte una chaqueta.",
+  "tropes": [
+    "El navegador que se opone a una boda",
+    "Enamorarse de la voz que da indicaciones",
+    "El villano obsesionado con las rotondas",
+    "La suegra que solo dice una palabra",
+    "El hombre que guía a todos y se pierde en la esquina"
+  ],
+  "setting": "Una ciudad llena de rotondas: la rotonda principal, la central secreta que hay debajo, el despacho del constructor, una parada de autobús y la iglesia de la boda.",
+  "created": "2026-12-23",
+  "narrator": {
+    "voiceId": "Vpv1YgvVd6CHIzOTiTt8",
+    "name": "Martin Osborne 2",
+    "gender": "male"
+  },
+  "characters": [
+    {
+      "id": "candela",
+      "name": "Candela Fuentes",
+      "description": "La protagonista, taxista alegre y muy educada que da las gracias hasta a las máquinas. 29 años, complexión media, piel trigueña cálida con pecas, melena pelirroja muy rizada y voluminosa hasta los hombros, ojos verdes grandes. Lleva una gorra de taxista amarilla con franja de cuadros negros, una cazadora turquesa abierta sobre una camiseta blanca lisa y unos pendientes largos con forma de semáforo (rojo, amarillo y verde) que no se quita nunca.",
+      "gender": "female",
+      "colors": {
+        "skin": "#e0a578",
+        "hair": "#c2451e",
+        "outfit": "#1fa8a0",
+        "eyes": "#3f8f4f",
+        "lips": "#c9484f"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_4",
+      "kind": "human",
+      "voiceId": "GszuzIPs4fVZTjP0EXrv",
+      "voiceName": "María",
+      "arms": true
+    },
+    {
+      "id": "ismael",
+      "name": "Ismael Noriega",
+      "description": "El navegador: el hombre tierno y tímido que da en directo las indicaciones a todos los conductores y ama a Candela en silencio. 32 años, delgado, piel muy clara de no ver el sol, pelo castaño oscuro ondulado y despeinado, barba corta cuidada, ojos color miel y ojeras simpáticas. Lleva un jersey de punto color mostaza con una gran flecha blanca de dirección tejida en el pecho, camisa blanca debajo y una brújula dorada enorme colgada del cuello.",
+      "gender": "male",
+      "colors": {
+        "skin": "#f4d3bd",
+        "hair": "#4a2f20",
+        "outfit": "#d99a1c",
+        "eyes": "#a8722a",
+        "lips": "#c98576"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "NWqMOQLlMBaUbjKYdhbW",
+      "voiceName": "Alejandro",
+      "arms": true
+    },
+    {
+      "id": "damian",
+      "name": "Damián Redondo",
+      "description": "El villano, prometido de Candela y constructor obsesionado con las rotondas. 42 años, corpulento, cara muy redonda, piel morena clara, pelo negro engominado y peinado hacia arriba en una espiral perfecta como una rotonda, bigotito fino con las puntas enrolladas y gafas completamente redondas. Lleva un traje morado brillante de solapas anchas, camisa negra y una corbata naranja con franjas blancas reflectantes como un cono de tráfico.",
+      "gender": "male",
+      "colors": {
+        "skin": "#cf9a70",
+        "hair": "#17141c",
+        "outfit": "#6b2fa0",
+        "eyes": "#3a2418",
+        "lips": "#a8605a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_8",
+      "kind": "human",
+      "voiceId": "ByVRQtaK1WDOvTmP1PKO",
+      "voiceName": "Agustín",
+      "arms": true
+    },
+    {
+      "id": "dona-socorro",
+      "name": "Doña Socorro Redondo",
+      "description": "La compañera de Ismael en la central, que desde hace treinta años solo dice «recalculando», y madre secreta de Damián. 70 años, menuda, piel clara con arrugas suaves y colorete, pelo plateado en un cardado altísimo y redondo como una nube, ojos azules muy serios. Lleva unos auriculares rojos enormes con micrófono encima del cardado, una blusa fucsia con un gran lazo en el cuello y un collar de perlas gordas.",
+      "gender": "female",
+      "colors": {
+        "skin": "#efc6ac",
+        "hair": "#cfd3dc",
+        "outfit": "#d42a7d",
+        "eyes": "#3f6fa8",
+        "lips": "#b8264f"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_9",
+      "kind": "human",
+      "voiceId": "h2cd3gvcqTp3m65Dysk7",
+      "voiceName": "Carolina Ruiz",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "rotonda",
+    "oficina",
+    "central-navegador",
+    "parada-autobus",
+    "iglesia"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "rotonda",
+      "description": "Gran rotonda de ciudad vista desde el borde, al anochecer: una isleta central redonda de césped muy verde con flores en círculos y una trampilla metálica redonda entreabierta de la que sale luz dorada, un seto recortado en forma de espiral gigante, el asfalto que gira alrededor con líneas blancas curvas, un taxi amarillo vacío aparcado a un lado, señales de tráfico azules redondas con flechas curvas y sin texto, farolas encendidas y, al fondo, edificios con ventanas iluminadas bajo un cielo violeta y naranja.",
+      "closestExisting": "parada-autobus"
+    },
+    {
+      "id": "central-navegador",
+      "description": "Central subterránea secreta desde la que se dan las indicaciones a los coches: una sala redonda de ladrillo con un mapa gigante de la ciudad que ocupa toda la pared del fondo, con calles brillantes, muchas rotondas y cientos de lucecitas de colores, sin texto; una mesa de control curva de madera y latón con palancas, botones y un gran micrófono antiguo plateado, una silla giratoria verde, cochecitos de juguete sobre la mesa, cables que suben por las paredes, una escalera de caracol metálica a un lado y lámparas de luz cálida.",
+      "closestExisting": "sala-calendario"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "La salida cero",
+      "hook": "El navegador del taxi le dijo: en doscientos metros, no te cases con él.",
+      "recap": "",
+      "caption": "Se casa mañana y su navegador no está de acuerdo. Parte 1/4 #humor #random #storytime #absurdo #taxi",
+      "music": "mysterious-lights",
+      "scenes": [
+        {
+          "background": "rotonda",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Candela frenó en seco. Se casaba al día siguiente.",
+              "expression": null
+            },
+            {
+              "speaker": "candela",
+              "text": "[nervous] Perdona... ¿qué has dicho?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y el navegador contestó: gire a la derecha y cancele la boda.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "rotonda",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Llevaba cinco años obedeciéndolo, y siempre le daba las gracias.",
+              "expression": null
+            },
+            {
+              "speaker": "candela",
+              "text": "[sighs] Será una avería. Gracias igualmente.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "damian",
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "neutral",
+              "action": "enter-left"
+            },
+            {
+              "id": "damian",
+              "position": "right",
+              "expression": "smug",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Se lo contó a su prometido, Damián Redondo, el rey de las rotondas.",
+              "expression": null
+            },
+            {
+              "speaker": "candela",
+              "text": "El navegador dice que no me case contigo.",
+              "expression": null
+            },
+            {
+              "speaker": "damian",
+              "text": "[shouts] ¡Apágalo! ¡Las máquinas son muy celosas!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Su peinado en espiral perdió una vuelta.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "damian",
+              "position": "right",
+              "expression": "smug",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "damian",
+              "text": "[mischievously] Mañana, mi amor, tú solo trae las llaves de tu casa.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "candela",
+              "text": "¿A la boda?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "damian",
+              "text": "Es... una tradición romántica.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "rotonda",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "center",
+              "expression": "neutral",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, el navegador insistió: en la rotonda, tome la salida cero.",
+              "expression": null
+            },
+            {
+              "speaker": "candela",
+              "text": "¡La salida cero no existe!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Pero existía. Era una trampilla, justo en el centro.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "central-navegador",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Abajo había un mapa gigante, miles de lucecitas y un micrófono.",
+              "expression": null
+            },
+            {
+              "speaker": "candela",
+              "text": "[whispers] ¿Hola? ¿Hay alguien?",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "central-navegador",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "ismael",
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "ismael",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Un hombre giró en su silla.",
+              "expression": null
+            },
+            {
+              "speaker": "ismael",
+              "text": "[tenderly] Candela... has llegado a tu destino.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "El navegador no era una máquina: era un hombre.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Recalculando",
+      "hook": "Su navegador era un hombre, y estaba enamorado de ella.",
+      "recap": "Candela descubrió que la voz de su taxi vive debajo de una rotonda.",
+      "caption": "Su prometido no la quiere a ella: quiere su cocina. Parte 2/4 #humor #random #storytime #absurdo #boda",
+      "music": "patron-saint-of-heists",
+      "scenes": [
+        {
+          "background": "central-navegador",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "ismael",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "ismael",
+              "text": "Guío a cuatro millones de conductores. Solo tú me das las gracias.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "candela",
+              "text": "¿Y todo lo dices tú?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "ismael",
+              "text": "Todo... menos una palabra.",
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "background": "central-navegador",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "dona-socorro",
+          "characters": [
+            {
+              "id": "ismael",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "dona-socorro",
+              "position": "right",
+              "expression": "neutral",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Una señora con auriculares enormes se acercó al micrófono.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-socorro",
+              "text": "Recalculando.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "ismael",
+              "text": "Es doña Socorro. En treinta años no ha dicho otra cosa.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "central-navegador",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "dona-socorro",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "candela",
+              "text": "Encantada, señora. ¿Cómo está?",
+              "expression": "happy"
+            },
+            {
+              "speaker": "dona-socorro",
+              "text": "[sighs] Recalculando.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Candela la entendió. Ella también tenía días así.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "central-navegador",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "ismael",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Ismael señaló en el mapa la casita de Candela.",
+              "expression": null
+            },
+            {
+              "speaker": "ismael",
+              "text": "[nervous] Damián no te quiere a ti. Quiere tu casa.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "candela",
+              "text": "¿Para vivir?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "ismael",
+              "text": "Para hacer una rotonda.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "damian",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En el despacho de Damián, Candela destapó una maqueta: la rotonda más grande del mundo, encima de su casita.",
+              "expression": null
+            },
+            {
+              "speaker": "candela",
+              "text": "[angry] ¡Te ibas a casar con mi cocina!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "damian",
+              "text": "[desperate] ¡Tengo cuatrocientas doce rotondas! ¡Me falta una!",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "angry",
+              "action": "slap"
+            },
+            {
+              "id": "damian",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "candela",
+              "text": "[shouts] ¡Pues da media vuelta, porque no hay boda!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "La bofetada le deshizo el peinado. Pero Damián sonrió y sacó el teléfono.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "oficina",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "damian",
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "damian",
+              "position": "right",
+              "expression": "smug",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "damian",
+              "text": "[mischievously] Mamá, ¿sigues ahí abajo, con el navegador?",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y al otro lado contestó una señora: recalculando.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Seiscientas vueltas",
+      "hook": "La señora que dice recalculando era su futura suegra.",
+      "recap": "Damián quiere casarse con Candela para construir una rotonda encima de su casa.",
+      "caption": "El hombre que guía a toda la ciudad no sabe llegar a la esquina. Parte 3/4 #humor #random #storytime #absurdo #rotonda",
+      "music": "driving-concern",
+      "scenes": [
+        {
+          "background": "central-navegador",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "dona-socorro",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "damian",
+              "position": "center",
+              "expression": "smug",
+              "action": "enter-left"
+            },
+            {
+              "id": "ismael",
+              "position": "right",
+              "expression": "angry",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Doña Socorro le abrió la puerta a su hijo, y Damián agarró el micrófono.",
+              "expression": null
+            },
+            {
+              "speaker": "ismael",
+              "text": "¡Esa es mi silla!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "damian",
+              "text": "[shouts] ¡Y esa es la calle! ¡Fuera!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "parada-autobus",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "ismael",
+              "position": "center",
+              "expression": "sad",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El hombre que guiaba a toda la ciudad no sabía llegar a la esquina.",
+              "expression": null
+            },
+            {
+              "speaker": "ismael",
+              "text": "[desperate] Disculpe, ¿dónde está la rotonda?",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y todos le contestaban: ponga el navegador.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "rotonda",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En el taxi, Damián ordenaba: continúe en la rotonda. Continúe. Continúe.",
+              "expression": null
+            },
+            {
+              "speaker": "candela",
+              "text": "[nervous] Gracias... ¿Pero estás seguro?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Candela dio seiscientas vueltas. Por educación.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "central-navegador",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "damian",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "dona-socorro",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "damian",
+              "text": "[laughs] ¡Nadie sale hasta que ella diga que sí!",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Desde el cielo, la ciudad parecía una lavadora.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-socorro",
+              "text": "[sad] Recalculando...",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "rotonda",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "ismael",
+              "position": "right",
+              "expression": "surprised",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al amanecer, un hombre se plantó delante del taxi.",
+              "expression": null
+            },
+            {
+              "speaker": "ismael",
+              "text": "[shouts] ¡Frena! ¡He tardado nueve horas en encontrarte!",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "La central estaba justo debajo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "rotonda",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "in-love",
+              "action": "approach"
+            },
+            {
+              "id": "ismael",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "candela",
+              "text": "[tenderly] ¿Te has perdido por mí?",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "ismael",
+              "text": "Es que mi norte eres tú.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Iban a besarse, pero todos los navegadores gritaron: en cien metros, boda.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "damian",
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "surprised",
+              "action": "enter-left"
+            },
+            {
+              "id": "damian",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Todas las calles llevaban al altar. Y allí esperaba Damián.",
+              "expression": null
+            },
+            {
+              "speaker": "damian",
+              "text": "[mischievously] Candela... has llegado a tu destino.",
+              "expression": "smug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Has llegado a tu destino",
+      "hook": "Cuatro millones de personas llegaron a una boda sin querer.",
+      "recap": "Damián controla el navegador y ha llevado a toda la ciudad a su boda con Candela.",
+      "caption": "Treinta años diciendo la misma palabra, hasta hoy. Parte 4/4 #humor #random #storytime #absurdo #final",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "iglesia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "damian",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "damian",
+              "text": "¡Cásate conmigo, o nadie volverá a encontrar su casa!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Ismael venía detrás, pero se había perdido en el pasillo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "damian",
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "damian",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "candela",
+              "text": "Damián... ¿por qué tantas rotondas?",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Nadie se lo había preguntado.",
+              "expression": null
+            },
+            {
+              "speaker": "damian",
+              "text": "[crying] De niño le pregunté a mi madre si me quería. Y contestó: recalculando.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "dona-socorro",
+              "position": "left",
+              "expression": "sad",
+              "action": "enter-left"
+            },
+            {
+              "id": "damian",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al fondo, tras treinta años, doña Socorro se quitó los auriculares.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-socorro",
+              "text": "[nervous] Recal...",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y se calló.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "dona-socorro",
+          "characters": [
+            {
+              "id": "dona-socorro",
+              "position": "left",
+              "expression": "crying",
+              "action": "hug"
+            },
+            {
+              "id": "damian",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "dona-socorro",
+              "text": "[crying] Hijo... has llegado a tu destino.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "damian",
+              "text": "[sobbing] ¡Mamá!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Se abrazaron, y la ciudad dejó de girar.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "ismael",
+              "position": "right",
+              "expression": "angry",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "ismael",
+              "text": "[shouts] ¡Me opongo! [nervous] ¿Es aquí?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "candela",
+              "text": "Llegas tarde. Ya la he cancelado yo.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "ismael",
+              "text": "Me he perdido once veces.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "in-love",
+              "action": "approach"
+            },
+            {
+              "id": "ismael",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "candela",
+              "text": "[tenderly] Pues sigue mis indicaciones: en cero metros, bésame.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y por una vez, Ismael llegó a la primera.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "rotonda",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "candela",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "ismael",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Ahora se pierden juntos todos los días.",
+              "expression": null
+            },
+            {
+              "speaker": "ismael",
+              "text": "Gracias, Candela.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Damián hizo su última rotonda: pequeñita, con un banco para su madre.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "central-navegador",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "dona-socorro",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El navegador tiene voz nueva: doña Socorro.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-socorro",
+              "text": "En doscientos metros, ponte una chaqueta. [tenderly] Y llama a tu madre.",
+              "expression": "happy"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-23T15:43:35.608Z"
+}
