@@ -263,5 +263,15 @@
     "id": "interior-autobus",
     "description": "Interior de un autobús urbano vacío de noche, visto desde el pasillo central: filas de asientos azules y naranjas a los dos lados, barras amarillas verticales con asideros colgando del techo, ventanas grandes por las que se ven luces borrosas de la ciudad y el cielo azul oscuro, luces cálidas en el techo, suelo gris y al fondo la luna trasera con farolas que se alejan.",
     "story": "2026-12-23-marido-en-buen-estado"
+  },
+  {
+    "id": "estudio-radio",
+    "description": "Estudio de radio de noche: una mesa curva de madera con una mesa de mezclas llena de botones de colores, un micrófono grande plateado con brazo articulado, un teléfono con varias lucecitas, paredes forradas de paneles acústicos granates y azul oscuro, una lámpara roja encendida sobre la puerta, un cristal que da a la cabina de control en penumbra y una ventana con las luces de la ciudad de noche. Luz cálida e íntima.",
+    "story": "2026-12-23-pelea-por-el"
+  },
+  {
+    "id": "recibidor-cucu",
+    "description": "Recibidor de una casa antigua de noche: puerta de entrada de madera con un cristal de colores, un gran reloj de cucú de madera tallada colgado en el centro de la pared, con su casita, su pajarito asomado y sus pesas en forma de piña, una mesita estrecha con un teléfono antiguo de disco color crema y un jarrón, papel pintado verde oscuro con hojas, una escalera con barandilla blanca a un lado, un perchero con un paraguas y una lámpara de pared de luz cálida.",
+    "story": "2026-12-23-pelea-por-el"
   }
 ]

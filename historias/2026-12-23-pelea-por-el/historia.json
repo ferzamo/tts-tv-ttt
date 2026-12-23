@@ -1,0 +1,1062 @@
+{
+  "id": "2026-12-23-pelea-por-el",
+  "theme": "telenovela",
+  "title": "Pelea por él",
+  "synopsis": "Julia da consejos de amor en la radio cada noche. Una noche llama una mujer que susurra: ama a un hombre casado. Julia le dice que pelee por él y, de fondo, oye un reloj de cucú roto que solo canta tres veces: es el de su propia casa. Corre a casa y encuentra a su marido, Esteban, muy nervioso, y en el teléfono una marca del pintalabios rojo que ella le regaló a Miranda, su productora y mejor amiga. La noche siguiente, con Miranda a su lado en el estudio, llama otra mujer que también susurra, y Julia cree que su amiga es inocente y le pide perdón. Pero la mujer repite la frase que él le dice al oído, «Eres la única canción de mi vida», la misma que Julia lleva grabada en el anillo, y Miranda se delata gritando que eso se lo dice a ella: Esteban tiene dos amantes. Miranda se defiende diciendo que solo siguió su consejo y Julia le da una bofetada. Esteban la amenaza: si no sonríe en el programa especial del sábado, nadie volverá a creer en ella. Entonces aparece doña Carmen, la suegra, que oyó su propio reloj por la radio y, en lugar de defender a su hijo, se pone del lado de Julia y le enseña el teléfono secreto de Esteban, que no deja de sonar. El sábado, en directo, Esteban hace de marido perfecto y repite su frase. Julia abre las líneas para quien la conozca y se encienden todas las luces: son catorce mujeres, contando a Miranda, que se queda sin hombre, sin trabajo y sin amiga. Doña Carmen entra con el reloj bajo el brazo y le da una bofetada a su hijo, que huye a la calle, donde lo esperan las demás bajo la lluvia. Un mes después, Julia y su suegra presentan juntas el programa. Llama un hombre tímido que no sabe frases bonitas pero quiere invitar a Julia a un café, y doña Carmen le grita a su nuera: ¡pelea por él!",
+  "tropes": [
+    "El marido infiel y la mejor amiga traidora",
+    "La suegra que se pone del lado de la nuera"
+  ],
+  "setting": "Un programa de radio nocturno: el estudio, la casa de la locutora y una calle bajo la lluvia.",
+  "created": "2026-12-23",
+  "narrator": {
+    "voiceId": "Vpv1YgvVd6CHIzOTiTt8",
+    "name": "Martin Osborne 2",
+    "gender": "male"
+  },
+  "characters": [
+    {
+      "id": "julia",
+      "name": "Julia Santos",
+      "description": "La protagonista: locutora de un programa nocturno de consejos de amor, cálida, ingeniosa y valiente. Mujer de 32 años, delgada, piel morena clara, melena castaña oscura ondulada por los hombros con raya al lado, ojos color miel y labios rosados. Lleva un jersey de cuello alto verde esmeralda y, como accesorio distintivo, unos auriculares grandes dorados colgados alrededor del cuello.",
+      "gender": "female",
+      "colors": {
+        "skin": "#d9a27c",
+        "hair": "#4a2c1d",
+        "outfit": "#0f8a5f",
+        "eyes": "#a8702a",
+        "lips": "#d0647a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_9",
+      "kind": "human",
+      "voiceId": "p7AwDmKvTdoHTBuueGvP",
+      "voiceName": "Malena",
+      "arms": true
+    },
+    {
+      "id": "esteban",
+      "name": "Esteban Quiroga",
+      "description": "El marido de Julia: guapo, encantador y mentiroso. Hombre de 36 años, atlético, piel clara bronceada, pelo negro engominado hacia atrás, barba corta muy cuidada, cejas marcadas y ojos oscuros. Lleva una camisa azul marino con los dos primeros botones abiertos, una americana gris clara y, como accesorio distintivo, una cadena de oro con una pequeña nota musical.",
+      "gender": "male",
+      "colors": {
+        "skin": "#e0ac84",
+        "hair": "#15131a",
+        "outfit": "#1f3566",
+        "eyes": "#3a2417",
+        "lips": "#b5695c"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_10",
+      "kind": "human",
+      "voiceId": "NWqMOQLlMBaUbjKYdhbW",
+      "voiceName": "Alejandro",
+      "arms": true
+    },
+    {
+      "id": "miranda",
+      "name": "Miranda Solís",
+      "description": "La mejor amiga y productora de Julia, y la amante de su marido: falsa, coqueta y descarada. Mujer de 30 años, esbelta, piel muy clara, pelo rubio platino liso, corto por la mandíbula y con flequillo recto, ojos azules y labios pintados de un rojo muy intenso. Lleva una chaqueta fucsia sobre una blusa negra y, como accesorio distintivo, unos pendientes largos rojos en forma de corazón.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f7d9c4",
+        "hair": "#f0dfa6",
+        "outfit": "#d81b7a",
+        "eyes": "#3f7fbf",
+        "lips": "#d0021b"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "5vkxOzoz40FrElmLP4P7",
+      "voiceName": "Gaby",
+      "arms": true
+    },
+    {
+      "id": "dona-carmen",
+      "name": "Doña Carmen Quiroga",
+      "description": "La madre de Esteban y suegra de Julia: seria y temible por fuera, justa y con mucho humor por dentro. Mujer de 66 años, robusta, piel clara con arrugas suaves, pelo gris plateado recogido en un moño alto, cejas finas y ojos grises. Lleva un vestido morado oscuro con cuello de encaje blanco, un broche ovalado y, como accesorio distintivo, unas gafas redondas de montura dorada con cadenita.",
+      "gender": "female",
+      "colors": {
+        "skin": "#efc9ae",
+        "hair": "#b9bcc6",
+        "outfit": "#55286f",
+        "eyes": "#6b7785",
+        "lips": "#a8505c"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_4",
+      "kind": "human",
+      "voiceId": "h2cd3gvcqTp3m65Dysk7",
+      "voiceName": "Carolina Ruiz",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "estudio-radio",
+    "calle-lluvia",
+    "recibidor-cucu",
+    "cocina"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "estudio-radio",
+      "description": "Estudio de radio de noche: una mesa curva de madera con una mesa de mezclas llena de botones de colores, un micrófono grande plateado con brazo articulado, un teléfono con varias lucecitas, paredes forradas de paneles acústicos granates y azul oscuro, una lámpara roja encendida sobre la puerta, un cristal que da a la cabina de control en penumbra y una ventana con las luces de la ciudad de noche. Luz cálida e íntima.",
+      "closestExisting": "bar-karaoke"
+    },
+    {
+      "id": "recibidor-cucu",
+      "description": "Recibidor de una casa antigua de noche: puerta de entrada de madera con un cristal de colores, un gran reloj de cucú de madera tallada colgado en el centro de la pared, con su casita, su pajarito asomado y sus pesas en forma de piña, una mesita estrecha con un teléfono antiguo de disco color crema y un jarrón, papel pintado verde oscuro con hojas, una escalera con barandilla blanca a un lado, un perchero con un paraguas y una lámpara de pared de luz cálida.",
+      "closestExisting": "rellano-edificio"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "La llamada de medianoche",
+      "hook": "Le dio un consejo de amor... a la amante de su marido.",
+      "recap": "",
+      "caption": "Una llamada a medianoche, un reloj de fondo y un secreto dentro de su propia casa. Parte 1/4 #telenovela #drama #storytime #infiel #radio",
+      "music": "mysterious-lights",
+      "scenes": [
+        {
+          "background": "estudio-radio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Julia daba consejos de amor en la radio, cada noche, a medianoche.",
+              "expression": null
+            },
+            {
+              "speaker": "julia",
+              "text": "Buenas noches, corazones despiertos.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Esa noche estaba sola. Miranda, su productora y mejor amiga, estaba enferma.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces llamó una mujer que hablaba en susurros. Amaba a un hombre casado.",
+              "expression": null
+            },
+            {
+              "speaker": "julia",
+              "text": "[curious] ¿Y él te ama a ti?",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Ella juró que sí.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "center",
+              "expression": "happy",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "julia",
+              "text": "[excited] ¡Entonces no llores más! ¡Pelea por él!",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "La desconocida se rio. Y detrás de su voz se oyó un reloj. Cucú. Cucú. Cucú.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "julia",
+          "characters": [
+            {
+              "id": "julia",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Eran las doce, pero cantó solo tres veces. Julia se quedó helada.",
+              "expression": null
+            },
+            {
+              "speaker": "julia",
+              "text": "[whispers] Ese reloj roto... es el de mi casa.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "calle-lluvia",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "center",
+              "expression": "crying",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Salió corriendo y cruzó la ciudad bajo la lluvia.",
+              "expression": null
+            },
+            {
+              "speaker": "julia",
+              "text": "[desperate] ¡Que no sea verdad! ¡Por favor!",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "recibidor-cucu",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "esteban",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En casa, su marido, Esteban, la recibió muy nervioso.",
+              "expression": null
+            },
+            {
+              "speaker": "esteban",
+              "text": "[nervous] ¡Mi amor! ¿Qué haces aquí tan pronto?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "julia",
+              "text": "¿Con quién estabas, Esteban?",
+              "expression": "angry"
+            },
+            {
+              "speaker": "esteban",
+              "text": "¡Con nadie! Te lo juro.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "recibidor-cucu",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero el teléfono seguía descolgado. Y tenía una marca de pintalabios rojo.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Julia conocía ese rojo. Se lo había regalado ella... [whispers] a Miranda.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Labios rojos",
+      "hook": "Su mejor amiga llevaba los labios del color de la traición.",
+      "recap": "Julia descubrió que su marido la engaña, y encontró en casa el pintalabios de Miranda.",
+      "caption": "Sospechaba de su mejor amiga, hasta que volvió a sonar el teléfono. Parte 2/4 #telenovela #drama #storytime #mejoramiga #traicion",
+      "music": "asking-questions",
+      "scenes": [
+        {
+          "background": "estudio-radio",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "miranda",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La noche siguiente, Miranda llegó a la radio con los labios muy rojos.",
+              "expression": null
+            },
+            {
+              "speaker": "miranda",
+              "text": "[excited] ¡Amiga! Ya estoy curada.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "miranda",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "julia",
+              "text": "Anoche llamó la amante de un hombre casado.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "miranda",
+              "text": "¿Y qué le aconsejaste?",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "julia",
+              "text": "Que peleara por él.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "miranda",
+              "text": "[mischievously] Qué buen consejo.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "miranda",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "De pronto sonó el teléfono. Era una mujer que susurraba. Y también amaba a un hombre casado.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Julia miró a Miranda. Estaba a su lado. ¡No podía ser ella!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "crying",
+              "action": "hug"
+            },
+            {
+              "id": "miranda",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "julia",
+              "text": "[crying] ¡Perdóname, amiga! Pensé algo horrible de ti.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "miranda",
+              "text": "¿De mí? [laughs] ¡Qué tonta eres!",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "julia",
+          "characters": [
+            {
+              "id": "julia",
+              "position": "center",
+              "expression": "neutral",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces la mujer contó lo que él le decía al oído. [whispers] «Eres la única canción de mi vida».",
+              "expression": null
+            },
+            {
+              "speaker": "julia",
+              "text": "[gasps] Esa frase... está grabada en mi anillo.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "miranda",
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "miranda",
+              "position": "right",
+              "expression": "angry",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero la que gritó fue Miranda.",
+              "expression": null
+            },
+            {
+              "speaker": "miranda",
+              "text": "[shouts] ¡Mentirosa! ¡Eso me lo dice a mí!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "miranda",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Se tapó la boca con las manos. Demasiado tarde.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Esteban no tenía una amante... Tenía dos.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "La suegra",
+      "hook": "Le robó el marido... siguiendo su propio consejo.",
+      "recap": "Julia descubrió que su marido, Esteban, tiene dos amantes. Una es Miranda, su mejor amiga.",
+      "caption": "Cuando todos la traicionaron, llamó a su puerta la última persona que esperaba. Parte 3/4 #telenovela #drama #storytime #suegra #traicion",
+      "music": "the-drama",
+      "scenes": [
+        {
+          "background": "estudio-radio",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "miranda",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "julia",
+              "text": "[crying] ¡Eras mi mejor amiga!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "miranda",
+              "text": "[sarcastic] Solo seguí tu consejo. Pelea por él, me dijiste.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "julia",
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "angry",
+              "action": "slap"
+            },
+            {
+              "id": "miranda",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "julia",
+              "text": "[angry] ¡Pues toma otro consejo!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "La bofetada se oyó hasta en la calle.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "recibidor-cucu",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "esteban",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En casa, Esteban la esperaba con flores y lágrimas falsas.",
+              "expression": null
+            },
+            {
+              "speaker": "esteban",
+              "text": "[crying] ¡Tú eres la única canción de mi vida!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "julia",
+              "text": "¡Fuera de mi casa!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "recibidor-cucu",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "esteban",
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "esteban",
+              "position": "right",
+              "expression": "smug",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces él dejó de llorar.",
+              "expression": null
+            },
+            {
+              "speaker": "esteban",
+              "text": "El sábado, en tu programa especial, vas a sonreír a mi lado.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "esteban",
+              "text": "¿Quién va a creer a una experta en amor... engañada?",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "cocina",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "dona-carmen",
+              "position": "right",
+              "expression": "angry",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Por la mañana, en la cocina, apareció doña Carmen, su temible suegra.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-carmen",
+              "text": "Julia, oí mi reloj por la radio.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "julia",
+              "text": "¿Viene a defender a su hijo?",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "cocina",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "dona-carmen",
+              "position": "center",
+              "expression": "sad",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "dona-carmen",
+              "text": "[tenderly] No, hija. Vengo a defenderte a ti.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "La abrazó por primera vez. Y luego puso en la mesa el teléfono secreto de Esteban.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cocina",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "dona-carmen",
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "dona-carmen",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "julia",
+              "text": "¿Quién es la otra, doña Carmen?",
+              "expression": "sad"
+            },
+            {
+              "speaker": "dona-carmen",
+              "text": "¿La otra? [sighs] Ay, hija... Siéntate.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "El teléfono empezó a sonar... y no paró.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Todas las líneas",
+      "hook": "Su marido habló en la radio... y lo oyeron todas sus amantes.",
+      "recap": "Esteban engaña a Julia con Miranda y con muchas más.",
+      "caption": "El marido perfecto, en directo, y todas las luces del teléfono encendidas. Parte 4/4 #telenovela #drama #storytime #venganza #final",
+      "music": "emotional-blockbuster-2",
+      "scenes": [
+        {
+          "background": "estudio-radio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "esteban",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El sábado, en directo, Esteban hacía de marido perfecto.",
+              "expression": null
+            },
+            {
+              "speaker": "esteban",
+              "text": "[tenderly] Julia es la única canción de mi vida.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "julia",
+              "text": "Qué frase tan bonita. ¿Se la has dicho a otra?",
+              "expression": "smug"
+            },
+            {
+              "speaker": "esteban",
+              "text": "¡Jamás!",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "julia",
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "esteban",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "julia",
+              "text": "Entonces abro las líneas. Si alguien la conoce, que llame.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Se encendió una luz en el teléfono. Luego tres. Luego todas.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "esteban",
+              "position": "right",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Una dentista. Una azafata. Dos primas.",
+              "expression": null
+            },
+            {
+              "speaker": "esteban",
+              "text": "[nervous] ¡Se han equivocado de número!",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "esteban",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "miranda",
+              "position": "right",
+              "expression": "crying",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "miranda",
+              "text": "[sobbing] ¡A mí me prometiste una boda!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "julia",
+              "text": "Ponte en la fila, Miranda. Eres la número catorce.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Se quedó sin hombre, sin trabajo y sin amiga.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "dona-carmen",
+          "characters": [
+            {
+              "id": "esteban",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "dona-carmen",
+              "position": "right",
+              "expression": "angry",
+              "action": "slap"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entró doña Carmen, con el reloj bajo el brazo.",
+              "expression": null
+            },
+            {
+              "speaker": "esteban",
+              "text": "[desperate] ¡Mamá, ayúdame!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "dona-carmen",
+              "text": "[angry] ¡Esto es por mi nuera!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y el reloj cantó. Cucú. Cucú. Cucú.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "calle-lluvia",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "esteban",
+              "position": "center",
+              "expression": "surprised",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esteban huyó. En la calle lo esperaban las otras trece.",
+              "expression": null
+            },
+            {
+              "speaker": "esteban",
+              "text": "[nervous] Chicas... ¡puedo explicarlo!",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "estudio-radio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "julia",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "dona-carmen",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Un mes después, Julia y su suegra presentan juntas el programa.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Llamó un hombre tímido, sin frases bonitas. Quería invitar a Julia a un café.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-carmen",
+              "text": "[excited] ¡Ese sí, hija! ¡Pelea por él!",
+              "expression": "happy"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-23T12:35:33.612Z"
+}
