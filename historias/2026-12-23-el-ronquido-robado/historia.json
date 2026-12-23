@@ -1,0 +1,998 @@
+{
+  "id": "2026-12-23-el-ronquido-robado",
+  "theme": "paridas-random",
+  "title": "El ronquido robado",
+  "synopsis": "Casilda es cinco veces campeona nacional de siesta, pero guarda un secreto: solo puede dormir con el ronquido de su vecino, al que nunca ha visto y del que está enamorada a través de la pared. Días antes de la final, el ronquido desaparece y en la almohada del vecino hay una nota: si quiere volver a oírlo, tiene que perder. Tras tres noches sin dormir, una llamada le da una pista y Casilda y su entrenador, don Próspero, que siempre grita en voz baja, recorren un hotel de puntillas hasta que aparece él: Gael, sonámbulo, guapísimo y roncando. Pero Úrsula, la eterna segunda, los descubre y suelta la bomba: Gael es su hermano. Úrsula creció con ese ronquido y, desde que él se mudó hace cinco años, no ha vuelto a dormir. Gael se despierta, avergonzado porque siete novias lo dejaron por roncar, y Casilda le dice que su ronquido es lo más bonito que le ha pasado. Él se enamora tanto que pierde el sueño, y sin sueño no hay ronquido. En la final nadie puede dormir, hasta que don Próspero lee en voz alta las novecientas páginas del reglamento de la siesta: Gael ronca y se duerme el estadio entero durante dos días. Úrsula despierta feliz y pide perdón, pero el campeón es el último en despertar: don Próspero, que por primera vez grita de verdad. Úrsula alquila el apartamento de al lado, pared con pared, y Casilda besa a Gael: dicen que el amor te quita el sueño, pero el bueno te lo devuelve.",
+  "tropes": [
+    "La campeona de siesta que no sabe dormir sola",
+    "Enamorarse de un ronquido a través de la pared",
+    "El secuestro con nota de rescate",
+    "La rival que resulta ser la hermana",
+    "El ganador que nadie esperaba"
+  ],
+  "setting": "Un estadio donde se compite a dormir la siesta, el dormitorio de Casilda, el rellano de su edificio y el pasillo de un hotel.",
+  "created": "2026-12-23",
+  "narrator": {
+    "voiceId": "cIBxLwfshLYhRB9lCXEg",
+    "name": "Carolina",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "casilda",
+      "name": "Casilda Montes",
+      "description": "Protagonista, cinco veces campeona nacional de siesta, dulce, dramática y romántica. Mujer de 28 años, complexión media, piel morena clara, cara redonda con pecas, melena pelirroja muy rizada, voluminosa y despeinada como recién levantada. Lleva un pijama amarillo abotonado con cuello de solapas y ribete blanco, una medalla de oro grande colgada del cuello con cinta roja y, siempre, un antifaz de dormir rosa subido en la frente.",
+      "gender": "female",
+      "colors": {
+        "skin": "#e6b08a",
+        "hair": "#c4501f",
+        "outfit": "#f5c93b",
+        "eyes": "#4f7a3a",
+        "lips": "#d2605f"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_5",
+      "kind": "human",
+      "voiceId": "J4vZAFDEcpenkMp3f3R9",
+      "voiceName": "Valentina",
+      "arms": true
+    },
+    {
+      "id": "ursula",
+      "name": "Úrsula Barrientos",
+      "description": "La rival y villana, eterna segunda en el campeonato de siesta, elegante, furiosa y agotada. Mujer de 34 años, delgada, piel muy pálida, pómulos marcados, ojeras moradas muy visibles, cejas finas y arqueadas, pelo negro liso recogido en un moño alto y tirante con dos rulos morados olvidados a los lados. Lleva una bata de satén morado oscuro con solapas negras y una medalla de plata colgada del cuello con cinta negra.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f3d9cb",
+        "hair": "#1d1a26",
+        "outfit": "#5b2a86",
+        "eyes": "#5a5f7d",
+        "lips": "#8e1f4f"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_2",
+      "kind": "human",
+      "voiceId": "yiWEefwu5z3DQCM79clN",
+      "voiceName": "Laura López",
+      "arms": true
+    },
+    {
+      "id": "gael",
+      "name": "Gael Barrientos",
+      "description": "El vecino del ronquido maravilloso y hermano de Úrsula, guapo, tímido y avergonzado de roncar. Hombre de 31 años, alto, hombros anchos, piel clara algo bronceada, mandíbula marcada con barba corta, pelo castaño oscuro ondulado con un mechón levantado de dormir. Lleva un pijama azul celeste abotonado con estampado de nubes blancas y una almohada de viaje blanca en forma de U alrededor del cuello que no se quita nunca.",
+      "gender": "male",
+      "colors": {
+        "skin": "#e9bd98",
+        "hair": "#4a2f20",
+        "outfit": "#7db9e8",
+        "eyes": "#6b4423",
+        "lips": "#c17a69"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "Nh2zY9kknu6z4pZy6FhD",
+      "voiceName": "David Martin. 1",
+      "arms": true
+    },
+    {
+      "id": "don-prospero",
+      "name": "Don Próspero Lobato",
+      "description": "El entrenador de siesta de Casilda, intenso y solemne, que siempre grita en voz baja para no despertar a nadie. Hombre de 62 años, bajito y robusto, piel morena, calvo por arriba con pelo gris a los lados, bigote gris enorme y cejas muy pobladas. Lleva un chándal verde con rayas blancas en las mangas y cremallera, un silbato con un corcho metido colgado del cuello y un gorro de dormir de rayas verdes y blancas con borla.",
+      "gender": "male",
+      "colors": {
+        "skin": "#b97f56",
+        "hair": "#9a9a9a",
+        "outfit": "#1f8a4c",
+        "eyes": "#3b2a1e",
+        "lips": "#a5604e"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_4",
+      "kind": "human",
+      "voiceId": "k8cFOyAg7B9qwBlDDNTC",
+      "voiceName": "Miguel",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "estadio-siesta",
+    "dormitorio",
+    "rellano-edificio",
+    "pasillo-hotel"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "estadio-siesta",
+      "description": "Gran pabellón deportivo cubierto preparado para un campeonato de dormir la siesta: en el centro de la pista, sobre una tarima azul, dos camas individuales con almohadas gigantes y edredones blancos, separadas por un pasillo; un podio de tres alturas hecho de colchones apilados, gradas vacías a los dos lados que se pierden en la penumbra, focos suaves de luz azulada y dorada en lo alto, banderines con dibujos de lunas y estrellas y un gran reloj redondo sin números colgado al fondo.",
+      "closestExisting": "pasarela"
+    },
+    {
+      "id": "rellano-edificio",
+      "description": "Rellano de un edificio de apartamentos antiguo por la noche: dos puertas de madera verde una al lado de la otra, cada una con su mirilla dorada y su felpudo, una de ellas entreabierta con luz cálida saliendo de dentro, escalera de madera con barandilla de hierro forjado a un lado, suelo de baldosas de dibujos geométricos, una planta en una maceta, un aplique de pared encendido y una ventanita redonda por la que se ve la luna.",
+      "closestExisting": "pasillo-hotel"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "La nota en la almohada",
+      "hook": "Se enamoró de un hombre sin verlo. Solo por su ronquido.",
+      "recap": "",
+      "caption": "Es campeona de siesta, pero su secreto está al otro lado de la pared. Parte 1/4 #humor #random #storytime #absurdo #siesta",
+      "music": "mysterious-lights",
+      "scenes": [
+        {
+          "background": "estadio-siesta",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "don-prospero",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Casilda es cinco veces campeona nacional de siesta.",
+              "expression": null
+            },
+            {
+              "speaker": "don-prospero",
+              "text": "[whispers] ¡Esa es mi campeona! ¡Qué manera de no hacer nada!",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Don Próspero, su entrenador, siempre grita en voz baja. Por respeto.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero Casilda tiene un secreto. Ella sola no sabe dormir.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Cada noche pega la oreja a la pared y escucha roncar a su vecino.",
+              "expression": null
+            },
+            {
+              "speaker": "casilda",
+              "text": "[tenderly] Suena como un tractor... pero un tractor que te quiere.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "estadio-siesta",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "ursula",
+              "position": "right",
+              "expression": "angry",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Su rival es Úrsula. Cinco finales, cinco veces segunda.",
+              "expression": null
+            },
+            {
+              "speaker": "ursula",
+              "text": "[angry] El sábado es la final. Y te voy a quitar el sueño.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "casilda",
+              "text": "¿A mí? Si yo me duermo hasta en las amenazas.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "casilda",
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Casilda se acostó, pegó la oreja a la pared y... nada.",
+              "expression": null
+            },
+            {
+              "speaker": "casilda",
+              "text": "[gasps] ¿Vecino? ¿Por qué no roncas?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "rellano-edificio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "center",
+              "expression": "surprised",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Salió corriendo en pijama. La puerta del vecino estaba abierta.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Dentro no había nadie. Solo una almohada, todavía caliente, y una nota.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "rellano-edificio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "casilda",
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "casilda",
+              "text": "[nervous] Tenemos el ronquido. Si quieres volver a oírlo... pierde la final.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Habían secuestrado al hombre de sus sueños. Literalmente.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Prueba de vida",
+      "hook": "Han secuestrado a un hombre... solo para robarle el ronquido.",
+      "recap": "Casilda, campeona de siesta, solo duerme con el ronquido de su vecino. Y ha desaparecido.",
+      "caption": "Reconocería ese ronquido entre mil puertas. Parte 2/4 #humor #random #storytime #absurdo #ronquido",
+      "music": "satin-danger",
+      "scenes": [
+        {
+          "background": "estadio-siesta",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "don-prospero",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Tres noches sin dormir. Casilda contó nueve mil ovejas. Las ovejas se durmieron antes.",
+              "expression": null
+            },
+            {
+              "speaker": "don-prospero",
+              "text": "[whispers] ¡Concéntrate! ¡Relájate más fuerte!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "casilda",
+              "text": "[crying] ¡No puedo, don Próspero! ¡Estoy despiertísima!",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "A medianoche sonó el teléfono. Al otro lado... un ronquido.",
+              "expression": null
+            },
+            {
+              "speaker": "casilda",
+              "text": "[desperate] ¡Es él! ¡Está vivo! ¡Y está boca arriba!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "De fondo se oyó: Hotel Las Olas, ¿le subimos la cena?",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "pasillo-hotel",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "neutral",
+              "action": "enter-left"
+            },
+            {
+              "id": "don-prospero",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Casilda y don Próspero recorrieron el hotel de puntillas, con la oreja en cada puerta.",
+              "expression": null
+            },
+            {
+              "speaker": "don-prospero",
+              "text": "[whispers] ¡Aquí hay uno! No... esto es una aspiradora.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "pasillo-hotel",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "center",
+              "expression": "surprised",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y en la última puerta, Casilda lo reconoció. Le temblaron hasta las zapatillas.",
+              "expression": null
+            },
+            {
+              "speaker": "casilda",
+              "text": "[tenderly] Es mi tractor.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "pasillo-hotel",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "casilda",
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "gael",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La puerta se abrió. Y salió él: sonámbulo, guapísimo y roncando.",
+              "expression": null
+            },
+            {
+              "speaker": "casilda",
+              "text": "[gasps] Y encima es guapo.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "pasillo-hotel",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "ursula",
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "gael",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "ursula",
+              "position": "right",
+              "expression": "angry",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Le tomó la mano para llevárselo a casa. Entonces apareció Úrsula.",
+              "expression": null
+            },
+            {
+              "speaker": "ursula",
+              "text": "[angry] ¡Suelta ese ronquido ahora mismo!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "casilda",
+              "text": "¡Tú lo secuestraste! ¡Es mi vecino!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "ursula",
+              "text": "¿Tu vecino? [laughs] Casilda... es mi hermano.",
+              "expression": "smug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Demasiado enamorado para dormir",
+      "hook": "Su rival no quería ganar. Quería volver a dormir.",
+      "recap": "El vecino que ronca es el hermano de Úrsula, la rival de Casilda.",
+      "caption": "Siete novias lo dejaron por roncar. La octava lo oyó desde la pared. Parte 3/4 #humor #random #storytime #absurdo #amor",
+      "music": "hidden-truth",
+      "scenes": [
+        {
+          "background": "pasillo-hotel",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "ursula",
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "gael",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "ursula",
+              "position": "right",
+              "expression": "crying",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "ursula",
+              "text": "[crying] Yo crecí con ese ronquido. ¡Era mi canción de cuna!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Hace cinco años, Gael se mudó. Y Úrsula no volvió a dormir.",
+              "expression": null
+            },
+            {
+              "speaker": "ursula",
+              "text": "[angry] ¡Tú ganabas las finales con el ronquido de mi familia!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "pasillo-hotel",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "gael",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Con tanto grito, Gael se despertó.",
+              "expression": null
+            },
+            {
+              "speaker": "gael",
+              "text": "[nervous] Perdón... ¿estaba roncando? Siete novias me dejaron por eso.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "casilda",
+              "text": "[tenderly] Siete tontas. Tu ronquido es lo más bonito que me ha pasado.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "pasillo-hotel",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "gael",
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "gael",
+              "position": "right",
+              "expression": "surprised",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y Gael se enamoró allí mismo, en pijama y descalzo.",
+              "expression": null
+            },
+            {
+              "speaker": "gael",
+              "text": "[tenderly] ¿Quieres oírlo... desde este lado de la pared?",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "gael",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "ursula",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Las rivales firmaron una tregua: esa noche, Gael roncaría para las dos.",
+              "expression": null
+            },
+            {
+              "speaker": "ursula",
+              "text": "Vamos, hermanito. Ronca como tú sabes.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Pasó una hora. Y otra. Nada.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "gael",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "ursula",
+              "position": "right",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "gael",
+              "text": "[whispers] No puedo dormir. Cierro los ojos y veo a Casilda.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "ursula",
+              "text": "[shouts] ¡Casilda! ¡Le has roto el ronquido!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "dormitorio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "gael",
+              "position": "center",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "don-prospero",
+              "position": "right",
+              "expression": "surprised",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Don Próspero entró blanco como una sábana.",
+              "expression": null
+            },
+            {
+              "speaker": "don-prospero",
+              "text": "[whispers] ¡Faltan tres horas para la final!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y el único hombre capaz de dormirlas... estaba demasiado enamorado para dormir.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "La gran final",
+      "hook": "Final nacional de siesta... y nadie puede dormir.",
+      "recap": "Gael se enamoró de Casilda y perdió el sueño. Sin su ronquido, nadie duerme.",
+      "caption": "El arma secreta tenía novecientas páginas. Parte 4/4 #humor #random #storytime #absurdo #final",
+      "music": "inspiration",
+      "scenes": [
+        {
+          "background": "estadio-siesta",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "ursula",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Diez mil personas en silencio. Y dos rivales con los ojos como platos.",
+              "expression": null
+            },
+            {
+              "speaker": "casilda",
+              "text": "[whispers] Úrsula... ¿estás dormida?",
+              "expression": null
+            },
+            {
+              "speaker": "ursula",
+              "text": "[whispers] Sí. ¿Y tú?",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "estadio-siesta",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "don-prospero",
+              "position": "right",
+              "expression": "neutral",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "casilda",
+              "text": "[desperate] ¡Don Próspero, duerma a Gael!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Don Próspero sacó su arma secreta: el reglamento de la siesta. Novecientas páginas.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "estadio-siesta",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "gael",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "don-prospero",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "don-prospero",
+              "text": "[whispers] Artículo uno. Se entiende por almohada todo objeto con aspecto de almohada.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Gael bostezó en el artículo dos. Y en el tres...",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "estadio-siesta",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "gael",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "ursula",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Sonó el ronquido. Como un tractor que vuelve a casa.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Casilda cayó dormida. Úrsula también. Y el jurado. Y el estadio entero.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "estadio-siesta",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "ursula",
+              "position": "right",
+              "expression": "happy",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Durmieron dos días. Úrsula despertó sonriendo por primera vez en cinco años.",
+              "expression": null
+            },
+            {
+              "speaker": "ursula",
+              "text": "[crying] Perdóname, Casilda. No era maldad... era sueño.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "estadio-siesta",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "don-prospero",
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "don-prospero",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero ninguna ganó. El último en despertar fue... don Próspero.",
+              "expression": null
+            },
+            {
+              "speaker": "don-prospero",
+              "text": "[shouts] ¡Soy campeón! [whispers] Perdón. Soy campeón.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "rellano-edificio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "casilda",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "gael",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Úrsula alquiló el apartamento de al lado, pared con pared.",
+              "expression": null
+            },
+            {
+              "speaker": "casilda",
+              "text": "[tenderly] Dicen que el amor te quita el sueño.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "gael",
+              "text": "[tenderly] El bueno te lo devuelve.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y se besaron. Bajito, para no despertar a nadie.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-23T10:26:39.700Z"
+}

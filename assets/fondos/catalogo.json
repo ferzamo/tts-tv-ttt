@@ -213,5 +213,15 @@
     "id": "salon-bodas",
     "description": "Salón de bodas de lujo preparado para la ceremonia: un pasillo central con alfombra blanca cubierta de pétalos, filas de sillas blancas con lazos a los dos lados, al fondo un gran arco de rosas blancas delante de un ventanal enorme que da a un jardín, lámparas de araña de cristal en el techo y columnas blancas con guirnaldas de flores.",
     "story": "2026-12-07-las-flores-de-su-boda"
+  },
+  {
+    "id": "estadio-siesta",
+    "description": "Gran pabellón deportivo cubierto preparado para un campeonato de dormir la siesta: en el centro de la pista, sobre una tarima azul, dos camas individuales con almohadas gigantes y edredones blancos, separadas por un pasillo; un podio de tres alturas hecho de colchones apilados, gradas vacías a los dos lados que se pierden en la penumbra, focos suaves de luz azulada y dorada en lo alto, banderines con dibujos de lunas y estrellas y un gran reloj redondo sin números colgado al fondo.",
+    "story": "2026-12-23-el-ronquido-robado"
+  },
+  {
+    "id": "rellano-edificio",
+    "description": "Rellano de un edificio de apartamentos antiguo por la noche: dos puertas de madera verde una al lado de la otra, cada una con su mirilla dorada y su felpudo, una de ellas entreabierta con luz cálida saliendo de dentro, escalera de madera con barandilla de hierro forjado a un lado, suelo de baldosas de dibujos geométricos, una planta en una maceta, un aplique de pared encendido y una ventanita redonda por la que se ve la luna.",
+    "story": "2026-12-23-el-ronquido-robado"
   }
 ]
