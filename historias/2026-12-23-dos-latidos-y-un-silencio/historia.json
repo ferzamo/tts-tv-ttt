@@ -1,0 +1,984 @@
+{
+  "id": "2026-12-23-dos-latidos-y-un-silencio",
+  "theme": "telenovela",
+  "title": "Dos latidos y un silencio",
+  "synopsis": "Elena, profesora de baile, no ha vuelto a bailar desde que murió su marido, Samuel, cuyo corazón latía raro: dos latidos y un silencio, como un vals. Su suegra, doña Mercedes, la culpa del accidente. Un día llega a la academia Mateo, un alumno torpe que la pisa once veces y la hace reír por primera vez en dos años. Se enamoran, y al besarlo en la playa Elena apoya la cabeza en su pecho y reconoce el latido: Mateo lleva el corazón de Samuel. Él lo sabía: vino a darle las gracias y se enamoró. Elena le da una bofetada y ya no sabe a cuál de los dos quiere. Doña Mercedes lo oye todo y se lleva a Mateo a su faro, donde le pone el reloj de su hijo, le sirve su sopa favorita y lo llama Samuel. En una cena delante de todo el pueblo lo presenta como su hijo, Mateo grita que no es Samuel y que quiere a Elena, y ella le exige que le devuelva el corazón. Mateo cae al suelo. En el hospital, doña Mercedes confiesa que aquella noche Samuel no iba a buscar a Elena: ella lo llamó fingiendo estar enferma para que no bailara con su mujer. Elena, en lugar de gritarle, le pone la mano sobre el corazón de Mateo, y él despierta y le dice que puede venir a escucharlo cuando quiera. Un mes después, Mateo le pregunta a Elena si lo quiere a él o a su corazón. Ella responde que Samuel bailaba perfecto y él la pisa siempre: lo quiere a él. Doña Mercedes pone el vals y Elena vuelve a bailar.",
+  "tropes": [
+    "El hombre que lleva el corazón del marido muerto",
+    "La suegra que esconde su culpa"
+  ],
+  "setting": "Un pueblo de costa: una academia de baile, la playa, un viejo faro, un restaurante y un hospital.",
+  "created": "2026-12-23",
+  "narrator": {
+    "voiceId": "Vpv1YgvVd6CHIzOTiTt8",
+    "name": "Martin Osborne 2",
+    "gender": "male"
+  },
+  "characters": [
+    {
+      "id": "elena",
+      "name": "Elena Prado",
+      "description": "La protagonista: viuda joven y profesora de baile, dulce y fuerte. Mujer de 30 años, delgada y de postura elegante de bailarina, piel clara cálida, pelo pelirrojo cobrizo recogido en un moño bajo con dos mechones sueltos junto a la cara, ojos verdes. Lleva un maillot de baile verde esmeralda de manga larga con una chaquetita cruzada fina del mismo tono, y una cadena dorada al cuello con un anillo de boda colgando como accesorio distintivo.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f2c9a8",
+        "hair": "#b5522b",
+        "outfit": "#1f8a6b",
+        "eyes": "#3f7d4e",
+        "lips": "#c9504f"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_8",
+      "kind": "human",
+      "voiceId": "kjHz50TasdqbpbfK4uaN",
+      "voiceName": "Melissa",
+      "arms": true
+    },
+    {
+      "id": "mateo",
+      "name": "Mateo Rey",
+      "description": "El desconocido que lleva el corazón trasplantado de Samuel: tierno, torpe y sonriente. Hombre de 32 años, alto y delgado, piel morena, pelo negro rizado y algo despeinado, barba corta de tres días, ojos marrones cálidos. Lleva una camisa amarillo mostaza con los dos primeros botones abiertos, por donde asoma el principio de una cicatriz fina y vertical en el centro del pecho, y unos tirantes marrones como accesorio distintivo.",
+      "gender": "male",
+      "colors": {
+        "skin": "#b97f56",
+        "hair": "#1f1a1a",
+        "outfit": "#e0a52e",
+        "eyes": "#5a3520",
+        "lips": "#a65a4a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_10",
+      "kind": "human",
+      "voiceId": "9F4C8ztpNUmXkdDDbz3J",
+      "voiceName": "Dan",
+      "arms": true
+    },
+    {
+      "id": "mercedes",
+      "name": "Doña Mercedes Aguilar",
+      "description": "La suegra: madre de Samuel, severa, orgullosa y rota por la pena. Mujer de 66 años, delgada y muy erguida, piel clara con arrugas marcadas, pelo blanco plateado peinado hacia atrás en un recogido alto, ojos grises y cejas finas. Lleva un vestido negro de luto de cuello alto con un chal morado oscuro sobre los hombros, pendientes de perla y un gran broche de plata con forma de faro en el pecho como accesorio distintivo.",
+      "gender": "female",
+      "colors": {
+        "skin": "#ecc8b0",
+        "hair": "#e4e4ea",
+        "outfit": "#2b2233",
+        "eyes": "#6d7885",
+        "lips": "#8e3346"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_5",
+      "kind": "human",
+      "voiceId": "9oPKasc15pfAbMr7N6Gs",
+      "voiceName": "Valeria",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "academia-baile",
+    "playa-atardecer",
+    "interior-faro",
+    "restaurante",
+    "hospital"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "academia-baile",
+      "description": "Sala de una academia de baile antigua y con encanto, al atardecer: suelo de madera brillante, una pared de espejos altos con marco dorado, una barra de ballet de madera, un tocadiscos antiguo con bocina dorada sobre una mesita, un piano vertical en un rincón, ventanas altas en arco con cortinas blancas ligeras y luz cálida rosada.",
+      "closestExisting": "taller-costura"
+    },
+    {
+      "id": "interior-faro",
+      "description": "Sala redonda dentro de un viejo faro habitado: paredes curvas de piedra encalada, una escalera de caracol de hierro que sube, ventanas redondas con vistas al mar gris y a las olas, una mesa de madera pequeña con mantel azul y un plato de sopa humeante, un sillón de orejas azul marino, un farol de latón, una maqueta de velero y una estufa de hierro encendida.",
+      "closestExisting": "salon-mansion"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "El peor alumno",
+      "hook": "Su marido murió hace dos años. Hoy ha vuelto a oír su corazón.",
+      "recap": "",
+      "caption": "Conocía ese latido mejor que nadie en el mundo. Parte 1/4 #telenovela #drama #storytime #amor",
+      "music": "hidden-truth",
+      "scenes": [
+        {
+          "background": "academia-baile",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "elena",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Elena enseña a bailar. Pero desde que murió Samuel, su marido, ella ya no baila.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Extraña dormirse en su pecho. Su corazón latía raro: dos latidos... y un silencio.",
+              "expression": null
+            },
+            {
+              "speaker": "elena",
+              "text": "[tenderly] Como un vals, mi amor.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "academia-baile",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mercedes",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "elena",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Su suegra, doña Mercedes, nunca la perdonó.",
+              "expression": null
+            },
+            {
+              "speaker": "mercedes",
+              "text": "[angry] Mi hijo murió en la carretera por ir a buscarte. ¡Por tu culpa!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "elena",
+              "text": "[crying] Yo también lo perdí.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "academia-baile",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "elena",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "mateo",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa tarde, un desconocido apareció en la puerta.",
+              "expression": null
+            },
+            {
+              "speaker": "mateo",
+              "text": "[nervous] Soy Mateo. Quiero aprender a bailar un vals.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "academia-baile",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "elena",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "mateo",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La pisó once veces en la primera canción.",
+              "expression": null
+            },
+            {
+              "speaker": "elena",
+              "text": "[laughs] ¡Eres el peor alumno de mi vida!",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Elena se rio. Por primera vez en dos años.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "elena",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "mateo",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Un mes después, Mateo la llevó a la playa.",
+              "expression": null
+            },
+            {
+              "speaker": "mateo",
+              "text": "[tenderly] Elena... contigo, este corazón se vuelve loco.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Ella lo besó. Y apoyó la cabeza en su pecho.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "elena",
+          "characters": [
+            {
+              "id": "elena",
+              "position": "left",
+              "expression": "surprised",
+              "action": "shake"
+            },
+            {
+              "id": "mateo",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Dos latidos... y un silencio. Dos latidos... y un silencio.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Bajo la camisa de Mateo asomaba una cicatriz larga.",
+              "expression": null
+            },
+            {
+              "speaker": "elena",
+              "text": "[gasps] No puede ser... ¡Este es el corazón de Samuel!",
+              "expression": "surprised"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "El corazón de Samuel",
+      "hook": "El hombre al que besó llevaba el corazón de su marido muerto.",
+      "recap": "Elena, viuda, se enamoró de Mateo, y en su pecho oyó latir el corazón de Samuel.",
+      "caption": "Él lo sabía desde el primer día y no dijo nada. Parte 2/4 #telenovela #drama #storytime #secretos",
+      "music": "the-drama",
+      "scenes": [
+        {
+          "background": "playa-atardecer",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "elena",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "mateo",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "mateo",
+              "text": "[nervous] Hace dos años me estaba muriendo. El corazón de Samuel me salvó.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "elena",
+              "text": "¿Lo sabías? ¿Desde el primer día?",
+              "expression": "angry"
+            },
+            {
+              "speaker": "mateo",
+              "text": "Vine a darte las gracias. Pero me enamoré de ti.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "elena",
+              "position": "left",
+              "expression": "angry",
+              "action": "slap"
+            },
+            {
+              "id": "mateo",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "elena",
+              "text": "[angry] ¡Me dejaste besarte sin decirme nada!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "La bofetada se oyó en toda la playa.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "academia-baile",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "elena",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, sola en la academia, puso su vals. El vals de Samuel.",
+              "expression": null
+            },
+            {
+              "speaker": "elena",
+              "text": "[crying] ¿A quién quiero? ¿A Mateo... o a ti?",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "academia-baile",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "elena",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "mateo",
+              "position": "right",
+              "expression": "sad",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Mateo apareció en la puerta con sus zapatos de baile.",
+              "expression": null
+            },
+            {
+              "speaker": "mateo",
+              "text": "Si me pides que me vaya, me voy. Pero dímelo tú.",
+              "expression": null
+            },
+            {
+              "speaker": "elena",
+              "text": "[sad] Cada vez que te abrazo... lo oigo a él.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "academia-baile",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mercedes",
+              "position": "left",
+              "expression": "surprised",
+              "action": "enter-left"
+            },
+            {
+              "id": "elena",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "mateo",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Se oyó un portazo. Doña Mercedes lo había escuchado todo desde la entrada.",
+              "expression": null
+            },
+            {
+              "speaker": "mercedes",
+              "text": "[whispers] ¿El corazón de mi hijo... está vivo?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "academia-baile",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "mercedes",
+          "characters": [
+            {
+              "id": "mercedes",
+              "position": "center",
+              "expression": "crying",
+              "action": "approach"
+            },
+            {
+              "id": "mateo",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Se acercó temblando y le tocó el pecho.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Dos latidos... y un silencio.",
+              "expression": null
+            },
+            {
+              "speaker": "mercedes",
+              "text": "[crying] Samuel... hijo mío. Tú te vienes a casa conmigo.",
+              "expression": "crying"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "El hijo que volvió",
+      "hook": "Le puso el reloj de su hijo muerto. Y lo llamó Samuel.",
+      "recap": "Mateo lleva el corazón del marido de Elena, y la suegra lo quiere para ella.",
+      "caption": "Una cena, un brindis y un silencio que no terminaba. Parte 3/4 #telenovela #drama #storytime #suegra",
+      "music": "driving-concern",
+      "scenes": [
+        {
+          "background": "interior-faro",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mercedes",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "mateo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Doña Mercedes se llevó a Mateo al viejo faro donde vivía.",
+              "expression": null
+            },
+            {
+              "speaker": "mercedes",
+              "text": "[tenderly] Siéntate, Samuel. Te hice tu sopa favorita.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "interior-faro",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mercedes",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "mateo",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "mateo",
+              "text": "[nervous] Señora... yo me llamo Mateo.",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "mercedes",
+              "text": "Come, Samuel, que se enfría.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Mateo no supo decirle que no. Se quedó un día. Y otro. Y otro.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "interior-faro",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "mercedes",
+          "characters": [
+            {
+              "id": "mateo",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "mercedes",
+              "position": "center",
+              "expression": "angry",
+              "action": "shake"
+            },
+            {
+              "id": "elena",
+              "position": "right",
+              "expression": "angry",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Una semana después, Elena fue a buscarlo.",
+              "expression": null
+            },
+            {
+              "speaker": "elena",
+              "text": "¡Mercedes, él no es Samuel!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "mercedes",
+              "text": "[angry] ¡Tú ya me quitaste a mi hijo una vez!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mercedes",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "mateo",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El sábado, doña Mercedes reunió a todo el pueblo y levantó su copa.",
+              "expression": null
+            },
+            {
+              "speaker": "mercedes",
+              "text": "[excited] ¡Brindemos! ¡Mi hijo Samuel ha vuelto a casa!",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mercedes",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "mateo",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "elena",
+              "position": "right",
+              "expression": "surprised",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Mateo se quitó el reloj y lo dejó en la mesa.",
+              "expression": null
+            },
+            {
+              "speaker": "mateo",
+              "text": "[desperate] ¡No soy Samuel! ¡Soy Mateo! ¡Y estoy enamorado de Elena!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "mercedes",
+              "text": "[shouts] ¡Entonces devuélveme su corazón!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "restaurante",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mateo",
+              "position": "left",
+              "expression": "surprised",
+              "action": "shake"
+            },
+            {
+              "id": "elena",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Mateo se llevó la mano al pecho y cayó al suelo.",
+              "expression": null
+            },
+            {
+              "speaker": "elena",
+              "text": "[shouts] ¡Mateo! ¡Mateo, mírame!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Elena apoyó la cabeza en su pecho. Dos latidos... y un silencio.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Pero esta vez... el silencio no terminaba.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "El último vals",
+      "hook": "El corazón se paró. Y entonces, la suegra confesó.",
+      "recap": "Mateo lleva el corazón de Samuel, y anoche dejó de latir.",
+      "caption": "La verdad de aquella noche, por fin. Parte 4/4 #telenovela #drama #storytime #final",
+      "music": "eye-of-forgiveness",
+      "scenes": [
+        {
+          "background": "hospital",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "elena",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Los médicos lo salvaron. Pero Mateo no despertaba.",
+              "expression": null
+            },
+            {
+              "speaker": "elena",
+              "text": "[crying] No me hagas esto otra vez.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "hospital",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "mercedes",
+          "characters": [
+            {
+              "id": "mercedes",
+              "position": "left",
+              "expression": "crying",
+              "action": "enter-left"
+            },
+            {
+              "id": "elena",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Doña Mercedes se derrumbó junto a la cama.",
+              "expression": null
+            },
+            {
+              "speaker": "mercedes",
+              "text": "[sobbing] La noche del accidente, Samuel venía a verme a mí.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "mercedes",
+              "text": "Le mentí. Le dije que estaba enferma para que no bailara contigo.",
+              "expression": null
+            },
+            {
+              "speaker": "elena",
+              "text": "[whispers] Dos años echándome la culpa...",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "hospital",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mercedes",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "elena",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Elena pudo gritarle. Pero le tomó la mano y la puso sobre aquel corazón.",
+              "expression": null
+            },
+            {
+              "speaker": "elena",
+              "text": "[tenderly] Escúchalo, Mercedes. Él ya te perdonó.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "hospital",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mercedes",
+              "position": "left",
+              "expression": "crying",
+              "action": "hug"
+            },
+            {
+              "id": "mateo",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "elena",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Dos latidos... y un silencio. Y Mateo abrió los ojos.",
+              "expression": null
+            },
+            {
+              "speaker": "mateo",
+              "text": "No soy su hijo, señora. Pero venga a escucharlo cuando quiera.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "mercedes",
+              "text": "[crying] Gracias... Mateo.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "academia-baile",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "elena",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "mateo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Un mes después, Mateo volvió a la academia.",
+              "expression": null
+            },
+            {
+              "speaker": "mateo",
+              "text": "[nervous] ¿Me quieres a mí... o quieres a mi corazón?",
+              "expression": null
+            },
+            {
+              "speaker": "elena",
+              "text": "[laughs] Samuel bailaba perfecto. Tú me pisas siempre. ¡Te quiero a ti!",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "academia-baile",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "mercedes",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "elena",
+              "position": "center",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "mateo",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Elena lo besó. Doña Mercedes puso el vals, y ellos bailaron.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "La pisó once veces.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Dos latidos... y un silencio. Y en ese silencio, por fin, cabían todos.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-23T10:34:47.410Z"
+}

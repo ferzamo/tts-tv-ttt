@@ -223,5 +223,15 @@
     "id": "rellano-edificio",
     "description": "Rellano de un edificio de apartamentos antiguo por la noche: dos puertas de madera verde una al lado de la otra, cada una con su mirilla dorada y su felpudo, una de ellas entreabierta con luz cálida saliendo de dentro, escalera de madera con barandilla de hierro forjado a un lado, suelo de baldosas de dibujos geométricos, una planta en una maceta, un aplique de pared encendido y una ventanita redonda por la que se ve la luna.",
     "story": "2026-12-23-el-ronquido-robado"
+  },
+  {
+    "id": "academia-baile",
+    "description": "Sala de una academia de baile antigua y con encanto, al atardecer: suelo de madera brillante, una pared de espejos altos con marco dorado, una barra de ballet de madera, un tocadiscos antiguo con bocina dorada sobre una mesita, un piano vertical en un rincón, ventanas altas en arco con cortinas blancas ligeras y luz cálida rosada.",
+    "story": "2026-12-23-dos-latidos-y-un-silencio"
+  },
+  {
+    "id": "interior-faro",
+    "description": "Sala redonda dentro de un viejo faro habitado: paredes curvas de piedra encalada, una escalera de caracol de hierro que sube, ventanas redondas con vistas al mar gris y a las olas, una mesa de madera pequeña con mantel azul y un plato de sopa humeante, un sillón de orejas azul marino, un farol de latón, una maqueta de velero y una estufa de hierro encendida.",
+    "story": "2026-12-23-dos-latidos-y-un-silencio"
   }
 ]
