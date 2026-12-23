@@ -1,0 +1,1427 @@
+{
+  "id": "2026-12-23-con-los-ojos-abiertos",
+  "theme": "telenovela",
+  "title": "Con los ojos abiertos",
+  "synopsis": "Aurora, una pintora que lleva tres años ciega, recupera la vista una mañana y corre a contárselo a Rodrigo, su marido perfecto. Pero en la mesa del desayuno hay una desconocida descalza, con su bata, y Rodrigo la besa mientras le jura a Aurora que están solos. Aurora finge seguir ciega. Esa noche, escondida en el jardín, descubre que las gotas que él le pone cada noche no la curan: la dejan ciega, y ha vuelto a ver porque se le rompió el frasco. Cambia las gotas por agua y descubre que los cuadros que pinta a ciegas, y que Rodrigo le dice que son horribles, se venden por una fortuna en la galería de Iván, y que Lorena, la amante, se hace pasar por ella y usa su nombre. Iván sube al estudio, ve las manos manchadas de Aurora y las manos limpias de Lorena, y descubre que Aurora ve y que es la verdadera artista. Ella le promete un cuadro nuevo para la exposición del sábado. Entonces Lorena empieza a ver borroso y Rodrigo le da el mismo frasco de gotas. Aurora podría callarse, pero la avisa, y Lorena la delata a gritos. Rodrigo pone a prueba a Aurora, que no parpadea, y él cree que sigue ciega. Esa madrugada Lorena lo oye decir por teléfono que, cuando ella también se quede ciega, los cuadros valdrán el doble. El sábado, Rodrigo se lleva el cuadro tapado sin mirarlo y encierra a Aurora, pero Lorena le abre la puerta. En la galería, Iván destapa el cuadro delante de todos: es Rodrigo besando a su amante en el desayuno, delante de una ciega con los ojos abiertos. Aurora entra y le dice que lo ve perfectamente, Lorena confiesa que nunca pintó nada y entrega las gotas, y Aurora le da a Rodrigo una bofetada que no ve venir. A él se lo lleva la policía y Lorena le devuelve a Aurora su casa, sus perlas y su nombre antes de ir a declarar. En primavera, Aurora pinta un retrato de Iván. Él le pide que cierre los ojos, ella le dice que no, que esto quiere verlo, y lo besa con los ojos abiertos.",
+  "tropes": [
+    "La ciega que recupera la vista y finge no ver",
+    "La amante que le roba la identidad a la esposa"
+  ],
+  "setting": "La casa elegante de una pintora, con su estudio, su invernadero y su jardín, y una galería de arte.",
+  "created": "2026-12-23",
+  "narrator": {
+    "voiceId": "g10k86KeEUyBqW9lcKYg",
+    "name": "Lizy",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "aurora",
+      "name": "Aurora Campos",
+      "description": "La protagonista: una pintora buena y valiente que recupera la vista y finge seguir ciega. Mujer de 31 años, delgada, piel clara con pecas en la nariz y las mejillas. Pelo cobrizo largo y ondulado, suelto sobre los hombros, con un mechón recogido con un pincel fino. Ojos verdes grandes. Blusa color crema de mangas anchas con unas manchas de pintura azul, y un pañuelo azul intenso anudado al cuello, su accesorio distintivo.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f3cdb0",
+        "hair": "#b5532a",
+        "outfit": "#f2e6cf",
+        "eyes": "#3f8f63",
+        "lips": "#cf6a62"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_9",
+      "kind": "human",
+      "voiceId": "GszuzIPs4fVZTjP0EXrv",
+      "voiceName": "María",
+      "arms": true
+    },
+    {
+      "id": "rodrigo",
+      "name": "Rodrigo Luján",
+      "description": "El marido de Aurora, el villano: encantador, elegante y mentiroso. Hombre de 42 años, alto y de hombros anchos, piel ligeramente bronceada. Pelo castaño muy oscuro peinado hacia atrás con gomina, con algo de gris en las sienes, y barba corta muy cuidada. Ojos marrones, cejas marcadas. Traje azul marino, camisa blanca, corbata granate y un pañuelo granate en el bolsillo del pecho, su accesorio distintivo.",
+      "gender": "male",
+      "colors": {
+        "skin": "#dba67c",
+        "hair": "#2e211b",
+        "outfit": "#1f2f55",
+        "eyes": "#5a3a22",
+        "lips": "#b06a58"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_8",
+      "kind": "human",
+      "voiceId": "gbTn1bmCvNgk0QEAVyfM",
+      "voiceName": "Enrique M. Nieto",
+      "arms": true
+    },
+    {
+      "id": "lorena",
+      "name": "Lorena Duval",
+      "description": "La amante de Rodrigo, que vive a escondidas en la casa y se hace pasar por Aurora. Mujer de 29 años, esbelta, piel morena clara. Pelo negro muy liso, corto a la altura de la mandíbula, con flequillo recto. Ojos marrones oscuros con delineado marcado y labios rojos. Bata elegante de satén rojo cruzada sobre el pecho, que parece un vestido, y un collar de perlas blancas de una vuelta, su accesorio distintivo.",
+      "gender": "female",
+      "colors": {
+        "skin": "#e0ac84",
+        "hair": "#17141c",
+        "outfit": "#b81f36",
+        "eyes": "#3a2418",
+        "lips": "#c4152f"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_5",
+      "kind": "human",
+      "voiceId": "J4vZAFDEcpenkMp3f3R9",
+      "voiceName": "Valentina",
+      "arms": true
+    },
+    {
+      "id": "ivan",
+      "name": "Iván Cortés",
+      "description": "El dueño de la galería de arte, sensible y observador, enamorado de los cuadros de Aurora. Hombre de 34 años, complexión atlética, piel morena oscura. Pelo negro corto y rizado, sin barba, sonrisa cálida. Ojos color miel. Jersey de cuello alto color mostaza bajo una americana verde oscuro, y gafas redondas de montura dorada fina, su accesorio distintivo.",
+      "gender": "male",
+      "colors": {
+        "skin": "#8f5a3c",
+        "hair": "#1c1512",
+        "outfit": "#d29a2c",
+        "eyes": "#9a6428",
+        "lips": "#8a4a3e"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "Nh2zY9kknu6z4pZy6FhD",
+      "voiceName": "David Martin. 1",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "estudio-pintura",
+    "invernadero",
+    "jardin-noche",
+    "galeria-arte"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "estudio-pintura",
+      "description": "Estudio de una pintora en la buhardilla de una casa elegante: techo inclinado con vigas de madera blanca y un gran tragaluz por el que entra luz suave, un caballete grande con un lienzo de manchas azules abstractas, lienzos en blanco apoyados en la pared, una mesa de madera llena de tubos de pintura, botes con pinceles y una paleta de colores, un armario alto de madera de dos puertas, una puerta de madera cerrada con cerradura dorada y suelo de tablas salpicado de gotas de pintura.",
+      "closestExisting": "taller-costura"
+    },
+    {
+      "id": "galeria-arte",
+      "description": "Gran sala de una galería de arte moderna preparada para una inauguración de noche: paredes blancas altísimas con cuadros abstractos azules, verdes y dorados en marcos finos, focos de techo que iluminan cada cuadro, una tarima baja en el centro del fondo con un caballete grande cubierto con una sábana blanca, un banco de cuero negro, una mesa alta con copas, un cordón de terciopelo azul, suelo de cemento pulido con reflejos y una puerta de cristal por la que se ve la noche.",
+      "closestExisting": "museo-cera"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "Tres en la mesa",
+      "hook": "Aurora era ciega. Hasta esta mañana. Y su marido no lo sabe.",
+      "recap": "",
+      "caption": "Volvió a ver... y en su mesa había una desconocida. Parte 1/5 #telenovela #drama #storytime #secretos",
+      "music": "mysterious-lights",
+      "scenes": [
+        {
+          "background": "estudio-pintura",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Tras tres años a oscuras, Aurora, la pintora, abrió los ojos y vio azul.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Era pintura, en sus manos.",
+              "expression": null
+            },
+            {
+              "speaker": "aurora",
+              "text": "[gasps] ¡Veo! [crying] ¡Puedo ver!",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "invernadero",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "happy",
+              "action": "enter-left"
+            },
+            {
+              "id": "rodrigo",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "lorena",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Corrió al invernadero a contárselo a Rodrigo, su marido perfecto.",
+              "expression": null
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "Buenos días, mi vida. Por fin solos.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Pero no estaban solos.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "invernadero",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "lorena",
+              "position": "center",
+              "expression": "smug",
+              "action": "approach"
+            },
+            {
+              "id": "rodrigo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "A su lado había una mujer descalza, con la bata de Aurora.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "La desconocida le pasó la mano ante los ojos. Aurora no parpadeó.",
+              "expression": null
+            },
+            {
+              "speaker": "aurora",
+              "text": "[nervous] ¿Hay alguien más?",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "Nadie, cariño. Es el viento.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "invernadero",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "rodrigo",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "lorena",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y besó a la otra.",
+              "expression": null
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "[tenderly] Yo solo tengo ojos para ti.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Aurora sonrió y se tomó el café.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "rodrigo",
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "lorena",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "rodrigo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche los espió en el jardín.",
+              "expression": null
+            },
+            {
+              "speaker": "lorena",
+              "text": "[whispers] ¿Y si un día vuelve a ver?",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "Imposible. [mischievously] Para eso son las gotas.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Las gotas que él le ponía cada noche, con un beso.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y esa semana se le había roto el frasco.",
+              "expression": null
+            },
+            {
+              "speaker": "aurora",
+              "text": "[whispers] No me estaba curando... [crying] me estaba dejando ciega.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "estudio-pintura",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "rodrigo",
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "rodrigo",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces Rodrigo entró con un frasco nuevo.",
+              "expression": null
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "[tenderly] Abre bien los ojos, mi amor.",
+              "expression": "smug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "La otra Aurora",
+      "hook": "Su marido le ponía gotas cada noche... para dejarla ciega.",
+      "recap": "Aurora ya ve, pero finge seguir ciega: su marido tiene a otra en casa.",
+      "caption": "Le decía que sus cuadros eran horribles. Mentía. Parte 2/5 #telenovela #drama #storytime #traicion",
+      "music": "satin-danger",
+      "scenes": [
+        {
+          "background": "estudio-pintura",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "rodrigo",
+              "position": "right",
+              "expression": "smug",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "rodrigo",
+              "text": "No te muevas, cariño. Son por tu bien.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "aurora",
+              "text": "[nervous] Déjame a mí. Quiero aprender a hacerlo sola.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Se las echó en la mejilla, como lágrimas. Él no lo notó.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "estudio-pintura",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Cuando se quedó sola, cambió las gotas por agua.",
+              "expression": null
+            },
+            {
+              "speaker": "aurora",
+              "text": "[whispers] Ahora me toca mirar a mí.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "estudio-pintura",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "rodrigo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Cada semana, Aurora pintaba un cuadro a ciegas. Y Rodrigo siempre decía lo mismo.",
+              "expression": null
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "[sighs] Es horrible, mi vida. Pero te lo guardo con los demás.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "estudio-pintura",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa tarde abrió el armario donde él los guardaba.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Estaba vacío. Ni un solo cuadro.",
+              "expression": null
+            },
+            {
+              "speaker": "aurora",
+              "text": "[gasps] ¿Dónde están?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rodrigo",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "lorena",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "ivan",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche llegó Iván, dueño de una gran galería de arte.",
+              "expression": null
+            },
+            {
+              "speaker": "ivan",
+              "text": "[excited] ¡Sus cuadros se venden por una fortuna, señora!",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "lorena",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Aurora, detrás de los rosales, vio a la mujer descalza... con tacones y sus perlas.",
+              "expression": null
+            },
+            {
+              "speaker": "aurora",
+              "text": "[whispers] Son mis cuadros.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "lorena",
+          "characters": [
+            {
+              "id": "rodrigo",
+              "position": "left",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "lorena",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "ivan",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "ivan",
+              "text": "Es un honor conocer por fin a la artista.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "La mujer le dio la mano, sonriendo.",
+              "expression": null
+            },
+            {
+              "speaker": "lorena",
+              "text": "Encantada. [mischievously] Soy Aurora Campos.",
+              "expression": "smug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Las manos limpias",
+      "hook": "Esa mujer tenía su casa, su marido... y hasta su nombre.",
+      "recap": "Aurora finge ser ciega mientras Lorena, la amante de su marido, firma sus cuadros.",
+      "caption": "Podía callarse y vengarse. Pero habló. Parte 3/5 #telenovela #drama #storytime #venganza",
+      "music": "beginning-of-conflict",
+      "scenes": [
+        {
+          "background": "estudio-pintura",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "ivan",
+              "position": "right",
+              "expression": "surprised",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Iván subió al estudio y encontró a Aurora con las manos llenas de pintura.",
+              "expression": null
+            },
+            {
+              "speaker": "ivan",
+              "text": "[curious] Perdone... ¿quién es usted?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "estudio-pintura",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "ivan",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "lorena",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lorena",
+              "text": "Es mi cuñada. La pobre está ciega.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Iván miró las manos de Lorena. Limpias. Ni una mancha.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "estudio-pintura",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "ivan",
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "ivan",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "A Iván se le cayó la pluma. Aurora, sin pensar, se la recogió.",
+              "expression": null
+            },
+            {
+              "speaker": "ivan",
+              "text": "[whispers] Usted puede ver.",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "aurora",
+              "text": "[whispers] Y usted tiene mis cuadros.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "estudio-pintura",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "ivan",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "ivan",
+              "text": "[tenderly] Compré uno hace tres años. Lo miro todas las noches.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "aurora",
+              "text": "El sábado le daré uno nuevo. Enséñelo delante de todos.",
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "background": "estudio-pintura",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "center",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Aurora pintó toda la noche. Por primera vez en tres años, con los ojos abiertos.",
+              "expression": null
+            },
+            {
+              "speaker": "aurora",
+              "text": "Este sí lo vas a mirar, Rodrigo.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "invernadero",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "lorena",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "rodrigo",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En el desayuno, Lorena se frotó los ojos.",
+              "expression": null
+            },
+            {
+              "speaker": "lorena",
+              "text": "[whispers] Últimamente veo borroso.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Rodrigo le dio un frasco de gotas. El mismo frasco.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "aurora",
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "lorena",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, en el jardín, Lorena abrió el frasco. Aurora solo tenía que callarse.",
+              "expression": null
+            },
+            {
+              "speaker": "aurora",
+              "text": "No te pongas esas gotas, Lorena.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "lorena",
+              "text": "[shouts] ¡Rodrigo! ¡Puede ver!",
+              "expression": "surprised"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Un solo parpadeo",
+      "hook": "Un parpadeo. Eso era lo único que podía delatarla.",
+      "recap": "Aurora avisó a Lorena de que Rodrigo quiere dejarla ciega también... y Lorena la delató.",
+      "caption": "Él levantó la mano y ella no parpadeó. Parte 4/5 #telenovela #drama #storytime #suspenso",
+      "music": "driving-concern",
+      "scenes": [
+        {
+          "background": "jardin-noche",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "lorena",
+              "position": "center",
+              "expression": "angry",
+              "action": "shake"
+            },
+            {
+              "id": "rodrigo",
+              "position": "right",
+              "expression": "angry",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lorena",
+              "text": "[shouts] ¡Me miró a los ojos! ¡Ve perfectamente!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "aurora",
+              "text": "[nervous] ¿Quién grita? Rodrigo, ¿quién es esta mujer?",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Rodrigo se acercó muy despacio.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "rodrigo",
+              "position": "right",
+              "expression": "angry",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Levantó la mano y la frenó a un centímetro de su cara.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Aurora no parpadeó.",
+              "expression": null
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "Es la nueva enfermera, mi amor. No le hagas caso.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "jardin-noche",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lorena",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "rodrigo",
+              "position": "right",
+              "expression": "angry",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "rodrigo",
+              "text": "[angry] Está ciega, Lorena. Y tú estás loca.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y le puso el frasco en la mano, con un beso.",
+              "expression": null
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "[whispers] Ponte tus gotas.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "invernadero",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "rodrigo",
+          "characters": [
+            {
+              "id": "lorena",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "rodrigo",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Lorena no se las puso. Y esa madrugada lo oyó por teléfono.",
+              "expression": null
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "Cuando ella también se quede ciega, [laughs] sus cuadros valdrán el doble.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "estudio-pintura",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "rodrigo",
+              "position": "right",
+              "expression": "happy",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El sábado, Rodrigo recogió el cuadro nuevo, tapado con una sábana. Ni lo miró.",
+              "expression": null
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "Hoy te quedas en casa, cariño.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y cerró con llave.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "galeria-arte",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "ivan",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "rodrigo",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La galería estaba llena. Iván no dejaba de mirar la puerta.",
+              "expression": null
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "Mi esposa está al llegar.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "estudio-pintura",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "crying",
+              "action": "shake"
+            },
+            {
+              "id": "lorena",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "aurora",
+              "text": "[desperate] ¡Abran! ¡Por favor!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "La llave giró. No era Iván.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "[whispers] Era Lorena, con las gotas en la mano.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 5,
+      "title": "Con los ojos abiertos",
+      "hook": "Su enemiga abrió la puerta... con las gotas en la mano.",
+      "recap": "Rodrigo dejó ciega a Aurora para vender sus cuadros, y la ha encerrado.",
+      "caption": "El cuadro que él nunca quiso mirar lo contó todo. Parte 5/5 #telenovela #drama #storytime #finalfeliz",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "estudio-pintura",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "lorena",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lorena",
+              "text": "[crying] Tenías razón. Iba a hacerme lo mismo.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "aurora",
+              "text": "No te perdono, Lorena. Pero conduces tú.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "galeria-arte",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rodrigo",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "ivan",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la galería, Rodrigo levantó su copa.",
+              "expression": null
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "[excited] ¡La última obra de mi esposa, Aurora Campos!",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Iván tiró de la sábana.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "galeria-arte",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rodrigo",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Rodrigo besaba a su amante en el desayuno. Y delante, una ciega... con los ojos abiertos.",
+              "expression": null
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "[gasps] ¿Quién ha pintado esto?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "galeria-arte",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "aurora",
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "smug",
+              "action": "enter-left"
+            },
+            {
+              "id": "rodrigo",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "ivan",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "aurora",
+              "text": "Yo.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "[nervous] Imposible... Tú no ves.",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "aurora",
+              "text": "Te veo perfectamente, Rodrigo. Por fin.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "galeria-arte",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "rodrigo",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "lorena",
+              "position": "right",
+              "expression": "sad",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lorena",
+              "text": "Yo nunca pinté nada. Ella es Aurora Campos. Estas son las gotas.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "rodrigo",
+              "text": "[desperate] ¡Mírame, Aurora! ¡Soy tu marido!",
+              "expression": "crying"
+            },
+            {
+              "speaker": "aurora",
+              "text": "Ya te he mirado bastante.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "galeria-arte",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "aurora",
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "angry",
+              "action": "slap"
+            },
+            {
+              "id": "rodrigo",
+              "position": "right",
+              "expression": "surprised",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "aurora",
+              "text": "[shouts] ¡Esto es por tres años a oscuras!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Rodrigo no la vio venir. A la policía, tampoco.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "galeria-arte",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "lorena",
+              "position": "right",
+              "expression": "crying",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lorena",
+              "text": "[sad] Te devuelvo tu casa, tus perlas y tu nombre.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y se fue a contárselo todo a la policía.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "estudio-pintura",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "aurora",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "ivan",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En primavera, Iván fue a ver su nuevo cuadro. Era él.",
+              "expression": null
+            },
+            {
+              "speaker": "ivan",
+              "text": "[tenderly] Cierra los ojos, Aurora.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "aurora",
+              "text": "No. [whispers] Esto quiero verlo.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y lo besó con los ojos abiertos.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-23T15:33:42.755Z"
+}

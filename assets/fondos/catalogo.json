@@ -293,5 +293,15 @@
     "id": "sala-ventanilla",
     "description": "Sala antigua y solemne de una oficina pública: en el centro de la pared del fondo, una única ventanilla de madera oscura con marco dorado, mostrador de mármol y una persiana metálica gris bajada, iluminada por un foco como si fuera un altar; a los lados, postes dorados con cordones de terciopelo rojo que forman un pasillo, un banco largo de madera, columnas de mármol verde, un ventilador de techo, telarañas en las esquinas y suelo de baldosas crema y verdes. Sin personas ni texto.",
     "story": "2026-12-23-la-fila-de-tres-mil-personas"
+  },
+  {
+    "id": "estudio-pintura",
+    "description": "Estudio de una pintora en la buhardilla de una casa elegante: techo inclinado con vigas de madera blanca y un gran tragaluz por el que entra luz suave, un caballete grande con un lienzo de manchas azules abstractas, lienzos en blanco apoyados en la pared, una mesa de madera llena de tubos de pintura, botes con pinceles y una paleta de colores, un armario alto de madera de dos puertas, una puerta de madera cerrada con cerradura dorada y suelo de tablas salpicado de gotas de pintura.",
+    "story": "2026-12-23-con-los-ojos-abiertos"
+  },
+  {
+    "id": "galeria-arte",
+    "description": "Gran sala de una galería de arte moderna preparada para una inauguración de noche: paredes blancas altísimas con cuadros abstractos azules, verdes y dorados en marcos finos, focos de techo que iluminan cada cuadro, una tarima baja en el centro del fondo con un caballete grande cubierto con una sábana blanca, un banco de cuero negro, una mesa alta con copas, un cordón de terciopelo azul, suelo de cemento pulido con reflejos y una puerta de cristal por la que se ve la noche.",
+    "story": "2026-12-23-con-los-ojos-abiertos"
   }
 ]
