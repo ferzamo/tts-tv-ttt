@@ -1060,6 +1060,42 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-07-las-flores-de-su-boda",
+      "theme": "telenovela",
+      "title": "Las flores de su boda",
+      "synopsis": "Valeria tiene una floristería que se arruina y un marido perfecto, Andrés, que viaja por trabajo de lunes a viernes. Un lunes entra Sofía, una chica rica que se casa el sábado y le encarga rosas blancas para toda la boda, el pedido que salva la tienda. Cuando Sofía le enseña la foto del novio, Valeria se queda helada: es su Andrés. Esa noche él la llama desde su supuesto hotel y de fondo se oye la voz de Sofía. Al día siguiente, Valeria le cuenta la verdad a Sofía, que le da una bofetada por mentirosa, hasta que ve el álbum de boda de Valeria. Lloran juntas y Sofía decide no cancelar la boda: el sábado, la novia será Valeria. El viernes, Andrés vuelve a casa y ve en la mesa el pedido de flores a nombre de Sofía; Valeria finge que es solo una clienta y él jura que no la conoce. El sábado, Sofía le pone su vestido a Valeria. Andrés dice sí, quiero, levanta el velo y encuentra a su esposa. Sofía lo grita delante de todos los invitados, Valeria le da una bofetada por siete años de viajes de trabajo, Sofía le tira el ramo y Andrés huye con pétalos en el pelo. Un mes después, Valeria y Sofía son socias en la floristería, que ahora se llama Las Dos Rosas.",
+      "tropes": [
+        "El marido infiel con doble vida",
+        "La esposa y la novia que se alían para vengarse"
+      ],
+      "characters": [
+        "Valeria Duarte",
+        "Sofía Lagos",
+        "Andrés Molina"
+      ],
+      "setting": "Una floristería de barrio, la casa de Valeria, el camerino de la novia y un salón de bodas de lujo.",
+      "narrator": "hyKxCTlAqtnW188CgltM",
+      "backgrounds": [
+        "floristeria",
+        "cocina",
+        "camerino-novia",
+        "salon-bodas"
+      ],
+      "parts": 3,
+      "created": "2026-12-07",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-23",
+          "hora": 8,
+          "at": "2026-12-23T07:09:01.069Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/51272246697",
+          "telegram": true
+        }
+      ]
     }
   ],
   "avisos": {
