@@ -1,0 +1,1044 @@
+{
+  "id": "2026-12-23-el-lunes-ha-renunciado",
+  "theme": "paridas-random",
+  "title": "El lunes ha renunciado",
+  "synopsis": "Un domingo todo el mundo se acuesta y se despierta en martes: el lunes ha desaparecido. Todos lo celebran menos Noelia, que trabaja en una bolera y solo descansa los lunes. Esa noche entra un hombre triste de traje gris, y cuando ella le dice que el lunes es su día favorito, él rompe a llorar: es Lunes, el de verdad, y ha renunciado porque todos lo odian. Aparece su hermano Viernes, con chaqueta de lentejuelas, y anuncia que el lunes no va a volver. Noelia acoge a Lunes en su sofá y se enamoran, pero Viernes se sienta en su silla del Calendario, la oficina de los días de la semana, y decreta que todos los días serán viernes. Doña Domingo, la madre de todos los días, avisa a Noelia de que ese no es su hijo Viernes, y se duerme a mitad de la explicación. Tras nueve viernes seguidos, el mundo está agotado de bailar. Doña Domingo termina por fin la frase y Noelia le quita la tarjeta de trabajo al impostor: es Viernes Trece, el gemelo malvado al que nadie invita, que tiene al Viernes bueno encerrado en el treinta de febrero. Si Lunes no marca su tarjeta antes de medianoche, será viernes trece para siempre, pero Lunes ha desaparecido. Noelia lo encuentra en una azotea, convencido de que nadie lo quiere, hasta que oye a la ciudad entera gritar que quiere un lunes. Viernes Trece huye con la tarjeta, pero su propia mala suerte lo hace caer en el treinta de febrero. Lunes marca y el mundo por fin duerme. Solo queda un problema: él trabaja justo el único día que ella descansa. Doña Domingo lo arregla dándole algún lunes libre, y así nace el lunes festivo: cada vez que hay uno, es que Lunes tiene una cita con Noelia.",
+  "tropes": [
+    "El día de la semana que renuncia a su trabajo",
+    "Enamorarse del día más odiado",
+    "El gemelo malvado que suplanta a su hermano",
+    "La madre que se duerme en mitad de la gran revelación",
+    "La carrera contra la medianoche"
+  ],
+  "setting": "Una bolera, el piso de Noelia, una azotea en fiesta y el Calendario, la oficina donde trabajan los días de la semana.",
+  "created": "2026-12-23",
+  "narrator": {
+    "voiceId": "cIBxLwfshLYhRB9lCXEg",
+    "name": "Carolina",
+    "gender": "female"
+  },
+  "characters": [
+    {
+      "id": "noelia",
+      "name": "Noelia Pastor",
+      "description": "La protagonista: empleada de una bolera, alegre, cabezota y la única persona del mundo que adora los lunes. 27 años, menuda, piel morena clara, cara redonda con pecas, pelo rizado cobrizo recogido en un moño alto enorme con un lazo amarillo gigante. Lleva una camisa de bolos retro de color turquesa con cuello y franjas amarillas, y unos pendientes largos con forma de bolo blanco con rayas rojas que no se quita nunca.",
+      "gender": "female",
+      "colors": {
+        "skin": "#dba27c",
+        "hair": "#b5532a",
+        "outfit": "#1fb5ad",
+        "eyes": "#4a7a3a",
+        "lips": "#d1495b"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_9",
+      "kind": "human",
+      "voiceId": "J4vZAFDEcpenkMp3f3R9",
+      "voiceName": "Valentina",
+      "arms": true
+    },
+    {
+      "id": "lunes",
+      "name": "Lunes",
+      "description": "El día de la semana más odiado, en persona: el galán triste, tierno y cansado. 38 años, alto y delgado, piel clara, ojeras muy marcadas, cejas caídas, cara larga y guapa, pelo negro liso peinado con raya al lado y un mechón caído sobre la frente. Lleva un traje gris ligeramente arrugado, camisa blanca, una corbata azul torcida y un antifaz de dormir azul marino subido en la frente que no se quita nunca.",
+      "gender": "male",
+      "colors": {
+        "skin": "#ecc6a8",
+        "hair": "#23232b",
+        "outfit": "#7d8590",
+        "eyes": "#4b6b8a",
+        "lips": "#b9736a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_7",
+      "kind": "human",
+      "voiceId": "5egO01tkUjEzu7xSSE8M",
+      "voiceName": "Carmelo",
+      "arms": true
+    },
+    {
+      "id": "viernes",
+      "name": "Viernes",
+      "description": "El villano: el hermano fiestero y presumido de Lunes, que en realidad es su gemelo malvado, Viernes Trece. 32 años, atlético, piel bronceada, sonrisa blanquísima y maliciosa, perilla fina, tupé altísimo de color rubio platino. Lleva una chaqueta de lentejuelas fucsia con solapas negras, camisa negra abierta en el cuello, un collar hawaiano de flores amarillas y unas gafas de sol en forma de estrella subidas sobre el tupé.",
+      "gender": "male",
+      "colors": {
+        "skin": "#c98a5c",
+        "hair": "#f1e3a4",
+        "outfit": "#e0218a",
+        "eyes": "#3b2417",
+        "lips": "#a8564a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_2",
+      "kind": "human",
+      "voiceId": "9F4C8ztpNUmXkdDDbz3J",
+      "voiceName": "Dan",
+      "arms": true
+    },
+    {
+      "id": "dona-domingo",
+      "name": "Doña Domingo",
+      "description": "La madre de todos los días de la semana: sabia, cariñosa y siempre a punto de dormirse. 66 años, robusta, piel rosada, mofletes, ojos entrecerrados de sueño, pelo blanco lleno de rulos grandes de color morado. Lleva una bata acolchada de color lila con cuello de borreguito blanco sobre un camisón de flores, y una almohada de viaje amarilla alrededor del cuello que no se quita nunca.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f0c4b0",
+        "hair": "#f2f0ee",
+        "outfit": "#b79be0",
+        "eyes": "#5c4a3d",
+        "lips": "#c96a7a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_6",
+      "kind": "human",
+      "voiceId": "9oPKasc15pfAbMr7N6Gs",
+      "voiceName": "Valeria",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "salon-piso",
+    "bolera",
+    "sala-calendario",
+    "azotea-fiesta"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "bolera",
+      "description": "Bolera retro de barrio por la noche: tres pistas de madera brillante que se pierden hacia el fondo, con los bolos blancos de rayas rojas colocados bajo un panel de luces de neón rosa y turquesa, un soporte con bolas de colores a un lado, un estante con zapatos de bolos rojos y azules al otro, un banco curvo de color naranja y estrellas de neón en las paredes moradas.",
+      "closestExisting": "bar-karaoke"
+    },
+    {
+      "id": "sala-calendario",
+      "description": "Oficina mágica donde trabajan los días de la semana: una sala muy alta con un reloj dorado gigantesco en la pared del centro, siete escritorios en fila cada uno de un color distinto (el primero, gris, con un sillón grande), una máquina antigua de latón para marcar tarjetas con una palanca, paredes cubiertas de hojas de calendario en blanco, una escalera de mano apoyada en la pared, y al fondo una puertecita morada con candado. Luz cálida y hojas de papel flotando en el aire.",
+      "closestExisting": "oficina"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "El día que faltaba",
+      "hook": "Todos se acostaron en domingo... y se despertaron en martes.",
+      "recap": "",
+      "caption": "El lunes ha desaparecido y solo una persona lo echa de menos. Parte 1/4 #humor #random #storytime #absurdo #lunes",
+      "music": "mysterious-lights",
+      "scenes": [
+        {
+          "background": "salon-piso",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El lunes había desaparecido. La gente lloraba de felicidad y bailaba en la calle. Toda... menos Noelia.",
+              "expression": null
+            },
+            {
+              "speaker": "noelia",
+              "text": "[crying] ¡El lunes era mi único día libre!",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "bolera",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "lunes",
+              "position": "right",
+              "expression": "sad",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, en la bolera donde trabajaba, entró un hombre de traje gris con un café frío en la mano.",
+              "expression": null
+            },
+            {
+              "speaker": "lunes",
+              "text": "[sighs] Una pista para uno, por favor. Siempre es para uno.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bolera",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "lunes",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Lanzó una bola. La bola se paró a la mitad, sin ganas.",
+              "expression": null
+            },
+            {
+              "speaker": "noelia",
+              "text": "¿Un mal día?",
+              "expression": null
+            },
+            {
+              "speaker": "lunes",
+              "text": "Yo soy el mal día.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bolera",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "lunes",
+              "position": "right",
+              "expression": "sad",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lunes",
+              "text": "Dígame la verdad. ¿Usted también odia los lunes?",
+              "expression": null
+            },
+            {
+              "speaker": "noelia",
+              "text": "¿Odiarlos? ¡Es mi día favorito!",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Al hombre se le cayó el café.",
+              "expression": null
+            },
+            {
+              "speaker": "lunes",
+              "text": "[crying] Nadie me había dicho eso en toda la historia.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "bolera",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "lunes",
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "lunes",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Suspiró... y la bolera entera bostezó.",
+              "expression": null
+            },
+            {
+              "speaker": "noelia",
+              "text": "[nervous] ¿Quién es usted?",
+              "expression": null
+            },
+            {
+              "speaker": "lunes",
+              "text": "Soy Lunes. El de verdad. Y acabo de renunciar.",
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "background": "bolera",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "viernes",
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "lunes",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            },
+            {
+              "id": "viernes",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "De golpe se abrió la puerta, explotó una bombilla y entró un hombre con chaqueta de lentejuelas.",
+              "expression": null
+            },
+            {
+              "speaker": "viernes",
+              "text": "[excited] ¡Hermanito! ¡Nadie te echa de menos!",
+              "expression": null
+            },
+            {
+              "speaker": "noelia",
+              "text": "¿Y este quién es?",
+              "expression": "angry"
+            },
+            {
+              "speaker": "viernes",
+              "text": "[mischievously] Soy Viernes, preciosa. Y el lunes no va a volver nunca.",
+              "expression": "smug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Todos los días, viernes",
+      "hook": "Se enamoró del día más odiado de la semana.",
+      "recap": "El lunes ya no existe: Lunes, un hombre triste de traje gris, ha renunciado.",
+      "caption": "Alguien se ha sentado en la silla de Lunes, y no es quien dice ser. Parte 2/4 #humor #random #storytime #absurdo #viernes",
+      "music": "hidden-truth",
+      "scenes": [
+        {
+          "background": "salon-piso",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "lunes",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Noelia le prestó su sofá.",
+              "expression": null
+            },
+            {
+              "speaker": "lunes",
+              "text": "Cada semana, millones de personas me apagan de un manotazo.",
+              "expression": null
+            },
+            {
+              "speaker": "noelia",
+              "text": "Lunes... eso es el despertador.",
+              "expression": null
+            },
+            {
+              "speaker": "lunes",
+              "text": "[crying] Ya, pero me lo tomo personal.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "salon-piso",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "in-love",
+              "action": "approach"
+            },
+            {
+              "id": "lunes",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "noelia",
+              "text": "[tenderly] Pues yo, contigo, duermo hasta las doce.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Lunes sonrió por primera vez, y en toda la ciudad se arreglaron las impresoras.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-piso",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "lunes",
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "lunes",
+              "position": "right",
+              "expression": "in-love",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Iban a besarse cuando el calendario de la pared empezó a temblar. Viernes. Viernes. Todo viernes.",
+              "expression": null
+            },
+            {
+              "speaker": "lunes",
+              "text": "[gasps] ¡Alguien se ha sentado en mi silla!",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "sala-calendario",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "surprised",
+              "action": "enter-left"
+            },
+            {
+              "id": "viernes",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Corrieron al Calendario, la oficina donde trabajan los días. Y allí estaba Viernes, con los pies en la mesa.",
+              "expression": null
+            },
+            {
+              "speaker": "viernes",
+              "text": "[excited] ¡Sorpresa! ¡Desde hoy, todos los días serán viernes!",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "sala-calendario",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lunes",
+              "position": "left",
+              "expression": "angry",
+              "action": "shake"
+            },
+            {
+              "id": "viernes",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lunes",
+              "text": "¡Eso es una locura!",
+              "expression": null
+            },
+            {
+              "speaker": "viernes",
+              "text": "[laughs] Es una fiesta, hermanito. Y tú no estás invitado.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "sala-calendario",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "dona-domingo",
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "dona-domingo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En un rincón roncaba una señora en bata: doña Domingo, la madre de todos los días. Abrió un ojo.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-domingo",
+              "text": "[whispers] Niña, ten cuidado. Ese de ahí... no es mi hijo Viernes.",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y se volvió a dormir.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "El gemelo al que nadie invita",
+      "hook": "Llevaban nueve viernes seguidos... y ya nadie podía más.",
+      "recap": "Viernes le robó el puesto a Lunes, pero su propia madre dice que ese no es Viernes.",
+      "caption": "Nueve viernes seguidos y un secreto escondido en febrero. Parte 3/4 #humor #random #storytime #absurdo #viernestrece",
+      "music": "evil-incoming",
+      "scenes": [
+        {
+          "background": "azotea-fiesta",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "viernes",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "La gente bailaba llorando. Una abuela llevaba cuatro días atrapada en una conga.",
+              "expression": null
+            },
+            {
+              "speaker": "viernes",
+              "text": "[shouts] ¡Que nadie se siente! ¡Es viernes!",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "bolera",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "lunes",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "noelia",
+              "text": "[desperate] ¡Tienes que volver, Lunes! ¡El mundo te necesita!",
+              "expression": null
+            },
+            {
+              "speaker": "lunes",
+              "text": "El mundo necesita dormir. A mí no me quiere nadie.",
+              "expression": null
+            },
+            {
+              "speaker": "noelia",
+              "text": "[tenderly] Te quiero yo.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "bolera",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "dona-domingo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces apareció doña Domingo. Había tardado nueve días en terminar la frase.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-domingo",
+              "text": "Como iba diciendo... ¡ese hombre es un impostor!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "sala-calendario",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "dona-domingo",
+              "position": "left",
+              "expression": "angry",
+              "action": "slap"
+            },
+            {
+              "id": "viernes",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En el Calendario, doña Domingo le dio una bofetada en bata y zapatillas.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-domingo",
+              "text": "[angry] ¡Enseña tu tarjeta de trabajo, sinvergüenza!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "sala-calendario",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "viernes",
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "viernes",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Noelia se la arrancó del bolsillo. Ponía Viernes... y detrás, un número.",
+              "expression": null
+            },
+            {
+              "speaker": "noelia",
+              "text": "[gasps] ¡Trece!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "viernes",
+              "text": "[laughs] Viernes Trece. El gemelo malvado al que nadie invita.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "sala-calendario",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lunes",
+              "position": "left",
+              "expression": "angry",
+              "action": "exit-left"
+            },
+            {
+              "id": "viernes",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lunes",
+              "text": "¿Dónde está mi hermano?",
+              "expression": null
+            },
+            {
+              "speaker": "viernes",
+              "text": "Encerrado en el treinta de febrero. Allí nadie busca.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "sala-calendario",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "noelia",
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "viernes",
+              "position": "right",
+              "expression": "smug",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "viernes",
+              "text": "Si Lunes no marca su tarjeta antes de medianoche... ¡será viernes trece para siempre!",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Faltaban diez minutos. Noelia se giró para avisar a Lunes.",
+              "expression": null
+            },
+            {
+              "speaker": "noelia",
+              "text": "[nervous] ¿Lunes? ¡¿Lunes?!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Lunes ya no estaba.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Una pista para dos",
+      "hook": "En diez minutos sería viernes trece... para siempre.",
+      "recap": "Viernes Trece robó la semana. Solo Lunes puede pararlo, pero ha huido.",
+      "caption": "La verdadera razón por la que existen los lunes festivos. Parte 4/4 #humor #random #storytime #absurdo #lunes",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "azotea-fiesta",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "surprised",
+              "action": "enter-left"
+            },
+            {
+              "id": "lunes",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Noelia lo encontró en una azotea, llorando detrás de una tarta.",
+              "expression": null
+            },
+            {
+              "speaker": "lunes",
+              "text": "[crying] ¿Para qué voy a volver? Todos me odian.",
+              "expression": null
+            },
+            {
+              "speaker": "noelia",
+              "text": "[tenderly] Escucha.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "azotea-fiesta",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "lunes",
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "lunes",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Abajo, la ciudad entera, con los pies hinchados, gritaba: ¡queremos lunes!",
+              "expression": null
+            },
+            {
+              "speaker": "lunes",
+              "text": "[gasps] ¿Me echan... de menos?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "noelia",
+              "text": "[shouts] ¡Corre!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "sala-calendario",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lunes",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "viernes",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Quedaba un minuto. Viernes Trece agarró la tarjeta de Lunes y echó a correr.",
+              "expression": null
+            },
+            {
+              "speaker": "viernes",
+              "text": "[laughs] ¡Nadie volverá a madrugar jamás!",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "sala-calendario",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "viernes",
+          "characters": [
+            {
+              "id": "viernes",
+              "position": "center",
+              "expression": "surprised",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero rompió un espejo, tiró la sal y pasó por debajo de una escalera.",
+              "expression": null
+            },
+            {
+              "speaker": "viernes",
+              "text": "[nervous] Ay, no. Qué mala suerte.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y cayó de cabeza en el treinta de febrero. De allí salió el Viernes bueno, bailando.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "sala-calendario",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lunes",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "dona-domingo",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "A las doce en punto, Lunes marcó su tarjeta. Y el mundo, por fin, durmió.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-domingo",
+              "text": "[tenderly] Qué orgullosa estoy, hijo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "sala-calendario",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "lunes",
+              "position": "center",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "dona-domingo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "noelia",
+              "text": "[sad] Pero yo solo descanso los lunes...",
+              "expression": null
+            },
+            {
+              "speaker": "lunes",
+              "text": "Y yo los lunes trabajo.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-domingo",
+              "text": "[sighs] Pues tómate alguno libre, hijo. Y déjenme dormir.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bolera",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "noelia",
+              "position": "left",
+              "expression": "in-love",
+              "action": "hug"
+            },
+            {
+              "id": "lunes",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lunes",
+              "text": "[tenderly] Una pista para dos, por favor.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Noelia lo besó. Por eso existen los lunes festivos: porque ese día... Lunes tiene una cita.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-23T10:44:18.368Z"
+}

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1920">
+  <defs>
+    <linearGradient id="pared" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a4a2c"/>
+      <stop offset="1" stop-color="#d08a4a"/>
+    </linearGradient>
+    <radialGradient id="luz" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff0b8" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#fff0b8" stop-opacity="0"/>
+    </radialGradient>
+    <g id="hoja">
+      <rect x="-50" y="-60" width="106" height="126" fill="#5a2c18" opacity="0.3"/>
+      <rect x="-54" y="-66" width="106" height="126" rx="4" fill="#fff6e2"/>
+      <path d="M-50 -66 L48 -66 Q52 -66 52 -62 L52 -40 L-54 -40 L-54 -62 Q-54 -66 -50 -66 Z"/>
+      <path fill="none" stroke="#dcc9a6" stroke-width="3" d="M-46 -20 L44 -20 M-46 0 L44 0 M-46 20 L44 20 M-46 40 L44 40 M-24 -32 L-24 52 M-1 -32 L-1 52 M22 -32 L22 52"/>
+      <g fill="#6b3a20"><circle cx="-28" cy="-60" r="5"/><circle cx="26" cy="-60" r="5"/></g>
+    </g>
+    <g id="mesa">
+      <rect x="6" y="20" width="138" height="150"/>
+      <rect x="6" y="20" width="138" height="18" fill="#000000" opacity="0.2"/>
+      <rect x="20" y="52" width="110" height="42" rx="6" fill="#ffffff" opacity="0.22"/>
+      <rect x="20" y="106" width="110" height="42" rx="6" fill="#ffffff" opacity="0.22"/>
+      <circle cx="75" cy="73" r="7" fill="#ffe08a"/><circle cx="75" cy="127" r="7" fill="#ffe08a"/>
+      <rect x="-2" y="0" width="154" height="24" rx="7"/>
+      <rect x="-2" y="0" width="154" height="9" rx="4" fill="#ffffff" opacity="0.35"/>
+    </g>
+    <g id="silla">
+      <path d="M-42 90 L-42 22 C-42 -8 42 -8 42 22 L42 90 Z"/>
+      <path fill="#ffffff" opacity="0.2" d="M-28 90 L-28 30 C-28 10 28 10 28 30 L28 90 Z"/>
+    </g>
+    <g id="lampara">
+      <path fill="none" stroke="#a8761e" stroke-width="7" stroke-linecap="round" d="M0 -4 L0 -46"/>
+      <rect x="-20" y="-8" width="40" height="9" rx="4" fill="#a8761e"/>
+      <path d="M-34 -44 C-32 -76 32 -76 34 -44 Z"/>
+      <ellipse cx="0" cy="-43" rx="28" ry="6" fill="#fff3c0"/>
+    </g>
+    <g id="papeles">
+      <rect x="-30" y="-10" width="60" height="10" rx="2" fill="#e8d8b8"/><rect x="-26" y="-20" width="58" height="10" rx="2" fill="#fff6e2"/><rect x="-31" y="-30" width="58" height="10" rx="2" fill="#f3e4c6"/>
+    </g>
+    <path id="hora" d="M-9 -206 L9 -206 L7 -168 L-7 -168 Z"/>
+  </defs>
+  <rect width="1440" height="1920" fill="url(#pared)"/>
+  <path fill="#6b3a20" d="M0 0 L1440 0 L1440 70 L0 70 Z"/>
+  <path fill="#d9a23a" d="M0 70 L1440 70 L1440 84 L0 84 Z"/>
+  <g fill="#c0574a">
+    <use href="#hoja" transform="translate(110 210) rotate(-3)"/>
+    <use href="#hoja" transform="translate(380 190) rotate(-4)"/>
+    <use href="#hoja" transform="translate(245 520) rotate(-3)"/>
+    <use href="#hoja" transform="translate(1340 370) rotate(3)"/>
+    <use href="#hoja" transform="translate(940 720) rotate(4)"/>
+    <use href="#hoja" transform="translate(1210 860) rotate(2)"/>
+  </g>
+  <g fill="#3f8f8a">
+    <use href="#hoja" transform="translate(246 200) rotate(3)"/>
+    <use href="#hoja" transform="translate(1060 190) rotate(3)"/>
+    <use href="#hoja" transform="translate(110 530) rotate(4)"/>
+    <use href="#hoja" transform="translate(1340 210) rotate(-4)"/>
+    <use href="#hoja" transform="translate(1210 700) rotate(-3)"/>
+    <use href="#hoja" transform="translate(380 510) rotate(3)"/>
+    <use href="#hoja" transform="translate(110 850) rotate(-2)"/>
+  </g>
+  <g fill="#d98a2b">
+    <use href="#hoja" transform="translate(110 370) rotate(2)"/>
+    <use href="#hoja" transform="translate(250 360) rotate(-2)"/>
+    <use href="#hoja" transform="translate(386 350) rotate(3)"/>
+    <use href="#hoja" transform="translate(1205 540) rotate(3)"/>
+    <use href="#hoja" transform="translate(1340 530) rotate(-2)"/>
+    <use href="#hoja" transform="translate(1340 850) rotate(-3)"/>
+    <use href="#hoja" transform="translate(110 690) rotate(3)"/>
+  </g>
+  <g fill="#7a5aa8">
+    <use href="#hoja" transform="translate(1200 200) rotate(-3)"/>
+    <use href="#hoja" transform="translate(1060 540) rotate(-4)"/>
+    <use href="#hoja" transform="translate(1205 370) rotate(-2)"/>
+    <use href="#hoja" transform="translate(1340 690) rotate(3)"/>
+    <use href="#hoja" transform="translate(250 680) rotate(3)"/>
+    <use href="#hoja" transform="translate(560 740) rotate(-3)"/>
+  </g>
+  <circle cx="720" cy="380" r="470" fill="url(#luz)"/>
+  <g transform="translate(720 380)">
+    <circle cx="8" cy="14" r="272" fill="#5a2c18" opacity="0.35"/>
+    <circle r="268" fill="#a8761e"/>
+    <circle r="256" fill="#f2bf3c"/>
+    <circle r="228" fill="#b98420"/>
+    <circle r="218" fill="#fff3d2"/>
+    <circle r="150" fill="none" stroke="#ecd6a0" stroke-width="6"/>
+    <path fill="none" stroke="#fff0b3" stroke-width="10" stroke-linecap="round" d="M-226 -86 C-196 -168 -130 -218 -54 -236"/>
+    <g fill="#7a4a1c">
+      <use href="#hora"/><use href="#hora" transform="rotate(30)"/><use href="#hora" transform="rotate(60)"/><use href="#hora" transform="rotate(90)"/><use href="#hora" transform="rotate(120)"/><use href="#hora" transform="rotate(150)"/><use href="#hora" transform="rotate(180)"/><use href="#hora" transform="rotate(210)"/><use href="#hora" transform="rotate(240)"/><use href="#hora" transform="rotate(270)"/><use href="#hora" transform="rotate(300)"/><use href="#hora" transform="rotate(330)"/>
+    </g>
+    <path fill="#4a2814" transform="rotate(-10)" d="M-9 20 L-12 -80 L0 -124 L12 -80 L9 20 Z"/>
+    <path fill="#4a2814" transform="rotate(-54)" d="M-7 26 L-9 -130 L0 -182 L9 -130 L7 26 Z"/>
+    <circle r="22" fill="#d9a23a"/><circle r="10" fill="#7a4a1c"/>
+  </g>
+  <g>
+    <path fill="#4a2558" d="M632 1010 L632 770 C632 672 808 672 808 770 L808 1010 Z"/>
+    <path fill="#8a4fb0" d="M648 1010 L648 774 C648 690 792 690 792 774 L792 1010 Z"/>
+    <path fill="#a56bcb" d="M664 1010 L664 780 C664 712 776 712 776 780 L776 1010 Z"/>
+    <path fill="none" stroke="#8a4fb0" stroke-width="6" d="M701 734 L701 1010 M739 734 L739 1010"/>
+    <path fill="#d9a23a" d="M640 782 L800 782 L800 798 L640 798 Z"/>
+    <path fill="none" stroke="#c9ced8" stroke-width="11" d="M702 838 L702 818 C702 794 738 794 738 818 L738 838"/>
+    <rect x="686" y="834" width="68" height="58" rx="10" fill="#f2bf3c"/>
+    <rect x="686" y="834" width="68" height="14" rx="7" fill="#ffe08a"/>
+    <path fill="#5a3410" d="M720 854 C711 854 709 866 716 870 L713 883 L727 883 L724 870 C731 866 729 854 720 854 Z"/>
+  </g>
+  <g>
+    <rect x="388" y="616" width="134" height="250" rx="16" fill="#5a2c18" opacity="0.35"/>
+    <path fill="#a8761e" d="M376 640 C376 584 508 584 508 640 L508 850 L376 850 Z"/>
+    <path fill="#d9a23a" d="M388 644 C388 600 496 600 496 644 L496 838 L388 838 Z"/>
+    <circle cx="442" cy="664" r="38" fill="#8a5a14"/><circle cx="442" cy="664" r="31" fill="#fff3d2"/>
+    <path fill="none" stroke="#4a2814" stroke-width="5" stroke-linecap="round" d="M442 664 L442 644 M442 664 L456 670"/>
+    <rect x="402" y="718" width="80" height="16" rx="6" fill="#4a2814"/>
+    <path fill="#fff6e2" d="M414 726 L470 726 L470 786 L414 786 Z"/>
+    <path fill="none" stroke="#dcc9a6" stroke-width="4" d="M422 744 L462 744 M422 758 L462 758 M422 772 L462 772"/>
+    <path fill="none" stroke="#ffe9a0" stroke-width="6" stroke-linecap="round" d="M400 646 C402 626 416 616 432 612"/>
+    <g fill="#8a5a14"><circle cx="402" cy="822" r="6"/><circle cx="482" cy="822" r="6"/></g>
+    <circle cx="512" cy="760" r="17" fill="#8a5a14"/>
+    <path fill="none" stroke="#a8761e" stroke-width="13" stroke-linecap="round" d="M512 760 L552 676"/>
+    <circle cx="554" cy="668" r="19" fill="#c0302e"/><circle cx="548" cy="662" r="6" fill="#f08a80"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#5a2c18" stroke-width="16" opacity="0.3" d="M1012 1010 L1092 240 M1124 1010 L1176 240"/>
+    <path stroke="#7a451f" stroke-width="13" d="M1008 920 L1118 920 M1016 840 L1124 840 M1024 760 L1130 760 M1032 680 L1136 680 M1040 600 L1140 600 M1049 520 L1146 520 M1057 440 L1151 440 M1065 360 L1156 360 M1073 280 L1162 280"/>
+    <path stroke="#9c5f2c" stroke-width="18" d="M998 1010 L1078 234 M1112 1010 L1164 234"/>
+  </g>
+  <path fill="#8a4a2c" d="M0 1010 L1440 1010 L1440 1920 L0 1920 Z"/>
+  <path fill="#6b3a20" d="M0 996 L1440 996 L1440 1014 L0 1014 Z"/>
+  <path fill="none" stroke="#743c22" stroke-width="5" d="M0 1180 L1440 1180 M0 1300 L1440 1300 M0 1450 L1440 1450 M0 1640 L1440 1640 M200 1014 L120 1180 M560 1014 L530 1180 M900 1014 L920 1180 M1240 1014 L1310 1180 M330 1180 L270 1300 M740 1180 L740 1300 M1130 1180 L1180 1300 M120 1300 L20 1450 M520 1300 L480 1450 M960 1300 L990 1450 M1360 1300 L1440 1420 M300 1450 L220 1640 M720 1450 L720 1640 M1190 1450 L1270 1640"/>
+  <ellipse cx="720" cy="1520" rx="620" ry="230" fill="#7a2434"/>
+  <ellipse cx="720" cy="1520" rx="570" ry="200" fill="none" stroke="#d9a23a" stroke-width="12"/>
+  <ellipse cx="720" cy="1520" rx="400" ry="130" fill="#93303f"/>
+  <g>
+    <path fill="#565c66" d="M140 960 L140 800 C140 716 340 716 340 800 L340 960 Z"/>
+    <path fill="#8a9099" d="M156 960 L156 806 C156 734 324 734 324 806 L324 960 Z"/>
+    <g fill="#565c66"><circle cx="205" cy="808" r="6"/><circle cx="240" cy="796" r="6"/><circle cx="275" cy="808" r="6"/><circle cx="222" cy="846" r="6"/><circle cx="258" cy="846" r="6"/></g>
+    <path fill="#6d747f" d="M118 880 C118 852 164 852 164 880 L164 970 L118 970 Z M316 880 C316 852 362 852 362 880 L362 970 L316 970 Z"/>
+    <use href="#silla" transform="translate(400 868)" fill="#a8302a"/>
+    <use href="#silla" transform="translate(560 868)" fill="#c0681a"/>
+    <use href="#silla" transform="translate(880 868)" fill="#357a40"/>
+    <use href="#silla" transform="translate(1040 868)" fill="#2c5c96"/>
+    <use href="#silla" transform="translate(1200 868)" fill="#a83a78"/>
+  </g>
+  <g>
+    <ellipse cx="720" cy="1118" rx="600" ry="22" fill="#4a2010" opacity="0.4"/>
+    <use href="#mesa" transform="translate(165 944)" fill="#7d848e"/>
+    <use href="#mesa" transform="translate(325 944)" fill="#d9483b"/>
+    <use href="#mesa" transform="translate(485 944)" fill="#ef8a2b"/>
+    <use href="#mesa" transform="translate(645 944)" fill="#f0bd2c"/>
+    <use href="#mesa" transform="translate(805 944)" fill="#4fa85a"/>
+    <use href="#mesa" transform="translate(965 944)" fill="#3f7fc4"/>
+    <use href="#mesa" transform="translate(1125 944)" fill="#dd5a9c"/>
+    <use href="#papeles" transform="translate(204 944)"/>
+    <use href="#lampara" transform="translate(280 944)" fill="#565c66"/>
+    <use href="#lampara" transform="translate(362 944)" fill="#d9483b"/>
+    <use href="#papeles" transform="translate(598 944)"/>
+    <use href="#papeles" transform="translate(850 944)"/>
+    <use href="#lampara" transform="translate(922 944)" fill="#4fa85a"/>
+    <use href="#papeles" transform="translate(1078 944)"/>
+    <use href="#lampara" transform="translate(1240 944)" fill="#dd5a9c"/>
+  </g>
+  <g stroke="#dcc9a6" stroke-width="3" fill="#fffaf0">
+    <path d="M470 150 C496 138 520 146 544 134 L560 196 C536 208 512 200 486 212 Z"/>
+    <path d="M900 620 C924 632 946 622 970 634 L956 694 C932 682 910 692 886 680 Z"/>
+    <path d="M286 590 C308 574 332 580 352 564 L376 616 C356 632 332 626 310 642 Z"/>
+    <path d="M1000 330 C1024 338 1046 326 1070 334 L1062 392 C1038 384 1016 396 992 388 Z"/>
+    <path d="M590 676 C608 664 628 668 644 656 L660 698 C644 710 624 706 606 718 Z"/>
+    <path d="M880 130 C900 138 918 130 938 138 L930 186 C910 178 892 186 872 178 Z"/>
+    <path d="M60 1000 C84 988 108 996 130 984 L144 1040 C122 1052 98 1044 74 1056 Z"/>
+    <path d="M1310 1010 C1334 1020 1356 1010 1380 1020 L1368 1078 C1344 1068 1322 1078 1298 1068 Z"/>
+  </g>
+</svg>
