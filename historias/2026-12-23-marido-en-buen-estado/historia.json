@@ -1736,27 +1736,55 @@
               "id": "don-eladio",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "griselda",
               "position": "right",
               "expression": "crying",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "griselda",
               "text": "[crying] ¡Treinta años, Eladio! [shouts] ¡Treinta años por un pan!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "griselda",
+                "action": "point",
+                "target": "don-eladio"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "don-eladio",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "don-eladio",
               "text": "[nervous] Había fila.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "don-eladio",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "don-eladio"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -1767,32 +1795,67 @@
               "id": "don-eladio",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "griselda",
               "position": "right",
               "expression": "crying",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Se perdió volviendo a casa y alguien lo entregó en la oficina.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "don-eladio",
               "text": "[sad] Nadie vino a reclamarme. Así que me dieron trabajo.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "don-eladio",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "don-eladio"
+              }
             },
             {
               "speaker": "griselda",
               "text": "[sobbing] Te busqué en cada marido perdido. Y nunca eras tú.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "griselda",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "don-eladio",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "griselda"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "salon-mansion",
@@ -1803,43 +1866,90 @@
               "id": "don-eladio",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             },
             {
               "id": "paloma",
               "position": "center",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "griselda",
               "position": "right",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Paloma, llorando, sacó el formulario.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "paloma",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "paloma"
+              }
             },
             {
               "speaker": "paloma",
               "text": "¿Reclama usted a este marido?",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "paloma",
+                "action": "lean-in",
+                "target": "griselda"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "paloma"
+              }
             },
             {
               "speaker": "griselda",
               "text": "[tenderly] Lo reclamo.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "griselda",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "griselda"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Los otros once quedaron libres. Cuatro pidieron quedarse.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "griselda",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "interior-autobus",
@@ -1850,32 +1960,68 @@
               "id": "paloma",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ulises",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En el autobús, Paloma se sentó lejos de Ulises.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "paloma",
+                "action": "turn-away",
+                "target": "ulises"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "paloma",
               "text": "[angry] ¿Por qué escribiste esa etiqueta?",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "paloma",
+                "action": "hands-on-hips",
+                "target": "ulises"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "paloma"
+              }
             },
             {
               "speaker": "ulises",
               "text": "[nervous] Soy el señor de los paraguas.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "ulises",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ulises"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "interior-autobus",
@@ -1886,32 +2032,71 @@
               "id": "paloma",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ulises",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "ulises",
               "text": "Perdía uno cada semana para que me lo devolvieras tú.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "ulises",
+                "action": "lean-in",
+                "target": "paloma"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ulises"
+              }
             },
             {
               "speaker": "ulises",
               "text": "[sad] Nunca levantaste la vista del formulario.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "paloma",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ulises",
               "text": "[tenderly] Me quedé sin paraguas. Así que me perdí yo.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "ulises",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ulises"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "interior-autobus",
@@ -1922,32 +2107,71 @@
               "id": "paloma",
               "position": "left",
               "expression": "crying",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "ulises",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "paloma",
               "text": "[crying] ¿Y por qué pusiste marido?",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "paloma",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "paloma"
+              }
             },
             {
               "speaker": "ulises",
               "text": "[tenderly] Por ir adelantando.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "ulises",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ulises"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Paloma lo besó y el autobús entero aplaudió.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "paloma",
+                "action": "kiss",
+                "target": "ulises"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "parada-autobus",
@@ -1958,27 +2182,52 @@
               "id": "don-eladio",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "griselda",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Don Eladio sigue comprando pan, pero ella lo acompaña.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "griselda",
+                "action": "walk-to",
+                "target": "don-eladio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "griselda",
               "text": "[mischievously] Por si hay fila.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "griselda",
+                "action": "lean-in",
+                "target": "don-eladio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "griselda"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "objetos-perdidos",
@@ -1989,27 +2238,52 @@
               "id": "paloma",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ulises",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Ulises lleva una etiqueta nueva: reclamado.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ulises",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ulises"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y cada lunes, cuarenta mujeres preguntan si ha llegado alguno más.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "paloma",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         }
       ]
     }

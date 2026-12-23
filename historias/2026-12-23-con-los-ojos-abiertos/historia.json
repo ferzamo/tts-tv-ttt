@@ -128,26 +128,57 @@
               "id": "aurora",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Tras tres años a oscuras, Aurora, la pintora, abrió los ojos y vio azul.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Era pintura, en sus manos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aurora",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aurora",
               "text": "[gasps] ¡Veo! [crying] ¡Puedo ver!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "aurora",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "aurora"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "invernadero",
@@ -158,38 +189,74 @@
               "id": "aurora",
               "position": "left",
               "expression": "happy",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "rodrigo",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lorena",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Corrió al invernadero a contárselo a Rodrigo, su marido perfecto.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rodrigo",
               "text": "Buenos días, mi vida. Por fin solos.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "rodrigo",
+                "action": "hand-on-heart",
+                "target": "aurora"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lorena",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "rodrigo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Pero no estaban solos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lorena",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "invernadero",
@@ -200,43 +267,87 @@
               "id": "aurora",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lorena",
               "position": "center",
               "expression": "smug",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             },
             {
               "id": "rodrigo",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "A su lado había una mujer descalza, con la bata de Aurora.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lorena",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lorena"
+              }
             },
             {
               "speaker": "narrator",
               "text": "La desconocida le pasó la mano ante los ojos. Aurora no parpadeó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lorena",
+                "action": "walk-to",
+                "target": "aurora"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aurora",
               "text": "[nervous] ¿Hay alguien más?",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "aurora"
+              }
             },
             {
               "speaker": "rodrigo",
               "text": "Nadie, cariño. Es el viento.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "rodrigo",
+                "action": "shake-head",
+                "target": "aurora"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "rodrigo"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "invernadero",
@@ -247,38 +358,78 @@
               "id": "aurora",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rodrigo",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lorena",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Y besó a la otra.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rodrigo",
+                "action": "kiss",
+                "target": "lorena"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "aurora",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rodrigo",
               "text": "[tenderly] Yo solo tengo ojos para ti.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "rodrigo",
+                "action": "hand-on-heart",
+                "target": "lorena"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Aurora sonrió y se tomó el café.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aurora",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "aurora"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "jardin-noche",
@@ -289,38 +440,71 @@
               "id": "aurora",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             },
             {
               "id": "lorena",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rodrigo",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche los espió en el jardín.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lorena",
               "text": "[whispers] ¿Y si un día vuelve a ver?",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "lorena",
+                "action": "lean-in",
+                "target": "rodrigo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lorena"
+              }
             },
             {
               "speaker": "rodrigo",
               "text": "Imposible. [mischievously] Para eso son las gotas.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "rodrigo",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "rodrigo"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "jardin-noche",
@@ -331,26 +515,64 @@
               "id": "aurora",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Las gotas que él le ponía cada noche, con un beso.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aurora",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y esa semana se le había roto el frasco.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aurora",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "aurora",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aurora",
               "text": "[whispers] No me estaba curando... [crying] me estaba dejando ciega.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "aurora",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "aurora"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "estudio-pintura",
@@ -361,27 +583,55 @@
               "id": "aurora",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rodrigo",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces Rodrigo entró con un frasco nuevo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aurora",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rodrigo",
               "text": "[tenderly] Abre bien los ojos, mi amor.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "rodrigo",
+                "action": "lean-in",
+                "target": "aurora"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "aurora",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -402,32 +652,67 @@
               "id": "aurora",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rodrigo",
               "position": "right",
               "expression": "smug",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "rodrigo",
               "text": "No te muevas, cariño. Son por tu bien.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "rodrigo",
+                "action": "lean-in",
+                "target": "aurora"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aurora",
               "text": "[nervous] Déjame a mí. Quiero aprender a hacerlo sola.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "aurora",
+                "action": "step-back",
+                "target": "rodrigo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Se las echó en la mejilla, como lágrimas. Él no lo notó.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "rodrigo",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "aurora"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "estudio-pintura",
@@ -438,21 +723,37 @@
               "id": "aurora",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Cuando se quedó sola, cambió las gotas por agua.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aurora",
               "text": "[whispers] Ahora me toca mirar a mí.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "aurora"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "estudio-pintura",
@@ -463,27 +764,51 @@
               "id": "aurora",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rodrigo",
               "position": "right",
               "expression": "neutral",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Cada semana, Aurora pintaba un cuadro a ciegas. Y Rodrigo siempre decía lo mismo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "rodrigo",
               "text": "[sighs] Es horrible, mi vida. Pero te lo guardo con los demás.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "rodrigo",
+                "action": "shake-head",
+                "target": "aurora"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "aurora",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "rodrigo"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "estudio-pintura",
@@ -494,26 +819,57 @@
               "id": "aurora",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa tarde abrió el armario donde él los guardaba.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Estaba vacío. Ni un solo cuadro.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aurora",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "aurora"
+              }
             },
             {
               "speaker": "aurora",
               "text": "[gasps] ¿Dónde están?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "aurora",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "jardin-noche",
@@ -524,33 +880,58 @@
               "id": "rodrigo",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lorena",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ivan",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche llegó Iván, dueño de una gran galería de arte.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ivan",
               "text": "[excited] ¡Sus cuadros se venden por una fortuna, señora!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "ivan",
+                "action": "hand-on-heart",
+                "target": "lorena"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "rodrigo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "jardin-noche",
@@ -561,27 +942,52 @@
               "id": "aurora",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lorena",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Aurora, detrás de los rosales, vio a la mujer descalza... con tacones y sus perlas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lorena",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aurora",
               "text": "[whispers] Son mis cuadros.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "aurora",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "aurora"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "jardin-noche",
@@ -592,38 +998,74 @@
               "id": "rodrigo",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             },
             {
               "id": "lorena",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ivan",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "ivan",
               "text": "Es un honor conocer por fin a la artista.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "ivan",
+                "action": "lean-in",
+                "target": "lorena"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ivan"
+              }
             },
             {
               "speaker": "narrator",
               "text": "La mujer le dio la mano, sonriendo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lorena",
+                "action": "walk-to",
+                "target": "ivan"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lorena",
               "text": "Encantada. [mischievously] Soy Aurora Campos.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "rodrigo",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "lorena"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },

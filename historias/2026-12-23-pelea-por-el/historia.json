@@ -1432,37 +1432,83 @@
               "id": "julia",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "esteban",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El sábado, en directo, Esteban hacía de marido perfecto.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "esteban",
               "text": "[tenderly] Julia es la única canción de mi vida.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "esteban",
+                "action": "hand-on-heart",
+                "target": "julia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "julia",
               "text": "Qué frase tan bonita. ¿Se la has dicho a otra?",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "julia",
+                "action": "lean-in",
+                "target": "esteban"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "esteban",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "julia"
+              }
             },
             {
               "speaker": "esteban",
               "text": "¡Jamás!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "esteban",
+                "action": "shake-head",
+                "target": "julia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "esteban"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "estudio-radio",
@@ -1473,27 +1519,51 @@
               "id": "julia",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "esteban",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "julia",
               "text": "Entonces abro las líneas. Si alguien la conoce, que llame.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "julia",
+                "action": "hands-on-hips",
+                "target": "esteban"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "julia"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Se encendió una luz en el teléfono. Luego tres. Luego todas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "julia",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "julia"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "estudio-radio",
@@ -1504,27 +1574,55 @@
               "id": "julia",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "esteban",
               "position": "right",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Una dentista. Una azafata. Dos primas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "julia",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "esteban",
               "text": "[nervous] ¡Se han equivocado de número!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "esteban",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "julia",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "esteban"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "estudio-radio",
@@ -1535,38 +1633,78 @@
               "id": "julia",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "esteban",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             },
             {
               "id": "miranda",
               "position": "right",
               "expression": "crying",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "miranda",
               "text": "[sobbing] ¡A mí me prometiste una boda!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "miranda",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "julia",
               "text": "Ponte en la fila, Miranda. Eres la número catorce.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "julia",
+                "action": "point",
+                "target": "miranda"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "miranda",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Se quedó sin hombre, sin trabajo y sin amiga.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "miranda",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "estudio-radio",
@@ -1577,37 +1715,84 @@
               "id": "esteban",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "dona-carmen",
               "position": "right",
               "expression": "angry",
-              "action": "slap"
+              "action": "slap",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entró doña Carmen, con el reloj bajo el brazo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "dona-carmen",
+                "action": "hands-on-hips",
+                "target": "esteban"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "esteban",
               "text": "[desperate] ¡Mamá, ayúdame!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "esteban",
+                "action": "walk-to",
+                "target": "dona-carmen"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "dona-carmen",
               "text": "[angry] ¡Esto es por mi nuera!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "dona-carmen",
+                "action": "slap",
+                "target": "esteban"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y el reloj cantó. Cucú. Cucú. Cucú.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "esteban",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "esteban"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "calle-lluvia",
@@ -1618,21 +1803,41 @@
               "id": "esteban",
               "position": "center",
               "expression": "surprised",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esteban huyó. En la calle lo esperaban las otras trece.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "esteban",
               "text": "[nervous] Chicas... ¡puedo explicarlo!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "esteban",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "esteban"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "estudio-radio",
@@ -1643,32 +1848,67 @@
               "id": "julia",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "dona-carmen",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Un mes después, Julia y su suegra presentan juntas el programa.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Llamó un hombre tímido, sin frases bonitas. Quería invitar a Julia a un café.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "julia",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "dona-carmen",
               "text": "[excited] ¡Ese sí, hija! ¡Pelea por él!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "dona-carmen",
+                "action": "point",
+                "target": "julia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "julia",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "dona-carmen"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }

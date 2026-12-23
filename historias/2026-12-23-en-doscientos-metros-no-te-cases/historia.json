@@ -132,26 +132,60 @@
               "id": "candela",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Candela frenó en seco. Se casaba al día siguiente.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "candela",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "candela",
               "text": "[nervous] Perdona... ¿qué has dicho?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "candela",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "candela"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y el navegador contestó: gire a la derecha y cancele la boda.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "candela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": null
         },
         {
           "background": "rotonda",
@@ -162,21 +196,45 @@
               "id": "candela",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Llevaba cinco años obedeciéndolo, y siempre le daba las gracias.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "candela",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "candela",
               "text": "[sighs] Será una avería. Gracias igualmente.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "candela",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "candela"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "oficina",
@@ -187,37 +245,86 @@
               "id": "candela",
               "position": "left",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "damian",
               "position": "right",
               "expression": "smug",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Se lo contó a su prometido, Damián Redondo, el rey de las rotondas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "candela",
+                "action": "walk-to",
+                "target": "damian"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "candela",
               "text": "El navegador dice que no me case contigo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "damian",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "candela"
+              }
             },
             {
               "speaker": "damian",
               "text": "[shouts] ¡Apágalo! ¡Las máquinas son muy celosas!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "damian",
+                "action": "point",
+                "target": "candela"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "candela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Su peinado en espiral perdió una vuelta.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "damian",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "damian"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "oficina",
@@ -228,32 +335,64 @@
               "id": "candela",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "damian",
               "position": "right",
               "expression": "smug",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "damian",
               "text": "[mischievously] Mañana, mi amor, tú solo trae las llaves de tu casa.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "damian",
+                "action": "lean-in",
+                "target": "candela"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "damian"
+              }
             },
             {
               "speaker": "candela",
               "text": "¿A la boda?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "damian",
               "text": "Es... una tradición romántica.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "damian",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "rotonda",
@@ -264,26 +403,60 @@
               "id": "candela",
               "position": "center",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, el navegador insistió: en la rotonda, tome la salida cero.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "candela",
               "text": "¡La salida cero no existe!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "candela",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "candela"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Pero existía. Era una trampilla, justo en el centro.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "candela",
+                "action": "step-back",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "candela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "central-navegador",
@@ -294,21 +467,41 @@
               "id": "candela",
               "position": "left",
               "expression": "surprised",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Abajo había un mapa gigante, miles de lucecitas y un micrófono.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "candela",
               "text": "[whispers] ¿Hola? ¿Hay alguien?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "candela",
+                "action": "lean-in",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "candela"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "central-navegador",
@@ -319,32 +512,71 @@
               "id": "candela",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ismael",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Un hombre giró en su silla.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "candela",
+                "action": "turn-away",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ismael",
               "text": "[tenderly] Candela... has llegado a tu destino.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "ismael",
+                "action": "hand-on-heart",
+                "target": "candela"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "candela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ismael"
+              }
             },
             {
               "speaker": "narrator",
               "text": "El navegador no era una máquina: era un hombre.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "candela",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "candela"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },
