@@ -1,0 +1,1085 @@
+{
+  "id": "2026-12-23-el-prometido-de-mama",
+  "theme": "telenovela",
+  "title": "El prometido de mamá",
+  "synopsis": "Clara vuelve al hotel de montaña de su madre, doña Amparo, un año después de que su novio se esfumara con sus ahorros y hasta con el anillo de compromiso. Su madre le anuncia que se casa al día siguiente y le presenta a su prometido: es Víctor, el mismo hombre que le robó todo a Clara. Él finge no conocerla y, en la bodega, le confiesa que esta vez va a por el hotel. Clara descubre que su madre lleva puesto su propio anillo de compromiso y le cuenta la verdad, pero doña Amparo mira hacia la puerta y le dice que está celosa: Víctor escuchaba detrás. Solo la cree Nicolás, su amigo de siempre, que lleva el teleférico. Cuando bajan a buscar a la policía, Víctor corta la corriente y los deja colgados en el vacío toda la noche. Con el frío, Nicolás le confiesa que lleva toda la vida enamorado de ella y se besan. Al amanecer la cabina vuelve a subir: doña Amparo le ha quitado la llave a Víctor y enseña una foto rota y pegada de Clara con él. Lo sabía desde el primer día: recogió los pedazos de la foto, lo buscó y le puso su hotel como cebo. En el altar, Víctor firma sin leer unos papeles creyendo que se queda el hotel, y doña Amparo le dice que no: lo que ha firmado es devolverle todo el dinero a Clara. Le da una bofetada por hacer llorar a su hija, Víctor huye en el teleférico y Nicolás lo para a mitad de camino hasta que llegue la policía. Un mes después, el teleférico vuelve a pararse con Clara y Nicolás dentro, pero esta vez lo ha parado él para besarla, y doña Amparo celebra que por fin su hija tiene un novio que le gusta.",
+  "tropes": [
+    "El prometido de la madre es el ex de la hija",
+    "La madre que lo sabía todo y prepara la venganza"
+  ],
+  "setting": "Un hotel de montaña nevado: su salón de madera, su bodega, el teleférico y la iglesia de la boda.",
+  "created": "2026-12-23",
+  "narrator": {
+    "voiceId": "Vpv1YgvVd6CHIzOTiTt8",
+    "name": "Martin Osborne 2",
+    "gender": "male"
+  },
+  "characters": [
+    {
+      "id": "clara",
+      "name": "Clara Robles",
+      "description": "La protagonista, buena y transparente: no sabe mentir. Mujer de 27 años, delgada, piel clara con mejillas sonrosadas por el frío, melena pelirroja cobriza larga y ondulada suelta sobre los hombros, ojos verdes grandes y pecas. Lleva un jersey grueso de cuello alto azul celeste y, como accesorio distintivo, un gorro de lana blanco con pompón.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f6cfb5",
+        "hair": "#b8502a",
+        "outfit": "#6fb4dc",
+        "eyes": "#3f8f5f",
+        "lips": "#d4606a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_9",
+      "kind": "human",
+      "voiceId": "p7AwDmKvTdoHTBuueGvP",
+      "voiceName": "Malena",
+      "arms": true
+    },
+    {
+      "id": "amparo",
+      "name": "Doña Amparo Robles",
+      "description": "La madre de Clara, viuda y dueña del hotel de montaña: elegante, cariñosa y mucho más lista de lo que parece. Mujer de 52 años, de complexión media, piel clara con arrugas suaves de sonrisa, pelo castaño oscuro con un gran mechón blanco delante, recogido en un moño alto, ojos marrones. Lleva un vestido elegante de color marfil con una estola blanca sobre los hombros y, como accesorio distintivo, un gran broche dorado con forma de copo de nieve y pendientes de perla.",
+      "gender": "female",
+      "colors": {
+        "skin": "#efc4a4",
+        "hair": "#4a2f25",
+        "outfit": "#f3e8d2",
+        "eyes": "#6b4226",
+        "lips": "#b03a48"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_6",
+      "kind": "human",
+      "voiceId": "h2cd3gvcqTp3m65Dysk7",
+      "voiceName": "Carolina Ruiz",
+      "arms": true
+    },
+    {
+      "id": "victor",
+      "name": "Víctor Luna",
+      "description": "El villano, un estafador encantador que enamora a mujeres para quitarles todo. Hombre de 38 años, alto y delgado, piel bronceada, pelo negro engominado hacia atrás, bigote fino muy cuidado, cejas marcadas, ojos oscuros y sonrisa de medio lado. Lleva un traje negro con camisa granate y, como accesorio distintivo, un pañuelo dorado en el bolsillo de la chaqueta.",
+      "gender": "male",
+      "colors": {
+        "skin": "#d9a27a",
+        "hair": "#15131a",
+        "outfit": "#23212b",
+        "eyes": "#2b1c16",
+        "lips": "#a8584f"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_8",
+      "kind": "human",
+      "voiceId": "k8cFOyAg7B9qwBlDDNTC",
+      "voiceName": "Miguel",
+      "arms": true
+    },
+    {
+      "id": "nicolas",
+      "name": "Nicolás Vega",
+      "description": "El amigo de siempre de Clara, que maneja el teleférico y está enamorado de ella en silencio. Hombre de 30 años, fuerte y de hombros anchos, piel morena, pelo castaño rizado algo despeinado, barba corta, ojos color miel y sonrisa amable. Lleva un anorak rojo vivo con cremallera y, como accesorio distintivo, unas gafas de nieve naranjas colgadas del cuello.",
+      "gender": "male",
+      "colors": {
+        "skin": "#b97a50",
+        "hair": "#5a3822",
+        "outfit": "#d6322f",
+        "eyes": "#a8702a",
+        "lips": "#9c5248"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_2",
+      "kind": "human",
+      "voiceId": "W1hAcdh0RNsPYUA7fkJh",
+      "voiceName": "El Faraón",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "cabina-teleferico",
+    "salon-refugio",
+    "bodega",
+    "iglesia"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "salon-refugio",
+      "description": "Salón de un hotel de montaña acogedor: paredes y vigas de troncos de madera clara, una estufa de hierro negra encendida, un sofá con mantas de cuadros rojos, unos esquís antiguos cruzados colgados en la pared, una escalera de madera a un lado, lámparas de luz cálida y un ventanal enorme con montañas nevadas, abetos y copos de nieve cayendo.",
+      "closestExisting": "salon-piso"
+    },
+    {
+      "id": "cabina-teleferico",
+      "description": "Interior de la cabina de un teleférico de montaña: paredes metálicas rojas y blancas, bancos de madera a los lados, una barra para agarrarse en el techo, una lámpara pequeña de luz cálida y grandes ventanas con algo de escarcha por las que se ven el cable, cumbres nevadas, abetos muy abajo y nieve cayendo bajo un cielo azul violeta.",
+      "closestExisting": "parada-autobus"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "El prometido",
+      "hook": "Su madre le presentó a su prometido... ¡y era su ex!",
+      "recap": "",
+      "caption": "Volvió a casa para olvidar a su ex... y su madre se casa con él. Parte 1/4 #telenovela #drama #storytime #traicion",
+      "music": "beginning-of-conflict",
+      "scenes": [
+        {
+          "background": "cabina-teleferico",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "sad",
+              "action": "idle"
+            },
+            {
+              "id": "nicolas",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Clara volvía al hotel de su madre, en la montaña, con el corazón roto.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Su novio se había esfumado con sus ahorros... y hasta con el anillo de compromiso.",
+              "expression": null
+            },
+            {
+              "speaker": "nicolas",
+              "text": "[tenderly] La montaña no es la misma sin ti, Clara.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "salon-refugio",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "happy",
+              "action": "enter-left"
+            },
+            {
+              "id": "amparo",
+              "position": "right",
+              "expression": "happy",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Doña Amparo, su madre, la abrazó muy fuerte.",
+              "expression": null
+            },
+            {
+              "speaker": "amparo",
+              "text": "[excited] ¡Hija, me caso mañana! ¡Ven, tienes que conocerlo!",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "salon-refugio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "clara",
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "neutral",
+              "action": "shake"
+            },
+            {
+              "id": "amparo",
+              "position": "center",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "victor",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Por la escalera bajó un hombre muy elegante.",
+              "expression": null
+            },
+            {
+              "speaker": "victor",
+              "text": "Encantado, Clara. Soy Víctor.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "clara",
+              "text": "[gasps] No... No puede ser.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "salon-refugio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "amparo",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "victor",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "amparo",
+              "text": "¿Ya lo conoces, hija?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "victor",
+              "text": "Imposible. Tengo una cara muy común.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Era él. Pero su madre nunca llegó a conocerlo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "bodega",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "victor",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Clara lo siguió hasta la bodega.",
+              "expression": null
+            },
+            {
+              "speaker": "clara",
+              "text": "[angry] ¡Me robaste todo! ¡Se lo voy a contar!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "victor",
+              "text": "Tu madre llevaba diez años sola. ¿Le vas a romper el corazón?",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "bodega",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "victor",
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "victor",
+              "position": "right",
+              "expression": "smug",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "clara",
+              "text": "[crying] ¿Por qué ella?",
+              "expression": "crying"
+            },
+            {
+              "speaker": "victor",
+              "text": "[whispers] Porque tú solo tenías ahorros... Ella tiene un hotel.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "salon-refugio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "amparo",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Clara corrió a contárselo todo a su madre.",
+              "expression": null
+            },
+            {
+              "speaker": "amparo",
+              "text": "[excited] ¡Mira, hija! ¡Mira lo que me regaló Víctor!",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "En su dedo brillaba el anillo de compromiso... de Clara.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Nadie la cree",
+      "hook": "Su madre llevaba SU anillo de compromiso.",
+      "recap": "El prometido de doña Amparo es Víctor, el ex que le robó todo a su hija Clara.",
+      "caption": "Le contó la verdad a su madre... y ella eligió al villano. Parte 2/4 #telenovela #drama #storytime #secretos",
+      "music": "driving-concern",
+      "scenes": [
+        {
+          "background": "salon-refugio",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "amparo",
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "angry",
+              "action": "shake"
+            },
+            {
+              "id": "amparo",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "clara",
+              "text": "[desperate] ¡Mamá, quítate ese anillo! ¡Víctor es el hombre que me robó!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Doña Amparo dejó de sonreír. Miró hacia la puerta... y luego a su hija.",
+              "expression": null
+            },
+            {
+              "speaker": "amparo",
+              "text": "Estás celosa, Clara. Mañana me caso, y tú vas a sonreír.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "salon-refugio",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "crying",
+              "action": "exit-left"
+            },
+            {
+              "id": "amparo",
+              "position": "center",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "victor",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Detrás de la puerta, Víctor lo había oído todo.",
+              "expression": null
+            },
+            {
+              "speaker": "victor",
+              "text": "[sarcastic] Pobrecita... Todavía no supera a su ex.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "cabina-teleferico",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "crying",
+              "action": "enter-left"
+            },
+            {
+              "id": "nicolas",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Clara corrió llorando al teleférico, con Nicolás, su amigo de siempre.",
+              "expression": null
+            },
+            {
+              "speaker": "clara",
+              "text": "[crying] Mi propia madre no me cree.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "nicolas",
+              "text": "Yo sí te creo. Vamos a la policía, ahora mismo.",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "bodega",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "amparo",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "victor",
+              "position": "right",
+              "expression": "in-love",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Mientras tanto, Víctor le llevó unos papeles a doña Amparo.",
+              "expression": null
+            },
+            {
+              "speaker": "victor",
+              "text": "Firma aquí, mi amor. Así yo cuidaré de tu hotel.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "amparo",
+              "text": "Mañana, en el altar. Delante de todos.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "cabina-teleferico",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "nicolas",
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "surprised",
+              "action": "shake"
+            },
+            {
+              "id": "nicolas",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "El teleférico bajaba entre la nieve cuando, de pronto... se paró.",
+              "expression": null
+            },
+            {
+              "speaker": "clara",
+              "text": "[nervous] Nicolás... ¿Por qué nos paramos?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "nicolas",
+              "text": "Alguien cortó la corriente desde arriba.",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "salon-refugio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "victor",
+              "position": "center",
+              "expression": "smug",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Arriba, Víctor se guardó la llave del teleférico en el bolsillo.",
+              "expression": null
+            },
+            {
+              "speaker": "victor",
+              "text": "[whispers] Dulces sueños, Clara. Mañana el hotel será mío.",
+              "expression": "smug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Colgados en el vacío",
+      "hook": "Los dejó colgados en el vacío... toda la noche.",
+      "recap": "Víctor paró el teleférico con Clara y Nicolás dentro, para casarse con doña Amparo y quedarse su hotel.",
+      "caption": "Una noche atrapados en la nieve... y al amanecer, un secreto. Parte 3/4 #telenovela #drama #storytime #amor",
+      "music": "emotional-blockbuster-2",
+      "scenes": [
+        {
+          "background": "cabina-teleferico",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "sad",
+              "action": "shake"
+            },
+            {
+              "id": "nicolas",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Nevaba, hacía un frío terrible y nadie los oía gritar.",
+              "expression": null
+            },
+            {
+              "speaker": "nicolas",
+              "text": "Ponte mi abrigo. Yo no tengo frío.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "clara",
+              "text": "Estás temblando, Nicolás.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "cabina-teleferico",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "surprised",
+              "action": "hug"
+            },
+            {
+              "id": "nicolas",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "nicolas",
+              "text": "[tenderly] No es por el frío. Llevo toda la vida enamorado de ti.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Clara lo miró como si lo viera por primera vez... y lo besó.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-refugio",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "amparo",
+              "position": "left",
+              "expression": "sad",
+              "action": "hug"
+            },
+            {
+              "id": "victor",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "victor",
+              "text": "Tu hija se fue sin despedirse, mi amor. No te quiere.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "amparo",
+              "text": "[sighs] Entonces solo me quedas tú.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y doña Amparo lo abrazó muy fuerte... con una mano en su bolsillo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cabina-teleferico",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "surprised",
+              "action": "shake"
+            },
+            {
+              "id": "nicolas",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Al amanecer, la cabina dio un golpe... y empezó a subir.",
+              "expression": null
+            },
+            {
+              "speaker": "clara",
+              "text": "[excited] ¡Se mueve! ¡Alguien nos ha visto!",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "cabina-teleferico",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "nicolas",
+              "position": "center",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "amparo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Arriba se abrió la puerta. Era doña Amparo, con la llave en la mano.",
+              "expression": null
+            },
+            {
+              "speaker": "clara",
+              "text": "[desperate] ¡Mamá, no te cases! ¡Ese hombre es un ladrón!",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "cabina-teleferico",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "amparo",
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "amparo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Doña Amparo sacó una foto rota, pegada con cinta. Eran Clara y Víctor.",
+              "expression": null
+            },
+            {
+              "speaker": "amparo",
+              "text": "[whispers] Lo sé, hija. Lo sé desde el primer día.",
+              "expression": "smug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Sí, quiero... vengarme",
+      "hook": "La novia lo sabía todo... y sonrió en el altar.",
+      "recap": "Doña Amparo siempre supo que Víctor, su prometido, le robó a su hija.",
+      "caption": "Nadie hace llorar a su hija y se va tan tranquilo. Parte 4/4 #telenovela #drama #storytime #venganza #final",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "cabina-teleferico",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "amparo",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "amparo",
+              "text": "Pegué los pedazos de su foto y lo busqué.",
+              "expression": "angry"
+            },
+            {
+              "speaker": "clara",
+              "text": "¿Por qué no me lo dijiste?",
+              "expression": "crying"
+            },
+            {
+              "speaker": "amparo",
+              "text": "Porque Víctor nos escuchaba. [mischievously] Y tú no sabes mentir, hija.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "amparo",
+          "characters": [
+            {
+              "id": "amparo",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "victor",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Una hora después, en el altar, Víctor firmó los papeles sin leerlos.",
+              "expression": null
+            },
+            {
+              "speaker": "victor",
+              "text": "Ya está, mi amor. Ahora, di que sí.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "amparo",
+              "text": "No.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "amparo",
+              "position": "center",
+              "expression": "smug",
+              "action": "idle"
+            },
+            {
+              "id": "victor",
+              "position": "right",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Entonces entró Clara.",
+              "expression": null
+            },
+            {
+              "speaker": "victor",
+              "text": "[shouts] ¡Da igual! ¡El hotel ya es mío!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "amparo",
+              "text": "Lo que firmaste... fue devolverle todo a mi hija.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "iglesia",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "amparo",
+              "position": "left",
+              "expression": "angry",
+              "action": "slap"
+            },
+            {
+              "id": "victor",
+              "position": "right",
+              "expression": "surprised",
+              "action": "exit-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "amparo",
+              "text": "[angry] ¡Y esto, por hacerla llorar!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "La bofetada se oyó en toda la montaña.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "cabina-teleferico",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "victor",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Víctor huyó en el teleférico... y a mitad de camino, se paró.",
+              "expression": null
+            },
+            {
+              "speaker": "victor",
+              "text": "[desperate] ¡Sáquenme de aquí! ¡Hace frío!",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "salon-refugio",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "nicolas",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Arriba, Nicolás se guardó la llave.",
+              "expression": null
+            },
+            {
+              "speaker": "nicolas",
+              "text": "[mischievously] La policía dice que llega mañana.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "cabina-teleferico",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "clara",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "nicolas",
+              "position": "right",
+              "expression": "in-love",
+              "action": "hug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Un mes después, el teleférico volvió a pararse, con Clara y Nicolás dentro.",
+              "expression": null
+            },
+            {
+              "speaker": "clara",
+              "text": "[nervous] ¿Otra avería?",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "nicolas",
+              "text": "[tenderly] No. Esta vez lo paré yo.",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y la besó.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "salon-refugio",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "amparo",
+              "position": "center",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Doña Amparo los miraba desde la ventana.",
+              "expression": null
+            },
+            {
+              "speaker": "amparo",
+              "text": "[laughs] ¡Por fin un novio que me gusta!",
+              "expression": "happy"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-23T11:33:31.781Z"
+}

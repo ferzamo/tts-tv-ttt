@@ -243,5 +243,15 @@
     "id": "sala-calendario",
     "description": "Oficina mágica donde trabajan los días de la semana: una sala muy alta con un reloj dorado gigantesco en la pared del centro, siete escritorios en fila cada uno de un color distinto (el primero, gris, con un sillón grande), una máquina antigua de latón para marcar tarjetas con una palanca, paredes cubiertas de hojas de calendario en blanco, una escalera de mano apoyada en la pared, y al fondo una puertecita morada con candado. Luz cálida y hojas de papel flotando en el aire.",
     "story": "2026-12-23-el-lunes-ha-renunciado"
+  },
+  {
+    "id": "salon-refugio",
+    "description": "Salón de un hotel de montaña acogedor: paredes y vigas de troncos de madera clara, una estufa de hierro negra encendida, un sofá con mantas de cuadros rojos, unos esquís antiguos cruzados colgados en la pared, una escalera de madera a un lado, lámparas de luz cálida y un ventanal enorme con montañas nevadas, abetos y copos de nieve cayendo.",
+    "story": "2026-12-23-el-prometido-de-mama"
+  },
+  {
+    "id": "cabina-teleferico",
+    "description": "Interior de la cabina de un teleférico de montaña: paredes metálicas rojas y blancas, bancos de madera a los lados, una barra para agarrarse en el techo, una lámpara pequeña de luz cálida y grandes ventanas con algo de escarcha por las que se ven el cable, cumbres nevadas, abetos muy abajo y nieve cayendo bajo un cielo azul violeta.",
+    "story": "2026-12-23-el-prometido-de-mama"
   }
 ]
