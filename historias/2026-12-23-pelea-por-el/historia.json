@@ -128,26 +128,53 @@
               "id": "julia",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Julia daba consejos de amor en la radio, cada noche, a medianoche.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "julia",
               "text": "Buenas noches, corazones despiertos.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "julia",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "julia"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Esa noche estaba sola. Miranda, su productora y mejor amiga, estaba enferma.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "estudio-radio",
@@ -158,26 +185,56 @@
               "id": "julia",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces llamó una mujer que hablaba en susurros. Amaba a un hombre casado.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "julia",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "julia"
+              }
             },
             {
               "speaker": "julia",
               "text": "[curious] ¿Y él te ama a ti?",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "julia"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Ella juró que sí.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "julia",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "estudio-radio",
@@ -188,21 +245,40 @@
               "id": "julia",
               "position": "center",
               "expression": "happy",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "julia",
               "text": "[excited] ¡Entonces no llores más! ¡Pelea por él!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "julia"
+              }
             },
             {
               "speaker": "narrator",
               "text": "La desconocida se rio. Y detrás de su voz se oyó un reloj. Cucú. Cucú. Cucú.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "julia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "estudio-radio",
@@ -213,21 +289,45 @@
               "id": "julia",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Eran las doce, pero cantó solo tres veces. Julia se quedó helada.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "julia",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "julia",
               "text": "[whispers] Ese reloj roto... es el de mi casa.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "julia",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "julia"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "calle-lluvia",
@@ -238,21 +338,41 @@
               "id": "julia",
               "position": "center",
               "expression": "crying",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Salió corriendo y cruzó la ciudad bajo la lluvia.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "julia",
               "text": "[desperate] ¡Que no sea verdad! ¡Por favor!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "julia",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "julia"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "recibidor-cucu",
@@ -263,37 +383,86 @@
               "id": "julia",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "esteban",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En casa, su marido, Esteban, la recibió muy nervioso.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "esteban",
+                "action": "step-back",
+                "target": "julia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "esteban",
               "text": "[nervous] ¡Mi amor! ¿Qué haces aquí tan pronto?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "julia",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "esteban"
+              }
             },
             {
               "speaker": "julia",
               "text": "¿Con quién estabas, Esteban?",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "julia",
+                "action": "hands-on-hips",
+                "target": "esteban"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "esteban",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "esteban",
               "text": "¡Con nadie! Te lo juro.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "esteban",
+                "action": "hand-on-heart",
+                "target": "julia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "esteban"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "recibidor-cucu",
@@ -304,21 +473,44 @@
               "id": "julia",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pero el teléfono seguía descolgado. Y tenía una marca de pintalabios rojo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "julia",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "julia"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Julia conocía ese rojo. Se lo había regalado ella... [whispers] a Miranda.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "julia",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "julia"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -339,27 +531,48 @@
               "id": "julia",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "miranda",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "La noche siguiente, Miranda llegó a la radio con los labios muy rojos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "miranda",
               "text": "[excited] ¡Amiga! Ya estoy curada.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "miranda",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "miranda"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "estudio-radio",
@@ -370,37 +583,80 @@
               "id": "julia",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "miranda",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "julia",
               "text": "Anoche llamó la amante de un hombre casado.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "miranda",
               "text": "¿Y qué le aconsejaste?",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "miranda",
+                "action": "lean-in",
+                "target": "julia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "miranda"
+              }
             },
             {
               "speaker": "julia",
               "text": "Que peleara por él.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "julia",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "julia"
+              }
             },
             {
               "speaker": "miranda",
               "text": "[mischievously] Qué buen consejo.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "miranda",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "miranda"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "estudio-radio",
@@ -411,27 +667,54 @@
               "id": "julia",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "miranda",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "De pronto sonó el teléfono. Era una mujer que susurraba. Y también amaba a un hombre casado.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "julia",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "julia"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Julia miró a Miranda. Estaba a su lado. ¡No podía ser ella!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "julia",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "miranda",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "julia"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "estudio-radio",
@@ -442,27 +725,52 @@
               "id": "julia",
               "position": "left",
               "expression": "crying",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "miranda",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "julia",
               "text": "[crying] ¡Perdóname, amiga! Pensé algo horrible de ti.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "julia",
+                "action": "hug",
+                "target": "miranda"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "miranda",
               "text": "¿De mí? [laughs] ¡Qué tonta eres!",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "miranda",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "miranda"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "estudio-radio",
@@ -473,21 +781,48 @@
               "id": "julia",
               "position": "center",
               "expression": "neutral",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces la mujer contó lo que él le decía al oído. [whispers] «Eres la única canción de mi vida».",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "julia",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "julia"
+              }
             },
             {
               "speaker": "julia",
               "text": "[gasps] Esa frase... está grabada en mi anillo.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "julia",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": {
+                "character": "julia",
+                "item": "ring"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "julia"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "estudio-radio",
@@ -498,27 +833,55 @@
               "id": "julia",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "miranda",
               "position": "right",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pero la que gritó fue Miranda.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "miranda",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "miranda",
               "text": "[shouts] ¡Mentirosa! ¡Eso me lo dice a mí!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "miranda",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "julia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "miranda"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "estudio-radio",
@@ -529,27 +892,58 @@
               "id": "julia",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "miranda",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Se tapó la boca con las manos. Demasiado tarde.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "miranda",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "julia",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "miranda"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Esteban no tenía una amante... Tenía dos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "julia",
+                "action": "step-back",
+                "target": "miranda"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "miranda",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -570,27 +964,55 @@
               "id": "julia",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "miranda",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "julia",
               "text": "[crying] ¡Eras mi mejor amiga!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "julia",
+                "action": "point",
+                "target": "miranda"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "miranda",
               "text": "[sarcastic] Solo seguí tu consejo. Pelea por él, me dijiste.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "miranda",
+                "action": "hands-on-hips",
+                "target": "julia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "julia",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "miranda"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "estudio-radio",
@@ -601,27 +1023,48 @@
               "id": "julia",
               "position": "left",
               "expression": "angry",
-              "action": "slap"
+              "action": "slap",
+              "depth": "normal"
             },
             {
               "id": "miranda",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "julia",
               "text": "[angry] ¡Pues toma otro consejo!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "La bofetada se oyó hasta en la calle.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "miranda",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "miranda"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "recibidor-cucu",
@@ -632,32 +1075,70 @@
               "id": "julia",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "esteban",
               "position": "right",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En casa, Esteban la esperaba con flores y lágrimas falsas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "esteban",
+                "item": "bouquet"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "esteban",
               "text": "[crying] ¡Tú eres la única canción de mi vida!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "esteban",
+                "action": "sob",
+                "target": "julia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "julia",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "esteban"
+              }
             },
             {
               "speaker": "julia",
               "text": "¡Fuera de mi casa!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "julia",
+                "action": "point",
+                "target": "esteban"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "recibidor-cucu",
@@ -668,32 +1149,67 @@
               "id": "julia",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "esteban",
               "position": "right",
               "expression": "smug",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces él dejó de llorar.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "esteban",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "esteban",
               "text": "El sábado, en tu programa especial, vas a sonreír a mi lado.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "esteban",
+                "action": "lean-in",
+                "target": "julia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "esteban"
+              }
             },
             {
               "speaker": "esteban",
               "text": "¿Quién va a creer a una experta en amor... engañada?",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "esteban",
+                "action": "laugh",
+                "target": "julia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cocina",
@@ -704,32 +1220,67 @@
               "id": "julia",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "dona-carmen",
               "position": "right",
               "expression": "angry",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Por la mañana, en la cocina, apareció doña Carmen, su temible suegra.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "julia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "dona-carmen",
               "text": "Julia, oí mi reloj por la radio.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "dona-carmen",
+                "action": "nod",
+                "target": "julia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "dona-carmen"
+              }
             },
             {
               "speaker": "julia",
               "text": "¿Viene a defender a su hijo?",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "julia",
+                "action": "hands-on-hips",
+                "target": "dona-carmen"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "cocina",
@@ -740,27 +1291,54 @@
               "id": "julia",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "dona-carmen",
               "position": "center",
               "expression": "sad",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "dona-carmen",
               "text": "[tenderly] No, hija. Vengo a defenderte a ti.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "dona-carmen",
+                "action": "hand-on-heart",
+                "target": "julia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "julia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "dona-carmen"
+              }
             },
             {
               "speaker": "narrator",
               "text": "La abrazó por primera vez. Y luego puso en la mesa el teléfono secreto de Esteban.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "dona-carmen",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "dona-carmen"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cocina",
@@ -771,32 +1349,69 @@
               "id": "julia",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "dona-carmen",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "julia",
               "text": "¿Quién es la otra, doña Carmen?",
-              "expression": "sad"
+              "expression": "sad",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "dona-carmen",
               "text": "¿La otra? [sighs] Ay, hija... Siéntate.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "dona-carmen",
+                "action": "shake-head",
+                "target": "julia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "julia",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "dona-carmen"
+              }
             },
             {
               "speaker": "narrator",
               "text": "El teléfono empezó a sonar... y no paró.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "dona-carmen",
+                "item": "phone"
+              },
+              "reaction": {
+                "character": "julia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "detail",
+                "character": "dona-carmen"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         }
       ]
     },

@@ -636,27 +636,55 @@
               "id": "don-eladio",
               "position": "left",
               "expression": "surprised",
-              "action": "exit-left"
+              "action": "exit-left",
+              "depth": "normal"
             },
             {
               "id": "paloma",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "paloma",
               "text": "[shouts] ¡De una en una! ¡Y con el formulario!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "paloma",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "don-eladio",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Don Eladio corrió al almacén a buscar cuarenta formularios.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "don-eladio",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": null
         },
         {
           "background": "objetos-perdidos",
@@ -667,32 +695,68 @@
               "id": "paloma",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ulises",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "La primera juró que tenía barba. No tenía.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ulises",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "La segunda preguntó si venía con cargador.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ulises",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ulises"
+              }
             },
             {
               "speaker": "paloma",
               "text": "[sighs] ¡Siguiente!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "paloma",
+                "action": "point",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "paloma"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "objetos-perdidos",
@@ -703,27 +767,57 @@
               "id": "paloma",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "griselda",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Treinta y nueve fallaron. Solo quedaba la del sombrero de plumas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "griselda",
               "text": "Doña Griselda. Y yo traigo el recibo.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "griselda",
+                "action": "lean-in",
+                "target": "paloma"
+              },
+              "prop": {
+                "character": "griselda",
+                "item": "document"
+              },
+              "reaction": {
+                "character": "paloma",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "griselda"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "objetos-perdidos",
@@ -734,38 +828,84 @@
               "id": "ulises",
               "position": "left",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "paloma",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "griselda",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Lo puso sobre el mostrador: un marido, sin devolución.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ulises",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": {
+                "character": "griselda",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "griselda"
+              }
             },
             {
               "speaker": "ulises",
               "text": "[desperate] ¡Paloma, yo a esta señora no la conozco!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "ulises",
+                "action": "hand-on-heart",
+                "target": "paloma"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ulises"
+              }
             },
             {
               "speaker": "griselda",
               "text": "[sarcastic] Todos los maridos dicen eso.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "griselda",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ulises",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "griselda"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "objetos-perdidos",
@@ -776,38 +916,81 @@
               "id": "paloma",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ulises",
               "position": "center",
               "expression": "sad",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             },
             {
               "id": "griselda",
               "position": "right",
               "expression": "smug",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El reglamento era claro. Paloma, temblando, selló: entregado.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "paloma",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": {
+                "character": "paloma",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "paloma"
+              }
             },
             {
               "speaker": "ulises",
               "text": "[desperate] ¡Paloma, no!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "ulises",
+                "action": "step-back",
+                "target": "griselda"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Doña Griselda le puso un lazo y se lo llevó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "griselda",
+                "action": "walk-to",
+                "target": "ulises"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "objetos-perdidos",
@@ -818,27 +1001,55 @@
               "id": "don-eladio",
               "position": "left",
               "expression": "surprised",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "paloma",
               "position": "right",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Don Eladio volvió, olió el aire... y se le cayó el pan.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "don-eladio",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "don-eladio",
               "text": "[whispers] Ese perfume... No puede ser.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "don-eladio",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "don-eladio"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "parada-autobus",
@@ -849,21 +1060,44 @@
               "id": "paloma",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Paloma llamó a las otras oficinas de la ciudad.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "paloma",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "paloma",
               "text": "[gasps] ¿Que doña Griselda también recogió un marido ahí? ¿Y ayer otro?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "paloma",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "paloma"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "salon-mansion",
@@ -874,27 +1108,51 @@
               "id": "ulises",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "griselda",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En su mansión, doña Griselda encendió la luz.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "griselda",
               "text": "[mischievously] Pasa, querido. Te presento a los otros once.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "griselda",
+                "action": "lean-in",
+                "target": "ulises"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ulises",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "griselda"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         }
       ]
     },
@@ -915,27 +1173,51 @@
               "id": "ulises",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "griselda",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Once maridos estaban sentados en el sofá, ordenados por altura.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "griselda",
               "text": "Los lunes planchan. Los martes me dan la razón.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "griselda",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ulises",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "griselda"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "objetos-perdidos",
@@ -946,27 +1228,55 @@
               "id": "paloma",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "don-eladio",
               "position": "right",
               "expression": "sad",
-              "action": "turn-away"
+              "action": "turn-away",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "paloma",
               "text": "[desperate] ¡Don Eladio, tenemos que rescatarlo!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "paloma",
+                "action": "walk-to",
+                "target": "don-eladio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "don-eladio",
               "text": "[sad] No puedo. Hace treinta años que no salgo de esta oficina.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "don-eladio",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "don-eladio"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "salon-mansion",
@@ -977,37 +1287,79 @@
               "id": "paloma",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "griselda",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Paloma se presentó en la mansión.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "paloma",
               "text": "Inspección de objetos perdidos. ¿Hay algún marido en esta casa?",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "paloma",
+                "action": "point",
+                "target": "griselda"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "griselda",
               "text": "Ninguno.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "griselda",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "griselda"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Detrás de la cortina tosieron doce.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "salon-mansion",
@@ -1018,32 +1370,71 @@
               "id": "paloma",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ulises",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "paloma",
               "text": "[excited] ¡Ulises, nos vamos a casa!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "paloma",
+                "action": "hand-on-heart",
+                "target": "ulises"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "paloma"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Ulises salió corriendo, pero en la puerta se detuvo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ulises",
+                "action": "turn-away",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ulises",
               "text": "[nervous] Tengo que confesarte algo. Yo no me perdí.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "ulises",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ulises"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "salon-mansion",
@@ -1054,32 +1445,74 @@
               "id": "paloma",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ulises",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "paloma",
               "text": "[gasps] ¿Qué?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "paloma",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "paloma"
+              }
             },
             {
               "speaker": "ulises",
               "text": "La etiqueta la escribí yo.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "ulises",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ulises"
+              }
             },
             {
               "speaker": "narrator",
               "text": "A Paloma se le cayó el sello de la mano.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "paloma",
+                "action": "step-back",
+                "target": "ulises"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ulises",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "salon-mansion",
@@ -1090,33 +1523,61 @@
               "id": "paloma",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ulises",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "griselda",
               "position": "right",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Doña Griselda cerró la puerta con llave.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "ulises",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "griselda",
               "text": "[shouts] ¡Entonces no es de nadie! ¡Se queda! ¡Y tú también!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "griselda",
+                "action": "point",
+                "target": "paloma"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "griselda"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -1127,21 +1588,37 @@
               "id": "don-eladio",
               "position": "center",
               "expression": "angry",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "De pronto, un golpe. Otro golpe. Y la puerta cayó al suelo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Era don Eladio. La había derribado con el pan.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "salon-mansion",
@@ -1152,43 +1629,93 @@
               "id": "don-eladio",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "paloma",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "griselda",
               "position": "right",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Doña Griselda se puso blanca.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "griselda",
+                "action": "step-back",
+                "target": "don-eladio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "griselda",
               "text": "[gasps] ¿Eladio?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "griselda",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "don-eladio",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "griselda"
+              }
             },
             {
               "speaker": "paloma",
               "text": "¿Se conocen?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "paloma"
+              }
             },
             {
               "speaker": "griselda",
               "text": "[crying] Es mi marido.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "griselda",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "paloma",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "griselda"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },

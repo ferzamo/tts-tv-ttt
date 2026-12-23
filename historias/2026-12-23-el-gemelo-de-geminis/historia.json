@@ -134,33 +134,58 @@
               "id": "libra",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "geminis",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Libra, que tarda veinte minutos en pedir un café, por fin tenía novio.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "libra",
               "text": "[excited] Escorpio, te presento a Géminis, el amor de mi vida... creo.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "libra",
+                "action": "hand-on-heart",
+                "target": "geminis"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "geminis",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "cafeteria",
@@ -171,38 +196,81 @@
               "id": "libra",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "geminis",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "right",
               "expression": "angry",
-              "action": "slap"
+              "action": "slap",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "escorpio",
               "text": "[angry] ¡Tauro! ¡Llevo dos años guardándote esta bofetada!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "escorpio",
+                "action": "slap",
+                "target": "geminis"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "libra",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "geminis",
               "text": "[gasps] ¿Tauro? ¡Yo soy Géminis!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "geminis",
+                "action": "hand-on-heart",
+                "target": "escorpio"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "escorpio",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Libra se quedó con la cucharilla en el aire.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "libra",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "libra"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cafeteria",
@@ -213,32 +281,71 @@
               "id": "geminis",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Dos años antes, Escorpio tuvo un novio idéntico. Se llamaba Tauro y desapareció sin decir adiós.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "escorpio",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "geminis",
               "text": "¡Ese es mi hermano gemelo!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "geminis",
+                "action": "lean-in",
+                "target": "escorpio"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             },
             {
               "speaker": "escorpio",
               "text": "[sarcastic] Claro. Un gemelo... de otro signo.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "escorpio",
+                "action": "hands-on-hips",
+                "target": "geminis"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "geminis",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "cafeteria",
@@ -249,38 +356,81 @@
               "id": "libra",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "geminis",
               "position": "center",
               "expression": "surprised",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "geminis",
               "text": "[desperate] ¡Él nació diez minutos antes de medianoche! ¡Por eso es Tauro!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "geminis",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Era la excusa más tonta del zodiaco. Y cuanto más hablaba Géminis, peor sonaba.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "escorpio",
+                "action": "hands-on-hips",
+                "target": "geminis"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "escorpio",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "libra",
               "text": "[nervous] Los dos tienen un poco de razón.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "libra",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "escorpio",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "libra"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cafeteria",
@@ -291,27 +441,51 @@
               "id": "geminis",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "right",
               "expression": "smug",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "escorpio",
               "text": "El viernes, cena para cuatro. Trae a tu gemelo... si existe.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "escorpio",
+                "action": "point",
+                "target": "geminis"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "geminis",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Géminis, por primera vez, se quedó callado.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             }
-          ]
+          ],
+          "transition": null
         },
         {
           "background": "dormitorio",
@@ -322,32 +496,65 @@
               "id": "libra",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             },
             {
               "id": "geminis",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Libra buscó una foto de los dos hermanos. No encontró ninguna.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "libra",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "libra"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y entonces lo oyó hablar por teléfono, muy bajito.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "geminis",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "geminis",
               "text": "[whispers] Escorpio no puede enterarse nunca de lo que hice.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "libra",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     },
@@ -368,38 +575,74 @@
               "id": "geminis",
               "position": "left",
               "expression": "happy",
-              "action": "exit-left"
+              "action": "exit-left",
+              "depth": "normal"
             },
             {
               "id": "libra",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El viernes, Géminis llegó solo y habló veinte minutos sin respirar.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "escorpio",
               "text": "¿Y tu gemelo?",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "escorpio",
+                "action": "lean-in",
+                "target": "geminis"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "escorpio"
+              }
             },
             {
               "speaker": "geminis",
               "text": "[nervous] ¡Está por llegar! Yo... voy al baño.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "geminis",
+                "action": "step-back",
+                "target": "escorpio"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "escorpio",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "restaurante",
@@ -410,33 +653,61 @@
               "id": "tauro",
               "position": "left",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "libra",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Salió por una puerta. Diez segundos después, por la misma puerta, entró Tauro.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "libra",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "La misma cara. Los mismos ojos. Y un bigote enorme.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "libra",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "escorpio",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "tauro"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "restaurante",
@@ -447,43 +718,94 @@
               "id": "tauro",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "libra",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "escorpio",
               "text": "[sarcastic] Bonito bigote, Géminis.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "escorpio",
+                "action": "hands-on-hips",
+                "target": "tauro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Tauro no contestó. Se sentó, pidió un filete y se comió también el pan de Libra.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tauro",
+                "action": "lean-in",
+                "target": "libra"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "libra",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "libra",
               "text": "[whispers] Géminis jamás estaría tan callado.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "libra",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "libra"
+              }
             },
             {
               "speaker": "escorpio",
               "text": "[whispers] Está actuando. Y debe de estar sufriendo muchísimo.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "escorpio",
+                "action": "lean-in",
+                "target": "libra"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "restaurante",
@@ -494,27 +816,58 @@
               "id": "tauro",
               "position": "left",
               "expression": "crying",
-              "action": "exit-left"
+              "action": "exit-left",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "right",
               "expression": "sad",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "escorpio",
               "text": "Dime una cosa: ¿por qué me dejaste?",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "escorpio",
+                "action": "point",
+                "target": "tauro"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "tauro",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Tauro dejó de masticar. Se le cayó una lágrima en el puré... y se marchó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "tauro",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "escorpio",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "restaurante",
@@ -525,38 +878,74 @@
               "id": "geminis",
               "position": "left",
               "expression": "happy",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "libra",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "escorpio",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Diez segundos después, volvió Géminis.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "geminis",
               "text": "[excited] ¡Hola! ¿Qué me perdí?",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "geminis",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "geminis"
+              }
             },
             {
               "speaker": "escorpio",
               "text": "[sarcastic] ¡Qué casualidad! Nunca están juntos.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "escorpio",
+                "action": "hands-on-hips",
+                "target": "geminis"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "geminis",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "escorpio"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "restaurante",
@@ -567,26 +956,56 @@
               "id": "libra",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Géminis se fue corriendo, y de su chaqueta cayó un sobre viejo.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Decía: para Escorpio. Libra leyó la primera línea.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "libra",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "libra"
+              }
             },
             {
               "speaker": "libra",
               "text": "[gasps] Nunca voy a dejar de quererte.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "libra",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "libra"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },

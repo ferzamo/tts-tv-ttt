@@ -1029,32 +1029,71 @@
               "id": "clara",
               "position": "left",
               "expression": "sad",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "nicolas",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Nevaba, hacía un frío terrible y nadie los oía gritar.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "clara",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "nicolas",
               "text": "Ponte mi abrigo. Yo no tengo frío.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "nicolas",
+                "action": "walk-to",
+                "target": "clara"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "clara",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "clara",
               "text": "Estás temblando, Nicolás.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "clara",
+                "action": "hand-on-heart",
+                "target": "nicolas"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "clara"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "cabina-teleferico",
@@ -1065,27 +1104,55 @@
               "id": "clara",
               "position": "left",
               "expression": "surprised",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "nicolas",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "nicolas",
               "text": "[tenderly] No es por el frío. Llevo toda la vida enamorado de ti.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "nicolas",
+                "action": "hand-on-heart",
+                "target": "clara"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "clara",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "nicolas"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Clara lo miró como si lo viera por primera vez... y lo besó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "clara",
+                "action": "kiss",
+                "target": "nicolas"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-refugio",
@@ -1096,32 +1163,70 @@
               "id": "amparo",
               "position": "left",
               "expression": "sad",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "victor",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "victor",
               "text": "Tu hija se fue sin despedirse, mi amor. No te quiere.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "victor",
+                "action": "lean-in",
+                "target": "amparo"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "amparo",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "victor"
+              }
             },
             {
               "speaker": "amparo",
               "text": "[sighs] Entonces solo me quedas tú.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "victor",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "amparo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y doña Amparo lo abrazó muy fuerte... con una mano en su bolsillo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "amparo",
+                "action": "hug",
+                "target": "victor"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "cabina-teleferico",
@@ -1132,27 +1237,58 @@
               "id": "clara",
               "position": "left",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "nicolas",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Al amanecer, la cabina dio un golpe... y empezó a subir.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "clara",
+                "action": "step-back",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "nicolas",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "clara",
               "text": "[excited] ¡Se mueve! ¡Alguien nos ha visto!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "clara",
+                "action": "point",
+                "target": "nicolas"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "nicolas",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "clara"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "cabina-teleferico",
@@ -1163,33 +1299,61 @@
               "id": "clara",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "nicolas",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             },
             {
               "id": "amparo",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Arriba se abrió la puerta. Era doña Amparo, con la llave en la mano.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "clara",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "clara",
               "text": "[desperate] ¡Mamá, no te cases! ¡Ese hombre es un ladrón!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "clara",
+                "action": "walk-to",
+                "target": "amparo"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "amparo",
+                "expression": "neutral"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "cabina-teleferico",
@@ -1200,27 +1364,57 @@
               "id": "clara",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "amparo",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Doña Amparo sacó una foto rota, pegada con cinta. Eran Clara y Víctor.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "amparo",
+                "item": "photo"
+              },
+              "reaction": {
+                "character": "clara",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "detail",
+                "character": "amparo"
+              }
             },
             {
               "speaker": "amparo",
               "text": "[whispers] Lo sé, hija. Lo sé desde el primer día.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "amparo",
+                "action": "lean-in",
+                "target": "clara"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "clara",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "amparo"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -1241,32 +1435,70 @@
               "id": "clara",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "amparo",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "amparo",
               "text": "Pegué los pedazos de su foto y lo busqué.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": null,
+              "prop": {
+                "character": "amparo",
+                "item": "photo"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "amparo"
+              }
             },
             {
               "speaker": "clara",
               "text": "¿Por qué no me lo dijiste?",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "clara",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "clara"
+              }
             },
             {
               "speaker": "amparo",
               "text": "Porque Víctor nos escuchaba. [mischievously] Y tú no sabes mentir, hija.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "amparo",
+                "action": "lean-in",
+                "target": "clara"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "clara",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "iglesia",
@@ -1277,32 +1509,70 @@
               "id": "amparo",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "victor",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Una hora después, en el altar, Víctor firmó los papeles sin leerlos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "victor",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "victor"
+              }
             },
             {
               "speaker": "victor",
               "text": "Ya está, mi amor. Ahora, di que sí.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "victor",
+                "action": "lean-in",
+                "target": "amparo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "victor"
+              }
             },
             {
               "speaker": "amparo",
               "text": "No.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "amparo",
+                "action": "shake-head",
+                "target": "victor"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "victor",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "amparo"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "iglesia",
@@ -1313,38 +1583,80 @@
               "id": "clara",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "amparo",
               "position": "center",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "victor",
               "position": "right",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces entró Clara.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "victor",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "victor",
               "text": "[shouts] ¡Da igual! ¡El hotel ya es mío!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "victor",
+                "action": "hands-on-hips",
+                "target": "clara"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "amparo",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "amparo",
               "text": "Lo que firmaste... fue devolverle todo a mi hija.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "amparo",
+                "action": "point",
+                "target": "clara"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "victor",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "iglesia",
@@ -1355,27 +1667,55 @@
               "id": "amparo",
               "position": "left",
               "expression": "angry",
-              "action": "slap"
+              "action": "slap",
+              "depth": "normal"
             },
             {
               "id": "victor",
               "position": "right",
               "expression": "surprised",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "amparo",
               "text": "[angry] ¡Y esto, por hacerla llorar!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "amparo",
+                "action": "slap",
+                "target": "victor"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "victor",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "La bofetada se oyó en toda la montaña.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "amparo",
+                "action": "hands-on-hips",
+                "target": "victor"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "cabina-teleferico",
@@ -1386,21 +1726,41 @@
               "id": "victor",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Víctor huyó en el teleférico... y a mitad de camino, se paró.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "victor",
               "text": "[desperate] ¡Sáquenme de aquí! ¡Hace frío!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "victor",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "victor"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "salon-refugio",
@@ -1411,27 +1771,48 @@
               "id": "clara",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "nicolas",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Arriba, Nicolás se guardó la llave.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "nicolas",
               "text": "[mischievously] La policía dice que llega mañana.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "nicolas",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "nicolas"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "cabina-teleferico",
@@ -1442,37 +1823,83 @@
               "id": "clara",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "nicolas",
               "position": "right",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Un mes después, el teleférico volvió a pararse, con Clara y Nicolás dentro.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "clara",
               "text": "[nervous] ¿Otra avería?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "clara",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "clara"
+              }
             },
             {
               "speaker": "nicolas",
               "text": "[tenderly] No. Esta vez lo paré yo.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "nicolas",
+                "action": "lean-in",
+                "target": "clara"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "clara",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "nicolas"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y la besó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "nicolas",
+                "action": "kiss",
+                "target": "clara"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "salon-refugio",
@@ -1483,21 +1910,41 @@
               "id": "amparo",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Doña Amparo los miraba desde la ventana.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "amparo",
               "text": "[laughs] ¡Por fin un novio que me gusta!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "amparo",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "amparo"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     }
