@@ -110,26 +110,52 @@
               "id": "elena",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Elena enseña a bailar. Pero desde que murió Samuel, su marido, ella ya no baila.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Extraña dormirse en su pecho. Su corazón latía raro: dos latidos... y un silencio.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "elena",
+                "item": "photo"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "elena"
+              }
             },
             {
               "speaker": "elena",
               "text": "[tenderly] Como un vals, mi amor.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "elena"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "academia-baile",
@@ -140,32 +166,74 @@
               "id": "mercedes",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "elena",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Su suegra, doña Mercedes, nunca la perdonó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "mercedes",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "mercedes",
               "text": "[angry] Mi hijo murió en la carretera por ir a buscarte. ¡Por tu culpa!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "mercedes",
+                "action": "point",
+                "target": "elena"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "elena",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "elena",
               "text": "[crying] Yo también lo perdí.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "elena",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "mercedes",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "elena"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "academia-baile",
@@ -176,27 +244,48 @@
               "id": "elena",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "mateo",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa tarde, un desconocido apareció en la puerta.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "mateo",
               "text": "[nervous] Soy Mateo. Quiero aprender a bailar un vals.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "mateo",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "mateo"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "academia-baile",
@@ -207,32 +296,68 @@
               "id": "elena",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "mateo",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "La pisó once veces en la primera canción.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "mateo",
+                "action": "walk-to",
+                "target": "elena"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "elena",
               "text": "[laughs] ¡Eres el peor alumno de mi vida!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "elena",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "elena"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Elena se rio. Por primera vez en dos años.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "mateo",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "playa-atardecer",
@@ -243,32 +368,67 @@
               "id": "elena",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "mateo",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Un mes después, Mateo la llevó a la playa.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "mateo",
               "text": "[tenderly] Elena... contigo, este corazón se vuelve loco.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "mateo",
+                "action": "lean-in",
+                "target": "elena"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "elena",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "mateo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Ella lo besó. Y apoyó la cabeza en su pecho.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "elena",
+                "action": "kiss",
+                "target": "mateo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "playa-atardecer",
@@ -279,32 +439,67 @@
               "id": "elena",
               "position": "left",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "mateo",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "[whispers] Dos latidos... y un silencio. Dos latidos... y un silencio.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "elena",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "elena"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Bajo la camisa de Mateo asomaba una cicatriz larga.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "mateo"
+              }
             },
             {
               "speaker": "elena",
               "text": "[gasps] No puede ser... ¡Este es el corazón de Samuel!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "elena",
+                "action": "step-back",
+                "target": "mateo"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "mateo",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },

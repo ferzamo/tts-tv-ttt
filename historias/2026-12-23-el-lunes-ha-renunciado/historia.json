@@ -131,21 +131,41 @@
               "id": "noelia",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El lunes había desaparecido. La gente lloraba de felicidad y bailaba en la calle. Toda... menos Noelia.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "noelia",
               "text": "[crying] ¡El lunes era mi único día libre!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "noelia",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "noelia"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "bolera",
@@ -156,27 +176,44 @@
               "id": "noelia",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lunes",
               "position": "right",
               "expression": "sad",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, en la bolera donde trabajaba, entró un hombre de traje gris con un café frío en la mano.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lunes",
               "text": "[sighs] Una pista para uno, por favor. Siempre es para uno.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lunes"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "bolera",
@@ -187,32 +224,60 @@
               "id": "noelia",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "lunes",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Lanzó una bola. La bola se paró a la mitad, sin ganas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "noelia",
               "text": "¿Un mal día?",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lunes",
               "text": "Yo soy el mal día.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lunes",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lunes"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "bolera",
@@ -223,37 +288,87 @@
               "id": "noelia",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lunes",
               "position": "right",
               "expression": "sad",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "lunes",
               "text": "Dígame la verdad. ¿Usted también odia los lunes?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lunes",
+                "action": "lean-in",
+                "target": "noelia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "noelia",
               "text": "¿Odiarlos? ¡Es mi día favorito!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "noelia",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lunes",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "noelia"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Al hombre se le cayó el café.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lunes",
+                "action": "step-back",
+                "target": "noelia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lunes",
               "text": "[crying] Nadie me había dicho eso en toda la historia.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "lunes",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lunes"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "bolera",
@@ -264,32 +379,63 @@
               "id": "noelia",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lunes",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Suspiró... y la bolera entera bostezó.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "noelia",
               "text": "[nervous] ¿Quién es usted?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "noelia",
+                "action": "step-back",
+                "target": "lunes"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lunes",
               "text": "Soy Lunes. El de verdad. Y acabo de renunciar.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "noelia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "lunes"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "bolera",
@@ -300,43 +446,97 @@
               "id": "noelia",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lunes",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             },
             {
               "id": "viernes",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "De golpe se abrió la puerta, explotó una bombilla y entró un hombre con chaqueta de lentejuelas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "noelia",
+                "action": "step-back",
+                "target": "viernes"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "viernes",
               "text": "[excited] ¡Hermanito! ¡Nadie te echa de menos!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "viernes",
+                "action": "laugh",
+                "target": "lunes"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lunes",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "noelia",
               "text": "¿Y este quién es?",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "noelia",
+                "action": "point",
+                "target": "viernes"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "viernes",
               "text": "[mischievously] Soy Viernes, preciosa. Y el lunes no va a volver nunca.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "viernes",
+                "action": "lean-in",
+                "target": "noelia"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "noelia",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "viernes"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },

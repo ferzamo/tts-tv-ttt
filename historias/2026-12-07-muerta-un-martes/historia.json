@@ -610,27 +610,58 @@
               "id": "remedios",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "virgo",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "remedios",
               "text": "Quiero saber quién me quiere a mí... y quién a mi casa.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "remedios",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "virgo",
               "text": "De acuerdo. Pero tu plan tiene catorce fallos. Te los apunto.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "virgo",
+                "action": "nod",
+                "target": "remedios"
+              },
+              "prop": {
+                "character": "virgo",
+                "item": "document"
+              },
+              "reaction": {
+                "character": "remedios",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "virgo"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "invernadero",
@@ -641,32 +672,74 @@
               "id": "remedios",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "aries",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa tarde, Aries rompió el primer cristal del invernadero con un martillo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "remedios",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aries",
               "text": "[excited] ¡Aquí irá mi gimnasio! ¡Fuera flores!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "aries",
+                "action": "point",
+                "target": "remedios"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "remedios",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "remedios",
               "text": "[gasps] ¡Mis orquídeas!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "remedios",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "aries",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "remedios"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "invernadero",
@@ -677,38 +750,78 @@
               "id": "remedios",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             },
             {
               "id": "acuario",
               "position": "center",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "aries",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pero Acuario se plantó delante de las macetas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "acuario",
+                "action": "walk-to",
+                "target": "aries"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "acuario",
               "text": "Aquí la abuela me enseñó que las plantas escuchan. No las toques.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "acuario",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "acuario"
+              }
             },
             {
               "speaker": "aries",
               "text": "[laughs] ¿Las plantas escuchan? Estás loco, primo.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "aries",
+                "action": "laugh",
+                "target": "acuario"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "acuario",
+                "expression": "neutral"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "aries"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-mansion",
@@ -719,32 +832,70 @@
               "id": "remedios",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "aries",
               "position": "right",
               "expression": "smug",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Aries buscó a Engracia.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aries",
               "text": "[whispers] Mil euros si me eliges a mí. Nadie se va a enterar.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aries",
+                "action": "lean-in",
+                "target": "remedios"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "remedios",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "aries"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Engracia se guardó el dinero... y apuntó: Aries, cero puntos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "remedios",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "aries",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "remedios"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "salon-mansion",
@@ -755,21 +906,41 @@
               "id": "virgo",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "virgo",
               "text": "Acuario va ganando... y ni siquiera lo intenta.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "virgo",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "virgo"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Al día siguiente, Engracia dio su veredicto.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "salon-mansion",
@@ -780,38 +951,81 @@
               "id": "remedios",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "acuario",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "aries",
               "position": "right",
               "expression": "angry",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "remedios",
               "text": "La casa es para Acuario.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "remedios",
+                "action": "point",
+                "target": "acuario"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "aries",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aries",
               "text": "[shouts] ¿¡Para el de las plantas!?",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "aries",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "aries"
+              }
             },
             {
               "speaker": "acuario",
               "text": "No la quiero. Abuela, ya puedes quitarte la peluca.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "acuario",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "remedios",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "acuario"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "salon-mansion",
@@ -822,27 +1036,51 @@
               "id": "remedios",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "aries",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Acuario lo sabía desde el principio: alguien seguía regando las orquídeas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "remedios"
+              }
             },
             {
               "speaker": "aries",
               "text": "[gasps] ¿Abuela? ¿¡Estás viva!?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "aries",
+                "action": "step-back",
+                "target": "remedios"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "remedios",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },
@@ -863,38 +1101,78 @@
               "id": "remedios",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "virgo",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             },
             {
               "id": "aries",
               "position": "right",
               "expression": "angry",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "aries",
               "text": "[shouts] ¡Te lloré tres días! ¡Y tú comiendo churros!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "aries",
+                "action": "point",
+                "target": "remedios"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "remedios",
               "text": "Hijo, solo quería saber quién me quería.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "remedios",
+                "action": "hand-on-heart",
+                "target": "aries"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "remedios"
+              }
             },
             {
               "speaker": "aries",
               "text": "[angry] ¡Pues ya lo sabes! ¡Yo no!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aries",
+                "action": "leave",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "remedios",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "salon-mansion",
@@ -905,38 +1183,75 @@
               "id": "remedios",
               "position": "left",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "acuario",
               "position": "center",
               "expression": "sad",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "virgo",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "remedios",
               "text": "[crying] Me lo merezco. Fingí mi propia muerte.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "remedios",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "remedios"
+              }
             },
             {
               "speaker": "virgo",
               "text": "Técnicamente, abuela, eso es el fallo número quince.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "virgo",
+                "action": "hands-on-hips",
+                "target": "remedios"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Acuario la abrazó sin decir nada. Así es Acuario.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "acuario",
+                "action": "hug",
+                "target": "remedios"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "invernadero",
@@ -947,27 +1262,52 @@
               "id": "remedios",
               "position": "left",
               "expression": "surprised",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "aries",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, la abuela encontró a Aries arreglando el cristal del invernadero.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "remedios",
+                "action": "walk-to",
+                "target": "aries"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aries",
               "text": "[sad] Lo rompí sin pensar. Como siempre.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "aries",
+                "action": "turn-away",
+                "target": "remedios"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "invernadero",
@@ -978,32 +1318,74 @@
               "id": "remedios",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "aries",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "aries",
               "text": "Mi gimnasio cerró hace un mes. Me daba vergüenza contártelo.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "aries",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "remedios",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "aries"
+              }
             },
             {
               "speaker": "remedios",
               "text": "[tenderly] ¿Y por eso querías mi casa?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "remedios",
+                "action": "lean-in",
+                "target": "aries"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "remedios"
+              }
             },
             {
               "speaker": "aries",
               "text": "[crying] No. Te lloré de verdad, abuela. Te echaba de menos.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "aries",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "remedios",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "aries"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "invernadero",
@@ -1014,27 +1396,51 @@
               "id": "remedios",
               "position": "left",
               "expression": "happy",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "aries",
               "position": "center",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "La abuela lo abrazó tan fuerte que se le cayeron las gafas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "remedios",
+                "action": "hug",
+                "target": "aries"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "remedios",
               "text": "[tenderly] Pues aquí cabe un gimnasio pequeñito. Entre las orquídeas.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "aries",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "remedios"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "churreria",
@@ -1045,38 +1451,74 @@
               "id": "virgo",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "remedios",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "aries",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El domingo, la abuela rompió el testamento: la casa sigue siendo suya.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "remedios",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "remedios"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Aries entrena entre orquídeas, Acuario les habla y Virgo lleva las cuentas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aries",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "virgo",
               "text": "Y los domingos, churros. Tres mojadas. Sin excepciones.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "virgo",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "virgo"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }

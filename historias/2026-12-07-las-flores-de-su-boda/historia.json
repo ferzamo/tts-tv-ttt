@@ -515,27 +515,51 @@
               "id": "valeria",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "sofia",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Al día siguiente, Sofía volvió a por las muestras.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "valeria",
               "text": "Sofía... Andrés es mi marido. Siete años casados.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "valeria",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "sofia",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "valeria"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "floristeria",
@@ -546,27 +570,52 @@
               "id": "valeria",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "sofia",
               "position": "right",
               "expression": "angry",
-              "action": "slap"
+              "action": "slap",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "sofia",
               "text": "[angry] ¡Mentirosa! ¡Tú lo que tienes es envidia!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sofia",
+                "action": "point",
+                "target": "valeria"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "sofia"
+              }
             },
             {
               "speaker": "narrator",
               "text": "La bofetada sonó en toda la tienda.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "valeria",
+                "action": "step-back",
+                "target": "sofia"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "floristeria",
@@ -577,32 +626,70 @@
               "id": "valeria",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "sofia",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "valeria",
               "text": "Mira mi álbum de boda.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "valeria",
+                "item": "photo"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "valeria"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Andrés en el altar. Andrés en la playa. Con el reloj de ayer.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sofia",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "sofia"
+              }
             },
             {
               "speaker": "sofia",
               "text": "[crying] Me juró que era su primer amor.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "sofia",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "valeria",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "floristeria",
@@ -613,37 +700,87 @@
               "id": "valeria",
               "position": "left",
               "expression": "crying",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "sofia",
               "position": "right",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Lloraron juntas entre las rosas. Hasta que Sofía se secó las lágrimas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sofia",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "sofia",
               "text": "[angry] La boda no se cancela.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "sofia",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "valeria",
               "text": "¿Te vas a casar con él?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "valeria",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "valeria"
+              }
             },
             {
               "speaker": "sofia",
               "text": "[mischievously] Yo no. El sábado, la novia vas a ser tú.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "sofia",
+                "action": "lean-in",
+                "target": "valeria"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "valeria",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "sofia"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "cocina",
@@ -654,37 +791,86 @@
               "id": "andres",
               "position": "left",
               "expression": "happy",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "valeria",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El viernes, Andrés volvió con rosas... de la floristería de enfrente.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "andres",
+                "item": "bouquet"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "andres"
+              }
             },
             {
               "speaker": "andres",
               "text": "Te he echado de menos, mi vida.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "andres",
+                "action": "walk-to",
+                "target": "valeria"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "valeria",
               "text": "[sarcastic] ¿Te quedas el fin de semana?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "valeria",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "andres",
               "text": "Imposible. Mañana tengo una reunión importante.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "andres",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "valeria",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "andres"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "cocina",
@@ -695,27 +881,51 @@
               "id": "andres",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "valeria",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Entonces vio el pedido de flores en la mesa. A nombre de Sofía Lagos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "andres",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "andres"
+              }
             },
             {
               "speaker": "andres",
               "text": "[nervous] Valeria... ¿de qué conoces tú a Sofía?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "andres",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "andres"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -736,27 +946,58 @@
               "id": "valeria",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "andres",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "valeria",
               "text": "[sarcastic] Es una clienta. Se casa mañana. ¿La conoces?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "valeria",
+                "action": "hands-on-hips",
+                "target": "andres"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "andres",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "andres",
               "text": "[nervous] ¿Yo? No. De nada.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "andres",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "valeria",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "andres"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "camerino-novia",
@@ -767,32 +1008,64 @@
               "id": "sofia",
               "position": "left",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "valeria",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "El sábado, Sofía le puso su vestido de novia a Valeria.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "sofia",
               "text": "Con el velo, no te verá hasta el final.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sofia",
+                "action": "lean-in",
+                "target": "valeria"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "sofia"
+              }
             },
             {
               "speaker": "valeria",
               "text": "[nervous] Me tiemblan las manos.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "valeria",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "valeria"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "salon-bodas",
@@ -803,21 +1076,41 @@
               "id": "andres",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Andrés esperaba en el altar. La novia avanzó despacio, con la cara tapada.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "andres",
               "text": "[tenderly] Estás preciosa, mi amor.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "andres",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "andres"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "salon-bodas",
@@ -828,32 +1121,74 @@
               "id": "valeria",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "andres",
               "position": "center",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Andrés dijo sí, quiero, sin dudar. Entonces levantó el velo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "andres",
+                "action": "nod",
+                "target": "valeria"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "andres",
               "text": "[gasps] ¿Valeria?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "andres",
+                "action": "step-back",
+                "target": "valeria"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "valeria",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "valeria",
               "text": "[angry] Sí, quiero... otra vez. ¿Te acuerdas de mí?",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "valeria",
+                "action": "hands-on-hips",
+                "target": "andres"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "andres",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "valeria"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "salon-bodas",
@@ -864,38 +1199,84 @@
               "id": "valeria",
               "position": "left",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "andres",
               "position": "center",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "sofia",
               "position": "right",
               "expression": "angry",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "sofia",
               "text": "[shouts] ¡Que lo oigan todos! ¡Mi novio ya tiene esposa!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sofia",
+                "action": "point",
+                "target": "andres"
+              },
+              "prop": {
+                "character": "valeria",
+                "item": "bouquet"
+              },
+              "reaction": {
+                "character": "andres",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Un invitado se desmayó sobre la tarta.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sofia",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "andres",
               "text": "[desperate] ¡Puedo explicarlo! ¡Las quiero a las dos!",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "andres",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "sofia",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "andres"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "salon-bodas",
@@ -906,33 +1287,62 @@
               "id": "valeria",
               "position": "left",
               "expression": "angry",
-              "action": "slap"
+              "action": "slap",
+              "depth": "normal"
             },
             {
               "id": "andres",
               "position": "center",
               "expression": "surprised",
-              "action": "exit-right"
+              "action": "exit-right",
+              "depth": "normal"
             },
             {
               "id": "sofia",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "valeria",
               "text": "Esto es por siete años de viajes de trabajo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "valeria",
+                "action": "slap",
+                "target": "andres"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Sofía le tiró el ramo, y Andrés huyó con pétalos en el pelo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "andres",
+                "action": "leave",
+                "target": null
+              },
+              "prop": {
+                "character": "sofia",
+                "item": "bouquet"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "floristeria",
@@ -943,32 +1353,73 @@
               "id": "valeria",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "sofia",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Un mes después, la tienda se llamó Las Dos Rosas.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "valeria",
+                "item": "bouquet"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "sofia",
               "text": "[laughs] Socias. Tú pones las flores y yo, el dinero.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sofia",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "valeria",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "sofia"
+              }
             },
             {
               "speaker": "valeria",
               "text": "Y ninguna se casa más con un hombre que viaja.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "sofia",
+                "action": "nod",
+                "target": "valeria"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "sofia",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "valeria"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }

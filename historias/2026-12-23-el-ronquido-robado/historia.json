@@ -131,32 +131,71 @@
               "id": "casilda",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "don-prospero",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "back"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Casilda es cinco veces campeona nacional de siesta.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "casilda",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "don-prospero",
               "text": "[whispers] ¡Esa es mi campeona! ¡Qué manera de no hacer nada!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "don-prospero",
+                "action": "hand-on-heart",
+                "target": "casilda"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "casilda",
+                "expression": "happy"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Don Próspero, su entrenador, siempre grita en voz baja. Por respeto.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "don-prospero",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "dormitorio",
@@ -167,26 +206,61 @@
               "id": "casilda",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pero Casilda tiene un secreto. Ella sola no sabe dormir.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "casilda",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Cada noche pega la oreja a la pared y escucha roncar a su vecino.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "casilda",
+                "action": "lean-in",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "casilda",
               "text": "[tenderly] Suena como un tractor... pero un tractor que te quiere.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "casilda",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "casilda"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "estadio-siesta",
@@ -197,32 +271,74 @@
               "id": "casilda",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ursula",
               "position": "right",
               "expression": "angry",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Su rival es Úrsula. Cinco finales, cinco veces segunda.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ursula",
+                "action": "hands-on-hips",
+                "target": "casilda"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ursula",
               "text": "[angry] El sábado es la final. Y te voy a quitar el sueño.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "ursula",
+                "action": "point",
+                "target": "casilda"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "casilda",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ursula"
+              }
             },
             {
               "speaker": "casilda",
               "text": "¿A mí? Si yo me duermo hasta en las amenazas.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "casilda",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ursula",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "casilda"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "dormitorio",
@@ -233,21 +349,45 @@
               "id": "casilda",
               "position": "center",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, Casilda se acostó, pegó la oreja a la pared y... nada.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "casilda",
+                "action": "lean-in",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "casilda",
               "text": "[gasps] ¿Vecino? ¿Por qué no roncas?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "casilda",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "casilda"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "rellano-edificio",
@@ -258,21 +398,40 @@
               "id": "casilda",
               "position": "center",
               "expression": "surprised",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Salió corriendo en pijama. La puerta del vecino estaba abierta.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Dentro no había nadie. Solo una almohada, todavía caliente, y una nota.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "casilda",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "casilda"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "rellano-edificio",
@@ -283,21 +442,51 @@
               "id": "casilda",
               "position": "center",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "casilda",
               "text": "[nervous] Tenemos el ronquido. Si quieres volver a oírlo... pierde la final.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "casilda",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": {
+                "character": "casilda",
+                "item": "letter"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "casilda"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Habían secuestrado al hombre de sus sueños. Literalmente.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "casilda",
+                "action": "step-back",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "casilda",
+                "expression": "crying"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },
@@ -318,32 +507,68 @@
               "id": "casilda",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "don-prospero",
               "position": "right",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Tres noches sin dormir. Casilda contó nueve mil ovejas. Las ovejas se durmieron antes.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "casilda",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "don-prospero",
               "text": "[whispers] ¡Concéntrate! ¡Relájate más fuerte!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "don-prospero",
+                "action": "lean-in",
+                "target": "casilda"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "don-prospero"
+              }
             },
             {
               "speaker": "casilda",
               "text": "[crying] ¡No puedo, don Próspero! ¡Estoy despiertísima!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "casilda",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "casilda"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "dormitorio",
@@ -354,26 +579,59 @@
               "id": "casilda",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "A medianoche sonó el teléfono. Al otro lado... un ronquido.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "casilda",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "casilda"
+              }
             },
             {
               "speaker": "casilda",
               "text": "[desperate] ¡Es él! ¡Está vivo! ¡Y está boca arriba!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "casilda",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "casilda"
+              }
             },
             {
               "speaker": "narrator",
               "text": "De fondo se oyó: Hotel Las Olas, ¿le subimos la cena?",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "casilda",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "pasillo-hotel",
@@ -384,27 +642,48 @@
               "id": "casilda",
               "position": "left",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "front"
             },
             {
               "id": "don-prospero",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Casilda y don Próspero recorrieron el hotel de puntillas, con la oreja en cada puerta.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "don-prospero",
               "text": "[whispers] ¡Aquí hay uno! No... esto es una aspiradora.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "don-prospero",
+                "action": "point",
+                "target": "casilda"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "pasillo-hotel",
@@ -415,21 +694,45 @@
               "id": "casilda",
               "position": "center",
               "expression": "surprised",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Y en la última puerta, Casilda lo reconoció. Le temblaron hasta las zapatillas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "casilda",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "casilda",
               "text": "[tenderly] Es mi tractor.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "casilda",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "casilda"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "pasillo-hotel",
@@ -440,27 +743,51 @@
               "id": "casilda",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "gael",
               "position": "right",
               "expression": "neutral",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "La puerta se abrió. Y salió él: sonámbulo, guapísimo y roncando.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "casilda",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "casilda",
               "text": "[gasps] Y encima es guapo.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "casilda",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "casilda"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "pasillo-hotel",
@@ -471,43 +798,97 @@
               "id": "casilda",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "gael",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ursula",
               "position": "right",
               "expression": "angry",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Le tomó la mano para llevárselo a casa. Entonces apareció Úrsula.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "casilda",
+                "action": "walk-to",
+                "target": "gael"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ursula",
               "text": "[angry] ¡Suelta ese ronquido ahora mismo!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "ursula",
+                "action": "point",
+                "target": "casilda"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "gael",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "casilda",
               "text": "¡Tú lo secuestraste! ¡Es mi vecino!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "casilda",
+                "action": "point",
+                "target": "ursula"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "casilda"
+              }
             },
             {
               "speaker": "ursula",
               "text": "¿Tu vecino? [laughs] Casilda... es mi hermano.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "ursula",
+                "action": "laugh",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "casilda",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ursula"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },
@@ -528,38 +909,81 @@
               "id": "casilda",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "gael",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ursula",
               "position": "right",
               "expression": "crying",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "ursula",
               "text": "[crying] Yo crecí con ese ronquido. ¡Era mi canción de cuna!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "ursula",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "casilda",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ursula"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Hace cinco años, Gael se mudó. Y Úrsula no volvió a dormir.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ursula",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ursula",
               "text": "[angry] ¡Tú ganabas las finales con el ronquido de mi familia!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "ursula",
+                "action": "point",
+                "target": "casilda"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "casilda",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "pasillo-hotel",
@@ -570,32 +994,71 @@
               "id": "casilda",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "gael",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Con tanto grito, Gael se despertó.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "gael",
+                "action": "step-back",
+                "target": "casilda"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "gael",
               "text": "[nervous] Perdón... ¿estaba roncando? Siete novias me dejaron por eso.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "gael",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "gael"
+              }
             },
             {
               "speaker": "casilda",
               "text": "[tenderly] Siete tontas. Tu ronquido es lo más bonito que me ha pasado.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "casilda",
+                "action": "hand-on-heart",
+                "target": "gael"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "gael",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "casilda"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "pasillo-hotel",
@@ -606,27 +1069,52 @@
               "id": "casilda",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "gael",
               "position": "right",
               "expression": "surprised",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Y Gael se enamoró allí mismo, en pijama y descalzo.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "gael",
+                "action": "hand-on-heart",
+                "target": "casilda"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "gael",
               "text": "[tenderly] ¿Quieres oírlo... desde este lado de la pared?",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "gael",
+                "action": "lean-in",
+                "target": "casilda"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "gael"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "dormitorio",
@@ -637,38 +1125,78 @@
               "id": "casilda",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "gael",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ursula",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Las rivales firmaron una tregua: esa noche, Gael roncaría para las dos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "casilda",
+                "action": "nod",
+                "target": "ursula"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ursula",
               "text": "Vamos, hermanito. Ronca como tú sabes.",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "ursula",
+                "action": "lean-in",
+                "target": "gael"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ursula"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Pasó una hora. Y otra. Nada.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "gael",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "casilda",
+                "expression": "sad"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "dormitorio",
@@ -679,27 +1207,55 @@
               "id": "gael",
               "position": "left",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ursula",
               "position": "right",
               "expression": "surprised",
-              "action": "shake"
+              "action": "shake",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "gael",
               "text": "[whispers] No puedo dormir. Cierro los ojos y veo a Casilda.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "gael",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ursula",
+                "expression": "angry"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "gael"
+              }
             },
             {
               "speaker": "ursula",
               "text": "[shouts] ¡Casilda! ¡Le has roto el ronquido!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "ursula",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "dormitorio",
@@ -710,38 +1266,77 @@
               "id": "casilda",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "gael",
               "position": "center",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "don-prospero",
               "position": "right",
               "expression": "surprised",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Don Próspero entró blanco como una sábana.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "casilda",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "don-prospero",
               "text": "[whispers] ¡Faltan tres horas para la final!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "don-prospero",
+                "action": "lean-in",
+                "target": "casilda"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "casilda",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "don-prospero"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y el único hombre capaz de dormirlas... estaba demasiado enamorado para dormir.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "gael",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "gael"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         }
       ]
     },
