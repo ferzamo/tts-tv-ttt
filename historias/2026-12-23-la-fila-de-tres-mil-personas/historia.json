@@ -1,0 +1,1094 @@
+{
+  "id": "2026-12-23-la-fila-de-tres-mil-personas",
+  "theme": "paridas-random",
+  "title": "La fila de tres mil personas",
+  "synopsis": "Jimena sale a comprar leche, ve una fila de tres mil personas y se pone la última sin saber para qué es, detrás de Lázaro. Dos años después sigue allí: la fila cruza la playa, tiene peluquería, periódico y equipo de fútbol, y ella se ha enamorado de la nuca de Lázaro. Cada mañana aparece Rufino, que solo viene a preguntar una cosa, y todos lo mandan a la fila. Doña Perpetua, la primera de la fila, le ofrece a Jimena el segundo puesto si va sola, y Lázaro le pide que no vaya porque él sabe lo que hay en la ventanilla, pero no se atreve a contárselo. Jimena, dolida, acepta. Por la noche mira bajo la persiana y descubre que la ventanilla está vacía. Doña Perpetua lo sabe desde hace doce años, pero calla porque allí es la primera y fuera no es nadie. En la pared cuelga la foto del empleado del mes, de espaldas, y Jimena reconoce la nuca: es Lázaro. Él confiesa que trabaja allí y que nunca entró porque había fila: hace doce años llegó cinco minutos tarde, le dio vergüenza colarse y se puso el último. Los dos últimos años calló porque, si abría, Jimena se iría a su casa. Ella le da una bofetada, y doña Perpetua lo oye todo y lo expulsa de la fila. Lázaro se marcha llorando a la playa y las tres mil personas, por costumbre, se van detrás de él. Jimena consigue llegar hasta Lázaro con la frase de Rufino, «yo solo vengo a preguntar una cosa», y lo convence de colarse por una vez en su vida. Él pide perdón tres mil veces y abre la ventanilla. Doña Perpetua, la primera, no sabe qué pedir, y Rufino hace por fin su pregunta: para qué es la fila. La respuesta: para sacar número y no tener que hacer fila. Doña Perpetua enmarca el número uno, Jimena besa a Lázaro por fin de frente y van juntos a comprar la leche. Hay fila, y ella se pone detrás de él, por la nuca.",
+  "tropes": [
+    "La fila infinita que nadie sabe para qué es",
+    "Enamorarse de una nuca",
+    "La villana que reina por ser la primera de la fila",
+    "El empleado que hizo fila para entrar en su propio trabajo",
+    "El hombre que solo viene a preguntar una cosa"
+  ],
+  "setting": "Una fila de tres mil personas que cruza la ciudad: una acera convertida en campamento, una peluquería, la playa y la sala de una ventanilla que nunca abre.",
+  "created": "2026-12-23",
+  "narrator": {
+    "voiceId": "Vpv1YgvVd6CHIzOTiTt8",
+    "name": "Martin Osborne 2",
+    "gender": "male"
+  },
+  "characters": [
+    {
+      "id": "jimena",
+      "name": "Jimena Cuesta",
+      "description": "La protagonista: salió a comprar leche y lleva dos años en una fila. Mujer de 29 años, delgada, piel morena clara, cara redonda con pecas y ojos grandes color avellana. Pelo castaño rojizo recogido en un moño alto y despeinado con dos mechones sueltos a los lados de la cara. Lleva un impermeable amarillo chillón abierto sobre una camiseta blanca lisa y, siempre puesta alrededor del cuello, una almohada de viaje morada en forma de herradura, su accesorio inseparable.",
+      "gender": "female",
+      "colors": {
+        "skin": "#e0a981",
+        "hair": "#8a3f24",
+        "outfit": "#f6c81f",
+        "eyes": "#8a6a2f",
+        "lips": "#d4576a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_1",
+      "kind": "human",
+      "voiceId": "5vkxOzoz40FrElmLP4P7",
+      "voiceName": "Gaby",
+      "arms": true
+    },
+    {
+      "id": "lazaro",
+      "name": "Lázaro Pinto",
+      "description": "El galán tímido y educadísimo que está delante de Jimena en la fila y guarda un secreto. Hombre de 34 años, alto y delgado, piel clara algo tostada por el sol, cara alargada y amable, cejas gruesas y ojos verdes. Pelo negro ondulado, muy bien peinado con raya al lado y la nuca perfectamente recortada, sin barba. Lleva una camisa celeste abotonada hasta arriba, una pajarita verde botella, un chaleco de punto verde botella y un termo plateado colgado en bandolera con una correa marrón.",
+      "gender": "male",
+      "colors": {
+        "skin": "#efc19c",
+        "hair": "#1f1b22",
+        "outfit": "#1f6b4a",
+        "eyes": "#3f8f5a",
+        "lips": "#c47a6a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_8",
+      "kind": "human",
+      "voiceId": "LcMajEnHqf3tUTha5ppa",
+      "voiceName": "Mateo",
+      "arms": true
+    },
+    {
+      "id": "dona-perpetua",
+      "name": "Doña Perpetua Salcedo",
+      "description": "La villana: la primera de la fila, que se comporta como una reina. Mujer de 62 años, robusta y muy erguida, piel clara con arrugas marcadas, nariz afilada, cejas finas arqueadas y labios rojos muy pintados. Pelo blanco plateado en un peinado cardado altísimo en forma de torre. Lleva un abrigo fucsia de hombros enormes con botones dorados, pendientes grandes de perlas y, sobre los hombros como si fuera una estola real, un cordón grueso de terciopelo rojo con ganchos dorados en las puntas, de los que se usan para ordenar filas.",
+      "gender": "female",
+      "colors": {
+        "skin": "#f3d0b8",
+        "hair": "#e6e6ee",
+        "outfit": "#c2187a",
+        "eyes": "#4a5a78",
+        "lips": "#c4142c"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_5",
+      "kind": "human",
+      "voiceId": "h2cd3gvcqTp3m65Dysk7",
+      "voiceName": "Carolina Ruiz",
+      "arms": true
+    },
+    {
+      "id": "rufino",
+      "name": "Rufino Cobos",
+      "description": "El hombre más odiado de la fila, que solo viene a preguntar una cosa. Hombre de 48 años, bajito y rechoncho, piel tostada, cara redonda y sonriente con mejillas coloradas, bigote castaño fino y curvado hacia arriba. Calvo por arriba con dos mechones castaños rizados y tiesos a los lados. Lleva un traje naranja a cuadros marrones que le queda pequeño, camisa crema, una corbata turquesa muy corta y unas gafas redondas enormes de montura turquesa.",
+      "gender": "male",
+      "colors": {
+        "skin": "#d79a6c",
+        "hair": "#6a4226",
+        "outfit": "#e0762a",
+        "eyes": "#4a2f1c",
+        "lips": "#b8685a"
+      },
+      "shirtText": null,
+      "voiceSlot": "VOZ_4",
+      "kind": "human",
+      "voiceId": "dlGxemPxFMTY7iXagmOj",
+      "voiceName": "Fernando Martínez",
+      "arms": true
+    }
+  ],
+  "backgrounds": [
+    "acera-acampada",
+    "playa-atardecer",
+    "peluqueria",
+    "sala-ventanilla"
+  ],
+  "newBackgrounds": [
+    {
+      "id": "acera-acampada",
+      "description": "Acera ancha de una ciudad en un día soleado, convertida en el campamento de una fila larguísima: una hilera de sillas plegables de colores, tiendas de campaña pequeñas, sacos de dormir enrollados, termos y una sombrilla de rayas que se aleja en perspectiva junto a las fachadas de colores pastel, una cuerda con ropa tendida entre dos farolas, macetas en el suelo, árboles verdes y cielo azul con nubes. Sin personas ni texto.",
+      "closestExisting": "parada-autobus"
+    },
+    {
+      "id": "sala-ventanilla",
+      "description": "Sala antigua y solemne de una oficina pública: en el centro de la pared del fondo, una única ventanilla de madera oscura con marco dorado, mostrador de mármol y una persiana metálica gris bajada, iluminada por un foco como si fuera un altar; a los lados, postes dorados con cordones de terciopelo rojo que forman un pasillo, un banco largo de madera, columnas de mármol verde, un ventilador de techo, telarañas en las esquinas y suelo de baldosas crema y verdes. Sin personas ni texto.",
+      "closestExisting": "recepcion-hotel"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "La última de la fila",
+      "hook": "Se puso en una fila sin saber para qué era. Hace dos años.",
+      "recap": "",
+      "caption": "Salió a comprar leche y se enamoró de una nuca. Parte 1/4 #humor #random #storytime #absurdo #lafila",
+      "music": "mysterious-lights",
+      "scenes": [
+        {
+          "background": "acera-acampada",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "surprised",
+              "action": "enter-left"
+            },
+            {
+              "id": "lazaro",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Jimena salió a comprar leche y vio una fila de tres mil personas.",
+              "expression": null
+            },
+            {
+              "speaker": "jimena",
+              "text": "[excited] Si hay tanta gente, tiene que ser algo buenísimo.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y se puso detrás del último: Lázaro.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "acera-acampada",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "lazaro",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jimena",
+              "text": "[curious] Perdona, ¿para qué es esta fila?",
+              "expression": null
+            },
+            {
+              "speaker": "lazaro",
+              "text": "Nadie lo sabe. Pero va rapidísimo: ayer dimos un paso.",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "pan-right",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "lazaro",
+              "position": "right",
+              "expression": "happy",
+              "action": "turn-away"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Dos años después, la fila ya cruzaba la playa. Tenía peluquería, periódico y equipo de fútbol.",
+              "expression": null
+            },
+            {
+              "speaker": "lazaro",
+              "text": "Hoy avanzamos medio metro. ¡Qué vértigo!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Jimena se había enamorado de la nuca de Lázaro.",
+              "expression": null
+            },
+            {
+              "speaker": "jimena",
+              "text": "[whispers] Qué nuca, por favor... Qué nuca.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "peluqueria",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "neutral",
+              "action": "idle"
+            },
+            {
+              "id": "rufino",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Cada mañana aparecía Rufino, el hombre más odiado de la fila.",
+              "expression": null
+            },
+            {
+              "speaker": "rufino",
+              "text": "¡Perdón! Yo solo vengo a preguntar una cosa.",
+              "expression": "happy"
+            },
+            {
+              "speaker": "jimena",
+              "text": "[shouts] ¡A la fila, como todos!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "acera-acampada",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "dona-perpetua",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Hasta que llegó doña Perpetua, la primera de la fila. Una leyenda.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-perpetua",
+              "text": "Te regalo el segundo puesto, justo delante de la ventanilla. Pero vienes sola.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "acera-acampada",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "lazaro",
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "lazaro",
+              "position": "right",
+              "expression": "sad",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Lázaro se puso pálido y le agarró la mano.",
+              "expression": null
+            },
+            {
+              "speaker": "lazaro",
+              "text": "[desperate] No vayas. [whispers] Yo sé lo que hay en esa ventanilla.",
+              "expression": "surprised"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "El segundo puesto",
+      "hook": "¡Él sabe lo que hay en la ventanilla y no quiere decirlo!",
+      "recap": "Jimena lleva dos años en una fila. La primera le ofrece el segundo puesto, pero sin Lázaro.",
+      "caption": "Doce años de fila y nadie había mirado debajo de la persiana. Parte 2/4 #humor #random #storytime #absurdo #lafila",
+      "music": "hidden-truth",
+      "scenes": [
+        {
+          "background": "acera-acampada",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "lazaro",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jimena",
+              "text": "[angry] ¿Qué hay en esa ventanilla, Lázaro? ¡Dímelo!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "lazaro",
+              "text": "[sad] No puedo. Si te lo cuento, te pierdo.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Jimena esperó un minuto. En esa fila, un minuto no es nada.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "acera-acampada",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "crying",
+              "action": "exit-left"
+            },
+            {
+              "id": "lazaro",
+              "position": "right",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jimena",
+              "text": "[crying] Pues guárdale el sitio a otra.",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Dobló su silla plegable y adelantó a tres mil personas. Lloró hasta el equipo de fútbol.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "sala-ventanilla",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "surprised",
+              "action": "enter-left"
+            },
+            {
+              "id": "dona-perpetua",
+              "position": "right",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y allí, por fin, estaba la ventanilla. Con la persiana bajada.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-perpetua",
+              "text": "Bienvenida a la aristocracia, querida. Aquí se espera mucho mejor.",
+              "expression": "smug"
+            }
+          ]
+        },
+        {
+          "background": "sala-ventanilla",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "rufino",
+              "position": "left",
+              "expression": "happy",
+              "action": "exit-left"
+            },
+            {
+              "id": "dona-perpetua",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "rufino",
+              "text": "[nervous] Perdón, yo solo quería preguntar...",
+              "expression": "happy"
+            },
+            {
+              "speaker": "dona-perpetua",
+              "text": "[shouts] ¡A la fila!",
+              "expression": "angry"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Rufino se fue. Llevaba doce años intentándolo.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "sala-ventanilla",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "center",
+              "expression": "neutral",
+              "action": "approach"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Esa noche, Jimena levantó la persiana un dedo y miró dentro.",
+              "expression": null
+            },
+            {
+              "speaker": "jimena",
+              "text": "[gasps] Está vacía... ¡Aquí no hay nadie!",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "sala-ventanilla",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "angry",
+              "action": "idle"
+            },
+            {
+              "id": "dona-perpetua",
+              "position": "right",
+              "expression": "smug",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "dona-perpetua",
+              "text": "[whispers] Lo sé hace doce años. Pero aquí soy la primera. Fuera, no soy nadie.",
+              "expression": "smug"
+            },
+            {
+              "speaker": "jimena",
+              "text": "[angry] ¡Hay tres mil personas esperando!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "sala-ventanilla",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "jimena",
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Dentro, en la pared, colgaba la foto del empleado del mes. De espaldas.",
+              "expression": null
+            },
+            {
+              "speaker": "jimena",
+              "text": "[gasps] Esa nuca... ¡Es Lázaro!",
+              "expression": "surprised"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Porque había fila",
+      "hook": "¡El hombre de la fila es el empleado de la ventanilla!",
+      "recap": "Jimena lleva dos años en una fila, enamorada de Lázaro, y la ventanilla está vacía.",
+      "caption": "La excusa más educada de la historia le costó una bofetada. Parte 3/4 #humor #random #storytime #absurdo #lafila",
+      "music": "the-drama",
+      "scenes": [
+        {
+          "background": "acera-acampada",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "angry",
+              "action": "enter-left"
+            },
+            {
+              "id": "lazaro",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Jimena recorrió la fila entera al revés, corriendo y furiosa.",
+              "expression": null
+            },
+            {
+              "speaker": "jimena",
+              "text": "[angry] ¿Tú trabajas en la ventanilla?",
+              "expression": "angry"
+            },
+            {
+              "speaker": "lazaro",
+              "text": "[nervous] Sí.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "jimena",
+              "text": "[shouts] ¿Y por qué no entraste nunca?",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "acera-acampada",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "lazaro",
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "lazaro",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lazaro",
+              "text": "[whispers] Porque había fila.",
+              "expression": "sad"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Se hizo un silencio de tres mil personas.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "sala-ventanilla",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lazaro",
+              "position": "left",
+              "expression": "surprised",
+              "action": "enter-left"
+            },
+            {
+              "id": "dona-perpetua",
+              "position": "right",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Hace doce años, Lázaro llegó cinco minutos tarde y encontró a cuatro personas esperando.",
+              "expression": null
+            },
+            {
+              "speaker": "lazaro",
+              "text": "Me dio vergüenza colarme. Y me puse el último.",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "acera-acampada",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "crying",
+              "action": "idle"
+            },
+            {
+              "id": "lazaro",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jimena",
+              "text": "[crying] ¿Y estos dos años? ¿Por qué callaste?",
+              "expression": "crying"
+            },
+            {
+              "speaker": "lazaro",
+              "text": "[tenderly] Porque si abría, te ibas a tu casa.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "acera-acampada",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "in-love",
+              "action": "slap"
+            },
+            {
+              "id": "lazaro",
+              "position": "right",
+              "expression": "in-love",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Era lo más bonito que le habían dicho nunca.",
+              "expression": null
+            },
+            {
+              "speaker": "jimena",
+              "text": "[shouts] ¡Esto, por dos años en silla plegable!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "acera-acampada",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "dona-perpetua",
+          "characters": [
+            {
+              "id": "lazaro",
+              "position": "left",
+              "expression": "surprised",
+              "action": "idle"
+            },
+            {
+              "id": "dona-perpetua",
+              "position": "right",
+              "expression": "angry",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pero doña Perpetua lo había oído todo.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-perpetua",
+              "text": "[shouts] ¡Este hombre es el culpable! ¡Expulsado de la fila!",
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "background": "acera-acampada",
+          "camera": "pan-left",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lazaro",
+              "position": "left",
+              "expression": "crying",
+              "action": "exit-left"
+            },
+            {
+              "id": "jimena",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "lazaro",
+              "text": "[sobbing] De la fila no, por favor...",
+              "expression": "crying"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Lázaro se marchó llorando hacia la playa.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "acera-acampada",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "dona-perpetua",
+              "position": "center",
+              "expression": "surprised",
+              "action": "shake"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Y tres mil personas, por costumbre, se fueron detrás de él.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-perpetua",
+              "text": "[desperate] ¡Esperen! ¡La primera soy yo!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Detrás de ella ya no quedaba nadie.",
+              "expression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Una sola pregunta",
+      "hook": "Tres mil personas persiguen a un hombre que solo quería llorar tranquilo.",
+      "recap": "Lázaro es el empleado que nunca abrió la ventanilla. Lo echaron, y la fila entera lo siguió.",
+      "caption": "Doce años después, por fin se sabe para qué era la fila. Parte 4/4 #humor #random #storytime #absurdo #lafila",
+      "music": "finally-see-the-light",
+      "scenes": [
+        {
+          "background": "playa-atardecer",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lazaro",
+              "position": "center",
+              "expression": "crying",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "En la playa, Lázaro miró atrás y casi se desmaya.",
+              "expression": null
+            },
+            {
+              "speaker": "lazaro",
+              "text": "[nervous] ¿Por qué me siguen?",
+              "expression": "surprised"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "sad",
+              "action": "enter-left"
+            },
+            {
+              "id": "rufino",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Jimena quiso llegar hasta él, pero la fila no la dejó pasar.",
+              "expression": null
+            },
+            {
+              "speaker": "jimena",
+              "text": "[desperate] ¡Perdón! ¡Yo solo vengo a preguntar una cosa!",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "rufino",
+              "text": "[excited] ¡Déjenla pasar! ¡Esa frase es mía!",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "playa-atardecer",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "in-love",
+              "action": "approach"
+            },
+            {
+              "id": "lazaro",
+              "position": "right",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jimena",
+              "text": "¿Abres esa ventanilla conmigo?",
+              "expression": "in-love"
+            },
+            {
+              "speaker": "lazaro",
+              "text": "[nervous] Pero eso es colarse.",
+              "expression": "surprised"
+            },
+            {
+              "speaker": "jimena",
+              "text": "[tenderly] Cuélate, Lázaro. Por una vez en tu vida.",
+              "expression": "in-love"
+            }
+          ]
+        },
+        {
+          "background": "sala-ventanilla",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lazaro",
+              "position": "center",
+              "expression": "neutral",
+              "action": "enter-left"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Pidió perdón tres mil veces, una por persona, y levantó la persiana.",
+              "expression": null
+            },
+            {
+              "speaker": "lazaro",
+              "text": "[excited] ¡Siguiente!",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "sala-ventanilla",
+          "camera": "static",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "lazaro",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "dona-perpetua",
+              "position": "right",
+              "expression": "surprised",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Doña Perpetua, la primera, se quedó muda. Nunca había pensado qué pedir.",
+              "expression": null
+            },
+            {
+              "speaker": "dona-perpetua",
+              "text": "[crying] Yo solo quería ser la primera.",
+              "expression": "crying"
+            }
+          ]
+        },
+        {
+          "background": "sala-ventanilla",
+          "camera": "dramatic-zoom",
+          "cameraTarget": "lazaro",
+          "characters": [
+            {
+              "id": "lazaro",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "rufino",
+              "position": "right",
+              "expression": "happy",
+              "action": "enter-right"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "rufino",
+              "text": "Yo solo quería preguntar... ¿para qué es esta fila?",
+              "expression": "happy"
+            },
+            {
+              "speaker": "lazaro",
+              "text": "Para sacar número... y no tener que hacer fila.",
+              "expression": "neutral"
+            },
+            {
+              "speaker": "narrator",
+              "text": "Se desmayaron cuatrocientas personas.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "sala-ventanilla",
+          "camera": "zoom-in",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "in-love",
+              "action": "hug"
+            },
+            {
+              "id": "lazaro",
+              "position": "center",
+              "expression": "in-love",
+              "action": "idle"
+            },
+            {
+              "id": "dona-perpetua",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Doña Perpetua recibió el número uno y lo enmarcó.",
+              "expression": null
+            },
+            {
+              "speaker": "narrator",
+              "text": "Y Jimena besó a Lázaro, por fin de frente.",
+              "expression": null
+            }
+          ]
+        },
+        {
+          "background": "acera-acampada",
+          "camera": "zoom-out",
+          "cameraTarget": null,
+          "characters": [
+            {
+              "id": "jimena",
+              "position": "left",
+              "expression": "happy",
+              "action": "idle"
+            },
+            {
+              "id": "lazaro",
+              "position": "right",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "Luego fueron juntos a comprar la leche. Había fila.",
+              "expression": null
+            },
+            {
+              "speaker": "jimena",
+              "text": "[mischievously] Yo me pongo detrás. Por la nuca.",
+              "expression": "in-love"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queued": "2026-12-23T15:24:14.442Z"
+}

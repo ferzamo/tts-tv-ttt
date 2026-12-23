@@ -283,5 +283,15 @@
     "id": "laberinto-espejos",
     "description": "Interior de un laberinto de espejos de feria: pasillo que se pierde hacia el fondo entre altos espejos en arco con marcos dorados llenos de bombillitas, reflejos vacíos que repiten los marcos y las luces hasta el infinito, algún espejo ondulado, luz morada y azul con destellos dorados, techo oscuro con estrellas pintadas y suelo de rombos negros y violetas brillante. Sin personas ni siluetas reflejadas ni texto.",
     "story": "2026-12-23-el-gemelo-de-geminis"
+  },
+  {
+    "id": "acera-acampada",
+    "description": "Acera ancha de una ciudad en un día soleado, convertida en el campamento de una fila larguísima: una hilera de sillas plegables de colores, tiendas de campaña pequeñas, sacos de dormir enrollados, termos y una sombrilla de rayas que se aleja en perspectiva junto a las fachadas de colores pastel, una cuerda con ropa tendida entre dos farolas, macetas en el suelo, árboles verdes y cielo azul con nubes. Sin personas ni texto.",
+    "story": "2026-12-23-la-fila-de-tres-mil-personas"
+  },
+  {
+    "id": "sala-ventanilla",
+    "description": "Sala antigua y solemne de una oficina pública: en el centro de la pared del fondo, una única ventanilla de madera oscura con marco dorado, mostrador de mármol y una persiana metálica gris bajada, iluminada por un foco como si fuera un altar; a los lados, postes dorados con cordones de terciopelo rojo que forman un pasillo, un banco largo de madera, columnas de mármol verde, un ventilador de techo, telarañas en las esquinas y suelo de baldosas crema y verdes. Sin personas ni texto.",
+    "story": "2026-12-23-la-fila-de-tres-mil-personas"
   }
 ]
