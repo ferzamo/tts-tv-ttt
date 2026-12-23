@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 23 dic 2026, 12:05 (Europe/Madrid).
+Actualizado el 23 dic 2026, 16:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -64,20 +64,36 @@ Actualizado el 23 dic 2026, 12:05 (Europe/Madrid).
 |  | 3/4 | ✅ Publicada · en Telegram |
 |  | 4/4 | ✅ Publicada · en Telegram |
 | Muerta un martes | 1/3 | ✅ Publicada · en Telegram |
-|  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | Las flores de su boda | 1/3 | ✅ Publicada · en Telegram |
 |  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
-|  | 3/3 | 📝 Solo guion |
+|  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | El ronquido robado | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
-|  | 3/4 | 📝 Solo guion |
+|  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
+| Dos latidos y un silencio | 1/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
+| El lunes ha renunciado | 1/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
+| El prometido de mamá | 1/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
+| Marido en buen estado | 1/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 4/4 | 📝 Solo guion |
-| Dos latidos y un silencio | 1/4 | 📝 Solo guion |
-|  | 2/4 | 📝 Solo guion |
-|  | 3/4 | 📝 Solo guion |
+| Pelea por él | 1/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 4/4 | 📝 Solo guion |
-| El lunes ha renunciado | 1/4 | 📝 Solo guion |
-|  | 2/4 | 📝 Solo guion |
+| El gemelo de Géminis | 1/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/4 | 📝 Solo guion |
 |  | 4/4 | 📝 Solo guion |
