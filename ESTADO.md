@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 23 dic 2026, 16:05 (Europe/Madrid).
+Actualizado el 24 dic 2026, 08:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -67,7 +67,7 @@ Actualizado el 23 dic 2026, 16:05 (Europe/Madrid).
 |  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | Las flores de su boda | 1/3 | ✅ Publicada · en Telegram |
-|  | 2/3 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/3 | ✅ Publicada · en Telegram |
 |  | 3/3 | 📦 Vídeo hecho, esperando en Releases |
 | El ronquido robado | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
@@ -88,12 +88,25 @@ Actualizado el 23 dic 2026, 16:05 (Europe/Madrid).
 | Marido en buen estado | 1/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
-|  | 4/4 | 📝 Solo guion |
+|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
 | Pelea por él | 1/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
-|  | 4/4 | 📝 Solo guion |
+|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
 | El gemelo de Géminis | 1/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
+| La fila de tres mil personas | 1/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 4/4 | 📝 Solo guion |
+| Con los ojos abiertos | 1/5 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/5 | 📦 Vídeo hecho, esperando en Releases |
+|  | 3/5 | 📝 Solo guion |
+|  | 4/5 | 📝 Solo guion |
+|  | 5/5 | 📝 Solo guion |
+| En doscientos metros, no te cases | 1/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/4 | 📝 Solo guion |
 |  | 3/4 | 📝 Solo guion |
 |  | 4/4 | 📝 Solo guion |
