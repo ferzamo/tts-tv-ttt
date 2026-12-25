@@ -1213,6 +1213,46 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-23-el-lunes-ha-renunciado",
+      "theme": "paridas-random",
+      "title": "El lunes ha renunciado",
+      "synopsis": "Un domingo todo el mundo se acuesta y se despierta en martes: el lunes ha desaparecido. Todos lo celebran menos Noelia, que trabaja en una bolera y solo descansa los lunes. Esa noche entra un hombre triste de traje gris, y cuando ella le dice que el lunes es su día favorito, él rompe a llorar: es Lunes, el de verdad, y ha renunciado porque todos lo odian. Aparece su hermano Viernes, con chaqueta de lentejuelas, y anuncia que el lunes no va a volver. Noelia acoge a Lunes en su sofá y se enamoran, pero Viernes se sienta en su silla del Calendario, la oficina de los días de la semana, y decreta que todos los días serán viernes. Doña Domingo, la madre de todos los días, avisa a Noelia de que ese no es su hijo Viernes, y se duerme a mitad de la explicación. Tras nueve viernes seguidos, el mundo está agotado de bailar. Doña Domingo termina por fin la frase y Noelia le quita la tarjeta de trabajo al impostor: es Viernes Trece, el gemelo malvado al que nadie invita, que tiene al Viernes bueno encerrado en el treinta de febrero. Si Lunes no marca su tarjeta antes de medianoche, será viernes trece para siempre, pero Lunes ha desaparecido. Noelia lo encuentra en una azotea, convencido de que nadie lo quiere, hasta que oye a la ciudad entera gritar que quiere un lunes. Viernes Trece huye con la tarjeta, pero su propia mala suerte lo hace caer en el treinta de febrero. Lunes marca y el mundo por fin duerme. Solo queda un problema: él trabaja justo el único día que ella descansa. Doña Domingo lo arregla dándole algún lunes libre, y así nace el lunes festivo: cada vez que hay uno, es que Lunes tiene una cita con Noelia.",
+      "tropes": [
+        "El día de la semana que renuncia a su trabajo",
+        "Enamorarse del día más odiado",
+        "El gemelo malvado que suplanta a su hermano",
+        "La madre que se duerme en mitad de la gran revelación",
+        "La carrera contra la medianoche"
+      ],
+      "characters": [
+        "Noelia Pastor",
+        "Lunes",
+        "Viernes",
+        "Doña Domingo"
+      ],
+      "setting": "Una bolera, el piso de Noelia, una azotea en fiesta y el Calendario, la oficina donde trabajan los días de la semana.",
+      "narrator": "cIBxLwfshLYhRB9lCXEg",
+      "backgrounds": [
+        "salon-piso",
+        "bolera",
+        "sala-calendario",
+        "azotea-fiesta"
+      ],
+      "parts": 4,
+      "created": "2026-12-23",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-25",
+          "hora": 16,
+          "at": "2026-12-25T15:05:45.010Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/51804238376",
+          "telegram": true
+        }
+      ]
     }
   ],
   "avisos": {
