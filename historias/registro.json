@@ -1168,6 +1168,43 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-23-dos-latidos-y-un-silencio",
+      "theme": "telenovela",
+      "title": "Dos latidos y un silencio",
+      "synopsis": "Elena, profesora de baile, no ha vuelto a bailar desde que murió su marido, Samuel, cuyo corazón latía raro: dos latidos y un silencio, como un vals. Su suegra, doña Mercedes, la culpa del accidente. Un día llega a la academia Mateo, un alumno torpe que la pisa once veces y la hace reír por primera vez en dos años. Se enamoran, y al besarlo en la playa Elena apoya la cabeza en su pecho y reconoce el latido: Mateo lleva el corazón de Samuel. Él lo sabía: vino a darle las gracias y se enamoró. Elena le da una bofetada y ya no sabe a cuál de los dos quiere. Doña Mercedes lo oye todo y se lleva a Mateo a su faro, donde le pone el reloj de su hijo, le sirve su sopa favorita y lo llama Samuel. En una cena delante de todo el pueblo lo presenta como su hijo, Mateo grita que no es Samuel y que quiere a Elena, y ella le exige que le devuelva el corazón. Mateo cae al suelo. En el hospital, doña Mercedes confiesa que aquella noche Samuel no iba a buscar a Elena: ella lo llamó fingiendo estar enferma para que no bailara con su mujer. Elena, en lugar de gritarle, le pone la mano sobre el corazón de Mateo, y él despierta y le dice que puede venir a escucharlo cuando quiera. Un mes después, Mateo le pregunta a Elena si lo quiere a él o a su corazón. Ella responde que Samuel bailaba perfecto y él la pisa siempre: lo quiere a él. Doña Mercedes pone el vals y Elena vuelve a bailar.",
+      "tropes": [
+        "El hombre que lleva el corazón del marido muerto",
+        "La suegra que esconde su culpa"
+      ],
+      "characters": [
+        "Elena Prado",
+        "Mateo Rey",
+        "Doña Mercedes Aguilar"
+      ],
+      "setting": "Un pueblo de costa: una academia de baile, la playa, un viejo faro, un restaurante y un hospital.",
+      "narrator": "Vpv1YgvVd6CHIzOTiTt8",
+      "backgrounds": [
+        "academia-baile",
+        "playa-atardecer",
+        "interior-faro",
+        "restaurante",
+        "hospital"
+      ],
+      "parts": 4,
+      "created": "2026-12-23",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-25",
+          "hora": 8,
+          "at": "2026-12-25T07:05:41.340Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/51744466618",
+          "telegram": true
+        }
+      ]
     }
   ],
   "avisos": {
