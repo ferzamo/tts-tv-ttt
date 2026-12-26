@@ -1267,6 +1267,14 @@
           "at": "2026-12-25T15:05:45.010Z",
           "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/51804238376",
           "telegram": true
+        },
+        {
+          "part": 2,
+          "date": "2026-12-26",
+          "hora": 16,
+          "at": "2026-12-26T15:05:55.766Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/51965460212",
+          "telegram": true
         }
       ]
     }
