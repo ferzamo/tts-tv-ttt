@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 26 dic 2026, 16:05 (Europe/Madrid).
+Actualizado el 27 dic 2026, 08:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -72,7 +72,7 @@ Actualizado el 26 dic 2026, 16:05 (Europe/Madrid).
 | El ronquido robado | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | ✅ Publicada · en Telegram |
 |  | 3/4 | ✅ Publicada · en Telegram |
-|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 4/4 | ✅ Publicada · en Telegram |
 | Dos latidos y un silencio | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | ✅ Publicada · en Telegram |
 |  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
