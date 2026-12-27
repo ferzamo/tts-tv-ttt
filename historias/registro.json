@@ -1285,6 +1285,43 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-23-el-prometido-de-mama",
+      "theme": "telenovela",
+      "title": "El prometido de mamá",
+      "synopsis": "Clara vuelve al hotel de montaña de su madre, doña Amparo, un año después de que su novio se esfumara con sus ahorros y hasta con el anillo de compromiso. Su madre le anuncia que se casa al día siguiente y le presenta a su prometido: es Víctor, el mismo hombre que le robó todo a Clara. Él finge no conocerla y, en la bodega, le confiesa que esta vez va a por el hotel. Clara descubre que su madre lleva puesto su propio anillo de compromiso y le cuenta la verdad, pero doña Amparo mira hacia la puerta y le dice que está celosa: Víctor escuchaba detrás. Solo la cree Nicolás, su amigo de siempre, que lleva el teleférico. Cuando bajan a buscar a la policía, Víctor corta la corriente y los deja colgados en el vacío toda la noche. Con el frío, Nicolás le confiesa que lleva toda la vida enamorado de ella y se besan. Al amanecer la cabina vuelve a subir: doña Amparo le ha quitado la llave a Víctor y enseña una foto rota y pegada de Clara con él. Lo sabía desde el primer día: recogió los pedazos de la foto, lo buscó y le puso su hotel como cebo. En el altar, Víctor firma sin leer unos papeles creyendo que se queda el hotel, y doña Amparo le dice que no: lo que ha firmado es devolverle todo el dinero a Clara. Le da una bofetada por hacer llorar a su hija, Víctor huye en el teleférico y Nicolás lo para a mitad de camino hasta que llegue la policía. Un mes después, el teleférico vuelve a pararse con Clara y Nicolás dentro, pero esta vez lo ha parado él para besarla, y doña Amparo celebra que por fin su hija tiene un novio que le gusta.",
+      "tropes": [
+        "El prometido de la madre es el ex de la hija",
+        "La madre que lo sabía todo y prepara la venganza"
+      ],
+      "characters": [
+        "Clara Robles",
+        "Doña Amparo Robles",
+        "Víctor Luna",
+        "Nicolás Vega"
+      ],
+      "setting": "Un hotel de montaña nevado: su salón de madera, su bodega, el teleférico y la iglesia de la boda.",
+      "narrator": "Vpv1YgvVd6CHIzOTiTt8",
+      "backgrounds": [
+        "cabina-teleferico",
+        "salon-refugio",
+        "bodega",
+        "iglesia"
+      ],
+      "parts": 4,
+      "created": "2026-12-23",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-27",
+          "hora": 12,
+          "at": "2026-12-27T11:05:50.425Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/52099041088",
+          "telegram": true
+        }
+      ]
     }
   ],
   "avisos": {
