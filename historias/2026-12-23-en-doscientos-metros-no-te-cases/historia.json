@@ -597,32 +597,64 @@
               "id": "candela",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ismael",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "ismael",
               "text": "Guío a cuatro millones de conductores. Solo tú me das las gracias.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "ismael",
+                "action": "hand-on-heart",
+                "target": "candela"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "candela",
               "text": "¿Y todo lo dices tú?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "candela",
+                "action": "lean-in",
+                "target": "ismael"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "candela"
+              }
             },
             {
               "speaker": "ismael",
               "text": "Todo... menos una palabra.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ismael"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "central-navegador",
@@ -633,32 +665,60 @@
               "id": "ismael",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "dona-socorro",
               "position": "right",
               "expression": "neutral",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Una señora con auriculares enormes se acercó al micrófono.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "dona-socorro",
               "text": "Recalculando.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "dona-socorro"
+              }
             },
             {
               "speaker": "ismael",
               "text": "Es doña Socorro. En treinta años no ha dicho otra cosa.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ismael",
+                "action": "point",
+                "target": "dona-socorro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "central-navegador",
@@ -669,32 +729,68 @@
               "id": "candela",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "dona-socorro",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "candela",
               "text": "Encantada, señora. ¿Cómo está?",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "candela",
+                "action": "hand-on-heart",
+                "target": "dona-socorro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "dona-socorro",
               "text": "[sighs] Recalculando.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "dona-socorro",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "dona-socorro"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Candela la entendió. Ella también tenía días así.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "candela",
+                "action": "nod",
+                "target": "dona-socorro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "central-navegador",
@@ -705,37 +801,79 @@
               "id": "candela",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ismael",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Ismael señaló en el mapa la casita de Candela.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "ismael",
+                "action": "point",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ismael",
               "text": "[nervous] Damián no te quiere a ti. Quiere tu casa.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "ismael",
+                "action": "lean-in",
+                "target": "candela"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "candela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "ismael"
+              }
             },
             {
               "speaker": "candela",
               "text": "¿Para vivir?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "candela"
+              }
             },
             {
               "speaker": "ismael",
               "text": "Para hacer una rotonda.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ismael"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "oficina",
@@ -746,32 +884,71 @@
               "id": "candela",
               "position": "left",
               "expression": "angry",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "damian",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En el despacho de Damián, Candela destapó una maqueta: la rotonda más grande del mundo, encima de su casita.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "candela",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "candela",
               "text": "[angry] ¡Te ibas a casar con mi cocina!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "candela",
+                "action": "point",
+                "target": "damian"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "damian",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "damian",
               "text": "[desperate] ¡Tengo cuatrocientas doce rotondas! ¡Me falta una!",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "damian",
+                "action": "tremble",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "damian"
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "oficina",
@@ -782,27 +959,54 @@
               "id": "candela",
               "position": "left",
               "expression": "angry",
-              "action": "slap"
+              "action": "slap",
+              "depth": "normal"
             },
             {
               "id": "damian",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "candela",
               "text": "[shouts] ¡Pues da media vuelta, porque no hay boda!",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "candela",
+                "action": "hands-on-hips",
+                "target": "damian"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "La bofetada le deshizo el peinado. Pero Damián sonrió y sacó el teléfono.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "damian",
+                "item": "phone"
+              },
+              "reaction": {
+                "character": "damian",
+                "expression": "smug"
+              },
+              "shot": {
+                "type": "detail",
+                "character": "damian"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "oficina",
@@ -813,27 +1017,54 @@
               "id": "candela",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "damian",
               "position": "right",
               "expression": "smug",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "damian",
               "text": "[mischievously] Mamá, ¿sigues ahí abajo, con el navegador?",
-              "expression": "smug"
+              "expression": "smug",
+              "action": null,
+              "prop": {
+                "character": "damian",
+                "item": "phone"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "damian"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y al otro lado contestó una señora: recalculando.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "candela",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "candela",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "candela"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         }
       ]
     },

@@ -1465,21 +1465,45 @@
               "id": "lazaro",
               "position": "center",
               "expression": "crying",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En la playa, Lázaro miró atrás y casi se desmaya.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lazaro",
+                "action": "step-back",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lazaro",
               "text": "[nervous] ¿Por qué me siguen?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "lazaro",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lazaro"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "playa-atardecer",
@@ -1490,32 +1514,71 @@
               "id": "jimena",
               "position": "left",
               "expression": "sad",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             },
             {
               "id": "rufino",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Jimena quiso llegar hasta él, pero la fila no la dejó pasar.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rufino",
+                "action": "push",
+                "target": "jimena"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "jimena",
               "text": "[desperate] ¡Perdón! ¡Yo solo vengo a preguntar una cosa!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "jimena",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "jimena"
+              }
             },
             {
               "speaker": "rufino",
               "text": "[excited] ¡Déjenla pasar! ¡Esa frase es mía!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "rufino",
+                "action": "point",
+                "target": "jimena"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "jimena",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "playa-atardecer",
@@ -1526,32 +1589,71 @@
               "id": "jimena",
               "position": "left",
               "expression": "in-love",
-              "action": "approach"
+              "action": "approach",
+              "depth": "normal"
             },
             {
               "id": "lazaro",
               "position": "right",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "jimena",
               "text": "¿Abres esa ventanilla conmigo?",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "jimena",
+                "action": "lean-in",
+                "target": "lazaro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lazaro",
               "text": "[nervous] Pero eso es colarse.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "lazaro",
+                "action": "shake-head",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lazaro"
+              }
             },
             {
               "speaker": "jimena",
               "text": "[tenderly] Cuélate, Lázaro. Por una vez en tu vida.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "jimena",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lazaro",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "jimena"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "sala-ventanilla",
@@ -1562,21 +1664,41 @@
               "id": "lazaro",
               "position": "center",
               "expression": "neutral",
-              "action": "enter-left"
+              "action": "enter-left",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Pidió perdón tres mil veces, una por persona, y levantó la persiana.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lazaro",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lazaro",
               "text": "[excited] ¡Siguiente!",
-              "expression": "happy"
+              "expression": "happy",
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lazaro"
+              }
             }
-          ]
+          ],
+          "transition": "swipe"
         },
         {
           "background": "sala-ventanilla",
@@ -1587,27 +1709,52 @@
               "id": "lazaro",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "front"
             },
             {
               "id": "dona-perpetua",
               "position": "right",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Doña Perpetua, la primera, se quedó muda. Nunca había pensado qué pedir.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "dona-perpetua",
+                "action": "hand-to-mouth",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "dona-perpetua",
               "text": "[crying] Yo solo quería ser la primera.",
-              "expression": "crying"
+              "expression": "crying",
+              "action": {
+                "character": "dona-perpetua",
+                "action": "sob",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "dona-perpetua"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "sala-ventanilla",
@@ -1618,32 +1765,67 @@
               "id": "lazaro",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rufino",
               "position": "right",
               "expression": "happy",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "rufino",
               "text": "Yo solo quería preguntar... ¿para qué es esta fila?",
-              "expression": "happy"
+              "expression": "happy",
+              "action": {
+                "character": "rufino",
+                "action": "lean-in",
+                "target": "lazaro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lazaro",
               "text": "Para sacar número... y no tener que hacer fila.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": null,
+              "prop": null,
+              "reaction": {
+                "character": "rufino",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "close-up",
+                "character": "lazaro"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Se desmayaron cuatrocientas personas.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rufino",
+                "action": "faint",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "sala-ventanilla",
@@ -1654,33 +1836,58 @@
               "id": "jimena",
               "position": "left",
               "expression": "in-love",
-              "action": "hug"
+              "action": "hug",
+              "depth": "normal"
             },
             {
               "id": "lazaro",
               "position": "center",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "dona-perpetua",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Doña Perpetua recibió el número uno y lo enmarcó.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": {
+                "character": "dona-perpetua",
+                "item": "document"
+              },
+              "reaction": null,
+              "shot": {
+                "type": "detail",
+                "character": "dona-perpetua"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Y Jimena besó a Lázaro, por fin de frente.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "jimena",
+                "action": "kiss",
+                "target": "lazaro"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "flash"
         },
         {
           "background": "acera-acampada",
@@ -1691,27 +1898,51 @@
               "id": "jimena",
               "position": "left",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lazaro",
               "position": "right",
               "expression": "happy",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Luego fueron juntos a comprar la leche. Había fila.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "jimena",
               "text": "[mischievously] Yo me pongo detrás. Por la nuca.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "jimena",
+                "action": "walk-to",
+                "target": "lazaro"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lazaro",
+                "expression": "in-love"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     }

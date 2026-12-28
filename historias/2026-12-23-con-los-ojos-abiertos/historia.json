@@ -1086,27 +1086,48 @@
               "id": "aurora",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ivan",
               "position": "right",
               "expression": "surprised",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Iván subió al estudio y encontró a Aurora con las manos llenas de pintura.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ivan",
               "text": "[curious] Perdone... ¿quién es usted?",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "ivan",
+                "action": "lean-in",
+                "target": "aurora"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ivan"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "estudio-pintura",
@@ -1117,33 +1138,55 @@
               "id": "aurora",
               "position": "left",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ivan",
               "position": "center",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lorena",
               "position": "right",
               "expression": "smug",
-              "action": "enter-right"
+              "action": "enter-right",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "lorena",
               "text": "Es mi cuñada. La pobre está ciega.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "lorena",
+                "action": "point",
+                "target": "aurora"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "narrator",
               "text": "Iván miró las manos de Lorena. Limpias. Ni una mancha.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ivan"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "estudio-pintura",
@@ -1154,32 +1197,71 @@
               "id": "aurora",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ivan",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "A Iván se le cayó la pluma. Aurora, sin pensar, se la recogió.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "aurora",
+                "action": "walk-to",
+                "target": "ivan"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "ivan",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "ivan",
               "text": "[whispers] Usted puede ver.",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "ivan",
+                "action": "lean-in",
+                "target": "aurora"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "ivan"
+              }
             },
             {
               "speaker": "aurora",
               "text": "[whispers] Y usted tiene mis cuadros.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "aurora",
+                "action": "lean-in",
+                "target": "ivan"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "aurora"
+              }
             }
-          ]
+          ],
+          "transition": "fade"
         },
         {
           "background": "estudio-pintura",
@@ -1190,27 +1272,52 @@
               "id": "aurora",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "ivan",
               "position": "right",
               "expression": "in-love",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "ivan",
               "text": "[tenderly] Compré uno hace tres años. Lo miro todas las noches.",
-              "expression": "in-love"
+              "expression": "in-love",
+              "action": {
+                "character": "ivan",
+                "action": "hand-on-heart",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aurora",
               "text": "El sábado le daré uno nuevo. Enséñelo delante de todos.",
-              "expression": "neutral"
+              "expression": "neutral",
+              "action": {
+                "character": "ivan",
+                "action": "nod",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "aurora"
+              }
             }
-          ]
+          ],
+          "transition": "cut"
         },
         {
           "background": "estudio-pintura",
@@ -1221,21 +1328,41 @@
               "id": "aurora",
               "position": "center",
               "expression": "angry",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Aurora pintó toda la noche. Por primera vez en tres años, con los ojos abiertos.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aurora",
               "text": "Este sí lo vas a mirar, Rodrigo.",
-              "expression": "smug"
+              "expression": "smug",
+              "action": {
+                "character": "aurora",
+                "action": "hands-on-hips",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "aurora"
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "invernadero",
@@ -1246,38 +1373,78 @@
               "id": "aurora",
               "position": "left",
               "expression": "surprised",
-              "action": "idle"
+              "action": "idle",
+              "depth": "back"
             },
             {
               "id": "lorena",
               "position": "center",
               "expression": "sad",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "rodrigo",
               "position": "right",
               "expression": "smug",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "En el desayuno, Lorena se frotó los ojos.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "lorena",
+                "action": "cover-face",
+                "target": null
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lorena",
               "text": "[whispers] Últimamente veo borroso.",
-              "expression": "sad"
+              "expression": "sad",
+              "action": {
+                "character": "lorena",
+                "action": "lean-in",
+                "target": "rodrigo"
+              },
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "close-up",
+                "character": "lorena"
+              }
             },
             {
               "speaker": "narrator",
               "text": "Rodrigo le dio un frasco de gotas. El mismo frasco.",
-              "expression": null
+              "expression": null,
+              "action": {
+                "character": "rodrigo",
+                "action": "walk-to",
+                "target": "lorena"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "aurora",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         },
         {
           "background": "jardin-noche",
@@ -1288,32 +1455,70 @@
               "id": "aurora",
               "position": "left",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             },
             {
               "id": "lorena",
               "position": "right",
               "expression": "neutral",
-              "action": "idle"
+              "action": "idle",
+              "depth": "normal"
             }
           ],
           "lines": [
             {
               "speaker": "narrator",
               "text": "Esa noche, en el jardín, Lorena abrió el frasco. Aurora solo tenía que callarse.",
-              "expression": null
+              "expression": null,
+              "action": null,
+              "prop": null,
+              "reaction": null,
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "aurora",
               "text": "No te pongas esas gotas, Lorena.",
-              "expression": "angry"
+              "expression": "angry",
+              "action": {
+                "character": "aurora",
+                "action": "walk-to",
+                "target": "lorena"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "lorena",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             },
             {
               "speaker": "lorena",
               "text": "[shouts] ¡Rodrigo! ¡Puede ver!",
-              "expression": "surprised"
+              "expression": "surprised",
+              "action": {
+                "character": "lorena",
+                "action": "point",
+                "target": "aurora"
+              },
+              "prop": null,
+              "reaction": {
+                "character": "aurora",
+                "expression": "surprised"
+              },
+              "shot": {
+                "type": "master",
+                "character": null
+              }
             }
-          ]
+          ],
+          "transition": "black"
         }
       ]
     },
