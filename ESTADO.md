@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 28 dic 2026, 08:05 (Europe/Madrid).
+Actualizado el 28 dic 2026, 12:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -82,7 +82,7 @@ Actualizado el 28 dic 2026, 08:05 (Europe/Madrid).
 |  | 3/4 | ✅ Publicada · en Telegram |
 |  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
 | El prometido de mamá | 1/4 | ✅ Publicada · en Telegram |
-|  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 2/4 | ✅ Publicada · en Telegram |
 |  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
 | Marido en buen estado | 1/4 | 📦 Vídeo hecho, esperando en Releases |
@@ -100,13 +100,13 @@ Actualizado el 28 dic 2026, 08:05 (Europe/Madrid).
 | La fila de tres mil personas | 1/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
-|  | 4/4 | 📝 Solo guion |
+|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
 | Con los ojos abiertos | 1/5 | 📦 Vídeo hecho, esperando en Releases |
 |  | 2/5 | 📦 Vídeo hecho, esperando en Releases |
-|  | 3/5 | 📝 Solo guion |
+|  | 3/5 | 📦 Vídeo hecho, esperando en Releases |
 |  | 4/5 | 📝 Solo guion |
 |  | 5/5 | 📝 Solo guion |
 | En doscientos metros, no te cases | 1/4 | 📦 Vídeo hecho, esperando en Releases |
-|  | 2/4 | 📝 Solo guion |
+|  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/4 | 📝 Solo guion |
 |  | 4/4 | 📝 Solo guion |
