@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 29 dic 2026, 08:05 (Europe/Madrid).
+Actualizado el 29 dic 2026, 12:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -80,7 +80,7 @@ Actualizado el 29 dic 2026, 08:05 (Europe/Madrid).
 | El lunes ha renunciado | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | ✅ Publicada · en Telegram |
 |  | 3/4 | ✅ Publicada · en Telegram |
-|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 4/4 | ✅ Publicada · en Telegram |
 | El prometido de mamá | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | ✅ Publicada · en Telegram |
 |  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
