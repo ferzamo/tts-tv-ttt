@@ -1354,6 +1354,46 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-23-marido-en-buen-estado",
+      "theme": "paridas-random",
+      "title": "Marido en buen estado",
+      "synopsis": "Paloma trabaja en la oficina de objetos perdidos y un lunes encuentra en la estantería a Ulises, un hombre con una etiqueta al cuello que dice: marido, encontrado en el autobús veintisiete. Don Eladio, el jefe, que siempre lleva una barra de pan bajo el brazo, le recuerda la norma: si nadie lo reclama en siete días, se queda con ellos. Paloma se enamora de él, pero el séptimo día aparecen cuarenta mujeres haciendo fila y todas dicen ser su esposa. Treinta y nueve fallan las preguntas y la última, doña Griselda, una señora con un sombrero de plumas moradas, enseña un recibo de compra y se lo lleva con un lazo. Don Eladio, que estaba en el almacén, vuelve, huele su perfume y se le cae el pan. Esa noche Paloma descubre que doña Griselda ha recogido maridos en todas las oficinas de la ciudad: en su mansión tiene otros once, ordenados por altura. Paloma se presenta allí con una falsa inspección para rescatar a Ulises, y él le confiesa que no se perdió: la etiqueta la escribió él. Doña Griselda los encierra a los dos, pero don Eladio derriba la puerta con el pan. Es el marido de doña Griselda, el que salió a comprar pan hace treinta años: se perdió al volver, alguien lo entregó en la oficina, nadie fue a reclamarlo y le dieron trabajo. Ella llevaba treinta años recogiendo maridos perdidos por si alguno era él. Paloma saca el formulario y doña Griselda, por fin, reclama al suyo; los otros once quedan libres, aunque cuatro piden quedarse. En el autobús, Ulises le cuenta a Paloma que él es el señor de los paraguas: perdía uno cada semana para que ella se lo devolviera, pero ella nunca levantaba la vista del formulario, y cuando se quedó sin paraguas se perdió él. En la etiqueta puso marido por ir adelantando. Paloma lo besa. Ahora Ulises lleva una etiqueta nueva que dice reclamado, doña Griselda acompaña a don Eladio a comprar el pan, y cada lunes cuarenta mujeres preguntan si ha llegado alguno más.",
+      "tropes": [
+        "El marido entregado en objetos perdidos",
+        "Las cuarenta esposas que reclaman al mismo hombre",
+        "La villana que colecciona maridos",
+        "El marido que salió a comprar pan y no volvió",
+        "El enamorado que se pierde a propósito"
+      ],
+      "characters": [
+        "Paloma Iriarte",
+        "Ulises Cordero",
+        "Doña Griselda Monteverde",
+        "Don Eladio Ventura"
+      ],
+      "setting": "Una oficina de objetos perdidos, una parada de autobús, el autobús de la noche y la mansión de una coleccionista de maridos.",
+      "narrator": "g10k86KeEUyBqW9lcKYg",
+      "backgrounds": [
+        "objetos-perdidos",
+        "parada-autobus",
+        "salon-mansion",
+        "interior-autobus"
+      ],
+      "parts": 4,
+      "created": "2026-12-23",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-29",
+          "hora": 8,
+          "at": "2026-12-29T07:05:59.009Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/52469708420",
+          "telegram": true
+        }
+      ]
     }
   ],
   "avisos": {
