@@ -1402,6 +1402,43 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-23-pelea-por-el",
+      "theme": "telenovela",
+      "title": "Pelea por él",
+      "synopsis": "Julia da consejos de amor en la radio cada noche. Una noche llama una mujer que susurra: ama a un hombre casado. Julia le dice que pelee por él y, de fondo, oye un reloj de cucú roto que solo canta tres veces: es el de su propia casa. Corre a casa y encuentra a su marido, Esteban, muy nervioso, y en el teléfono una marca del pintalabios rojo que ella le regaló a Miranda, su productora y mejor amiga. La noche siguiente, con Miranda a su lado en el estudio, llama otra mujer que también susurra, y Julia cree que su amiga es inocente y le pide perdón. Pero la mujer repite la frase que él le dice al oído, «Eres la única canción de mi vida», la misma que Julia lleva grabada en el anillo, y Miranda se delata gritando que eso se lo dice a ella: Esteban tiene dos amantes. Miranda se defiende diciendo que solo siguió su consejo y Julia le da una bofetada. Esteban la amenaza: si no sonríe en el programa especial del sábado, nadie volverá a creer en ella. Entonces aparece doña Carmen, la suegra, que oyó su propio reloj por la radio y, en lugar de defender a su hijo, se pone del lado de Julia y le enseña el teléfono secreto de Esteban, que no deja de sonar. El sábado, en directo, Esteban hace de marido perfecto y repite su frase. Julia abre las líneas para quien la conozca y se encienden todas las luces: son catorce mujeres, contando a Miranda, que se queda sin hombre, sin trabajo y sin amiga. Doña Carmen entra con el reloj bajo el brazo y le da una bofetada a su hijo, que huye a la calle, donde lo esperan las demás bajo la lluvia. Un mes después, Julia y su suegra presentan juntas el programa. Llama un hombre tímido que no sabe frases bonitas pero quiere invitar a Julia a un café, y doña Carmen le grita a su nuera: ¡pelea por él!",
+      "tropes": [
+        "El marido infiel y la mejor amiga traidora",
+        "La suegra que se pone del lado de la nuera"
+      ],
+      "characters": [
+        "Julia Santos",
+        "Esteban Quiroga",
+        "Miranda Solís",
+        "Doña Carmen Quiroga"
+      ],
+      "setting": "Un programa de radio nocturno: el estudio, la casa de la locutora y una calle bajo la lluvia.",
+      "narrator": "Vpv1YgvVd6CHIzOTiTt8",
+      "backgrounds": [
+        "estudio-radio",
+        "calle-lluvia",
+        "recibidor-cucu",
+        "cocina"
+      ],
+      "parts": 4,
+      "created": "2026-12-23",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-29",
+          "hora": 16,
+          "at": "2026-12-29T15:05:42.439Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/52548188436",
+          "telegram": true
+        }
+      ]
     }
   ],
   "avisos": {

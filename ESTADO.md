@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 29 dic 2026, 12:05 (Europe/Madrid).
+Actualizado el 29 dic 2026, 16:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -89,7 +89,7 @@ Actualizado el 29 dic 2026, 12:05 (Europe/Madrid).
 |  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
-| Pelea por él | 1/4 | 📦 Vídeo hecho, esperando en Releases |
+| Pelea por él | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
