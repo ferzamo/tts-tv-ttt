@@ -1471,6 +1471,49 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-23-el-gemelo-de-geminis",
+      "theme": "horoscopo",
+      "title": "El gemelo de Géminis",
+      "synopsis": "Libra, que nunca sabe decidir, le presenta su novio Géminis a su mejor amiga, Escorpio, y ella le da una bofetada: es idéntico a Tauro, el novio que la abandonó hace dos años sin decir adiós. Géminis jura que ese es su hermano gemelo, que nació diez minutos antes de medianoche y por eso es Tauro. Nadie le cree. Escorpio exige una cena con los dos, pero en la cena nunca están juntos: cuando Géminis va al baño aparece Tauro, con un bigote enorme y sin decir una palabra, y cuando Tauro se marcha llorando vuelve Géminis. Al irse, a Géminis se le cae un sobre viejo: una carta de amor para Escorpio. Libra se la enseña a su amiga, que reconoce la letra de Tauro y se convence de que los dos son el mismo hombre. En la feria, Libra rompe con Géminis y, en el laberinto de espejos, Escorpio tira del bigote de Tauro para desenmascararlo, pero el bigote es de verdad y detrás aparece Géminis: el gemelo existe. Tauro cuenta que hace dos años le escribió para que se fuera con él y la esperó tres días. La carta se la dio a su hermano, y Géminis la olvidó en una chaqueta y luego le dio vergüenza contarlo: el signo que lo cuenta todo se calló lo único importante. Escorpio le da a Géminis la bofetada que esta vez sí era para él, y besa a Tauro, que aún guarda los dos pasajes de tren. En la noria, Géminis pasa once vueltas callado y Libra lo perdona. Un mes después cenan por fin los cuatro juntos y Géminis suelta que Tauro le va a pedir matrimonio a Escorpio el domingo. Ella dice que sí, y Géminis no vuelve a callarse nada.",
+      "tropes": [
+        "El gemelo que nadie cree que exista",
+        "El novio de la mejor amiga es idéntico al ex",
+        "La carta de amor que nunca se entregó",
+        "Géminis no se calla nunca, salvo lo importante",
+        "Escorpio no olvida y se venga",
+        "Libra no sabe decidir",
+        "Tauro no suelta lo que es suyo"
+      ],
+      "characters": [
+        "Géminis",
+        "Tauro",
+        "Escorpio",
+        "Libra"
+      ],
+      "setting": "Una cafetería, un restaurante, el dormitorio de Libra y una feria de noche con su noria y su laberinto de espejos.",
+      "narrator": "g10k86KeEUyBqW9lcKYg",
+      "backgrounds": [
+        "cafeteria",
+        "dormitorio",
+        "restaurante",
+        "feria-noria",
+        "laberinto-espejos"
+      ],
+      "parts": 4,
+      "created": "2026-12-23",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2026-12-31",
+          "hora": 12,
+          "at": "2026-12-31T11:05:43.136Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/52953187136",
+          "telegram": true
+        }
+      ]
     }
   ],
   "avisos": {
