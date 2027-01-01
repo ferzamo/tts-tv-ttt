@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 1 ene 2027, 12:05 (Europe/Madrid).
+Actualizado el 1 ene 2027, 16:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -88,7 +88,7 @@ Actualizado el 1 ene 2027, 12:05 (Europe/Madrid).
 | Marido en buen estado | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | ✅ Publicada · en Telegram |
 |  | 3/4 | ✅ Publicada · en Telegram |
-|  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
+|  | 4/4 | ✅ Publicada · en Telegram |
 | Pelea por él | 1/4 | ✅ Publicada · en Telegram |
 |  | 2/4 | ✅ Publicada · en Telegram |
 |  | 3/4 | ✅ Publicada · en Telegram |
