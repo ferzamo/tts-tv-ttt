@@ -1594,6 +1594,43 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-23-con-los-ojos-abiertos",
+      "theme": "telenovela",
+      "title": "Con los ojos abiertos",
+      "synopsis": "Aurora, una pintora que lleva tres años ciega, recupera la vista una mañana y corre a contárselo a Rodrigo, su marido perfecto. Pero en la mesa del desayuno hay una desconocida descalza, con su bata, y Rodrigo la besa mientras le jura a Aurora que están solos. Aurora finge seguir ciega. Esa noche, escondida en el jardín, descubre que las gotas que él le pone cada noche no la curan: la dejan ciega, y ha vuelto a ver porque se le rompió el frasco. Cambia las gotas por agua y descubre que los cuadros que pinta a ciegas, y que Rodrigo le dice que son horribles, se venden por una fortuna en la galería de Iván, y que Lorena, la amante, se hace pasar por ella y usa su nombre. Iván sube al estudio, ve las manos manchadas de Aurora y las manos limpias de Lorena, y descubre que Aurora ve y que es la verdadera artista. Ella le promete un cuadro nuevo para la exposición del sábado. Entonces Lorena empieza a ver borroso y Rodrigo le da el mismo frasco de gotas. Aurora podría callarse, pero la avisa, y Lorena la delata a gritos. Rodrigo pone a prueba a Aurora, que no parpadea, y él cree que sigue ciega. Esa madrugada Lorena lo oye decir por teléfono que, cuando ella también se quede ciega, los cuadros valdrán el doble. El sábado, Rodrigo se lleva el cuadro tapado sin mirarlo y encierra a Aurora, pero Lorena le abre la puerta. En la galería, Iván destapa el cuadro delante de todos: es Rodrigo besando a su amante en el desayuno, delante de una ciega con los ojos abiertos. Aurora entra y le dice que lo ve perfectamente, Lorena confiesa que nunca pintó nada y entrega las gotas, y Aurora le da a Rodrigo una bofetada que no ve venir. A él se lo lleva la policía y Lorena le devuelve a Aurora su casa, sus perlas y su nombre antes de ir a declarar. En primavera, Aurora pinta un retrato de Iván. Él le pide que cierre los ojos, ella le dice que no, que esto quiere verlo, y lo besa con los ojos abiertos.",
+      "tropes": [
+        "La ciega que recupera la vista y finge no ver",
+        "La amante que le roba la identidad a la esposa"
+      ],
+      "characters": [
+        "Aurora Campos",
+        "Rodrigo Luján",
+        "Lorena Duval",
+        "Iván Cortés"
+      ],
+      "setting": "La casa elegante de una pintora, con su estudio, su invernadero y su jardín, y una galería de arte.",
+      "narrator": "g10k86KeEUyBqW9lcKYg",
+      "backgrounds": [
+        "estudio-pintura",
+        "invernadero",
+        "jardin-noche",
+        "galeria-arte"
+      ],
+      "parts": 5,
+      "created": "2026-12-23",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2027-01-02",
+          "hora": 16,
+          "at": "2027-01-02T15:05:35.308Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/53314847798",
+          "telegram": true
+        }
+      ]
     }
   ],
   "avisos": {

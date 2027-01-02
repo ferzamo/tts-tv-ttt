@@ -1,6 +1,6 @@
 # Estado de los vídeos
 
-Actualizado el 2 ene 2027, 12:05 (Europe/Madrid).
+Actualizado el 2 ene 2027, 16:05 (Europe/Madrid).
 
 | Historia | Parte | Estado |
 |---|---|---|
@@ -101,7 +101,7 @@ Actualizado el 2 ene 2027, 12:05 (Europe/Madrid).
 |  | 2/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/4 | 📦 Vídeo hecho, esperando en Releases |
 |  | 4/4 | 📦 Vídeo hecho, esperando en Releases |
-| Con los ojos abiertos | 1/5 | 📦 Vídeo hecho, esperando en Releases |
+| Con los ojos abiertos | 1/5 | ✅ Publicada · en Telegram |
 |  | 2/5 | 📦 Vídeo hecho, esperando en Releases |
 |  | 3/5 | 📦 Vídeo hecho, esperando en Releases |
 |  | 4/5 | 📝 Solo guion |
