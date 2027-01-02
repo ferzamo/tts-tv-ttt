@@ -1546,6 +1546,46 @@
           "telegram": true
         }
       ]
+    },
+    {
+      "id": "2026-12-23-la-fila-de-tres-mil-personas",
+      "theme": "paridas-random",
+      "title": "La fila de tres mil personas",
+      "synopsis": "Jimena sale a comprar leche, ve una fila de tres mil personas y se pone la última sin saber para qué es, detrás de Lázaro. Dos años después sigue allí: la fila cruza la playa, tiene peluquería, periódico y equipo de fútbol, y ella se ha enamorado de la nuca de Lázaro. Cada mañana aparece Rufino, que solo viene a preguntar una cosa, y todos lo mandan a la fila. Doña Perpetua, la primera de la fila, le ofrece a Jimena el segundo puesto si va sola, y Lázaro le pide que no vaya porque él sabe lo que hay en la ventanilla, pero no se atreve a contárselo. Jimena, dolida, acepta. Por la noche mira bajo la persiana y descubre que la ventanilla está vacía. Doña Perpetua lo sabe desde hace doce años, pero calla porque allí es la primera y fuera no es nadie. En la pared cuelga la foto del empleado del mes, de espaldas, y Jimena reconoce la nuca: es Lázaro. Él confiesa que trabaja allí y que nunca entró porque había fila: hace doce años llegó cinco minutos tarde, le dio vergüenza colarse y se puso el último. Los dos últimos años calló porque, si abría, Jimena se iría a su casa. Ella le da una bofetada, y doña Perpetua lo oye todo y lo expulsa de la fila. Lázaro se marcha llorando a la playa y las tres mil personas, por costumbre, se van detrás de él. Jimena consigue llegar hasta Lázaro con la frase de Rufino, «yo solo vengo a preguntar una cosa», y lo convence de colarse por una vez en su vida. Él pide perdón tres mil veces y abre la ventanilla. Doña Perpetua, la primera, no sabe qué pedir, y Rufino hace por fin su pregunta: para qué es la fila. La respuesta: para sacar número y no tener que hacer fila. Doña Perpetua enmarca el número uno, Jimena besa a Lázaro por fin de frente y van juntos a comprar la leche. Hay fila, y ella se pone detrás de él, por la nuca.",
+      "tropes": [
+        "La fila infinita que nadie sabe para qué es",
+        "Enamorarse de una nuca",
+        "La villana que reina por ser la primera de la fila",
+        "El empleado que hizo fila para entrar en su propio trabajo",
+        "El hombre que solo viene a preguntar una cosa"
+      ],
+      "characters": [
+        "Jimena Cuesta",
+        "Lázaro Pinto",
+        "Doña Perpetua Salcedo",
+        "Rufino Cobos"
+      ],
+      "setting": "Una fila de tres mil personas que cruza la ciudad: una acera convertida en campamento, una peluquería, la playa y la sala de una ventanilla que nunca abre.",
+      "narrator": "Vpv1YgvVd6CHIzOTiTt8",
+      "backgrounds": [
+        "acera-acampada",
+        "playa-atardecer",
+        "peluqueria",
+        "sala-ventanilla"
+      ],
+      "parts": 4,
+      "created": "2026-12-23",
+      "status": "in-progress",
+      "published": [
+        {
+          "part": 1,
+          "date": "2027-01-02",
+          "hora": 8,
+          "at": "2027-01-02T07:05:31.532Z",
+          "run": "https://github.com/ferzamo/tts-tv-ttt/actions/runs/53263919616",
+          "telegram": true
+        }
+      ]
     }
   ],
   "avisos": {
